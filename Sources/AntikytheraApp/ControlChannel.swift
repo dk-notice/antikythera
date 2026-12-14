@@ -103,7 +103,11 @@ final class ControlChannel: Sendable {
                 let connection = accept(listener, nil, nil)
                 if connection < 0 {
                     if errno == EINTR { continue }
-                    return  // closed: stop listening
+                    // Shut down: stop listening. The descriptor is closed here, not in close(),
+                    // so its number can't be reused by another socket while this thread may
+                    // still call accept() on it (fresh-eyes review, step 64).
+                    Darwin.close(listener)
+                    return
                 }
                 var sendTimeout = Self.socketTimeout(timeout)
                 setsockopt(connection, SOL_SOCKET, SO_SNDTIMEO, &sendTimeout, socklen_t(MemoryLayout<timeval>.size))
@@ -126,9 +130,9 @@ final class ControlChannel: Sendable {
     /// Stops listening and removes the socket file. Connections already accepted still get their
     /// reply.
     func close() {
-        // Shutting down wakes the thread blocked in accept(); closing alone may not on Darwin.
+        // Shutting down wakes the thread blocked in accept() (closing alone may not on Darwin),
+        // and makes its next accept() fail; the thread then closes the descriptor.
         shutdown(listener, SHUT_RDWR)
-        Darwin.close(listener)
         var status = stat()
         if lstat(path, &status) == 0 && status.st_ino == inode { unlink(path) }
     }
