@@ -1,0 +1,81 @@
+# Materials
+
+## What it does
+
+Gives each part the color of what it was made of, from the research in
+[research.md](../research.md#materials-and-workmanship) rather than by eye where a source allows:
+
+- **Bronze** (step 61): the gears, plates and pointers are a low-tin bronze, about 5 % tin
+  [P1974 Table 5]. They are drawn lightly toned, the pale gold such bronze takes within weeks of
+  polishing, as the machine looked in use.
+- **Dark bronze:** the pointers and the Main Plate, so a pointer reads against its plate and the
+  gears against the plate behind them.
+- **Iron** (step 61): every pin, as most pins show brighter than the gears in the CT, which fits
+  rust [V2018-DS]. Hypothetical pins (the planets', the true Sun's) are a pale iron.
+- **The rest**, unchanged from earlier steps and chosen by eye: pale bronze for hypothetical
+  parts, the engraving's dark brown, the case's wood, the knob's boxwood, the golden sphere, the
+  silvered Moon and the planets' stones.
+
+Every plate and cover is the same bronze: the 15 % tin and tin-rich inscription fragments are
+noted in `research.md`, not drawn (owner, 2026-12-13). Solder isn't drawn (Known limits).
+
+## How to use it
+
+Nothing to set: the materials are the plain look's. The evidence view recolors them by class
+([evidence-view.md](evidence-view.md)); pins follow it like the bronze parts.
+
+## How it works
+
+The colors are the renderer's metal and non-metal values (`Material`, Filament's model): a
+metal's base color is its reflectance at normal incidence.
+
+**How the bronze was set.** Freshly polished copper-tin alloys at 4 and 6 % tin measure about
+CIELAB (88, 11, 19) [MKBB2017 Table 1], sRGB (1.00, 0.84, 0.73) as a reflectance. Drawn in the
+studio, that is a pale salmon, like a new copper cent. The color chosen by eye in step 1, sRGB
+(0.74, 0.52, 0.30), drew like a cent toned towards brown. US cents of 1864–1942 and 1947–1962 are 95 %
+copper with tin and zinc, nearly the gears' alloy. Photographed uncirculated (a dealer's 1938,
+1940, 1940-S, 1941 and 1942-D), most look pale gold, median sRGB about (242, 195, 141) of 255, a few pinker (near fresh) or
+browner (toned). The bronze, sRGB (0.94, 0.75, 0.54), was set so the Front Plate round its lower
+inscription draws (246, 198, 148) and of the Back Plate (230, 182, 130), either side of that median.
+
+| | Drawn plate, sRGB of 255 |
+|---|---|
+| Measured, freshly polished | 248, 210, 189 |
+| **Lightly toned (drawn)** | 246, 198, 148 front; 230, 182, 130 back |
+| Step 1's color | 222, 152, 79 |
+
+**Pins.** `ScenePart` makes any part whose name ends in " pin" iron as it is built, pale iron if
+hypothetical, so a new pin can't be left bronze.
+
+## Files
+
+- `Sources/Renderer/Material.swift`: every material, with its source or "chosen"
+- `Sources/AntikytheraApp/ScenePart.swift` (`isPin`), `EvidenceView.swift` (iron in the looks)
+- Tests: `EvidenceViewTests` (with `pinsAndOnlyPinsAreIron`), `PhaseDeviceTests`,
+  `ReferenceImageTests` (the stored pictures, in the Bronze look)
+
+## Known limits
+
+- The toned bronze is matched to photographs of coins, lit by different photographers, not
+  measured: a kind of color, not an exact one. The measured value is for fresh polish only.
+- The bronze was matched on flat plate in two views; curved and shadowed parts show it darker.
+- Solder isn't drawn: no drawn part is solder (the lead-tin spacers between gears and the solder
+  joints [V2018-DS] aren't drawn parts), and adding them would break the design lock.
+- The dark bronze, iron and pale iron are chosen, for reading against the plates.
+- No finish yet: every surface is smooth. Hammer, file and turning marks are step 62.
+
+## Decisions
+
+- **Lightly toned, not freshly polished** (owner, 2026-12-13): the measured fresh color drew a
+  pale salmon that real bronze keeps only for days or weeks; the pale gold of uncirculated cents
+  shows the machine in use. The Age setting (step 63) offers the fresh color.
+- **Dark bronze kept on the pointers and the Main Plate** (step 61): drawn in plain bronze with
+  shadows on, b1 and the back gears vanished into the Main Plate and the back pointers into the
+  Back Plate.
+- **The engraving unchanged** (step 61): on the paler bronze the Back Plate Inscription reads as
+  before, compared at 1920 × 1200.
+- **Hypothetical pins pale iron** (recommended, owner OK'd, 2026-12-13): pale still means
+  hypothetical, whatever the metal.
+- **The occlusion test keeps step 59's bronze** (owner, 2026-12-13): its limits were measured in
+  that color; the lighter bronze darkened 3.8 % of the pixels, not 8.6 %, with the occlusion
+  unchanged.

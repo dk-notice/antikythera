@@ -107,14 +107,16 @@ reads the clock, every folder under `Sources/` is in the table.
   `IdleWindowTests`.
 - Pictures and files: `ReferenceImageTests` (stored frames, all bronze since step 60: the pale
   look of hypothetical parts is held by `EvidenceViewTests`), `StudioLightTests`,
-  `AmbientOcclusionTests` (occlusion only darkens, darkens gaps and leaves open faces; an off
+  `AmbientOcclusionTests` (occlusion only darkens, darkens gaps and leaves open faces, drawn in
+  step 59's bronze, which its limits were measured in; an off
   frame keeps nothing of an occluded one; `--render` follows `--occlusion`; a supersampled still
   keeps one pass's brightness), `ShadowTests` (the studio's three shadow lights found where they
   are; shadows only darken, and darken a fair share; the maps are drawn again when the parts move; `--render` follows `--shadows`),
   `LayoutDrawingTests`, `FrontLayoutDrawingTests`, `TrainDrawingTests` (the `--layout` SVGs),
   `MovieTests`, `ExportCreditTests`.
 - Views: `ExplodedViewTests`, `CutawayTests` (every drawn mesh closed and facing out),
-  `OneTrainTests`, `PartFilterTests`, `EvidenceViewTests`, `GearLabelTests`, `PartLabelTests`.
+  `OneTrainTests`, `PartFilterTests`, `EvidenceViewTests` (the looks, and every pin iron, pale only
+  where hypothetical), `GearLabelTests`, `PartLabelTests`.
 - The drawn parts fit: `DesignLockTests` (the manifest), `ConnectionAuditTests` (every part named,
   driven and held), `CoverClearanceTests`, `CrankMeshTests`, `PhaseDeviceTests`,
   `FrontDialStackTests`, `StrapHoleTests`, `PublishedSizesTests` and `CTRedrawsTests` (sizes

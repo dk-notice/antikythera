@@ -101,20 +101,6 @@ design lock: materials and lighting change, no part's shape, size or place
   lettering when first shown; the second, done 2026-12-13, did the US spellings, the small
   hardening and the lighter docs (recommended, owner OK'd, 2026-12-13). The GPU-error flake
   stays a watched bug, not reproduced.
-- **61 — Colors:** the bronze lightly toned, the pale gold of uncirculated 95/5 bronze cents,
-  matched to photographs of them (owner, 2026-12-13): the measured color of freshly polished
-  4 and 6 % tin alloys (Mödlinger et al. 2017) rendered pale salmon, like a cent days from the
-  mint, and the color chosen by eye in step 1 matched a cent toned toward brown; real bronze
-  takes the first toning within weeks, so the default shows the machine in use. `darkBronze`
-  (the Main Plate, the back and front pointers) reconsidered with the shadows in place, so the
-  colors and the stored pictures are judged once (moved from step 60: recommended, owner OK'd,
-  2026-12-13). Every plate and cover the same bronze: the 15 % and tin-rich inscription
-  fragments are noted in `docs/research.md`, not drawn (owner, 2026-12-13). Pins dark iron,
-  hypothetical ones a paler iron, labeled an inference from the CT (Voulgaris et al. 2018;
-  recommended, owner OK'd, 2026-12-13). Solder isn't drawn: no drawn part is solder, and adding
-  its joints would break the design lock (recommended, owner OK'd, 2026-12-13). The engraving
-  kept readable on the new bronze. Split from the finishes, now step 62 (recommended, owner
-  OK'd, 2026-12-13).
 - **62 — Finishes:** drawn by the shaders from how each part was made (plates hammered then
   scraped, teeth filed, oiled wood grain, lapis's gold veins, turquoise's matrix), in
   coordinates that turn with the part; faint turning rings on round arbors and hubs only, where
@@ -127,7 +113,8 @@ design lock: materials and lighting change, no part's shape, size or place
   (toned toward brown, like a handled cent, with slight darkening in recesses and wear on
   edges, as a working instrument would have) (recommended, owner OK'd, 2026-12-13). Not "as found" (owner, 2026-12-06, confirmed
   2026-12-10: `docs/ideas.md`, "Not wanted").
-- **64 — Batch-end checks and v0.8**, a pre-release, covering batch 7 too.
+- **64 — Batch-end checks and v0.8**, a pre-release, covering batch 7 too; the docs pictures
+  re-made in the new materials (`docs/tweaks.md`).
 
 ### Batch 9 (v1.0) — Release
 
@@ -409,6 +396,7 @@ One line each; the feature page has the detail, the merge commit the record.
 | 58 | Materials research: the bronze (about 5 % tin, unleaded, hammered sheet annealed), the solder and iron pins, the turned arbors, the case's wood (species unknown) and measured colors of copper-tin alloys, with sources, in `docs/research.md`, "Materials and workmanship"; step 61 rewritten from it |
 | 59 | Ambient occlusion: screen-space GTAO with specular occlusion adapted from Lepine, 6 mm reach; on by default, off by View → Ambient Occlusion, the Settings panel, `--occlusion` or `occlusion` (recommended, owner OK'd, 2026-12-13); stills and movie frames averaged over 8 shifted passes; the gears face to face from behind told apart; split from the lighting step, shadows now step 60; the reflection capture dropped (owner, 2026-12-13) ([lighting.md](features/lighting.md)) |
 | 60 | Shadows: the studio's softbox and two lamps cast soft shadows by 4096² shadow maps with percentage-closer soft edges, adapted from Lepine; maps drawn again only when the parts move; one sample pattern in the window, turned per pixel in stills; on by default, off by View → Shadows, the Settings panel, `--shadows` or `shadows`; no contact shadows needed; dark bronze moved to step 61 (recommended, owner OK'd, 2026-12-13); the reference pictures drawn all bronze (owner, 2026-12-13) ([lighting.md](features/lighting.md)) |
+| 61 | Colors: the bronze lightly toned, the pale gold of uncirculated 95/5 bronze cents, matched to their photographs, not the measured freshly polished color, which drew pale salmon (owner, 2026-12-13); dark bronze kept on the pointers and the Main Plate, as the gears vanished into it with shadows on; every pin iron, pale if hypothetical; solder not drawn; the plan split, finishes now step 62 (recommended, owner OK'd, 2026-12-13) ([materials.md](features/materials.md)) |
 
 ## Batch-end checks
 

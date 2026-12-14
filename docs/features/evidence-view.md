@@ -92,8 +92,9 @@ takes from its name's entry in Mechanism's `Connections` ([connections.md](conne
 name missing there counts as hypothetical, and `ConnectionAuditTests` fails. The scene builds the
 full list of parts. `EvidenceView` then turns it into draw items: it drops the hypothetical ones
 if they are hidden, then recolors by the look chosen (`EvidenceView.Colors`). Bronze swaps pale
-bronze for bronze and dark pale bronze for dark bronze, and nothing else. By Evidence swaps each
-metal material, and the wood of parts that don't survive, for its class's color: the surviving case keeps its wood, the reconstructed
+bronze for bronze, dark pale bronze for dark bronze and pale iron for iron (the pins,
+[materials.md](materials.md)), and nothing else. By Evidence swaps each
+metal material, iron included, and the wood of parts that don't survive, for its class's color: the surviving case keeps its wood, the reconstructed
 rails turn blue steel. A dark pointer gets the class's dark shade, so it still shows against its
 plate.
 

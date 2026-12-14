@@ -876,7 +876,7 @@ species. (Price's "elm wood" is from the ship, in his account of the wreck's dat
 
 **Bronze's color, measured**
 
-Step 61 takes the bronze's color from measurements, not by eye. The usable numbers are
+Step 61 started from these measurements. The usable numbers are
 Mödlinger et al.'s: copper-tin alloys made from pure metals, chill-cast, cold-rolled, polished
 to 1 µm diamond, and measured at once with a Minolta CM-2600D spectrophotometer (integrating
 sphere, d:8 geometry, specular included, "SCI"), each value the mean of 7 to 10 readings; the
@@ -902,6 +902,12 @@ are shown only as normalized plots. Other measurements found:
   15 % light gold, 30 % gray with a pink shade, above 32 % gray, tin white-silvery \[CZ2004 Table 2\]; and
   roughness lightens and desaturates a metal's color \[CZ2004 §4.2\].
 - Pure copper's n and k are freely tabulated (Johnson & Christy 1972, on refractiveindex.info).
+
+Drawn as a metal's reflectance, the measured 4–6 % color is a pale salmon, like a copper cent
+days from the mint: a freshly polished surface, which real bronze keeps only for days or weeks
+before the first toning. The app draws the bronze lightly toned instead, matched to
+photographs of uncirculated 95/5 bronze US cents (owner, 2026-12-13), and keeps the measured
+color for the Age setting's freshly polished look (step 63): [materials.md](features/materials.md).
 
 ## Disputes and alternative reconstructions
 

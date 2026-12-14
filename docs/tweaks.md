@@ -17,3 +17,7 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
 - **`scripts/count-chosen.py` doesn't read `.h` files** (2026-12-13, step 59): the `// chosen`
   tags in `Sources/Renderer/AmbientOcclusion.h` (three) and any in `MeshShading.h` go uncounted.
   Add `.h` to the extensions it scans; the count rises by those tags.
+- **The docs pictures show step 1's bronze** (2026-12-13, step 61): every picture under
+  `docs/features/` and the README was drawn before the lightly toned bronze and the iron pins.
+  Re-make them once the look settles, after step 62's finishes and step 63's age. Planned:
+  step 64.
