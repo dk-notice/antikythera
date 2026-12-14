@@ -46,6 +46,14 @@ names it.
   axis, as the meshes are built (`ShaftShape`, `GearShape`, `CrankParts`), so "round the axis" and "along the edge" are known without being
   told. A face counts as flat when its normal lies within 8° of z, as a side or edge within 30°
   of the plane across it.
+- **Wood grain per board.** Each wooden part is one mesh (the case's four walls are one), so
+  its finish carries its boards as boxes in its frame (`Finish.boards`, at most four, from
+  `CaseShape.boxBoards()`, `ledgeBoards()`, `battenBoards()`, `railBoards()`). A point takes the
+  board it lies deepest in, and that board's grain runs along its longest side on all its faces:
+  the side walls' grain runs up their faces and their front, back and end edges alike, the top and
+  bottom walls' across. The rings are worked out in 3D round the board's own log axis, so the
+  stripes carry round its edges, and where a board's end shows (the top and bottom walls run past
+  the side walls) it shows end grain. Each board takes its own piece of the log.
 - **Procedural.** Everything is integer hashing (pcg3d, Jarzynski and Olano 2020) and smooth
   value noise: no image files, sharp at any zoom, and only arithmetic WebGPU has too.
 - **Seeded from the name.** `Finish.seed(for:)` is FNV-1a over the part's name, the same on every
@@ -69,7 +77,8 @@ names it.
   `finishedSurface`), `Shaders.metal` (lighting with the finished surface), `MeshShading.h`
   (`DrawUniforms.finish`, the part-frame position), `RenderScene.swift` (`DrawItem.finish`,
   `RenderScene.finishes`), `FrameRenderer.swift`
-- `Sources/AntikytheraApp/PartFinish.swift`, `ScenePart.swift` (`turned()`), and the switch in
+- `Sources/Geometry/CaseShape.swift` (the boards), `Mesh.swift` (`Box`, `Mesh.bounds`)
+- `Sources/AntikytheraApp/PartFinish.swift` (`boards`), `ScenePart.swift` (`turned()`), and the switch in
   `ControlCommand.swift`, `Viewer.swift`, `LaunchOptions.swift`, `SavedSettings.swift`,
   `AntikytheraApp.swift`, `SettingsPanel.swift`, `ExportRecord.swift`, `Movie.swift`
 - Tests: `FinishTests`, `ReferenceImageTests` (the stored pictures, finished), and the switch in
@@ -85,8 +94,12 @@ names it.
 - A part whose axis isn't its own z gets its grooves the wrong way round: the parts built
   crosswise (the knob's pin, drawn as part of the knob, and the planet studs' pins), all too
   small to see it.
-- The case's grain runs along x on every face but those facing along x, where it runs up: right
-  for the box's walls, not checked piece by piece for the battens and rails.
+- The boards are listed by hand beside the solids (`CaseShape`, `PartFinish.boards`): a new
+  wooden part, or a wooden part with more than four boards, gets the per-face grain (along x, up
+  on faces looking along x) until it is listed. `FinishTests` fails for a wooden part drawn
+  without boards.
+- The joints are plain butt joints: the top and bottom walls run the whole width and show end
+  grain at the box's sides. How the case's boards were joined is not known.
 - The pyrite flecks are 0.25 mm across, so they show only close up: smaller ones, nearer most
   lapis, were under a pixel at the usual views.
 - Shimmer while cranking in the window is not checked by eye; frames a small crank step apart
@@ -107,5 +120,8 @@ names it.
 - **Kept apart from the material** (step 62): `DrawItem.finish`, not a field of `Material`, so
   the evidence view's recoloring keeps each part's finish (but wood tinted to a metal By
   Evidence loses its grain), and finishes off draws the plain look of step 61.
+- **One grain per board, along its longest side** (bug fix, 2026-12-13, after the owner saw a
+  side wall's edges grained across its face): boards given as boxes rather than the case split
+  into a draw item per board, which would change the design lock's piece counts.
 - **One switch, on by default** (recommended, owner OK'd, 2026-12-13), beside Ambient Occlusion
   and Shadows, as the fallback on a slow Mac.
