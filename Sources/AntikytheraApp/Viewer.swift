@@ -274,6 +274,7 @@ final class Viewer {
             return "occlusion \(on ? "on" : "off")"
         case .shadows(let on):
             shadows = on
+            if !on { renderer.letGoOfShadowMaps() }
             return "shadows \(on ? "on" : "off")"
         case .finishes(let on):
             finishes = on

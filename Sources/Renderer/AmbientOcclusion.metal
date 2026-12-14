@@ -61,12 +61,20 @@ static float3 pointAt(int2 pixel, float distance, uint2 size, constant Occlusion
 // samples stray off the slice by up to half a pixel and rise above its horizon, shading an open
 // floor seen at an angle. At an outline (a pixel of background, or the four more than 2% apart)
 // the nearest pixel is taken instead, so no sample floats between a part and what lies behind it.
+// A pixel off the image reads as background (0). Read with a bounds check, not a sampler that
+// clamps to zero, which WebGPU lacks (step 69 ports this).
+static float distanceOf(int2 pixel, texture2d<float> distances, uint2 size) {
+    if (any(pixel < 0) || any(pixel >= int2(size))) return 0;
+    return distances.read(uint2(pixel)).x;
+}
+
 static float distanceAt(float2 position, texture2d<float> distances, uint2 size) {
-    constexpr sampler corners(coord::normalized, filter::nearest, address::clamp_to_zero);
     float2 g = position - 0.5;
     float2 f = g - floor(g);
+    int2 p = int2(floor(g));
     // x: (left, lower), y: (right, lower), z: (right, upper), w: (left, upper), image y down.
-    float4 t = distances.gather(corners, (floor(g) + 1) / float2(size));
+    float4 t = float4(distanceOf(p + int2(0, 1), distances, size), distanceOf(p + int2(1, 1), distances, size),
+                      distanceOf(p + int2(1, 0), distances, size), distanceOf(p, distances, size));
     float low = min(min(t.x, t.y), min(t.z, t.w)), high = max(max(t.x, t.y), max(t.z, t.w));
     if (low == 0 || high - low > 0.02 * low) {  // 2%: chosen in Lepine
         float upper = f.x < 0.5 ? t.w : t.z, lower = f.x < 0.5 ? t.x : t.y;
@@ -218,7 +226,9 @@ kernel void estimateOcclusion(texture2d<float> distances [[texture(0)]],
     if (length_squared(screen) > 1e-8) {  // otherwise the reflection is the camera ray: open
         Slice slice = traceSlice(normalize(screen), q, position, toCamera, normal, pixelRadius, jitter,
                                  distances, size, u);
-        float r = acos(saturate(dot(reflected, toCamera)));  // on side 0 by construction
+        // The reflection's angle from the camera ray, on side 0 by construction: 0 to π. A slant
+        // past 45° from the normal puts it past π/2, so it isn't clamped there (Gemini review).
+        float r = acos(clamp(dot(reflected, toCamera), -1.0, 1.0));
         mirror = saturate((min(r + mirrorCone, slice.h0) - max(r - mirrorCone, slice.h1)) / (2 * mirrorCone));
     }
     occlusion.write(float4(visibility, d, mirror, 0), q);

@@ -42,7 +42,9 @@ struct StudioEnvironment {
         prefilteredDescriptor.usage = [.shaderRead, .shaderWrite]
         prefilteredDescriptor.storageMode = .private
         let dfgDescriptor = MTLTextureDescriptor.texture2DDescriptor(
-            pixelFormat: .rg16Float, width: Self.dfgSize, height: Self.dfgSize, mipmapped: false)
+            // Four channels though two are used: WebGPU can't write a two-channel half-float
+            // storage texture (step 69 ports this).
+            pixelFormat: .rgba16Float, width: Self.dfgSize, height: Self.dfgSize, mipmapped: false)
         dfgDescriptor.usage = [.shaderRead, .shaderWrite]
         dfgDescriptor.storageMode = .private
         guard let source = device.makeTexture(descriptor: sourceDescriptor),

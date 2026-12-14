@@ -48,15 +48,17 @@ public enum CrownGearShape {
         return mesh
     }
 
-    /// A flat four-sided facet, wound counterclockwise seen from the `outward` side.
+    /// A four-sided facet, wound counterclockwise seen from the `outward` side, as two triangles.
+    /// A flank's facet isn't flat (its tip edge slopes against its root edge), so each triangle
+    /// takes its own normal: one shared normal lit q1's flanks up to 14° off.
     static func addQuad(_ a: SIMD3<Float>, _ b: SIMD3<Float>, _ c: SIMD3<Float>, _ d: SIMD3<Float>,
                         outward: SIMD3<Float>, to mesh: inout Mesh) {
-        var normal = simd_cross(b - a, c - a)
-        let corners = simd_dot(normal, outward) >= 0 ? [a, b, c, d] : [a, d, c, b]
-        if simd_dot(normal, outward) < 0 { normal = -normal }
-        normal = simd_length(normal) > 0 ? simd_normalize(normal) : outward
-        let v = corners.map { mesh.addVertex($0, normal: normal) }
-        mesh.addTriangle(v[0], v[1], v[2])
-        mesh.addTriangle(v[0], v[2], v[3])
+        let corners = simd_dot(simd_cross(b - a, c - a), outward) >= 0 ? [a, b, c, d] : [a, d, c, b]
+        for triangle in [[corners[0], corners[1], corners[2]], [corners[0], corners[2], corners[3]]] {
+            let normal = simd_cross(triangle[1] - triangle[0], triangle[2] - triangle[0])
+            let unit = simd_length(normal) > 0 ? simd_normalize(normal) : outward
+            let v = triangle.map { mesh.addVertex($0, normal: unit) }
+            mesh.addTriangle(v[0], v[1], v[2])
+        }
     }
 }

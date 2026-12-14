@@ -54,8 +54,20 @@ public final class FrameRenderer {
     private let depthState: MTLDepthStencilState
     private let environment: StudioEnvironment
     private let occlusion: ScreenSpaceOcclusion
-    /// Made when shadows are first drawn: its maps take memory and its lights a moment to find.
+    /// Made when a frame is drawn with shadows, and let go when the window's Shadows goes off
+    /// (`letGoOfShadowMaps`): its maps take 192 MB, a lot on an 8 GB Mac, and take only a
+    /// moment to make again.
     private var shadowMaps: ShadowMaps?
+    /// Whether the shadow maps are held now (a test's view of `shadowMaps`).
+    var holdsShadowMaps: Bool { shadowMaps != nil }
+
+    /// Lets the shadow maps go until a frame is next drawn with shadows. Called when the Shadows
+    /// setting goes off, not on every frame drawn without them: a movie written from the window
+    /// shares this renderer and may draw with the other setting, and alternating frames would
+    /// make the maps anew each time. A command buffer still in flight keeps its own hold on them.
+    public func letGoOfShadowMaps() {
+        shadowMaps = nil
+    }
     private var meshes: [GPUMesh] = []
     /// Each uploaded mesh's box in its own frame, by handle (`bounds(of:)`).
     private var meshBounds: [(min: SIMD3<Float>, max: SIMD3<Float>)] = []
@@ -163,9 +175,14 @@ public final class FrameRenderer {
     /// background by how much of each pixel the parts cover. One pass is tone-mapped straight into
     /// `target`; with more (`Supersampling`), each is shifted within the pixel and added into a
     /// sum, copied into `target` at the end.
+    ///
+    /// `completed`, if given, is called once the GPU has finished the frame, with the GPU's error
+    /// if it couldn't (on Metal's thread): a caller that doesn't wait, as the window doesn't,
+    /// otherwise never learns that a frame was dropped.
     @discardableResult
     public func renderFrame(_ scene: RenderScene, into target: MTLTexture,
-                            drawable: MTLDrawable? = nil, passes: Int = 1) throws -> MTLCommandBuffer {
+                            drawable: MTLDrawable? = nil, passes: Int = 1,
+                            completed: (@Sendable (RendererError?) -> Void)? = nil) throws -> MTLCommandBuffer {
         precondition(passes >= 1, "a picture needs at least one pass")
         for item in scene.items {
             let problems = item.material.problems
@@ -236,6 +253,11 @@ public final class FrameRenderer {
         }
 
         if let drawable { commandBuffer.present(drawable) }
+        if let completed {
+            commandBuffer.addCompletedHandler { buffer in
+                completed(buffer.error.map { RendererError.gpuFailed($0.localizedDescription) })
+            }
+        }
         commandBuffer.commit()
         return commandBuffer
     }

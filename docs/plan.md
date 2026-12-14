@@ -105,10 +105,11 @@ design lock: materials and lighting change, no part's shape, size or place
   of commit ca73a00, checked against the code 2026-12-13; scheduled so, recommended, owner OK'd,
   2026-12-13), each `/light-step`, not a numbered step, doing the entries marked for it in
   `docs/bugs.md` and `docs/tweaks.md`, first so step 64's pictures are made once:
-  - **Renderer fixes:** the specular occlusion clamped at 45°, the WebGPU features the
-    Renderer uses against its rule, the occlusion pattern the same in every pass, the shadow
-    maps kept after Shadows is off, GPU errors in the window unreported, the crown gears'
-    flank normals. The reference pictures that change are shown to the owner.
+  - **Renderer fixes**, done 2026-12-13: the specular occlusion clamped at 45°, the WebGPU
+    features the Renderer used against its rule, the shadow maps kept after Shadows is off,
+    GPU errors in the window unreported, the crown gears' flank normals. The occlusion pattern
+    shared by every pass was measured and left as it is: the blur already removes it
+    (recommended, owner OK'd, 2026-12-13; [lighting.md](features/lighting.md)).
   - **Hardening:** the About panel's credit and license line (P. Iversen; MIT with the
     translations' licenses as exceptions, recommended, owner OK'd, 2026-12-13), the control
     channel's partial lines and slow clients, `video cancel`, the hidden-hypothetical colors

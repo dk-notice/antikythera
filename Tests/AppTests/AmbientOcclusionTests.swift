@@ -87,6 +87,33 @@ import Renderer
         #expect(try frame([]) == (try Self.picture(occlusion: true)).bgraBytes)
     }
 
+    /// A polished face's reflection is darkened where something blocks it even when the face is
+    /// seen past 45° from its normal, as the back plate's spiral grooves' walls are: the angle was
+    /// clamped at a right angle to the camera ray there, so the cone was looked for in the wrong
+    /// place (Gemini review, 2026-12-13). Every part a polished metal, so it has no diffuse light
+    /// and occlusion takes only the reflection's share; the back view with its plate.
+    @Test func reflectionsAreOccludedAtASlant() throws {
+        let (renderer, scene) = try SharedScene.get()
+        func picture(occlusion: Bool) throws -> OffscreenImage {
+            var drawn = scene.scene(at: Epoch.moment, camera: OrbitCamera(.back).camera, plates: [.back])
+            drawn.occlusion = occlusion
+            drawn.shadows = false
+            drawn.finishes = false
+            for i in drawn.items.indices { drawn.items[i].material = Self.mirror }
+            return try renderer.renderOffscreen(drawn, width: Self.size.width, height: Self.size.height)
+        }
+        let changes = Self.changes(from: try picture(occlusion: false), to: try picture(occlusion: true))
+        let darkened = Double(changes.filter { $0 < -8 }.count) / Double(changes.count)
+        #expect(changes.max()! <= 1, "a pixel got brighter with occlusion")
+        // Measured at 640 × 400 (2026-12-13): 3.83% of the covered pixels darkened by over 8
+        // levels; 3.35% with the angle clamped. The limit is halfway.
+        #expect(darkened > 0.036, "\(darkened * 100)% darkened")
+    }
+
+    /// A polished metal for `reflectionsAreOccludedAtASlant`: under roughness 0.2 the reflection
+    /// is occluded by its own cone alone.
+    static let mirror = Material.metal(Material.linear(fromSRGB: [0.9, 0.9, 0.9]), roughness: 0.1)
+
     /// A supersampled still is the average of its passes: as bright overall as one pass, and
     /// different only where the passes differ (edges, fine detail). A pass counted twice or left
     /// out, or the sum not divided by the passes, shifts the whole picture.

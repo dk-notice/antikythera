@@ -127,13 +127,15 @@ static inline metal::float2 lightVisibility(constant ShadowLight &light, constan
     // How far the blockers are from the point, in texels across the map per tangent.
     float reach = (z - blockers / count) / light.depthPerMM * light.texelsPerMM;
 
+    // Level 0 given (the maps have one): WGSL's comparison sampling inside a branch or loop
+    // takes only a fixed level (textureSampleCompareLevel), and the web version (step 69) ports this.
     constexpr sampler compare(filter::linear, address::clamp_to_edge, compare_func::less_equal);
     // Diffuse: the whole light's disc at the blockers' distance.
     float2 radius = clamp(light.spread * reach, 1.0, largestFilterTexels);
     float diffuse = 0;
     for (int i = 0; i < filterSamples; i++) {
         float2 offset = vogelPoint(i, filterSamples, turn + 1.0) * radius;
-        diffuse += maps.sample_compare(compare, m.xy + offset * toUV, slice, z + dot(slope, offset));
+        diffuse += maps.sample_compare(compare, m.xy + offset * toUV, slice, z + dot(slope, offset), level(0));
     }
     diffuse /= filterSamples;
 
@@ -148,7 +150,7 @@ static inline metal::float2 lightVisibility(constant ShadowLight &light, constan
     float specular = 0;
     for (int i = 0; i < filterSamples; i++) {
         float2 offset = center + vogelPoint(i, filterSamples, turn + 2.0) * spot;
-        specular += maps.sample_compare(compare, m.xy + offset * toUV, slice, z + dot(slope, offset));
+        specular += maps.sample_compare(compare, m.xy + offset * toUV, slice, z + dot(slope, offset), level(0));
     }
     return float2(diffuse, specular / filterSamples);
 }

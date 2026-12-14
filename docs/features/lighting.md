@@ -17,7 +17,7 @@ CC0; `StudioEnvironment`, [Window, render and commands](window-and-commands.md))
   polished part a shadow shows only where it hides the light's own reflection.
 - **Supersampled stills and movies** (step 59): `--render` and each movie frame are drawn 8
   times, each shifted by a fraction of a pixel, and averaged. Edges and fine lettering come out
-  smooth, and the occlusion's dither pattern is averaged away. The window draws once a frame.
+  smooth. The window draws once a frame.
 
 Gears face to face seen from straight behind, the plates hidden (`camera 180 0 260`), without and
 with occlusion: the gears on b1 were invisible without it.
@@ -59,7 +59,8 @@ Adapted from Lepine's renderer, which has the same studio and material model.
   surface smooths it. The studio-lit pass then reads it (`occlusionAt` in `AmbientOcclusion.h`):
   the diffuse light is multiplied by the open share.
 - **Specular occlusion:** one more direction, along the reflection, gives the share of a narrow
-  cone (about 6°) round the mirror direction that is open. Polished parts (roughness 0.2 and
+  cone (about 6°) round the mirror direction that is open, at any slant
+  (`reflectionsAreOccludedAtASlant`). Polished parts (roughness 0.2 and
   under) darken their reflection by it; rougher ones by Lagarde and de Rousiers's rule from the
   diffuse share (2014), with a blend between 0.2 and 0.6.
 - **Off** binds a one-pixel image that reads as open everywhere: both shares are then exactly 1,
@@ -94,8 +95,9 @@ Adapted from Lepine's renderer, which has the same studio and material model.
   2560 × 1600 and 0.7 ms at 3456 × 2160, roughly doubling a frame (step 59); a 4-second 1080p
   movie took 1.4 s to write against 1.0 s before. Shadows add about 0.8 ms at 2560 × 1600 and
   1.2 ms at 3456 × 2160 more, and about 0.35 ms on a frame whose parts moved, for drawing the
-  maps (step 60, the front view). The three maps take 192 MB of GPU memory, made when shadows are
-  first drawn and kept until the app quits: turning shadows off saves GPU time, not memory.
+  maps (step 60, the front view). The three maps take 192 MB of GPU memory, made when a frame is
+  drawn with shadows and let go when the window's Shadows goes off, so turning it off saves
+  both (a movie written from the window with shadows makes them again).
 
 Only Metal features WebGPU also has, so the web version can port it (`CLAUDE.md`,
 "Architecture"): render and compute passes, half-float textures, additive blending, depth texture arrays drawn
@@ -134,7 +136,7 @@ one slice a pass, and comparison samplers.
   show only when zoomed in.
 - Not seen on an M1: the 6 mm reach and the cost were judged on an M4 Max. The M1 estimate
   (occlusion roughly 3 to 6 ms a frame at 2560 × 1600, shadows about 5 to 6 ms more, from its GPU being
-  6 to 8 times slower) is a guess; the maps' 192 MB come out of an M1's shared memory.
+  6 to 8 times slower) is a guess; the maps' 192 MB, while shadows are on, come out of an M1's shared memory.
 
 ## Decisions
 
@@ -149,6 +151,13 @@ one slice a pass, and comparison samplers.
   bronze. The specular occlusion darkens blocked reflections instead.
 - **8 passes for stills and movies** (step 59, chosen): against 16, a 1920 × 1080 still differs
   by more than 3 levels a channel in 1.2% of its pixels, at three-quarters of the time.
+- **One occlusion pattern for every pass** (recommended, owner OK'd, 2026-12-13): a still's
+  passes share the occlusion's 4 × 4 pattern, as their shifts are under a pixel. Turning it in
+  each pass was tried and left out: at 640 × 400 on the back gearing, an 8-pass still's
+  darkening was measured at the pattern's periods (4 and 8 pixels, across, down and diagonal),
+  and the turn moved it no more than chance, up at some periods and down at others (8 pixels
+  across: 0.0026 of the total without, 0.0038 with; down: 0.0105 without, 0.0089 with). The
+  blur already removes the pattern.
 - **Shadow maps with percentage-closer soft shadows, not ray tracing** (step 60, adapted from
   Lepine): the web version must cast the same shadows. Each light's map in a pass of its own, as
   WebGPU can't choose the slice in a vertex shader.

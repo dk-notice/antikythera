@@ -18,32 +18,7 @@ bugs: they are under "Known limits" on the feature's page in
   `scripts/test.sh` say so plainly, or retrying a frame discarded as an "innocent victim".
 
 From an outside review by Gemini (of commit ca73a00), each checked against the code on
-2026-12-13. Planned: the renderer light session before step 64 (`docs/plan.md`):
-
-- **Specular occlusion stops at 45°** (`AmbientOcclusion.metal`, the reflection cone's
-  `acos(saturate(dot(reflected, toCamera)))`): `saturate` also clamps the low end, so a
-  polished part seen at a slant misses occluders farther back and its reflection stays lit.
-  Fix: `clamp(…, -1, 1)`; the reference pictures that change are shown to the owner.
-- **The Renderer uses four features WebGPU lacks**, against `CLAUDE.md`'s rule:
-  `address::clamp_to_zero` (`AmbientOcclusion.metal`, use a bounds check); an `rg16Float`
-  storage texture (`StudioEnvironment.swift`, written in `Environment.metal`: use
-  `rgba16Float`); `dfgTable.sample` (`Shaders.metal`) and `maps.sample_compare`
-  (`CastShadows.h`, since step 60) with implicit level of detail inside branches, which WGSL
-  refuses (give the level: the pictures stay the same).
-- **The supersampling passes reuse one occlusion pattern**: the spin and jitter come from the
-  half-size pixel, and a pass's shift is a quarter of one, so only the blur averages the
-  pattern; `Supersampling.swift`'s comment says the passes smooth it. Fix: add the pass index
-  to the spin and jitter, as `ShadowUniforms.seed` does.
-- **The shadow maps stay in memory after Shadows is turned off** (`FrameRenderer.swift`,
-  `shadowMaps`, 192 MB): a lot on an 8 GB M1. Release them when Shadows goes off.
-- **The window never reports a GPU error** (`MechanismView.swift`, `WindowRenderer.draw`):
-  only encoding errors are logged, so a faulted frame is dropped silently. Add a completed
-  handler that logs `commandBuffer.error`.
-- **The crown gears' tooth flanks share one normal per quad** (`CrownGearShape.swift`): the
-  quad isn't flat, so q1's flanks light up to 14° off, a1's less. A normal per triangle keeps
-  the triangle count, so the design-lock manifest stays the same.
-
-Planned: the hardening light session before step 64:
+2026-12-13. Planned: the hardening light session before step 64 (`docs/plan.md`):
 
 - **The About panel credits "A. Iversen and A. Jones"** (`AboutPanel.swift`, also `--version`):
   IJ2019's first author is Paul Iversen ("P. Iversen").

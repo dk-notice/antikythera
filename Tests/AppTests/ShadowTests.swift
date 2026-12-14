@@ -66,6 +66,19 @@ import Mechanism
         #expect(try Self.picture(try Self.scene(shadows: true)).bgraBytes == epoch.bgraBytes)
     }
 
+    /// The maps (192 MB, a lot on an 8 GB M1) are let go when the window's Shadows goes off
+    /// (Gemini review, 2026-12-13), not by a frame drawn without them: a movie written from the
+    /// window shares the renderer and may draw with the other setting.
+    @Test func theMapsAreLetGoWhenShadowsGoOff() throws {
+        let (renderer, scene) = try SharedScene.get()
+        _ = try Self.picture(try Self.scene(shadows: true))
+        _ = try Self.picture(try Self.scene(shadows: false))
+        #expect(renderer.holdsShadowMaps, "a frame without shadows let the maps go")
+        let viewer = Viewer(renderer: renderer, scene: scene, moment: Epoch.moment, view: .back)
+        _ = try viewer.perform(.shadows(false))
+        #expect(!renderer.holdsShadowMaps)
+    }
+
     /// `--render` casts shadows unless `--shadows off`, through the same option a movie and the
     /// window read; off, the picture is the studio light alone, even after a shadowed frame.
     @Test func renderFollowsTheShadowsOption() throws {

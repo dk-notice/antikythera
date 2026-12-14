@@ -92,6 +92,8 @@ reads the clock, every folder under `Sources/` is in the table.
 - Shapes closed, facing out and at their sizes: `GearShapeTests`, `TurnedShapeTests`,
   `CaseShapeTests`, `BackPlateShapeTests`, `FrontDialShapeTests`, `PiercedLugShapeTests`,
   `FragmentDShapeTests`, `SpiralPointerFixingShapeTests`, `PartLabelShapeTests`.
+- The crown gears' (q1's, a1's) flat-shaded triangles lit as they face, within 0.5°:
+  `CrownGearShapeTests`.
 - Teeth never cross at 241 moments: `BackGearMeshTests`, `FrontGearMeshTests`.
 - Lettering in its place and clear of everything: `GlyphMarkTests`, `MarkingSplitTests`,
   `FrontDialWordsTests`, `LetteringFontTests` (every character from the bundled font),
@@ -108,10 +110,12 @@ reads the clock, every folder under `Sources/` is in the table.
 - Pictures and files: `ReferenceImageTests` (stored frames, all bronze since step 60: the pale
   look of hypothetical parts is held by `EvidenceViewTests`), `StudioLightTests`,
   `AmbientOcclusionTests` (occlusion only darkens, darkens gaps and leaves open faces, drawn in
-  step 59's bronze, which its limits were measured in; an off
+  step 59's bronze, which its limits were measured in; with every part a mirror metal, the
+  back view darkened in over 3.6% of its pixels, halfway between the angle clamped at 90°
+  (3.35%) and not (3.83%); an off
   frame keeps nothing of an occluded one; `--render` follows `--occlusion`; a supersampled still
   keeps one pass's brightness), `ShadowTests` (the studio's three shadow lights found where they
-  are; shadows only darken, and darken a fair share; the maps are drawn again when the parts move; `--render` follows `--shadows`),
+  are; shadows only darken, and darken a fair share; the maps are drawn again when the parts move, and let go when the window's Shadows goes off; `--render` follows `--shadows`),
   `FinishTests` (each part takes the finish of how it was made, seeded from its name the same
   way every launch; the marks move with their parts; faint in a whole view; the switch overrides
   every part's own finish; the Parapegma Plate scraped with the Dial Plate; no wood grain on wood tinted to a metal By Evidence; each board of the case's wood has one
