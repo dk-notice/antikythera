@@ -24,10 +24,6 @@ From an outside review by Gemini (of commit ca73a00), each checked against the c
   `acos(saturate(dot(reflected, toCamera)))`): `saturate` also clamps the low end, so a
   polished part seen at a slant misses occluders farther back and its reflection stays lit.
   Fix: `clamp(…, -1, 1)`; the reference pictures that change are shown to the owner.
-- **The supersampling passes reuse one occlusion pattern**: the spin and jitter come from the
-  half-size pixel, and a pass's shift is a quarter of one, so only the blur averages the
-  pattern; `Supersampling.swift`'s comment says the passes smooth it. Fix: add the pass index
-  to the spin and jitter, as `ShadowUniforms.seed` does.
 
 Planned: the hardening light session before step 64:
 

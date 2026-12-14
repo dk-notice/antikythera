@@ -17,7 +17,7 @@ CC0; `StudioEnvironment`, [Window, render and commands](window-and-commands.md))
   polished part a shadow shows only where it hides the light's own reflection.
 - **Supersampled stills and movies** (step 59): `--render` and each movie frame are drawn 8
   times, each shifted by a fraction of a pixel, and averaged. Edges and fine lettering come out
-  smooth, and the occlusion's dither pattern is averaged away. The window draws once a frame.
+  smooth. The window draws once a frame.
 
 Gears face to face seen from straight behind, the plates hidden (`camera 180 0 260`), without and
 with occlusion: the gears on b1 were invisible without it.
@@ -149,6 +149,13 @@ one slice a pass, and comparison samplers.
   bronze. The specular occlusion darkens blocked reflections instead.
 - **8 passes for stills and movies** (step 59, chosen): against 16, a 1920 × 1080 still differs
   by more than 3 levels a channel in 1.2% of its pixels, at three-quarters of the time.
+- **One occlusion pattern for every pass** (recommended, owner OK'd, 2026-12-13): a still's
+  passes share the occlusion's 4 × 4 pattern, as their shifts are under a pixel. Turning it in
+  each pass was tried and left out: at 640 × 400 on the back gearing, an 8-pass still's
+  darkening was measured at the pattern's periods (4 and 8 pixels, across, down and diagonal),
+  and the turn moved it no more than chance, up at some periods and down at others (8 pixels
+  across: 0.0026 of the total without, 0.0038 with; down: 0.0105 without, 0.0089 with). The
+  blur already removes the pattern.
 - **Shadow maps with percentage-closer soft shadows, not ray tracing** (step 60, adapted from
   Lepine): the web version must cast the same shadows. Each light's map in a pass of its own, as
   WebGPU can't choose the slice in a vertex shader.

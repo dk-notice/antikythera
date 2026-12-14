@@ -3,8 +3,9 @@ import simd
 /// Where in the pixel each pass of a supersampled picture is drawn (step 59): the camera is
 /// shifted by a fraction of a pixel per pass, and the passes averaged after tone mapping
 /// (`supersampledFragment` in Shaders.metal). On top of the 4× multisampling every pass has, it
-/// smooths what multisampling can't: the ambient occlusion's pattern, highlights on thin edges,
-/// and lettering finer than a pixel. Adapted from Lepine's `Supersampling` (its step 7d-1): the
+/// smooths what multisampling can't: highlights on thin edges and lettering finer than a pixel.
+/// Not the ambient occlusion's pattern: every pass shares it (a pass's shift is under a pixel),
+/// and the occlusion's own blur removes it before the passes are averaged. Adapted from Lepine's `Supersampling` (its step 7d-1): the
 /// points are the Halton sequence in bases 2 and 3, which spreads any number of them evenly over
 /// the pixel.
 public enum Supersampling {
