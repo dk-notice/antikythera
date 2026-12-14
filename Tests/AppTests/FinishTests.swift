@@ -79,11 +79,12 @@ import Mechanism
             let plain = try Self.picture(view, finishes: false)
             let finished = try Self.picture(view, finishes: true)
             let changes = AmbientOcclusionTests.changes(from: plain, to: finished).map(abs)
-            let changed = changes.filter { $0 > 2 }.count, strong = changes.filter { $0 > 40 }.count
+            let changed = changes.filter { $0 > 2 }.count, strong = changes.filter { $0 > 20 }.count
             #expect(Double(changed) / Double(changes.count) > 0.2, "\(view): \(changed) of \(changes.count) changed")
             // Measured at 640 × 400 (step 62): 43% (front) and 58% (back) changed by over 2
-            // levels, 0.05% and 0.16% by over 40; the limits are about half and three times that.
-            #expect(Double(strong) / Double(changes.count) < 0.005, "\(view): \(strong) of \(changes.count) changed by over 40")
+            // levels, 0.5% and 1.7% by over 20; the limits are about half and twice that. Hammer
+            // dents four times as deep changed 5.6% of the back by over 20.
+            #expect(Double(strong) / Double(changes.count) < 0.035, "\(view): \(strong) of \(changes.count) changed by over 20")
         }
         let (renderer, scene) = try SharedScene.get()
         var drawn = scene.scene(at: Epoch.moment, camera: OrbitCamera(.back).camera)
