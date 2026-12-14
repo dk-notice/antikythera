@@ -113,7 +113,7 @@ reads the clock, every folder under `Sources/` is in the table.
   step 59's bronze, which its limits were measured in; an off
   frame keeps nothing of an occluded one; `--render` follows `--occlusion`; a supersampled still
   keeps one pass's brightness), `ShadowTests` (the studio's three shadow lights found where they
-  are; shadows only darken, and darken a fair share; the maps are drawn again when the parts move; `--render` follows `--shadows`),
+  are; shadows only darken, and darken a fair share; the maps are drawn again when the parts move, and let go when shadows go off; `--render` follows `--shadows`),
   `FinishTests` (each part takes the finish of how it was made, seeded from its name the same
   way every launch; the marks move with their parts; faint in a whole view; the switch overrides
   every part's own finish; the Parapegma Plate scraped with the Dial Plate; no wood grain on wood tinted to a metal By Evidence; each board of the case's wood has one

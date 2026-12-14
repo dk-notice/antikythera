@@ -66,6 +66,16 @@ import Mechanism
         #expect(try Self.picture(try Self.scene(shadows: true)).bgraBytes == epoch.bgraBytes)
     }
 
+    /// The maps (192 MB) are let go once a frame is drawn without shadows, a lot on an 8 GB M1
+    /// (Gemini review, 2026-12-13), and made again when shadows come back.
+    @Test func theMapsAreLetGoWhenShadowsGoOff() throws {
+        let renderer = try SharedScene.get().renderer
+        _ = try Self.picture(try Self.scene(shadows: true))
+        #expect(renderer.holdsShadowMaps)
+        _ = try Self.picture(try Self.scene(shadows: false))
+        #expect(!renderer.holdsShadowMaps)
+    }
+
     /// `--render` casts shadows unless `--shadows off`, through the same option a movie and the
     /// window read; off, the picture is the studio light alone, even after a shadowed frame.
     @Test func renderFollowsTheShadowsOption() throws {

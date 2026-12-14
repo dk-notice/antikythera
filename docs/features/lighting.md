@@ -94,8 +94,8 @@ Adapted from Lepine's renderer, which has the same studio and material model.
   2560 × 1600 and 0.7 ms at 3456 × 2160, roughly doubling a frame (step 59); a 4-second 1080p
   movie took 1.4 s to write against 1.0 s before. Shadows add about 0.8 ms at 2560 × 1600 and
   1.2 ms at 3456 × 2160 more, and about 0.35 ms on a frame whose parts moved, for drawing the
-  maps (step 60, the front view). The three maps take 192 MB of GPU memory, made when shadows are
-  first drawn and kept until the app quits: turning shadows off saves GPU time, not memory.
+  maps (step 60, the front view). The three maps take 192 MB of GPU memory, made when a frame is
+  drawn with shadows and let go when one is drawn without, so turning shadows off saves both.
 
 Only Metal features WebGPU also has, so the web version can port it (`CLAUDE.md`,
 "Architecture"): render and compute passes, half-float textures, additive blending, depth texture arrays drawn
@@ -134,7 +134,7 @@ one slice a pass, and comparison samplers.
   show only when zoomed in.
 - Not seen on an M1: the 6 mm reach and the cost were judged on an M4 Max. The M1 estimate
   (occlusion roughly 3 to 6 ms a frame at 2560 × 1600, shadows about 5 to 6 ms more, from its GPU being
-  6 to 8 times slower) is a guess; the maps' 192 MB come out of an M1's shared memory.
+  6 to 8 times slower) is a guess; the maps' 192 MB, while shadows are on, come out of an M1's shared memory.
 
 ## Decisions
 
