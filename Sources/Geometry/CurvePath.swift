@@ -65,7 +65,7 @@ struct CurvePath {
     /// A TrueType glyph's contours, scaled by `scale` (font units to millimeters): each a run of
     /// points on the curve and quadratic control points, two control points in a row having an
     /// implied point on the curve halfway between them.
-    static func loops(of contours: [[TrueTypeFont.Point]], scale: Double, maxStep: Double) -> [[SIMD2<Double>]] {
+    static func loops(of contours: [[BakedFont.Point]], scale: Double, maxStep: Double) -> [[SIMD2<Double>]] {
         var path = CurvePath(maxStep: maxStep)
         for contour in contours where !contour.isEmpty {
             let points = contour.map { (p: SIMD2($0.x * scale, $0.y * scale), on: $0.onCurve) }

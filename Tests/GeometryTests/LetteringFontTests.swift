@@ -22,16 +22,18 @@ import Testing
     }
 
     /// Every line of the dials' words in English (step 27h), front and back, with each calendar ring,
-    /// and the Back Plate Inscription's (step 27i).
+    /// and the four inscriptions' (steps 27i and 27j).
     static var everyEnglishLine: [Lettering] {
-        EclipseGlyphs.all.flatMap { BackDialLayout.glyphMark($0, .english) } + BackDialLayout.dialInscriptions(.english)
+        let inkExtent = { LetteringShape.inkExtent(of: $0, height: $1) }
+        return EclipseGlyphs.all.flatMap { BackDialLayout.glyphMark($0, .english) } + BackDialLayout.dialInscriptions(.english)
             + FrontDialLayout.signLettering(.english) + AgeOfTheMoonScale.lettering(.english)
             + FrontDialLayout.monthLettering(.egyptian365, .english) + FrontDialLayout.monthLettering(.lunar354, .english)
-            + BackPlateInscription.englishLettering { LetteringShape.inkExtent(of: $0, height: $1) }
+            + BackPlateInscription.englishLettering(inkExtent: inkExtent) + BackCoverInscription.englishLettering(inkExtent: inkExtent)
+            + FrontCoverInscription.englishLettering(inkExtent: inkExtent) + ParapegmaInscription.englishLettering(inkExtent: inkExtent)
             + [FragmentD.letters(.english)]
     }
 
-    /// The English words' letters and digits are the font's own glyphs too, and an English line's
+    /// The English words' letters and digits are the font's own glyphs too, every one baked, and an English line's
     /// 2 is the font's digit, not the hooked alpha the Greek "2" is drawn as: "24" on the Age of
     /// the Moon scale is as wide as the font sets it, narrower than Λ4 (the bug this guards).
     @Test func englishLettersComeFromTheFontAsTheyAre() {
@@ -54,9 +56,8 @@ import Testing
                 "English \(english), Greek forms \(engravers)")
     }
 
-    /// The engraved letters' font is the bundled file (version 6.14, whatever is installed), and every
-    /// character the scene engraves is one of its own glyphs, so no letter falls back to a system
-    /// font. The drawn letters are all used, and drawn, not taken from the font.
+    /// The engraved letters' font is the baked Aegean (version 6.14, whatever is installed), and
+    /// every character the scene engraves is one of its baked glyphs, so no letter is lost. The drawn letters are all used, and drawn, not taken from the font.
     @Test func everyEngravedLetterComesFromTheBundledFont() {
         let font = LetteringShape.aegean
         #expect(font.name == "Aegean" && abs(font.revision - 6.14) < 0.001, "\(font.name) \(font.revision)")

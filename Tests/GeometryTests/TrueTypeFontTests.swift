@@ -2,10 +2,12 @@
 import Testing
 @testable import Geometry
 
-/// Our own TrueType reader (`TrueTypeFont`, step 69), which replaced Core Text. The numbers were
-/// read from Core Text when the reader was written (2026-12-14) and are kept here as they were, so
-/// these tests need no Apple framework: when the reader took over, all 15,629 letter loops the
-/// scene engraves came out point for point as Core Text's, the four drawn letters apart.
+/// The letters' outlines as our own TrueType reader (`scripts/fonts/TrueTypeFont.swift`, step 69)
+/// read them and `scripts/bake-fonts.sh` baked them (`BakedFont`, step 70): the numbers the app
+/// draws from, checked against Core Text's. Those were read from Core Text when the reader was
+/// written (2026-12-14) and are kept here as they were, so these tests need no Apple framework:
+/// when the reader took over, all 15,629 letter loops the scene engraves came out point for point
+/// as Core Text's, the four drawn letters apart.
 @Suite struct TrueTypeFontTests {
     /// Aegean's size, capitals' height and version, and three letters' advances and boxes as Core
     /// Text gave them. Α and Ο are composite glyphs (each a Latin capital placed again), Ι a
@@ -72,8 +74,8 @@ import Testing
         }
     }
 
-    /// Every character the labels draw is in the labels' font: the gears', plates' and parts'
-    /// texts, letters, digits, "·" and the rest.
+    /// Every character the labels draw is in the labels' baked font: the gears', plates' and
+    /// parts' texts, letters, digits, "·" and the rest.
     @Test func everyLabelCharacterIsInTheLabelsFont() {
         let texts = GearLabel.gears.flatMap { GearLabel.texts(for: $0) } + PartLabel.parts.flatMap { PartLabel.texts(for: $0.name) }
         let characters = Set(texts.joined())

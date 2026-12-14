@@ -2,7 +2,7 @@ import Foundation
 import Mechanism
 
 /// Engraved letters on a plate (`Lettering`), as one mesh in plate millimeters: each letter's
-/// outline from the Aegean font (`TrueTypeFont`), flattened into straight pieces and filled, a
+/// outline from the Aegean font (baked, `BakedFont`), flattened into straight pieces and filled, a
 /// slab `depth` thick centered on z = 0, laid on the plate like the engraved lines
 /// (`EngravingShape`). A barred line gets a bar over it, as an engraved strip. A few letters the
 /// engraver cut in forms the font lacks are drawn instead (`DrawnLetter`).
@@ -10,13 +10,13 @@ public enum LetteringShape {
     /// George Douros's Aegean (version 6.14, "free for any use"; `ASSETS.md`): Greek capitals cut
     /// as even strokes, with the four-stroke sigma Σ, Ϛ and the cursive omega ω the plates use.
     /// It has no serifs, while the engraver imitated serifed lettering on stone [IAM2016 §2.4]:
-    /// a known limit (`lettering.md`). Bundled with this module (owner, 2026-12-09,
-    /// step 27c) and always made from that file (`aegean`), never looked up by name, so a copy of
+    /// a known limit (`lettering.md`). Shipped with the app (owner, 2026-12-09, step 27c) as
+    /// outlines baked from `fonts/Aegean.ttf` (step 70), never looked up by name, so a copy of
     /// Aegean installed on the Mac, perhaps another version, can neither clash with it nor stand
     /// in for it.
     public static let fontName = "Aegean"
-    /// The bundled font file, read once.
-    static let aegean = TrueTypeFont(resource: "Aegean")
+    /// The baked outlines, read once.
+    static let aegean = BakedFont.aegean
 
     /// The bar over a barred line: its stroke and the height of its middle, as fractions of the
     /// capitals' height, so it sits just clear of their tops (at 0.5).
@@ -103,7 +103,7 @@ public enum LetteringShape {
 
     /// The letters' outlines in the text's own frame, millimeters: x along the line, y up, the
     /// origin halfway along and halfway up the capitals. Each loop is a closed run of points.
-    static func letterLoops(_ text: String, height: Double, font: TrueTypeFont = aegean,
+    static func letterLoops(_ text: String, height: Double, font: BakedFont = aegean,
                             engraversForms: Bool = true) -> [[SIMD2<Double>]] {
         letterGlyphs(text, height: height, font: font, engraversForms: engraversForms).flatMap(\.loops)
     }
@@ -114,7 +114,7 @@ public enum LetteringShape {
     /// set after the last by its advance and the font's kerning between the two, as Core Text set
     /// them before step 69, with no ligatures: each letter is cut on its own, and each glyph must
     /// map back to one letter's place for the evidence view's tint.
-    static func letterGlyphs(_ text: String, height: Double, font: TrueTypeFont = aegean,
+    static func letterGlyphs(_ text: String, height: Double, font: BakedFont = aegean,
                              engraversForms: Bool = true) -> [(place: Int, loops: [[SIMD2<Double>]])] {
         let scale = height / font.capHeight  // font units to millimeters
         // A drawn letter is laid out as its stand-in, then drawn in the stand-in's place.

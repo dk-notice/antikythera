@@ -22,8 +22,8 @@ SOFTWARE.
 
 ---
 
-Exceptions: the English translations of the inscriptions that the app compiles in are not
-under the MIT License above. Each keeps its own license and credit:
+Exceptions: the English translations of the inscriptions and the fonts' outlines that the app
+compiles in are not under the MIT License above. Each keeps its own license and credit:
 
 - The Back Plate Inscription's translation, in `Sources/Mechanism/BackPlateInscription.swift`
   (`english`): P. Iversen and A. Jones, "The Back Plate Inscription and eclipse scheme of the
@@ -33,3 +33,10 @@ under the MIT License above. Each keeps its own license and credit:
   `Sources/Mechanism/IAM2016Translations.swift`, and the lines of them quoted in two test files:
   "The Inscriptions of the Antikythera Mechanism", Almagest 7(1) (2016). CC BY-NC 4.0
   (https://creativecommons.org/licenses/by-nc/4.0/).
+- The labels' letters, "Antikythera Labels", in `Sources/Geometry/AntikytheraLabelsOutlines.swift`:
+  the outlines of Routed Gothic Narrow, Copyright (c) 2017, Darren Embry
+  (https://webonastick.com/), with Reserved Font Name Routed Gothic, renamed as the license
+  requires of a modified copy. SIL Open Font License 1.1: `fonts/routed-gothic-LICENSE.md`, also
+  in the app as `Contents/Resources/routed-gothic-LICENSE.md`.
+- The engraved Greek letters, in `Sources/Geometry/AegeanOutlines.swift`: the outlines of
+  Aegean by George Douros, "offered free for any use" (`fonts/Aegean.ttf`).

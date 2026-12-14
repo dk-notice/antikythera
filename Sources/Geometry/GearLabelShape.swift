@@ -14,10 +14,11 @@ import Mechanism
 public enum GearLabelShape {
     /// Routed Gothic Narrow (Darren Embry, SIL OFL 1.1; `ASSETS.md`), Leroy-style technical
     /// lettering: plain and clearly modern, unlike the Aegean of the Greek glyphs
-    /// (`LetteringShape`); narrow, so more fits on a thin rim. Bundled with this module, as
-    /// DIN Condensed, its font until step 69, comes with macOS and can't be shipped (owner,
-    /// 2026-12-14).
-    static let font = TrueTypeFont(resource: "routed-gothic-narrow")
+    /// (`LetteringShape`); narrow, so more fits on a thin rim. Shipped with the app, as DIN
+    /// Condensed, its font until step 69, comes with macOS and can't be shipped (owner,
+    /// 2026-12-14); baked as "Antikythera Labels" (step 70), the name OFL 1.1 asks of a modified
+    /// copy.
+    static let font = BakedFont.antikytheraLabels
     /// The capitals' heights tried, largest first, millimeters: one size where the rim allows, as
     /// a set of stamps would be, smaller only on thin rims.
     public static let heights = [1.0, 0.8, 0.6]  // chosen: not published (step 20b)

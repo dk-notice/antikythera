@@ -24,8 +24,8 @@ import Testing
         // so the sky tests still catch a modern ephemeris slipped into the model.
         "ModernSky": Rule(allowed: cMath),
         // Shapes from numbers. Portable, so the web version builds it: Foundation only, but for
-        // Apple's vector functions (simd). The letters' outlines come from our own font reader
-        // (`TrueTypeFont`), not Core Text, since step 69.
+        // Apple's vector functions (simd). The letters' outlines are baked from the fonts by our own
+        // reader in a script (`BakedFont`), not Core Text, since step 70.
         "Geometry": Rule(allowed: ["Foundation", "Mechanism"], exceptions: geometryExceptions),
         // Drawing: knows meshes and materials, not gears, and has no window of its own. Ported by
         // hand to WebGPU (step 71), so no Apple framework past Metal and writing images.

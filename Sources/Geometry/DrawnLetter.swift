@@ -47,7 +47,7 @@ enum DrawnLetter {
     /// out as closed outlines here, where Core Graphics stroked a path and cut it to the capitals'
     /// band before step 69: the same strokes, as wide as the font's Ι, with square ends and
     /// mitered corners, flat on the baseline and at the capitals' top.
-    func loops(in font: TrueTypeFont, scale: Double, replacing glyph: UInt16) -> [[SIMD2<Double>]] {
+    func loops(in font: BakedFont, scale: Double, replacing glyph: UInt16) -> [[SIMD2<Double>]] {
         guard let box = font.bounds(of: glyph) else { return [] }
         let cap = font.capHeight * scale
         let stroke = Self.strokeWidth(of: font) * scale
@@ -74,7 +74,7 @@ enum DrawnLetter {
     }
 
     /// The font's stroke: the width of its Ι, a single upright stroke, in font units.
-    static func strokeWidth(of font: TrueTypeFont) -> Double {
+    static func strokeWidth(of font: BakedFont) -> Double {
         guard let iota = font.glyph(for: "Ι"), let box = font.bounds(of: iota) else {
             preconditionFailure("\(font.name) has no Ι to measure its stroke by")
         }

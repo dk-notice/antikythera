@@ -28,6 +28,7 @@ enum AboutPanel {
         [Almagest 7(1)](https://archive.nyu.edu/handle/2451/71597) (2016), CC BY-NC 4.0.
 
         Greek letters: the Aegean font by George Douros, free for any use. \
+        Labels: Antikythera Labels, from Routed Gothic Narrow by Darren Embry, SIL Open Font License 1.1. \
         Studio lighting: "Studio Small 09" by Sergej Majboroda, [Poly Haven](https://polyhaven.com/a/studio_small_09), CC0. \
         Renderer adapted from [Lepine](https://github.com/dk-notice/lepine).
 
