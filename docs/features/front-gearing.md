@@ -39,7 +39,7 @@ the crown gear q1 set in the cylinder's disc, which turns the phase sphere's axl
 
 ## How to use it
 
-Hide the front plate and the ring display to see the gearing (it is drawn whether or not they
+Hide the front plate, the ring display and the Circular Plate (`--plates none`) to see the gearing (it is drawn whether or not they
 are shown):
 
 ```
@@ -50,7 +50,7 @@ scripts/control.sh camera 30 -30 240     # a three-quarter view from above
 
 The Dragon Hand's train (49, 62, 64, 48) and its tube are drawn only with the hand fitted
 (`--dragon-hand on`, the default); b0
-and q1 only with the 2021 phase gearing (`--moon-phase differential`, the default).
+only with the 2021 phase gearing (`--moon-phase differential`, the default); q1 is always drawn.
 
 ## How it works
 
@@ -113,8 +113,7 @@ Fragment D's, and so is the arbor that joins them, drawn as the supplement descr
   section is measured on the paper's CT slices [F2021-SI Fig. S13c–e], scaled by r1's 16.9 mm
   tips (4.6 ± 0.3, step 51; drawn since step 52); the square on the 2021 model, Fig. S14, and
   agrees with the slices' 3.5 ± 0.2. So the square's corners (5.1 mm apart) stand a little past
-  the round section, as on the slices. Until step 36 the arbor was 1.2 mm, chosen; until step 52
-  the round section was Fig. S14's 5.2.
+  the round section, as on the slices.
 - Beyond the plate a cross pin, 0.8 mm across and 7.4 mm long, lies 0.15 mm clear of the plate's
   front ("a cross hole through the arbor where a pin would have held the plate in place"), and
   the tip is "finished in a shallow dome", 0.4 mm high. The pin is near what Fig. S14 draws
@@ -132,7 +131,7 @@ Fragment D's, and so is the arbor that joins them, drawn as the supplement descr
   (`FrontGearLayout.dPlateRoundRadius`, `FragmentDShape.plateOutline`).
 - Three rivets join the disk to r1 [FJ2012 §3.6.2: "three rivets ... pass through both disk and
   gear"], 120° apart, 11.9 mm from the axis and 2.0 mm across as the slices show them (11.3 to
-  12.2 out, 1.8 to 2.2 across; until step 52 Fig. S14's 11.0 and 1.1), their heads 0.1 mm proud
+  12.2 out, 1.8 to 2.2 across), their heads 0.1 mm proud
   of each face (chosen), less than the gap the follower runs in.
 - The letters "ME" are engraved on the D-plate's face against the Strap, the side the text says
   was soldered [F2021-SI §5.5.1]: 45 as a Greek numeral [FJ2012 §3.6.2], "45" with English
@@ -261,8 +260,7 @@ reconstructed from their holes, and bronze too; the evidence view tints them blu
 - The letters "ME" can't be seen with the machine assembled: they are on the face
   soldered to the Strap. Drawn alone (`parts only D-plate, D-plate letters`,
   [single-parts.md](single-parts.md)) they show, and read "ME" from the front when the plate's
-  narrow end is up; they turn with b1, so at the epoch they are upside down. Whether they show in the exploded view, where the two plates part,
-  wasn't looked at. FJ2012 §3.6.2 reads them on the gear and the disk instead; the 2021 text is followed.
+  narrow end is up; they turn with b1, so at the epoch they are upside down. Not checked: whether they show in the exploded view, where the two plates part. FJ2012 §3.6.2 reads them on the gear and the disk instead; the 2021 text is followed.
 - One-train view draws a train's parts and what holds them, so it leaves out the pillars' pins,
   the arbor's cross pin, the bar's pin, the rivets and the letters, though it shows their holes
   ([ideas.md](../ideas.md), "Tools").
@@ -319,7 +317,7 @@ reconstructed from their holes, and bronze too; the evidence view tints them blu
   in the D-plate. No paper gives the order (step 7c).
 - **51 ~ 72 at 0.25 mm beyond the pitch circles,** not the paper's 0.1 mm: with modules 0.53 and
   0.5 the teeth cross at 0.1. 72's module comes out 0.495 instead of about 0.500 (step 7c).
-- **q1 in the Moon phase cylinder's disc (the Moon pointer's hub until step 40), b0 under it,** as W2006 finds the crown gear in Fragment C (step 7c),
+- **q1 in the Moon phase cylinder's disc, b0 under it,** as W2006 finds the crown gear in Fragment C (step 7c),
   at its measured size since step 28: tips at 5.3 mm [F2006-SN Notes 3, p.14], a 4.82 mm pitch
   radius, and b0 the same, as a flat gear meshing a crown gear of as many teeth must be. Step 7c
   had chosen 2.9 mm to fit under the pointer; the larger pair lifts the Moon's parts about 2 mm
@@ -337,8 +335,7 @@ reconstructed from their holes, and bronze too; the evidence view tints them blu
   differs by 0.3 mm, within the CT's error. In the fragment the square ends 0.8 mm in front of b1's hub;
   here it runs on to carry the fixed 51 and 49 on square holes [W2005c p.2; FJ2012 §3] (owner, 2026-12-12).
 - **The nine tubes hollow, spaced evenly from the 4.2 mm arbor to 8.8 mm, with 0.5 mm walls**
-  as FJ2012's own model has [FJ2012 §3.8] (owner, 2026-12-11, step 38). From step 32 the inner
-  four had 0.35 mm walls, to pass Venus's idler 26 where it stood until step 38.
+  as FJ2012's own model has [FJ2012 §3.8] (owner, 2026-12-11, step 38).
 - **Fragment D's arbor at the sizes Fig. S14 draws,** 3.6 mm square, and round at the CT
   slices' 4.6 mm since step 52 (5.2 on Fig. S14), in place of a chosen 1.2 mm; three rivets, as FJ2012 counts them; the cross pin and the pillars' pins
   drawn in their holes; "ME" engraved where the 2021 text puts it, though the Strap hides it

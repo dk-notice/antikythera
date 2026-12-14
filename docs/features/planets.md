@@ -123,7 +123,7 @@ held by arms on its own tube ([front-dial.md](front-dial.md)), each turned to it
   lazuli, Mars reddish onyx, Jupiter a whitish crystal, Saturn obsidian. On Mars's, Jupiter's and
   Saturn's rings a stone 1.7 mm across opposite the planet's, as F2021-SI Fig. S24 marks
   oppositions: it points at the Sun when the planet is at opposition. Sizes chosen, near
-  [F2021 Fig. 7]'s 3.8 and 1.8 mm (step 42; 3.0 and 1.2 mm until then).
+  [F2021 Fig. 7]'s 3.8 and 1.8 mm (step 42).
 - **The Dragon Hand:** two arms, the Head and the Tail, joined by a disc 37.6 mm across (on the
   end of the nodes' tube, which the mean Sun's tube passes up through; as [F2021 Figs. 5b, 6f]
   draw it, step 42; the Moon phase cylinder hides it from the front, and its spacer stands on
@@ -193,8 +193,6 @@ So on 7 December 2026, calibrated exactly, the rings read 7° (Mercury) to 32° 
   the true Sun's, Mars's, Jupiter's and Saturn's on the Circular Plate too
   ([circular-plate.md](circular-plate.md)).
 - Not verified: the stones' colors against real stones; they were chosen by eye.
-- The picture above predates step 42's longer Dragon Hand and larger stones
-  ([tweaks.md](../tweaks.md)).
 
 ## Decisions
 

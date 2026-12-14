@@ -113,7 +113,7 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
 - **Open rings on arms** (step 28): F2021 describes "nested tubes with arms supporting the
   rings" (abstract) and F2021-SI "annular rings" (§6.4.1); Fig. 6f draws them open, arms behind.
   Each ring is 0.3 mm thick, their faces flush, with a 0.2 mm gap between neighbors
-  (`FrontDial.ringEdges`). Each hangs on four arms 1.5 mm wide, as [F2021 Fig. 5c, d] draw Venus's and Mercury's (step 42; three until then), from a hub on the end of its own
+  (`FrontDial.ringEdges`). Each hangs on four arms 1.5 mm wide, as [F2021 Fig. 5c, d] draw Venus's and Mercury's (step 42), from a hub on the end of its own
   tube (`FrontDial.hub`, its hole 0.1 mm clear of the tube passing through). A ring's arms pass
   behind every ring inside it, so they lie at staggered depths: Mercury's, the innermost, in its
   own layer, as thick as the ring and ending at its inside edge; each further ring's a layer
@@ -218,8 +218,7 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
   of step 3b's 9 mm hole, since the ring display fills it (step 6b).
 - Both scales' strokes from the scale's inner edge, the groove along their outer ends, names
   outside them (on the zodiac, outside the index letters): IAM2016 §3 n.7 and §3.1, read by an
-  outside review. Until step 29 the zodiac's strokes met the calendar's at the boundary, inside
-  out. Names read clockwise, tops out; the added days' sector unnamed (step 6b, step 29).
+  outside review. Names read clockwise, tops out; the added days' sector unnamed (step 6b, step 29).
 - The display (the rings on their arms, with everything resting on them) is an entry of its own
   in the plates setting, `display`, shown by default, so hiding the front plate leaves nothing
   floating; not a switch (owner, 2026-12-07).
@@ -248,7 +247,7 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
   astronomical clocks" [F2021-SI p.9]; Fig. 7 draws a ring of short rays round the sphere. A
   part of its own, "Sun's rays", hypothetical as the sphere; nothing engraved on the Sun's
   ring lies under it (`AgeOfTheMoonScaleTests/scaleStaysInItsPlaceOnTheRing`). Its shape and sizes, the 5 mm
-  sphere, the 3.6 and 1.7 mm stones and the 37.6 mm disc (36 until step 50 moved the spacer) follow the figures and are tagged
+  sphere, the 3.6 and 1.7 mm stones and the 37.6 mm disc follow the figures and are tagged
   chosen in `FrontDialLayout`.
 - Hypothetical pointers over the pale rings drawn darker gray, not pale, since pale on pale
   vanished in the renders (step 7b).

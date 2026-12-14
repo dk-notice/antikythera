@@ -203,7 +203,7 @@ tube. Mercury's and Venus's tubes run on from the Strap to their rings too.
 
 - The sub-plate's bar is our interpretation: the paper doesn't say how the sub-plate is fixed
   behind the Front Plate.
-- No holes are cut in the Circular Plate or the Sub-Plate for the arbors, studs, the pillars' tenons or the rivets (Part 2);
+- No holes are cut in the Circular Plate or the Sub-Plate for the arbors, studs, the pillars' tenons or the rivets;
   only the rivets' heads are drawn, at the back.
 - The true Sun's pin is on a crank whose size is chosen; F2021 Fig. 6c shows a pin on the arbor's
   end without giving sizes.
@@ -253,7 +253,7 @@ tube. Mercury's and Venus's tubes run on from the Strap to their rings too.
 - **The Circular Plate is a plate in the plates setting,** shown by default, so the gearing on b1
   can still be seen (owner, 2026-12-07).
 - **The sub-plate held by a bar riveted to the Front Plate's back,** always drawn, pale, as our
-  interpretation, not a switch; rivet heads where something is riveted, holes in Part 2 (owner,
+  interpretation, not a switch; rivet heads where something is riveted, no holes yet (owner,
   2026-12-07).
 - **All nine tubes spread evenly from the central arbor to the Date tube's 8.8 mm** [F2021-SI §3.4],
   0.744 mm apart, hollow with 0.5 mm walls (owner, 2026-12-11, step 38). From step 7d these five
