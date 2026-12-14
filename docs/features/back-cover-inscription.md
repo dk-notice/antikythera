@@ -44,7 +44,7 @@ Eleven lines are untranslated (I.1, 5–8, 11, 13; II.1, 12, 13, 25) and keep th
 ![The Back Cover Inscription seen from the front, the parts pulled apart](back-cover-inscription.png)
 
 *From the front, the parts pulled apart, only the Back Cover shown of the plates (`--render
-back-cover-inscription.png --date -204-05-12T13:21 --plates back-cover --explode 1 --size 1400x1000`). Part I is at the upper left, partly behind the gearing; Part II is at
+back-cover-inscription.png --date -204-05-12T13:21 --plates back-cover --explode 1 --size 1400x1000 --credit off`). Part I is at the upper left, partly behind the gearing; Part II is at
 the lower left.*
 
 ## How to use it

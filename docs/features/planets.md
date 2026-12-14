@@ -19,7 +19,7 @@ pointer, its sphere dark, covers the Sun's; the Dragon Hand's Head (the arrowhea
 node) lies between the triangles, 11° from the Sun, inside the wider limit. Stones, inside out:
 Mercury turquoise (just past the Sun), Venus blue, Mars red, Jupiter white, Saturn black;
 the small stones opposite Mars, Jupiter and Saturn mark where the Sun stands at their oppositions.
-(`--render planets.png --date -204-12-20T00:54 --view front --size 1200x750`.)*
+(`--render planets.png --date -204-12-20T00:54 --view front --size 1200x750 --credit off`.)*
 
 ```
 $ .build/release/Antikythera --readout --date -204-05-12T13:21

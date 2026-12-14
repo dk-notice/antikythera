@@ -46,7 +46,7 @@ Greek letters.
 
 ![The front face with the Parapegma](parapegma.png)
 
-*205 BC May 12, 13:21 UT, from the window (`--control --defaults`, `camera 0 0 640 0 -7 30`, `capture`; of its 4080 × 2422
+*205 BC May 12, 13:21 UT, from the window (`--control --defaults --credit off`, `epoch`, `camera 0 0 640 0 -7 30`, `capture`; of its 4080 × 2422
 frame, 1440 × 2326 at x 1320, y 48 kept and scaled to 681 × 1100). Upper plate: col. i at the
 left (its line 8, the numeral ΙΑ, ends just left of col. ii's lines), col. ii at the right. Lower plate:
 col. iii at the left, col. iv at the right. The index letters are the small letters just outside

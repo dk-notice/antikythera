@@ -115,7 +115,8 @@ carman-di-cocco 12`, `scripts/control.sh moon-phase differential`; the replies a
   meshing it, the pin in its slot, the stud's lower length where the pin gear turns, and the
   pale bridge on the cheeks.*
 
-  To see them (a window started with `--control`):
+  To see them (a window started with `--control --defaults --credit off`; the picture is its
+  `capture`, scaled to 1600 × 950):
 
   ```
   scripts/control.sh date -204-06-03T06:00

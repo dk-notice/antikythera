@@ -32,7 +32,7 @@ plates (the Circular Plate and the Sub-Plate) have theirs round the rim, like a 
 ![The Circular Plate from the front, "Circular Plate · recon." round its rim at 6 o'clock; "Sub-Plate bar · hyp." on the bar in front of it](plate-labels.png)
 
 (`--render plates.png --date -204-05-12T13:21 --view front --plates back,circular --labels on
---size 5120x3200`, cropped to 1400 × 840 at x 1560, y 1800.)
+--size 5120x3200 --credit off`, cropped to 1400 × 840 at x 1560, y 1800.)
 
 | Part | Faces labeled |
 |---|---|
@@ -53,7 +53,7 @@ a few millimeters of face with the pointer passing through them, have no label.
 - `--labels on` for the window, `--render` and `--video`:
 
 ```
-.build/release/Antikythera --render saros.png --date -204-05-12 --view back --train saros --explode 1 --labels on --size 3840x2400
+.build/release/Antikythera --render saros.png --date -204-05-12 --view back --train saros --explode 1 --labels on --size 3840x2400 --credit off
 ```
 
 Labels work with one train, the exploded view, the cutaway and the evidence view: a label is

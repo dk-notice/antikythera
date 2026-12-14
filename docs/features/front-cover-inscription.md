@@ -44,7 +44,7 @@ translation are corrected to its own Greek: line 5's "4[6]2" (the Greek reads 46
 ![The Front Cover Inscription over the dial](front-cover-inscription.png)
 
 *From the front, with the Front Cover shown (`--render front-cover-inscription.png --date -204-05-12T13:21 --view front --plates
-back,front,circular,display,main,case,front-cover --size 1000x1000`).*
+back,front,circular,display,main,case,front-cover --size 1000x1000 --credit off`).*
 
 ## How to use it
 

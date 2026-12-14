@@ -18,7 +18,7 @@ ways:
 *205 BC June 3, a waxing crescent, the default: the drum with the Earth's dome on it, the rod
 from under the dome to the phase sphere on the face, mostly dark, and the Moon pointer leaving the
 rim along the same radius. The rod is pale, as every hypothetical part. From the window
-(`--control --defaults`, `date -204-06-03T06:00`, `view front`, `camera 35 -5 170 12 0 30`,
+(`--control --defaults --credit off`, `date -204-06-03T06:00`, `view front`, `camera 35 -5 170 12 0 30`,
 `capture`), scaled to 1400 × 831.*
 
 ![The same with the dome hidden](moon-cylinder-rod.png)

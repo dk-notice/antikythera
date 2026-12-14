@@ -13,7 +13,7 @@ can be told apart, as on an engineering drawing.
 plates, gears, pillars and the nested central tubes in hatched red, the uncut bronze behind
 them](cutaway-view.png)
 
-(The window, started with `--control --defaults`, with `epoch`, `train all`, `cutaway half 90`,
+(The window, started with `--control --defaults --credit off`, with `epoch`, `train all`, `cutaway half 90`,
 `camera 70 15 200 0 -20 15`, then, a second or more later, once the cut has eased open,
 `capture`; the frame scaled to 960 × 570.)
 

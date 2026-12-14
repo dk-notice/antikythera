@@ -16,7 +16,7 @@ Circular Plate and the front plate on the left, joined by stretched pillars and 
 hidden, as its walls stay put and would hide the middle, and the crank's knob, which would stand
 in front of b1](exploded-view.png)
 
-(`--render exploded-view.png --date -100-03-01 --view side --explode 1 --plates back,front,circular,display,main --parts "hide crank knob" --size 960x600`.)
+(`--render exploded-view.png --date -100-03-01 --view side --explode 1 --plates back,front,circular,display,main --parts "hide crank knob" --size 960x600 --credit off`.)
 
 It works with everything else shown: one train ([one-train.md](one-train.md)) explodes on its
 own layers, so it stays compact, and the plates, evidence view and date work as usual. The parts

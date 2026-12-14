@@ -22,16 +22,3 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
 - **`scripts/test.sh` names a class suite `?`** (Gemini review, 2026-12-13): its target lookup
   greps `struct` only, so `final class MovieTests` shows `?` in the timing summary when it
   finishes first. Match `class` too.
-- **The docs pictures show step 1's bronze** (2026-12-13, step 61): every picture under
-  `docs/features/` (the README's is a reference picture, already re-drawn) was drawn before the lightly toned bronze and the iron pins.
-  Re-make them once the look settles, after step 62's finishes and step 63's age. Planned:
-  step 64.
-- **README's download advice and settings lists** (Gemini review, 2026-12-13). Planned:
-  step 64. "Latest" is v0.6, which needs macOS 27, and only macOS 15 or M1/M2 users are sent to
-  v0.7.1, so a macOS 26 user on an M3 or M4 gets an app that won't run. The README's Settings
-  and saved-settings lists, and `window-and-commands.md`'s opening sentence, leave out
-  occlusion, shadows, finishes, age and hiding hypothetical parts.
-- **Stale doc lines** (Gemini review, 2026-12-13). Planned: step 64. `howto.md` ~402 ("Step 50
-  rescores…", done) and ~435 (points at a removed `bugs.md` entry); `accuracy.md` ~5 and ~90
-  (steps 50 and 52 in the future tense); `research.md` ~603 names
-  `PartLabelTests/everyListedFaceIsLabelled`, renamed `everyListedFaceIsLabeled`.
