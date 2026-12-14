@@ -1,4 +1,10 @@
-import Foundation
+#if canImport(Darwin)
+import Darwin
+#elseif canImport(Glibc)
+import Glibc
+#elseif canImport(WASILibc)
+import WASILibc
+#endif
 import Mechanism
 
 /// Flat rings about the origin, centered on z = 0: the front dial's turning rings (`held`) and its

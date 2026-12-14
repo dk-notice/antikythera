@@ -1,4 +1,10 @@
-import Foundation
+#if canImport(Darwin)
+import Darwin
+#elseif canImport(Glibc)
+import Glibc
+#elseif canImport(WASILibc)
+import WASILibc
+#endif
 import Mechanism
 
 /// The Moon phase cylinder of Fragment C (`FrontDialLayout`, "The Moon phase cylinder") in its

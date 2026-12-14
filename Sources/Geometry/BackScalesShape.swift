@@ -1,4 +1,3 @@
-import Foundation
 import Mechanism
 
 /// The engraved lines of the back dials, as one mesh in plate millimeters (`EngravingShape`):

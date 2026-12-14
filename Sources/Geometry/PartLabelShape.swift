@@ -1,6 +1,4 @@
-import Foundation
 import Mechanism
-import simd
 
 /// A plate's or bracket's label (step 20c, docs/features/labels.md): its text (`PartLabel`) in a
 /// straight line on a flat face, like a stamped maker's plate, in the same typeface and inlay as
@@ -95,7 +93,7 @@ public enum PartLabelShape {
         init?(face: [Triangle], keepOut: [Triangle]) {
             let corners = face.flatMap { [$0.0, $0.1, $0.2] }
             guard let first = corners.first else { return nil }
-            let low = corners.reduce(first, simd_min), high = corners.reduce(first, simd_max)
+            let low = corners.reduce(first, pointwiseMin), high = corners.reduce(first, pointwiseMax)
             let size = high - low
             cell = min(PartLabelShape.coarsestCell, max(PartLabelShape.finestCell, (size.x * size.y).squareRoot() / PartLabelShape.cellsAcross))
             origin = low
@@ -113,8 +111,8 @@ public enum PartLabelShape {
             // Every cell whose middle is inside the triangle, plus, for what stands on the face,
             // every cell a corner falls in, so a sliver narrower than a cell still blocks.
             func cover(_ t: Triangle, corners: Bool, _ mark: (Int) -> Void) {
-                let lo = (simd_min(simd_min(t.0, t.1), t.2) - origin) / cell
-                let hi = (simd_max(simd_max(t.0, t.1), t.2) - origin) / cell
+                let lo = (pointwiseMin(pointwiseMin(t.0, t.1), t.2) - origin) / cell
+                let hi = (pointwiseMax(pointwiseMax(t.0, t.1), t.2) - origin) / cell
                 let i0 = max(0, Int(lo.x.rounded(.down))), i1 = min(columns - 1, Int(hi.x.rounded(.down)))
                 let j0 = max(0, Int(lo.y.rounded(.down))), j1 = min(rows - 1, Int(hi.y.rounded(.down)))
                 guard i0 <= i1, j0 <= j1 else { return }
@@ -169,7 +167,7 @@ public enum PartLabelShape {
                     for i in stride(from: iRange.lowerBound, to: iRange.upperBound, by: spacing)
                     where count(i + li, j + lj, i + hi_ + 1, j + hj + 1) == 0 {
                         let p = origin + SIMD2(Double(i) + 0.5, Double(j) + 0.5) * cell
-                        let d = simd_length_squared(p - middle)
+                        let d = lengthSquared(p - middle)
                         if best == nil || d < best!.distance { best = (d, p) }
                     }
                 }

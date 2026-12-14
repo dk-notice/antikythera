@@ -1,7 +1,6 @@
 import Foundation
 @testable import Mechanism
 import Testing
-import simd
 @testable import Geometry
 
 /// The front dial's shapes: the spheres and the drilled sink floor are closed solids of the
@@ -28,7 +27,7 @@ import simd
         #expect(abs(MeshChecks.volume(stone) / (2 / 3 * .pi * d * d / 4 * h) - 1) < 0.02)
         #expect(stone.positions.allSatisfy { $0.z >= 0 && $0.z <= Float(h) + 1e-5 })
         #expect(abs(Double(stone.positions.map(\.z).max()!) - h) < 1e-5)
-        #expect(zip(stone.positions, stone.normals).allSatisfy { p, n in p.z == 0 || simd_dot(SIMD3(p.x, p.y, p.z * Float(d * d / 4 / (h * h))), n) > 0 })
+        #expect(zip(stone.positions, stone.normals).allSatisfy { p, n in p.z == 0 || dot(SIMD3(p.x, p.y, p.z * Float(d * d / 4 / (h * h))), n) > 0 })
     }
 
     /// The Earth's dome: a closed shell and post (touching pieces), its rim as wide as asked at
@@ -39,7 +38,7 @@ import simd
         #expect(dome.edgeProblems(touchingShells: true).isEmpty)
         #expect(abs(Double(dome.positions.map(\.z).max()!) - h) < 1e-5)
         #expect(abs(Double(dome.positions.map(\.z).min()!) + 0.6) < 1e-5)
-        let reach = dome.positions.map { Double(simd_length(SIMD2($0.x, $0.y))) }.max()!
+        let reach = dome.positions.map { Double(length(SIMD2($0.x, $0.y))) }.max()!
         #expect(abs(reach - a) < 1e-4)
     }
 
@@ -53,7 +52,7 @@ import simd
         typealias L = FrontDialLayout
         let cylinder = MoonCylinderShape.mesh(.arborBehind)
         #expect(cylinder.edgeProblems(touchingShells: true).isEmpty)
-        let reach = cylinder.positions.map { Double(simd_length(SIMD2($0.x, $0.y))) }.max()!
+        let reach = cylinder.positions.map { Double(length(SIMD2($0.x, $0.y))) }.max()!
         #expect(abs(reach - L.moonCylinderRadius) < 1e-4)
         #expect(abs(Double(cylinder.positions.map(\.z).max()!) - L.moonCylinderDiscThickness) < 1e-5)
         #expect(abs(Double(cylinder.positions.map(\.z).min()!) + L.moonCylinderRimHeight) < 1e-5)
@@ -78,8 +77,8 @@ import simd
         // nothing stands behind the disc but the rim: no cheeks.
         let plain = MoonCylinderShape.mesh(.rodOnFront)
         #expect(plain.edgeProblems(touchingShells: true).isEmpty)
-        #expect(plain.positions.allSatisfy { $0.z > -1e-5 || Double(simd_length(SIMD2($0.x, $0.y))) > L.moonCylinderRadius - L.moonCylinderWall - 1e-4 })
-        #expect(cylinder.positions.contains { $0.z < -1e-5 && Double(simd_length(SIMD2($0.x, $0.y))) < L.moonCheeksAlong.upperBound + 1 })
+        #expect(plain.positions.allSatisfy { $0.z > -1e-5 || Double(length(SIMD2($0.x, $0.y))) > L.moonCylinderRadius - L.moonCylinderWall - 1e-4 })
+        #expect(cylinder.positions.contains { $0.z < -1e-5 && Double(length(SIMD2($0.x, $0.y))) < L.moonCheeksAlong.upperBound + 1 })
         #expect(abs(Double(plain.positions.map(\.z).min()!) + L.moonCylinderRimHeight) < 1e-5)
         #expect(frontCovers(0, L.moonSphereRadiusOut, on: plain) && !frontCovers(0, 0, on: plain) && !frontCovers(0, L.q1Out, on: plain))
 
@@ -91,7 +90,7 @@ import simd
         #expect(spacer.edgeProblems().isEmpty)
         // About its own center, out along +y [CDC2016 §1].
         let c = Float(L.moonSpacerCenterOut)
-        let radii = spacer.positions.map { Double(simd_length(SIMD2($0.x, $0.y - c))) }
+        let radii = spacer.positions.map { Double(length(SIMD2($0.x, $0.y - c))) }
         #expect(abs(radii.min()! - L.moonSpacerRadii.lowerBound) < 1e-3 && abs(radii.max()! - L.moonSpacerRadii.upperBound) < 1e-3)
         #expect(abs(Double(spacer.positions.map(\.z).min()!) + L.moonSpacerHeight) < 1e-5 && spacer.positions.allSatisfy { $0.z <= 1e-5 })
         // Nothing of it within the opening, 41.5° either side of +y about its center.
@@ -132,9 +131,9 @@ import simd
         let rays = SunRaysShape.mesh(thickness: 0.8)
         #expect(MeshChecks.edgeProblems(rays).isEmpty)
         let front = Set(rays.positions.filter { $0.z > 0 }.map { SIMD2(($0.x * 1000).rounded(), ($0.y * 1000).rounded()) })
-        let tips = front.filter { abs(simd_length($0) / 1000 - Float(L.sunRaysTip)) < 1e-3 }
+        let tips = front.filter { abs(length($0) / 1000 - Float(L.sunRaysTip)) < 1e-3 }
         #expect(tips.count == L.sunRayCount && tips.contains(SIMD2(0, Float(L.sunRaysTip) * 1000)))
-        #expect(front.allSatisfy { simd_length($0) / 1000 > Float(L.sunRaysRoot) - 1e-3 })
+        #expect(front.allSatisfy { length($0) / 1000 > Float(L.sunRaysRoot) - 1e-3 })
         // Each ray and the wedge under it: two triangles of half the root's and tip's product
         // times the sine of the half step.
         let area = Double(2 * L.sunRayCount) * 0.5 * L.sunRaysRoot * L.sunRaysTip * sin(.pi / Double(L.sunRayCount))

@@ -1,4 +1,3 @@
-import Foundation
 import Mechanism
 
 /// Engraved letters on a plate (`Lettering`), as one mesh in plate millimeters: each letter's

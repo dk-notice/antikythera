@@ -1,4 +1,3 @@
-import Foundation
 import Mechanism
 
 /// The back plate with the two spiral slots cut through it, and a hole for each arbor that carries

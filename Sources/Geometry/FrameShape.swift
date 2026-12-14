@@ -1,4 +1,10 @@
-import Foundation
+#if canImport(Darwin)
+import Darwin
+#elseif canImport(Glibc)
+import Glibc
+#elseif canImport(WASILibc)
+import WASILibc
+#endif
 import Mechanism
 
 /// The frame's parts as solids (`Frame`, step 22): the Main Plate with a hole for each arbor, b1's

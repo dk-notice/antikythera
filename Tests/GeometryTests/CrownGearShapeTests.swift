@@ -1,5 +1,4 @@
 import Foundation
-import simd
 import Testing
 @testable import Geometry
 import Mechanism
@@ -21,8 +20,8 @@ import Mechanism
                 let normals = (0..<3).map { mesh.normals[Int(mesh.indices[3 * t + $0])] }
                 guard normals[1] == normals[0] && normals[2] == normals[0] else { continue }
                 let (a, b, c) = MeshChecks.corners(mesh, t)
-                let facing = simd_normalize(simd_cross(b - a, c - a))
-                worst = max(worst, acos(min(1, simd_dot(facing, normals[0]))) * 180 / .pi)
+                let facing = normalize(cross(b - a, c - a))
+                worst = max(worst, acos(min(1, dot(facing, normals[0]))) * 180 / .pi)
             }
             #expect(worst < 0.5, "\(name): a vertex normal \(worst)° off its triangle's facing")
         }

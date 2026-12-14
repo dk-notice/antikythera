@@ -1,6 +1,11 @@
-import Foundation
+#if canImport(Darwin)
+import Darwin
+#elseif canImport(Glibc)
+import Glibc
+#elseif canImport(WASILibc)
+import WASILibc
+#endif
 import Mechanism
-import simd
 
 /// The shape of a gear: a ring of even triangular teeth round a rim, spokes to a hub, and the solid
 /// mesh made from it. In the gear's own frame: centered on the origin, lying in x, y with +z
@@ -134,7 +139,7 @@ public enum GearShape {
             let (a1, b1, a2, b2) = (sin(first), -cos(first), -sin(following), cos(following))
             let det = a1 * b2 - a2 * b1
             let corner = SIMD2((half * b2 - nextHalf * b1) / det, (a1 * nextHalf - a2 * half) / det)
-            let inner = simd_length(corner) > hub
+            let inner = length(corner) > hub
                 ? [corner]
                 : arc(radius: hub, from: first - asin(half / hub), to: following + asin(nextHalf / hub))
             return Array((rimArc + inner).reversed())

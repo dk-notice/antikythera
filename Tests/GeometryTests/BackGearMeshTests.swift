@@ -1,7 +1,6 @@
 import Foundation
 import Mechanism
 import Testing
-import simd
 @testable import Geometry
 
 /// The back gears' teeth, drawn at their angles for a date, never cross: each meshing pair's teeth
@@ -206,7 +205,7 @@ import simd
         let piece = GearShape.closingPiece(for: k2, from: slot.upperBound, width: width)
         let whole = Outline(outer: GearShape.teeth(k2)).area - width * (slot.upperBound - slot.lowerBound)
         #expect(abs(open.area + piece.area - whole) < 1e-9)
-        #expect(piece.outer.contains { abs(simd_length($0) - k2.tipRadius) < 1e-9 })
+        #expect(piece.outer.contains { abs(length($0) - k2.tipRadius) < 1e-9 })
         #expect(!open.outer.contains { abs($0.x) < width / 2 && $0.y > slot.upperBound })
         // The slot as drawn: its walls, the outline's points along it, as far apart as the CT's
         // 1.8 ± 0.15 mm allows while a tooth's root, 1.645 mm, still holds it (step 50).

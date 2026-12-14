@@ -1,4 +1,3 @@
-import Foundation
 
 /// A flat rectangular plate, optionally with a round hole at the origin, as a solid centered on
 /// z = 0 in its own frame. The plates' sizes and places are Mechanism's (`BackLayout.plate`,

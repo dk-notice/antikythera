@@ -1,5 +1,4 @@
 import Foundation
-import simd
 import Mechanism
 import Testing
 @testable import Geometry
@@ -55,7 +54,7 @@ import Testing
             (0...200).map { k -> Double in
                 let t = Double(k) / 200
                 let radius = FrontGearLayout.dPlateRoundRadius + (FrontGearLayout.dPlateLobeRadius - FrontGearLayout.dPlateRoundRadius) * t
-                return radius - simd_length(p - (r1 + (idler - r1) * t))
+                return radius - Geometry.length(p - (r1 + (idler - r1) * t))
             }.max()!
         }
         for language in LetteringLanguage.allCases {
@@ -63,7 +62,7 @@ import Testing
             #expect(!ink.isEmpty)
             for arbor in ["Venus 26", "r1"] {
                 let axis = FrontLayout.strapCoordinates(of: FrontGearLayout.center(of: arbor))
-                let nearest = ink.map { simd_length($0 - SIMD2(axis.across, axis.along)) }.min()!
+                let nearest = ink.map { Geometry.length($0 - SIMD2(axis.across, axis.along)) }.min()!
                 #expect(nearest > FrontGearLayout.dPlateBearing + 1, "\(language): \(nearest) mm from \(arbor)'s axis")
             }
             #expect(ink.allSatisfy { inside($0) > 1 }, "\(language): a millimeter inside the plate's edge")
@@ -83,7 +82,7 @@ import Testing
         let center = Self.onStrap("r1"), lobe = Self.onStrap("Venus 26")
         let outline = FragmentDShape.plateOutline(roundEnd: center, lobe: lobe)
         let big = FrontGearLayout.dPlateRoundRadius, small = FrontGearLayout.dPlateLobeRadius
-        let apart = simd_length(lobe - center)
+        let apart = Geometry.length(lobe - center)
         let touch = acos((big - small) / apart)
         // Two part-circles, and two trapezoids between the radii to the touching points.
         let solid = (Double.pi - touch) * big * big + touch * small * small + (big + small) * apart * sin(touch)
@@ -92,7 +91,7 @@ import Testing
         // Across the line between the bearings it is the round end's 25.3 mm at its widest, and
         // along it reaches from the round end's far side to the lobe's.
         let along = (lobe - center) / apart, across = SIMD2(-along.y, along.x)
-        let widths = outline.outer.map { abs(simd_dot($0 - center, across)) }, reach = outline.outer.map { simd_dot($0 - center, along) }
+        let widths = outline.outer.map { abs(dot($0 - center, across)) }, reach = outline.outer.map { dot($0 - center, along) }
         #expect(abs(widths.max()! - big) < 0.01)
         #expect(abs(reach.min()! + big) < 0.01 && abs(reach.max()! - apart - small) < 0.01)
         #expect(outline.holes.count == 2)

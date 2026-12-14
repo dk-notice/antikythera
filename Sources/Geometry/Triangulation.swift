@@ -1,4 +1,3 @@
-import simd
 
 /// Fills a flat outline (with holes) with triangles. Copied from Lepine.
 ///
@@ -40,7 +39,7 @@ enum Triangulation {
         let edges = loopEdges(loop) + loopEdges(hole) + laterHoles.flatMap(loopEdges)
         let candidates = loop.indices
             .filter { points[loop[$0]].x >= start.x }
-            .sorted { simd_length_squared(points[loop[$0]] - start) < simd_length_squared(points[loop[$1]] - start) }
+            .sorted { lengthSquared(points[loop[$0]] - start) < lengthSquared(points[loop[$1]] - start) }
         // An earlier bridge's end points are in the loop twice, each copy owning one side of that
         // bridge. Only the copy whose corner opens towards the hole may be used; the other would
         // fold the loop over itself.

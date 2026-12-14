@@ -10,9 +10,6 @@ import Testing
     /// CLAUDE.md's table.
     struct Rule {
         let allowed: Set<String>?
-        /// Apple-only frameworks a portable module still uses, by file. Each is to go (step 70,
-        /// with Foundation), and an entry the file no longer needs fails, so the list only shrinks.
-        var exceptions: [String: Set<String>] = [:]
     }
 
     static let rules: [String: Rule] = [
@@ -23,10 +20,11 @@ import Testing
         // The modern sky's formulas, used only to re-anchor the dials. Mechanism may not import it,
         // so the sky tests still catch a modern ephemeris slipped into the model.
         "ModernSky": Rule(allowed: cMath),
-        // Shapes from numbers. Portable, so the web version builds it: Foundation only, but for
-        // Apple's vector functions (simd). The letters' outlines are baked from the fonts by our own
-        // reader in a script (`BakedFont`), not Core Text, since step 70.
-        "Geometry": Rule(allowed: ["Foundation", "Mechanism"], exceptions: geometryExceptions),
+        // Shapes from numbers. Portable, so the web version builds it: as Mechanism, only the C
+        // library's math, and the standard library's SIMD types in place of Apple's simd
+        // (`VectorMath`), since step 70. The letters' outlines are baked from the fonts by our own
+        // reader in a script (`BakedFont`), not Core Text.
+        "Geometry": Rule(allowed: cMath.union(["Mechanism"])),
         // Drawing: knows meshes and materials, not gears, and has no window of its own. Ported by
         // hand to WebGPU (step 71), so no Apple framework past Metal and writing images.
         "Renderer": Rule(allowed: ["Foundation", "Metal", "simd", "CoreGraphics", "ImageIO",
@@ -38,17 +36,6 @@ import Testing
     /// The C library, where the math functions live: Darwin on the Mac, Glibc on Linux, WASILibc
     /// in WebAssembly.
     static let cMath: Set<String> = ["Darwin", "Glibc", "WASILibc"]
-
-    /// Keyed by file name alone: Geometry has no subfolders. One added would need the path here.
-    static let geometryExceptions: [String: Set<String>] = {
-        var list: [String: Set<String>] = [:]
-        for file in ["CaseShape", "CrownGearShape", "Extrusion", "FragmentDShape", "GearLabelShape",
-                     "GearShape", "Mesh", "PartLabelShape", "PointerShape", "SphereShape",
-                     "Triangulation", "TurnedShape"] {
-            list["\(file).swift"] = ["simd"]
-        }
-        return list
-    }()
 
     /// Ways to read the current time. Mechanism takes the date as an input, so a dial can't
     /// depend on when the code happens to run.
@@ -144,19 +131,11 @@ import Testing
                 found += 1
                 let place = "\(module)/\(file.lastPathComponent)"
                 let imported = Self.imports(of: try String(contentsOf: file, encoding: .utf8))
-                let excepted = rule.exceptions[file.lastPathComponent] ?? []
                 if let allowed = rule.allowed {
-                    for name in imported where !allowed.contains(name) && !excepted.contains(name) {
+                    for name in imported where !allowed.contains(name) {
                         Issue.record("\(place) imports \(name), which \(module) may not use")
                     }
                 }
-                for name in excepted where !imported.contains(name) {
-                    Issue.record("\(place) no longer imports \(name): delete its exception in ArchitectureTests")
-                }
-            }
-            let names = Set(files.map(\.lastPathComponent))
-            for file in rule.exceptions.keys where !names.contains(file) {
-                Issue.record("\(module) has an exception for \(file), which doesn't exist")
             }
         }
         #expect(found >= Self.rules.count, "Expected at least one Swift file per module under \(Self.sources.path)")

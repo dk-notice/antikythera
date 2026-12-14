@@ -1,5 +1,10 @@
-import Foundation
-import simd
+#if canImport(Darwin)
+import Darwin
+#elseif canImport(Glibc)
+import Glibc
+#elseif canImport(WASILibc)
+import WASILibc
+#endif
 
 /// Round shapes for the front dial's "little spheres": a whole sphere (the true Sun's golden one),
 /// and a closed half sphere, two of which make the Moon's half-silver, half-dark phase sphere.
@@ -32,7 +37,7 @@ public enum SphereShape {
         let radius = diameter / 2, squash = Float(height / radius)
         let dome = hemisphere(radius: radius)
         return Mesh(positions: dome.positions.map { SIMD3($0.x, $0.y, $0.z * squash) },
-                    normals: dome.normals.map { simd_normalize(SIMD3($0.x, $0.y, $0.z / squash)) },
+                    normals: dome.normals.map { normalize(SIMD3($0.x, $0.y, $0.z / squash)) },
                     indices: dome.indices)
     }
 

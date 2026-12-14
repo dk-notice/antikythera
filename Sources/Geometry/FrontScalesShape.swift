@@ -1,4 +1,3 @@
-import Foundation
 import Mechanism
 
 /// The front dial's engraving, as meshes in plate millimeters (`EngravingShape`,

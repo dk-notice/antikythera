@@ -1,5 +1,10 @@
-import Foundation
-import simd
+#if canImport(Darwin)
+import Darwin
+#elseif canImport(Glibc)
+import Glibc
+#elseif canImport(WASILibc)
+import WASILibc
+#endif
 
 /// A shape turned on a lathe: a profile spun round the z axis. The profile is a list of
 /// (radius, z) points from the axis at its top (highest z) out and down to the axis at its
@@ -29,10 +34,10 @@ public enum TurnedShape {
         let bands = profile.count - 1
         let normals: [SIMD2<Double>] = (0..<bands).map { i in
             let d = SIMD2(profile[i + 1].radius - profile[i].radius, profile[i + 1].z - profile[i].z)
-            return simd_normalize(SIMD2(-d.y, d.x))
+            return normalize(SIMD2(-d.y, d.x))
         }
         func shared(_ a: SIMD2<Double>, _ b: SIMD2<Double>) -> SIMD2<Double>? {
-            acos(max(-1, min(1, simd_dot(a, b)))) < smoothAngle ? simd_normalize(a + b) : nil
+            acos(max(-1, min(1, dot(a, b)))) < smoothAngle ? normalize(a + b) : nil
         }
         let count = flutes?.count ?? 1
         let ringSteps = flutes == nil ? steps : max(steps, 8 * count)
@@ -61,7 +66,7 @@ public enum TurnedShape {
                     let down = SIMD3(normal.y * cos(a), normal.y * sin(a), -normal.x)
                     let dr = -cut * slope
                     let round = SIMD3(dr * cos(a) - r * sin(a), dr * sin(a) + r * cos(a), 0)
-                    let outward = simd_normalize(simd_cross(down, round))
+                    let outward = normalize(cross(down, round))
                     return mesh.addVertex(position, normal: SIMD3<Float>(outward))
                 }
             }

@@ -1,4 +1,3 @@
-import Foundation
 import Mechanism
 
 /// Engraved lines on a plate, drawn as thin strips lying on its surface: each straight piece of a

@@ -1,6 +1,11 @@
-import Foundation
+#if canImport(Darwin)
+import Darwin
+#elseif canImport(Glibc)
+import Glibc
+#elseif canImport(WASILibc)
+import WASILibc
+#endif
 import Mechanism
-import simd
 
 /// Fragment D's parts as solids (`FragmentD`, step 36): the arbor, stepped from square to round
 /// and finished in a dome; its cross pin; the three rivets; and the disk and the gear r1, each
@@ -49,7 +54,7 @@ public enum FragmentDShape {
     /// (step 38). In any flat frame: the caller gives both points in the one it places it in.
     public static func plateOutline(roundEnd: SIMD2<Double>, lobe: SIMD2<Double>) -> Outline {
         let big = FrontGearLayout.dPlateRoundRadius, small = FrontGearLayout.dPlateLobeRadius
-        let axis = lobe - roundEnd, apart = simd_length(axis)
+        let axis = lobe - roundEnd, apart = length(axis)
         let towards = atan2(axis.y, axis.x)
         // The straight sides touch both circles where their radii stand at this angle from the
         // line between the centers.
@@ -101,7 +106,7 @@ public enum FragmentDShape {
     /// A shallow dome standing on z = 0 over a round `rim` (counterclockwise, about the origin):
     /// the cap of a sphere, `height` high at its middle, closed underneath.
     static func dome(rim: [SIMD2<Double>], height: Double) -> Mesh {
-        let a = simd_length(rim[0])
+        let a = length(rim[0])
         let sphere = (a * a + height * height) / (2 * height)  // the sphere's radius
         let edge = asin(a / sphere)                            // the rim's angle from the top
         let rings = 4

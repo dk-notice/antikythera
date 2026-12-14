@@ -1,4 +1,3 @@
-import Foundation
 
 /// A round shaft along z, centered on z = 0 in its own frame: an arbor's axle, or tubes nested on
 /// one axis drawn as one.

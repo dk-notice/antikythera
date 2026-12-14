@@ -1,5 +1,4 @@
 import Foundation
-import simd
 import Testing
 @testable import Geometry
 @testable import Mechanism
@@ -26,13 +25,13 @@ import Testing
         }
         let volume = MeshChecks.volume(mesh)
         #expect(volume > 0 && abs(volume - turned) / turned < 0.01, "\(volume) mm³ against \(turned)")
-        let radii = mesh.positions.map { Double(simd_length(SIMD2($0.x, $0.y))) }
+        let radii = mesh.positions.map { Double(length(SIMD2($0.x, $0.y))) }
         #expect(abs(radii.max()! - Crank.knobRadius) < 1e-4, "40 mm across")
         let zs = mesh.positions.map { Double($0.z) }
         #expect(abs(zs.max()!) < 1e-5 && abs(zs.min()! + Crank.knobLength) < 1e-4)
         // The neck: no wider than its radius from the inner face to where the bulb starts.
         let neck = mesh.positions.filter { Double(-$0.z) < Crank.knobNeckLength - 1e-3 }
-        #expect(neck.allSatisfy { Double(simd_length(SIMD2($0.x, $0.y))) <= Crank.knobNeckRadius + 1e-4 })
+        #expect(neck.allSatisfy { Double(length(SIMD2($0.x, $0.y))) <= Crank.knobNeckRadius + 1e-4 })
         #expect(Crank.knobNeckRadius > Crank.axleRadius + 2, "wood enough round the axle")
     }
 
@@ -45,14 +44,14 @@ import Testing
         let cut = MeshChecks.volume(mesh), whole = MeshChecks.volume(Self.plain)
         #expect(cut > 0.95 * whole && cut < whole, "\(cut) mm³ fluted against \(whole) plain")
         func ring(atOut out: Double) -> [Double] {
-            mesh.positions.filter { abs(Double(-$0.z) - out) < 1e-4 }.map { Double(simd_length(SIMD2($0.x, $0.y))) }
+            mesh.positions.filter { abs(Double(-$0.z) - out) < 1e-4 }.map { Double(length(SIMD2($0.x, $0.y))) }
         }
         let widest = ring(atOut: Crank.knobBulbFromFace)
         #expect(abs(widest.max()! - Crank.knobRadius) < 1e-3, "ribs at the turned radius")
         #expect(abs(widest.min()! - (Crank.knobRadius - Crank.knobFluteDepth)) < 1e-3, "grooves as deep as cut")
         // One groove a flute: the angles round the widest ring where the radius is at its least.
         let points = mesh.positions.filter { abs(Double(-$0.z) - Crank.knobBulbFromFace) < 1e-4 }
-        let deepest = Set(points.filter { Double(simd_length(SIMD2($0.x, $0.y))) < Crank.knobRadius - Crank.knobFluteDepth + 1e-3 }
+        let deepest = Set(points.filter { Double(length(SIMD2($0.x, $0.y))) < Crank.knobRadius - Crank.knobFluteDepth + 1e-3 }
             .map { Int((atan2(Double($0.y), Double($0.x)) * 180 / .pi).rounded()) })
         #expect(deepest.count == Crank.knobFlutes, "\(deepest.sorted())")
         let weights = Crank.knobFluteWeights, outs = Crank.knobProfile.map(\.out)
