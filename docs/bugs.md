@@ -39,9 +39,6 @@ From an outside review by Gemini (of commit ca73a00), each checked against the c
 - **The window never reports a GPU error** (`MechanismView.swift`, `WindowRenderer.draw`):
   only encoding errors are logged, so a faulted frame is dropped silently. Add a completed
   handler that logs `commandBuffer.error`.
-- **The crown gears' tooth flanks share one normal per quad** (`CrownGearShape.swift`): the
-  quad isn't flat, so q1's flanks light up to 14° off, a1's less. A normal per triangle keeps
-  the triangle count, so the design-lock manifest stays the same.
 
 Planned: the hardening light session before step 64:
 

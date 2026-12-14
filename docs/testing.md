@@ -92,6 +92,8 @@ reads the clock, every folder under `Sources/` is in the table.
 - Shapes closed, facing out and at their sizes: `GearShapeTests`, `TurnedShapeTests`,
   `CaseShapeTests`, `BackPlateShapeTests`, `FrontDialShapeTests`, `PiercedLugShapeTests`,
   `FragmentDShapeTests`, `SpiralPointerFixingShapeTests`, `PartLabelShapeTests`.
+- The crown gears' (q1's, a1's) flat triangles lit as they face, within 0.5°:
+  `CrownGearShapeTests`.
 - Teeth never cross at 241 moments: `BackGearMeshTests`, `FrontGearMeshTests`.
 - Lettering in its place and clear of everything: `GlyphMarkTests`, `MarkingSplitTests`,
   `FrontDialWordsTests`, `LetteringFontTests` (every character from the bundled font),
