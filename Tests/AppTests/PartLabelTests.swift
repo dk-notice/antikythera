@@ -2,6 +2,7 @@ import Testing
 @testable import AntikytheraApp
 import Geometry
 import Mechanism
+import Scene
 @testable import Renderer
 
 /// The plates' and brackets' labels (step 20c): each part in `PartLabel.parts` labeled on each

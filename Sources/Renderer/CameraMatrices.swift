@@ -1,27 +1,11 @@
+import Foundation
+import Scene
 import simd
 
-/// Where the scene is seen from: a perspective camera looking at a target. Millimeters and
-/// radians, in the mechanism's frame (CLAUDE.md, "Units"). Copied from Lepine, without depth of
-/// field.
-public struct Camera: Sendable, Equatable {
-    public var position: SIMD3<Float>
-    public var target: SIMD3<Float>
-    public var up: SIMD3<Float>
-    /// Vertical field of view.
-    public var fieldOfView: Float
-    public var near: Float
-    public var far: Float
-
-    public init(position: SIMD3<Float>, target: SIMD3<Float>, up: SIMD3<Float> = [0, 1, 0],
-                fieldOfView: Float, near: Float, far: Float) {
-        self.position = position
-        self.target = target
-        self.up = up
-        self.fieldOfView = fieldOfView
-        self.near = near
-        self.far = far
-    }
-
+/// The camera's matrices as Metal takes them. Kept here, not with `Camera` in Scene: they use
+/// Apple's `simd`, and the projection's depth range (0 to 1) is Metal's own; the web version
+/// writes its own for WebGPU, whose range is the same.
+extension Camera {
     /// World to view space: right-handed, the camera looking down its own -Z.
     var viewMatrix: simd_float4x4 {
         let f = simd_normalize(target - position)

@@ -161,7 +161,7 @@ covers:
 
 ## Architecture (fixed)
 
-Fixed means a session doesn't change it without the owner's OK. One Swift package, five modules.
+Fixed means a session doesn't change it without the owner's OK. One Swift package, six modules.
 Each may import only the modules above it in this table, and only the frameworks its row allows,
 except ModernSky: it imports no module, and within the package only App imports it (the WebAssembly probe in `Web/` uses it too).
 
@@ -170,7 +170,8 @@ except ModernSky: it imports no module, and within the package only App imports 
 | Mechanism | `Sources/Mechanism/` | The reconstruction as numbers: every gear's tooth count, module and arbor; the trains as exact fractions; the epoch and calibration; and, for a given moment, the angle of every arbor and the reading of every dial (Metonic month, Saros cell and eclipse glyph, Moon phase, planet longitudes), and the readout's text. No Foundation, only the C library's math (`Darwin`, `Glibc`, `WASILibc`), so its WebAssembly build stays small (owner, 2026-12-14); no Metal, AppKit or SwiftUI. Never reads the system clock: the moment is an input. The single source of truth for what turns and how far. |
 | ModernSky | `Sources/ModernSky/` | The modern sky's formulas, for Re-anchor only: ΔT, the mean Sun and Moon, the planets' orbits (owner, 2026-12-07). No Foundation, only the C library's math, as Mechanism; imports no module. Mechanism never imports it, so the sky tests can still catch a modern ephemeris slipped into the model; the App turns its numbers into Mechanism's options. |
 | Geometry | `Sources/Geometry/` | Turns Mechanism's specs into triangle meshes: triangular teeth, plates, pillars, dial rings, spirals, pointers. No Foundation, only the C library's math, as Mechanism, so the web version builds it (owner, 2026-12-10; Foundation and `simd` out since step 70). Letter outlines are baked from the fonts in `fonts/` by `scripts/bake-fonts.sh`, not read from a font file or Core Text (step 70). Meshes are built once, not per frame. |
-| Renderer | `Sources/Renderer/` | Metal: GPU buffers, shaders, materials, lighting, drawing a frame, rendering offscreen to an image. Adapted from Lepine's renderer. Knows meshes, transforms and materials, not gears. Imports only Foundation, Metal, `simd`, Geometry, and Core Graphics, ImageIO and UniformTypeIdentifiers for writing images. |
+| Scene | `Sources/Scene/` | What is drawn, with no platform of its own (step 71): materials, finishes, the bronze's age, the cut, the camera, the draw items and their transforms, and the views' choices (plates shown, the evidence view, the cutaway, each part's finish). Step 72 moves placing every part for a moment here. No Foundation, only the C library's math, as Mechanism, and not Apple's `simd` (its own `Transform`, Geometry's `VectorMath`), so the web version builds it. |
+| Renderer | `Sources/Renderer/` | Metal: GPU buffers, shaders, lighting, drawing Scene's draw items, rendering offscreen to an image. Adapted from Lepine's renderer. Knows meshes, transforms and materials, and no gear by name. Imports only Foundation, Metal, `simd`, Geometry, Scene, and Core Graphics, ImageIO and UniformTypeIdentifiers for writing images. |
 | App | `Sources/AntikytheraApp/` | The window, the date and crank controls, the camera, the command-line options (`--render`, `--readout`, `--video`, `--control`) and the control channel, and movie writing (AVFoundation). Connects the others; holds no astronomy of its own. |
 
 - **Every action runs without the window** (owner, 2026-12-06). Each thing a user can do in the
@@ -195,7 +196,7 @@ except ModernSky: it imports no module, and within the package only App imports 
   is the origin; +Z points from the back face towards the front face.
 - Platform: macOS 15 or later on Apple silicon, M1 included (owner, 2026-12-10; macOS 15 since owner, 2026-12-13, to test on an M1 running it; the studio light in half floats since step 57; no API newer than macOS 15 without the owner's OK), Swift 6 language mode with strict concurrency.
   Metal 3 API, as in Lepine. The Renderer uses only Metal features WebGPU also has, so the web
-  version can port it (step 74): no tile shaders or imageblocks, programmable blending, mesh
+  version can port it (step 75): no tile shaders or imageblocks, programmable blending, mesh
   shaders, MetalFX or MPS; a memoryless target only where an ordinary texture gives the same
   picture (recommended, owner OK'd, 2026-12-13). No third-party dependencies without the owner's OK: Apple frameworks
   only (video through AVFoundation, no ffmpeg).
@@ -234,10 +235,10 @@ packages, so there is nothing for a dependency audit.
   step 70 it runs only in `scripts/bake-fonts.sh`, by hand, on those two files in the
   repository: the app and the website ship baked outlines and read no font file (owner,
   2026-12-14).
-- **Studio light on the web** (step 74): our own RGBE decoder in JavaScript for the bundled
+- **Studio light on the web** (step 75): our own RGBE decoder in JavaScript for the bundled
   `studio_small_09_2k.hdr`, accepted as the font reader is (recommended, owner OK'd,
   2026-12-14): the file ships with the site and never comes from a user.
-- **URL parameters on the web** (step 76): a shared link's settings are input someone else
+- **URL parameters on the web** (step 77): a shared link's settings are input someone else
   wrote. Each value is range-checked as the control channel's are, unknown keys are ignored,
   and nothing from the URL is inserted into the page as HTML (recommended, owner OK'd,
   2026-12-14).

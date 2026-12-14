@@ -3,6 +3,7 @@ import Testing
 @testable import AntikytheraApp
 import Geometry
 import Mechanism
+import Scene
 import Renderer
 import simd
 
@@ -67,7 +68,7 @@ import simd
             + PartLabels.optionSets.map { (PartLabels.moments[1], $0) }
         for (moment, options) in cases {
             let parts = scene.labeled(scene.parts(at: moment, plates: Set(Plate.allCases), options: options))
-            let solids = parts.map { Solid(renderer.uploadedMesh($0.item.mesh), $0.item.transform) }
+            let solids = parts.map { Solid(renderer.uploadedMesh($0.item.mesh), $0.item.matrix) }
             for (index, part) in parts.enumerated() {
                 guard let label = part.labelItem else { continue }
                 let mesh = renderer.uploadedMesh(label.mesh)
@@ -88,7 +89,7 @@ import simd
                         let steps = max(1, Int((simd_length(b - a) / 0.25).rounded(.up)))
                         for k in 0...steps {
                             let position = a + (b - a) * Float(k) / Float(steps)
-                            let world = label.transform * SIMD4(position, 1)
+                            let world = label.matrix * SIMD4(position, 1)
                             points.append((position, SIMD3(world.x, world.y, world.z)))
                         }
                     }
@@ -136,8 +137,8 @@ import simd
             let gears = parts.filter { $0.label != nil }
             #expect(pairs.count == gears.count && !pairs.isEmpty)
             for (gear, label) in pairs {
-                #expect(gear.transform == label.transform)
-                #expect(label.material == GearLabels.material(on: gear.material) && label.material != gear.material)
+                #expect(gear.matrix == label.matrix)
+                #expect(label.material == ScenePart.labelMaterial(on: gear.material) && label.material != gear.material)
             }
             #expect(drawn.cut != nil)
             if evidence.hidesHypothetical { #expect(gears.allSatisfy { $0.evidence != .hypothetical }) }

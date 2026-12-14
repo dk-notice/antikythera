@@ -140,7 +140,7 @@ Plate and its ring, so from either face the plate or the ring covers them: hide 
   slot; with d1, the bridge over d1 (support and top); with e3, the block beside k1 and its peg;
   with each superior planet's stud, the pin across its end.
 - Parts not in the train are hidden, not dimmed: the renderer draws nothing see-through. A ghosted
-  look is step 80 in [plan.md](../plan.md).
+  look is step 82 in [plan.md](../plan.md).
 - A back pointer is shown without its dial's scale: the back scales are one part on the back plate,
   which no train carries. The same holds for the front dial's scales.
 - From the front, a planet's ring (and from either face, the Circular Plate) covers its gears; hide

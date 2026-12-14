@@ -166,8 +166,8 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
   `MoonCylinderShape.swift`, `LetteringShape.swift` (curved lines);
   the planets' and Dragon Hand's: [planets.md](planets.md)
 - `Sources/AntikytheraApp/FrontDial.swift` (the parts placed for a moment, their depths),
-  `MechanismScene.swift`, `Plate.swift` (every plate shown by default except the two covers), `LaunchOptions.swift`
-- `Sources/Renderer/Material.swift` (`gold`, `silver`, `phaseDark`, `darkPaleBronze`)
+  `MechanismScene.swift`, `LaunchOptions.swift`; `Sources/Scene/Plate.swift` (every plate shown by default except the two covers)
+- `Sources/Scene/Material.swift` (`gold`, `silver`, `phaseDark`, `darkPaleBronze`)
 
 - Tests: `FrontDialTests` (the scales' strokes, dividers and names in place, the peg always in a
   hole and stepping one hole, each pointer and the sphere where Mechanism puts them, the Date

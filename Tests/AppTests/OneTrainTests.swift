@@ -2,6 +2,7 @@ import Foundation
 import Testing
 @testable import AntikytheraApp
 import Mechanism
+import Scene
 import Renderer
 
 /// One train at a time (step 17): every part of each train is drawn, and picking a train draws

@@ -2,6 +2,7 @@ import Foundation
 import Testing
 @testable import AntikytheraApp
 import Mechanism
+import Scene
 import Renderer
 
 /// The control channel end to end: a real socket, commands sent as `scripts/control.sh` sends

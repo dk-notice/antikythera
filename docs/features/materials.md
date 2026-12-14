@@ -51,8 +51,8 @@ hypothetical, so a new pin can't be left bronze.
 
 ## Files
 
-- `Sources/Renderer/Material.swift`: every material, with its source or "chosen"
-- `Sources/AntikytheraApp/ScenePart.swift` (`isPin`), `EvidenceView.swift` (iron in the looks)
+- `Sources/Scene/Material.swift`: every material, with its source or "chosen"
+- `Sources/Scene/ScenePart.swift` (`isPin`), `EvidenceView.swift` (iron in the looks)
 - Tests: `EvidenceViewTests` (with `pinsAndOnlyPinsAreIron`), `PhaseDeviceTests`,
   `ReferenceImageTests` (the stored pictures, in the Bronze look), `AmbientOcclusionTests` (drawn
   in step 59's bronze)

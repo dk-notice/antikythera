@@ -1,6 +1,7 @@
 import Foundation
 import Mechanism
 import Observation
+import Scene
 import Renderer
 
 /// What a window shows: the moment, the camera, and the size it is drawn at. Every change a user

@@ -8,8 +8,8 @@ is on its page in `docs/features/`; what a step did and how it was checked is in
 **Status:** batches 1 to 9 done, `v1.0` released (the first full release). Batch 10, the
 portable core, under way: step 68 done (the toolchain, Mechanism and ModernSky in WebAssembly
 with no Foundation); step 69 done (our own font reader, the labels in Routed Gothic Narrow);
-step 70 done (baked letter outlines, no Foundation or `simd` in Geometry); next, step 71, the
-Scene module. Then batch 11, the web version. Both
+step 70 done (baked letter outlines, no Foundation or `simd` in Geometry); step 71 done (the
+Scene module's foundation); next, step 72, the parts placed in Scene. Then batch 11, the web version. Both
 re-read with the owner on 2026-12-14. The
 design is locked from step 53 on (owner, 2026-12-12): no later step changes a part's shape,
 size or place ([design-lock.md](features/design-lock.md)).
@@ -96,31 +96,27 @@ lines and the stale comments: recommended, owner OK'd, 2026-12-14):
 
 ### Batch 10 (v1.0.1) — The portable core
 
-- **71 — The Scene module:** a Mac-only refactor. `Sources/Scene/` added to `CLAUDE.md`'s table
-  and `ArchitectureTests` in the same commit. Moved into it: `Material`, `Finish`, `Age`, `Cut`
-  and `Camera` from Renderer; from the App, placing every part for a moment (the front dial's
-  Z-stacks, `q1Spin`), `ExplodedView`, `EvidenceView`, `PartFinish`, `GearLabels`, `PartLabels`
-  and `DesignManifest`, separated from the Metal uploads. A move only: `DesignLockTests` and
-  `ReferenceImageTests` pass unchanged. The Renderer then imports Scene, so its row's "not
-  gears" is rewritten. A `Tests/SceneTests/` target comes with it (one test target per module),
-  holding the moved tests that need no Metal, so step 75's Linux CI has Scene tests to run;
-  `DesignLockTests` and `ReferenceImageTests` are in `Tests/AppTests/` today. Scene imports no
-  Foundation, only the C library's math, as Mechanism (step 68).
-  To settle: the nine App files involved total 2,653 lines (`FrontDial` 679, `MechanismScene`
-  542, `ExplodedView` 399, `FrontGearTrains` 347 and smaller ones); if more than about 1,500 move,
-  the step splits when proposed.
-- **72 — The core in WebAssembly:** an exports module (`@_expose(wasm)`, its own row in the
+- **72 — The Scene module, the parts placed:** from the App, placing every part for a moment
+  (`MechanismScene`, `FrontDial` with its Z-stacks and `q1Spin`, `FrontGearTrains`,
+  `CircularPlate`, `CrankParts`, `BackDialPointers`), `ExplodedView`, `PartLabels` and
+  `DesignManifest`, separated from the Metal uploads: Scene builds a numbered list of meshes
+  and the Renderer uploads the list, so the design manifest is computed with no GPU and
+  `DesignLockTests` can join `SceneTests`. A move only, as step 71. Scene's `Transform` gains
+  the turns and products the placing needs, written as Apple's formulas; where its Floats
+  differ from Apple's in the last bit (the cut's normals did at step 71, `web-core.md`), the
+  pictures are compared before and after, and the design manifest must match.
+- **73 — The core in WebAssembly:** an exports module (`@_expose(wasm)`, its own row in the
   table) passing meshes and readings as plain number arrays, and our own small WASI shim in
   JavaScript (no JavaScriptKit), grown from step 68's `Web/readout-probe/wasi.js`. Mechanism,
   ModernSky, Geometry and Scene exposed. Checked: the
   WASM's design manifest matches `Tests/AppTests/References/design-manifest.txt`, and its
   readout the Mac's.
   To settle: what runs the WASM in the check, Node (no npm packages) or Chrome headless.
-- **73 — Batch-end checks and v1.0.1:** the Mac release, its new labels its visible change.
+- **74 — Batch-end checks and v1.0.1:** the Mac release, its new labels its visible change.
 
 ### Batch 11 (v1.1) — The web version
 
-- **74 — The renderer in WebGPU:** our Metal renderer ported by hand to WGSL (not Three.js), so
+- **75 — The renderer in WebGPU:** our Metal renderer ported by hand to WGSL (not Three.js), so
   both look the same. Our own mipmap pass, the studio image at 16-bit float, 4× multisampling; a
   clear message where the browser has no WebGPU (no WebGL fallback). It ports batch 8's
   lighting, materials and age setting too.
@@ -137,9 +133,7 @@ lines and the stale comments: recommended, owner OK'd, 2026-12-14):
     comparing WebGPU renders with the Mac reference pictures within a stated tolerance (two GPUs
     never match pixel for pixel), at 4096 shadows; run before merging any WebGPU change and
     written into `docs/howto.md`.
-  - The five code comments that still say "step 71" for this port (four Renderer files,
-    `ArchitectureTests`) renumbered to 74.
-- **75 — The viewer, published:** the mechanism with the date field, the crank, Front, Back and
+- **76 — The viewer, published:** the mechanism with the date field, the crank, Front, Back and
   Side, orbit, zoom and pan, in HTML matching the Mac app's bar; mouse and touch through
   PointerEvent, laid out for the desktop first. The meshes built in a Web Worker, with a loading
   indicator. The Linux CI: the WASM built, `swift test` on Mechanism, ModernSky, Geometry and
@@ -147,13 +141,13 @@ lines and the stale comments: recommended, owner OK'd, 2026-12-14):
   GitHub Pages published on each merge to `main`. `CLAUDE.md`'s "No CI" rule rewritten to match.
   `ReadoutTests`' tests that need no App move to `MechanismTests` first, so the Linux CI covers
   Mechanism's `Readout` (step 68's review: two of them use the App's `Anchoring`).
-- **76 — Settings caught up:** the Settings panel and every reconstruction option, Re-anchor and
+- **77 — Settings caught up:** the Settings panel and every reconstruction option, Re-anchor and
   the rest of the commands. Settings kept in localStorage as `SavedSettings` keeps them on the
   Mac, with Restore Defaults; shareable URL parameters override them for that visit, as
   command-line options do on the Mac (`CLAUDE.md`, "Exposure").
-- **77 — Views caught up:** plates, evidence, one train, exploded, cutaway and labels. Video
+- **78 — Views caught up:** plates, evidence, one train, exploded, cutaway and labels. Video
   stays Mac-only (`docs/ideas.md`).
-- **78 — Batch-end checks and v1.1:** the two tracks written into `CLAUDE.md`'s project
+- **79 — Batch-end checks and v1.1:** the two tracks written into `CLAUDE.md`'s project
   sections and `docs/howto.md` (not into `/next-step`, which comes from the template).
 
 ## Later batches
@@ -164,7 +158,7 @@ Right after the web version, so the public site explains its dials from early on
 2026-12-10). Its proposal also asks (recommended, owner OK'd, 2026-12-12) about two parked
 ideas: screen callouts, and reading a cover on its own (`docs/ideas.md`).
 
-- **78 — Guide mode:** a spotlight and cards (owner, 2026-12-08, replacing "each dial region
+- **80 — Guide mode:** a spotlight and cards (owner, 2026-12-08, replacing "each dial region
   tinted its own color").
   - A side panel lists one card per dial, front (calendar ring, zodiac, Sun and Date pointer,
     Moon, planets, Parapegma) and back (Metonic, Saros, Games, Callippic marked hypothetical,
@@ -191,18 +185,18 @@ ideas: screen callouts, and reading a cover on its own (`docs/ideas.md`).
     Cover's text, live as the date moves, the lookup in Mechanism. To settle: summaries in our
     own words (the editions' translations are copyrighted), and how a mostly restored line shows
     that only some of its letters survive.
-- **79 — Gear-train schematic:** every train from b1 to each output as a flat diagram, as in Lin
+- **81 — Gear-train schematic:** every train from b1 to each output as a flat diagram, as in Lin
   & Yan's models [BRU2020 Fig. 14], from the same tooth counts as the model, in a panel and as an
   SVG from the command line. Builds on step 18's single-train layout and step 17's text rather
   than doing them again.
-- **80 — See-through parts** (owner asked, 2026-12-08; planned, owner, 2026-12-10): the renderer
-  drawing parts translucent, so a spotlit dial (step 78) or one train shows with the rest ghosted
+- **82 — See-through parts** (owner asked, 2026-12-08; planned, owner, 2026-12-10): the renderer
+  drawing parts translucent, so a spotlit dial (step 80) or one train shows with the rest ghosted
   round it, and the exploded and cutaway views can keep their context. See-through materials
   drawn after the solid ones; weighted blended order-independent transparency (McGuire & Bavoil
   2013) where they overlap; the coverage kept in alpha for smooth edges, apart from a part's own
   see-through amount. On both versions. Estimated at about one session. The ray tracer (not
   scheduled) would need its own.
-- **81 — Batch-end checks and v1.2.**
+- **83 — Batch-end checks and v1.2.**
 
 ### Batch 13 (v1.3) — The fragments' scans
 
@@ -211,30 +205,30 @@ What was left of "Real light" when its materials and lighting moved before v1.0 
 joins a neighbor. Reading scans other people made is new exposure, the owner's call at its
 proposal (`CLAUDE.md`, "Exposure").
 
-- **82 — The fragments' scans in place** (owner's idea, 2026-12-06), after the lighting so they
+- **84 — The fragments' scans in place** (owner's idea, 2026-12-06), after the lighting so they
   are fitted to the final model and lit as it is: the real fragments' scans (A, B, C, G-1, CC BY
   4.0 [NYU-FRAG], the only four scanned openly) superimposed where they belong, semi-transparent,
   each fitted to its gears. The scans are fitted to the locked model, never the model to the
   scans: where a scan disagrees with a drawn part, the difference is recorded as a known limit
   on the part's feature page, unless the owner dates it a blatant error (step 53).
-- **83 — Batch-end checks and v1.3.**
+- **85 — Batch-end checks and v1.3.**
 
 ### Batch 14 (v1.4) — Film
 
 Video files are Mac only: the web version gets none unless asked (owner, 2026-12-10;
 `docs/ideas.md`). The timeline and the guided tour run in both versions; the tour is here, not
-in Explained, as it is built on step 84 (owner, 2026-12-10).
+in Explained, as it is built on step 86 (owner, 2026-12-10).
 
-- **84 — A keyframed camera and date timeline** for videos, like Foldscape's timeline (today's
+- **86 — A keyframed camera and date timeline** for videos, like Foldscape's timeline (today's
   videos have a fixed or orbiting camera).
-- **85 — The guided tour:** on step 84's timeline, the camera moving to each of step 78's
+- **87 — The guided tour:** on step 86's timeline, the camera moving to each of step 80's
   spotlit dials and the date run to show it working, also written as a movie (owner,
   2026-12-08).
-- **86 — Batch-end checks and v1.4.**
+- **88 — Batch-end checks and v1.4.**
 
 ### Batch 15 (v1.5) — The real sky
 
-- **87 — True-sky overlay** (owner's request, 2026-12-06; owner, 2026-12-10: wanted): ghost
+- **89 — True-sky overlay** (owner's request, 2026-12-06; owner, 2026-12-10: wanted): ghost
   markers on the front rings for where the Sun, Moon and planets really were, beside the
   machine's pointers, labeled modern, and optionally the real eclipses beside the Saros glyphs,
   so the machine's errors show as it runs. On both versions.
@@ -248,12 +242,12 @@ in Explained, as it is built on step 84 (owner, 2026-12-10).
     and on the command line (`--readout` with the overlay's option); none outside 3000 BC–AD
     3000, as with Re-anchor (`Anchoring`). Tested within the error bands the sky tests already
     use.
-- **88 — Eclipse glyph times by the ZigZag Model** [F2014; F2014-SI, in hand], tested to about
+- **90 — Eclipse glyph times by the ZigZag Model** [F2014; F2014-SI, in hand], tested to about
   2.5 h rms. Under the design lock the hours go in the readout and labels.
   To settle: drawing them on the glyphs changes locked markings, so it needs the owner's OK at
   this step's proposal.
-- **89 — Modern aids for the viewer's location** (owner, 2026-12-07); needs 87 (the modern sky)
-  and 88 (glyph hours). A city-level location, typed in or from macOS Location Services, never
+- **91 — Modern aids for the viewer's location** (owner, 2026-12-07); needs 89 (the modern sky)
+  and 90 (glyph hours). A city-level location, typed in or from macOS Location Services, never
   stored in the repository (it is public). It drives clearly labeled modern aids, not the
   machine: the gearing computes geocentric directions, so no dial or pointer changes with place.
   - Taken: dates and times in the local time zone (cheap); the glyph hours for the viewer's
@@ -262,7 +256,7 @@ in Explained, as it is built on step 84 (owner, 2026-12-10).
   - Not taken: solar eclipse visibility (narrow tracks; only 210–149 BC is committed); making
     the machine itself "work for" a place (its calendar and games are Greek customs, and
     recomputing them would make it a modern planetarium).
-- **90 — Batch-end checks and v1.5.**
+- **92 — Batch-end checks and v1.5.**
 
 ## Not scheduled
 
@@ -405,6 +399,7 @@ One line each; the feature page has the detail, the merge commit the record.
 | 68 | The toolchain and size gate: Swift 6.4.2 for WebAssembly, the readout in a browser matching `--readout`; Foundation out of Mechanism and ModernSky (20.3 MB to 2.75 MB) ([web-core.md](features/web-core.md)) |
 | 69 | Portable Geometry: our own TrueType reader in place of Core Text and Core Graphics (every ordinary letter point for point as before), the four drawn letters as computed outlines (manifest re-approved), the labels in Routed Gothic Narrow; Foundation and `simd` moved to step 70 ([lettering.md](features/lettering.md), [labels.md](features/labels.md)) |
 | 70 | Baked letter outlines: both fonts' outlines compiled into Geometry by `scripts/bake-fonts.sh`, no font file shipped, the labels' as "Antikythera Labels"; Foundation and `simd` out of Geometry ([lettering.md](features/lettering.md)) |
+| 71 | The Scene module's foundation: materials, finishes, age, cut, camera, draw items and the views' choices moved out of the Renderer and App into a platform-neutral module, with its own `Transform`; `SceneTests`; the step split, 72 placing the parts ([web-core.md](features/web-core.md)) |
 
 ## Batch-end checks
 

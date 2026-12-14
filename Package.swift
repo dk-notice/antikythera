@@ -1,5 +1,5 @@
 // swift-tools-version: 6.2
-// Antikythera: one package, five modules. Each may import only the modules listed before it
+// Antikythera: one package, six modules. Each may import only the modules listed before it
 // (CLAUDE.md, "Architecture (fixed)"); ArchitectureTests also checks which Apple frameworks each
 // may use.
 import PackageDescription
@@ -19,19 +19,25 @@ let package = Package(
         .target(name: "ModernSky"),
         // The letters' outlines are baked into its source (scripts/bake-fonts.sh): no font file.
         .target(name: "Geometry", dependencies: ["Mechanism"]),
-        // Renderer knows meshes and materials, not gears: it uses Geometry's types only.
+        // What is drawn, platform-neutral: materials, finishes, the camera, the draw items and
+        // which parts the views show. No Apple framework, so the web version builds it too.
+        .target(name: "Scene", dependencies: ["Mechanism", "Geometry"]),
+        // Renderer draws Scene's draw items with Metal; it knows no gear by name.
         // The studio image lighting the scene is copied into the module's bundle as it is.
-        .target(name: "Renderer", dependencies: ["Geometry"],
+        .target(name: "Renderer", dependencies: ["Geometry", "Scene"],
                 resources: [.copy("Resources/studio_small_09_2k.hdr")]),
-        .executableTarget(name: "AntikytheraApp", dependencies: ["Mechanism", "ModernSky", "Geometry", "Renderer"]),
+        .executableTarget(name: "AntikytheraApp", dependencies: ["Mechanism", "ModernSky", "Geometry", "Scene", "Renderer"]),
         // NASA's eclipse canon and JPL's Sun and Moon (Data/) are read by path, not bundled.
         .testTarget(name: "MechanismTests", dependencies: ["Mechanism", "ModernSky"], exclude: ["Data"]),
         // Reads MechanismTests' JPL data by path.
         .testTarget(name: "ModernSkyTests", dependencies: ["ModernSky"]),
         .testTarget(name: "GeometryTests", dependencies: ["Geometry", "Mechanism"]),
+        // What Scene decides with no GPU: the bronze's age and the cutaway's wedge so far; the
+        // tests of the drawn parts join it when step 72 moves the placing into Scene.
+        .testTarget(name: "SceneTests", dependencies: ["Scene", "Geometry", "Mechanism"]),
         // The whole app as `--render`, `--readout` and the control channel run it. Stored
         // reference images are read from References/ by path, not bundled.
-        .testTarget(name: "AppTests", dependencies: ["AntikytheraApp", "Mechanism", "ModernSky", "Renderer"],
+        .testTarget(name: "AppTests", dependencies: ["AntikytheraApp", "Mechanism", "ModernSky", "Scene", "Renderer"],
                     exclude: ["References"]),
         // Reads the source files as text; depends on no module.
         .testTarget(name: "ArchitectureTests"),

@@ -1,5 +1,4 @@
 import Geometry
-import simd
 
 /// How a part was made, which the shaders draw as faint marks on its surface (step 62): hammer
 /// dents and scraper strokes on sheet, file marks on edges, turning rings round an axis, the grain

@@ -1,5 +1,6 @@
 import Geometry
 import Mechanism
+import Scene
 import Renderer
 import simd
 

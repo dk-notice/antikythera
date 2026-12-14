@@ -1,5 +1,6 @@
 import Geometry
 import Mechanism
+import Scene
 import Renderer
 
 /// Every gear's label (step 20b, docs/features/labels.md): its text from Mechanism's `GearLabel`,
@@ -68,14 +69,4 @@ final class GearLabels {
 
     /// Every gear's face, for the tests.
     var allFaces: [Face] { Array(faces.values) }
-
-    /// A label is a darker shade of its gear's metal, as an inlay of darker alloy would be.
-    nonisolated static func material(on gear: Material) -> Material {
-        switch gear {
-        case .bronze: .darkBronze
-        case .paleBronze: .darkPaleBronze
-        case .blueSteel: .darkBlueSteel
-        default: gear
-        }
-    }
 }

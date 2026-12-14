@@ -1,5 +1,6 @@
 import Foundation
 import Mechanism
+import Scene
 import Renderer
 
 /// What the command line asks for:

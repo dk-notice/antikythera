@@ -1,5 +1,6 @@
 import Foundation
 import Mechanism
+import Scene
 import Renderer
 
 /// One thing a user can do to a running window, as the control channel receives it: a line of

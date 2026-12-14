@@ -2,6 +2,7 @@ import Foundation
 import Testing
 @testable import AntikytheraApp
 import Mechanism
+import Scene
 import Renderer
 import simd
 
@@ -29,12 +30,12 @@ import simd
         // Pulled apart, hiding a part moves none of the others: each stays where the whole
         // exploded view puts it.
         func places(_ filter: PartFilter) -> [simd_float4x4] {
-            scene.shownParts(at: Epoch.moment, exploded: ExplodedView(amount: 1), only: filter).map(\.item.transform)
+            scene.shownParts(at: Epoch.moment, exploded: ExplodedView(amount: 1), only: filter).map(\.item.matrix)
         }
         let apart = scene.shownParts(at: Epoch.moment, exploded: ExplodedView(amount: 1))
-        #expect(places(.hidden(named)) == apart.filter { !named.contains($0.name) }.map(\.item.transform))
-        #expect(places(.only(named)) == apart.filter { named.contains($0.name) }.map(\.item.transform))
-        #expect(places(.all) != scene.shownParts(at: Epoch.moment, exploded: .assembled).map(\.item.transform))
+        #expect(places(.hidden(named)) == apart.filter { !named.contains($0.name) }.map(\.item.matrix))
+        #expect(places(.only(named)) == apart.filter { named.contains($0.name) }.map(\.item.matrix))
+        #expect(places(.all) != scene.shownParts(at: Epoch.moment, exploded: .assembled).map(\.item.matrix))
     }
 
     /// Every part the scene draws, with any options and every plate, the restored letters too,

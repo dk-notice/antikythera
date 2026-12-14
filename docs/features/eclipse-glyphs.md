@@ -107,7 +107,7 @@ fall in cells 184 (a lunar glyph) and 201 (a solar glyph).
   faithful. Re-anchored ([re-anchor.md](re-anchor.md)), the readout's glyph dates fall on the real
   months again, but the glyphs themselves stay those of the cycles after 205 BC.
 - **No times.** The hours inscribed in the glyphs, and the "of the day" and "of the night" marks,
-  come from F2014's separate ZigZag Model; that is planned, step 88 ([plan.md](../plan.md)).
+  come from F2014's separate ZigZag Model; that is planned, step 90 ([plan.md](../plan.md)).
 - Not verified: glyphs in cycles other than the first, against NASA. The canon file covers
   210–149 BC only, and F2014 makes its claim for the first cycle.
 - The index letter groups' inscriptions (what each letter's description says) aren't checked:

@@ -1,4 +1,5 @@
 import Foundation
+import Scene
 import Renderer
 import simd
 

@@ -1,4 +1,5 @@
 import Mechanism
+import Scene
 
 /// Which single parts are drawn, by the names `Connections` gives them (step 38a): a debugging
 /// aid for looking at a part that others cover, as the D-plate lies under the Strap. Applied

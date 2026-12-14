@@ -1,5 +1,6 @@
 import Foundation
 import Mechanism
+import Scene
 import Renderer
 
 /// A movie of a date range: what `--video`, the `video` command and File → Export Video make

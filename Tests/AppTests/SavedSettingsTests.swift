@@ -2,6 +2,7 @@ import Foundation
 import Testing
 @testable import AntikytheraApp
 import Mechanism
+import Scene
 import Renderer
 
 /// The Settings panel's choices are kept for the next launch, the command line replaces them for

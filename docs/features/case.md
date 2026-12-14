@@ -190,11 +190,12 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
   `BackLayout.swift` (`backPlateFront`, `backPlateBack`); `FrontLayout.swift` (`plateFront`,
   `plateBack`)
 - `Sources/Geometry/CaseShape.swift`
-- `Sources/Renderer/Material.swift` (`wood`); `FrameRenderer.swift` (`reach(of:)`: the circle a
+- `Sources/Scene/Material.swift` (`wood`); `FrameRenderer.swift` (`reach(of:)`: the circle a
   turning part sweeps, for the checks against the wood)
 - `Tests/AppTests/CoverClearanceTests.swift` (`wood`: the case's wood as boxes; `sweptBox`)
-- `Sources/AntikytheraApp/MechanismScene.swift`, `Plate.swift` (`woodenCase`, `frontCover`, `backCover`),
-  `SavedSettings.swift` (`laterPlates`), `ExplodedView.swift` (`anchors`), `EvidenceView.swift`
+- `Sources/AntikytheraApp/MechanismScene.swift`, `SavedSettings.swift` (`laterPlates`),
+  `ExplodedView.swift` (`anchors`)
+- `Sources/Scene/Plate.swift` (`woodenCase`, `frontCover`, `backCover`), `EvidenceView.swift`
 
 - Tests: `CaseTests` (the outside within the published estimates, each plate held: rebate,
   battens, rails and rivets, catches; the crank's hole; `nothingThatTurnsTouchesTheWood`,

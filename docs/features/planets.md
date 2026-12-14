@@ -157,7 +157,7 @@ So on 7 December 2026, calibrated exactly, the rings read 7° (Mercury) to 32° 
   `dragonHand`), `FrontDials.swift` (`planets`, `dragonHand`: the directions drawn),
   `FrontDialLayout.swift` (stone sizes, the hand's shape, the eclipse limits and their triangles)
 - `Sources/Geometry/SphereShape.swift` (`cabochon`), `PointerShape.swift` (`dragonHandMesh`),
-  `FrontScalesShape.swift` (`eclipseLimits`); `Sources/Renderer/Material.swift` (the five stones,
+  `FrontScalesShape.swift` (`eclipseLimits`); `Sources/Scene/Material.swift` (the five stones,
   `darkPaleBronze`); `Sources/AntikytheraApp/FrontDial.swift` (the rings, stones, hand and
   triangles placed for a moment)
 - `Sources/AntikytheraApp/LaunchOptions.swift` (`--planet-calibration`, `--dragon-hand`),

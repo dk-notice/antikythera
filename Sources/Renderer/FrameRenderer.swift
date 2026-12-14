@@ -1,3 +1,4 @@
+import Scene
 import Foundation
 import Geometry
 import Metal
@@ -334,7 +335,7 @@ public final class FrameRenderer {
             let corners = (0..<8).map { i -> SIMD3<Float> in
                 let corner = SIMD3(i & 1 == 0 ? box.min.x : box.max.x, i & 2 == 0 ? box.min.y : box.max.y,
                                    i & 4 == 0 ? box.min.z : box.max.z)
-                let world = item.transform * SIMD4(corner, 1)
+                let world = item.matrix * SIMD4(corner, 1)
                 return SIMD3(world.x, world.y, world.z)
             }
             let center = corners.reduce(.zero, +) / 8
@@ -348,7 +349,7 @@ public final class FrameRenderer {
             let mesh = meshes[item.mesh.index]
             let (material, worn) = scene.age.aged(item.material)
             // Finishes off still keep each part's seed, so used bronze's blotches differ part by part.
-            var draw = DrawUniforms(model: item.transform, material: material, cutPattern: Cut.pattern(ofItem: index),
+            var draw = DrawUniforms(model: item.matrix, material: material, cutPattern: Cut.pattern(ofItem: index),
                                     finish: scene.finishes ? item.finish : Finish(.plain, seed: item.finish.seed), worn: worn)
             encoder.setVertexBuffer(mesh.vertices, offset: 0, index: 0)
             encoder.setVertexBytes(&draw, length: MemoryLayout<DrawUniforms>.stride, index: 2)

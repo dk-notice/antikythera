@@ -161,11 +161,11 @@ are "Saros fiducial marks, reconstructed" [J2020 §2] (step 37).
 
 - `Sources/Mechanism/Evidence.swift`: the three classes, the surviving and forced gears, and
   each other kind of part with its class and source.
-- `Sources/AntikytheraApp/ScenePart.swift`: a draw item with its name and class.
+- `Sources/Scene/ScenePart.swift`: a draw item with its name and class.
 - `Sources/Mechanism/Connections.swift`: each drawn part's name with its class (step 15).
-- `Sources/AntikytheraApp/EvidenceView.swift`: the three looks (`Colors`), hiding, the recoloring and the legend.
+- `Sources/Scene/EvidenceView.swift`: the three looks (`Colors`), hiding, the recoloring and the legend.
 - `Sources/AntikytheraApp/AntikytheraApp.swift`: View → Colors and View → Hypothetical Parts (`ColorsChoice`); the panel's Colors group is in `SettingsPanel.swift`.
-- `Sources/Renderer/Material.swift`: `blueSteel` and `darkBlueSteel`.
+- `Sources/Scene/Material.swift`: `blueSteel` and `darkBlueSteel`.
 - `Sources/Mechanism/MarkingEvidence.swift`: the dials' readings and the front's surviving
   stretches, with their sources (step 27f); `Lettering.lost` in `GlyphMarks.swift`, and
   `LetteringShape.Letters` for drawing a line's surviving or lost letters.
@@ -194,7 +194,7 @@ are "Saros fiducial marks, reconstructed" [J2020 §2] (step 37).
 - A part that survives only in pieces is tinted whole, such as the back plate, the Main Plate, the
   Dial Plate (all but its sink's floor, split round the holes), the Parapegma Plates, the calendar ring, the pillars, the case and its battens, the
   catches, the covers, the Metonic and Exeligmos pointers. Showing exactly which pieces survive is the fragments' scans in place,
-  step 82 in [plan.md](../plan.md).
+  step 84 in [plan.md](../plan.md).
 - The back spirals' grooves and cell dividers keep their engraving color whole (classed surviving): no source found lists which
   cells of the scales survive (IAM2016 Table 4.5 boxes only the cells with glyphs read). Only their
   letters are split.

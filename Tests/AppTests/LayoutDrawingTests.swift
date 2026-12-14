@@ -1,6 +1,7 @@
 import Foundation
 import Testing
 @testable import AntikytheraApp
+import Scene
 import Mechanism
 
 /// What `--layout` writes: a well-formed SVG of the back face with every axis, both spirals'

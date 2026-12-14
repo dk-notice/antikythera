@@ -1,5 +1,6 @@
 import Foundation
 import Mechanism
+import Scene
 import Renderer
 
 /// Entry point: `--render`, `--video`, `--readout`, `--glyphs`, `--layout`, `--connections`, `--train`, `--version` and `--design-manifest` run without a window and exit; anything else opens

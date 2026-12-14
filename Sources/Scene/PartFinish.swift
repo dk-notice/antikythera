@@ -1,5 +1,4 @@
 import Geometry
-import Renderer
 
 /// Which finish each drawn part takes (`Finish`, step 62), from how it was made
 /// (`docs/research.md`, "Materials and workmanship"): read from its material and its name, so a
@@ -17,8 +16,8 @@ import Renderer
 /// - The iron pins forged and filed; the case's wood and the knob's boxwood with their grain;
 ///   lapis and turquoise with their veins.
 /// - The rest plain: engraving (cut lines), the polished gold, silver and stones.
-enum PartFinish {
-    static func finish(of name: String, material: Material) -> Finish {
+public enum PartFinish {
+    public static func finish(of name: String, material: Material) -> Finish {
         let kind = kind(of: name, material: material)
         return Finish(kind, seededBy: scrapedWith[name] ?? name, boards: kind == .wood ? boards[name] ?? [] : [])
     }
@@ -28,15 +27,15 @@ enum PartFinish {
     /// color and polish. Each its own, the strokes' angles differed and a glancing light jumped
     /// across the joint (owner, 2026-12-13, after a look at the front). Both plates are built in
     /// the same frame, so the hammer dents run on across the joint too.
-    static let scrapedWith = ["Parapegma Plate": "Dial Plate"]
+    public static let scrapedWith = ["Parapegma Plate": "Dial Plate"]
 
     /// The wooden parts' boards, by name (`CaseShape`), each built in place as the scene draws it,
     /// so their boxes are in the part's own frame: each board's grain along its longest side.
-    static let boards: [String: [Box]] = ["case": CaseShape.boxBoards(), "Back Plate ledge": CaseShape.ledgeBoards(),
+    public static let boards: [String: [Box]] = ["case": CaseShape.boxBoards(), "Back Plate ledge": CaseShape.ledgeBoards(),
                                           "Main Plate batten": CaseShape.battenBoards(),
                                           "Parapegma rail": CaseShape.railBoards()]
 
-    static func kind(of name: String, material: Material) -> Finish.Kind {
+    public static func kind(of name: String, material: Material) -> Finish.Kind {
         switch material {
         case .wood: return .wood
         case .turnedWood: return .turnedWood
@@ -54,8 +53,8 @@ enum PartFinish {
     }
 
     /// Round rods turned on a lathe, by the last word of their names.
-    static let turnedKinds: Set = ["arbor", "tube", "pipe", "rod", "stud", "axle", "knob", "peg", "hub"]
+    public static let turnedKinds: Set = ["arbor", "tube", "pipe", "rod", "stud", "axle", "knob", "peg", "hub"]
     /// The broad sheets, scraped flat, by the last word of their names: "Back Plate", "Sub-Plate",
     /// "Front Cover", "Egyptian calendar ring".
-    static let scrapedKinds: Set = ["Plate", "Sub-Plate", "Cover", "ring"]
+    public static let scrapedKinds: Set = ["Plate", "Sub-Plate", "Cover", "ring"]
 }

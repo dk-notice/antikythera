@@ -32,7 +32,7 @@ record names it.
 
 ## How it works
 
-- **A look, not a reconstruction option.** `Age` (Renderer) is a field of `RenderScene`, like
+- **A look, not a reconstruction option.** `Age` (Scene) is a field of `RenderScene`, like
   the occlusion and finishes switches, not of `ReconstructionOptions`: it changes no part, no
   reading and nothing the design lock holds.
 - **Swapped at drawing time.** `FrameRenderer` passes each item's material through
@@ -57,8 +57,8 @@ record names it.
 
 ## Files
 
-- `Sources/Renderer/Age.swift` (`Age`, `Material.polishedBronze`, `Material.usedBronze`),
-  `Finishes.h` (`wearSurface`, `Surface.recess`), `Shaders.metal` (the recess in
+- `Sources/Scene/Age.swift` (`Age`, `Material.polishedBronze`, `Material.usedBronze`)
+- `Sources/Renderer/Finishes.h` (`wearSurface`, `Surface.recess`), `Shaders.metal` (the recess in
   `occludedLight`), `MeshShading.h` and `FrameRenderer.swift` (`DrawUniforms.worn`,
   `rubbedColor`), `RenderScene.swift` (`RenderScene.age`)
 - The switch: `ControlCommand.swift`, `Viewer.swift`, `LaunchOptions.swift`,
@@ -88,7 +88,7 @@ record names it.
   recess; lost when occlusion is off.
 - **Only plain bronze ages** (step 63): the dark bronze's job is contrast, the pale's is to mark
   hypothetical parts, and both keep it at every age. A part meant to age is drawn in
-  `Material.bronze` (`AgeTests/onlyPlainBronzeAges`).
+  `Material.bronze` (`AgeColorTests/onlyPlainBronzeAges`).
 - **Used the default** (owner, 2026-12-13), in the window, `--render` and `--video`.
   `RenderScene`'s own default stays lightly toned, the bronze as `Material` gives it, so the
   tests that measure the light (`AmbientOcclusionTests`, `ShadowTests`, `FinishTests`) and the

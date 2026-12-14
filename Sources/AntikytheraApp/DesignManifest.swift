@@ -1,6 +1,7 @@
 import Foundation
 import Geometry
 import Mechanism
+import Scene
 import Renderer
 import simd
 
@@ -106,7 +107,7 @@ enum DesignManifest {
                 let own = renderer.bounds(of: part.item.mesh)
                 let corners = (0..<8).map { i -> SIMD3<Double> in
                     let p = SIMD3(i & 1 == 0 ? own.min.x : own.max.x, i & 2 == 0 ? own.min.y : own.max.y, i & 4 == 0 ? own.min.z : own.max.z)
-                    let q = part.item.transform * SIMD4(p, 1)
+                    let q = part.item.matrix * SIMD4(p, 1)
                     return SIMD3<Double>(SIMD3(q.x, q.y, q.z))
                 }
                 let low = corners.dropFirst().reduce(corners[0]) { simd_min($0, $1) }

@@ -2,6 +2,7 @@ import Foundation
 import Testing
 @testable import AntikytheraApp
 import Mechanism
+import Scene
 import Renderer
 import simd
 
@@ -26,7 +27,7 @@ import simd
     static func box(_ part: ScenePart, _ renderer: FrameRenderer) -> (min: SIMD3<Double>, max: SIMD3<Double>) {
         let b = renderer.bounds(of: part.item.mesh)
         let corners = (0..<8).map { i in
-            part.item.transform * SIMD4<Float>(i & 1 == 0 ? b.min.x : b.max.x, i & 2 == 0 ? b.min.y : b.max.y, i & 4 == 0 ? b.min.z : b.max.z, 1)
+            part.item.matrix * SIMD4<Float>(i & 1 == 0 ? b.min.x : b.max.x, i & 2 == 0 ? b.min.y : b.max.y, i & 4 == 0 ? b.min.z : b.max.z, 1)
         }
         let low = corners.reduce(SIMD4<Float>(repeating: .infinity)) { simd_min($0, $1) }
         let high = corners.reduce(SIMD4<Float>(repeating: -.infinity)) { simd_max($0, $1) }
@@ -38,7 +39,7 @@ import simd
     /// Both hold the part: a spiral pointer slides through its axis as it turns, so its circle
     /// is far too big, and its box counts.
     static func sweptBox(_ part: ScenePart, _ renderer: FrameRenderer) -> (min: SIMD3<Double>, max: SIMD3<Double>) {
-        let box = Self.box(part, renderer), t = part.item.transform
+        let box = Self.box(part, renderer), t = part.item.matrix
         guard abs(t.columns.2.x) < 1e-4, abs(t.columns.2.y) < 1e-4 else { return box }
         let reach = Double(renderer.reach(of: part.item.mesh) * simd_length(t.columns.0))
         let x = Double(t.columns.3.x), y = Double(t.columns.3.y)

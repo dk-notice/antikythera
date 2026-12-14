@@ -1,3 +1,4 @@
+import Scene
 import Metal
 import simd
 
@@ -39,7 +40,7 @@ final class ShadowMaps {
     /// An item as the maps see it: its mesh and where it is.
     struct ShadowKey: Equatable {
         let mesh: Int
-        let transform: simd_float4x4
+        let transform: simd_float4x4  // the item's, as Apple's type
     }
 
     init(device: MTLDevice, queue: MTLCommandQueue, library: MTLLibrary) throws {
@@ -106,7 +107,7 @@ final class ShadowMaps {
     /// sphere round each item, world millimeters; `frame` carries the cut, if any.
     func encode(_ scene: RenderScene, meshes: [GPUMesh], spheres: [(center: SIMD3<Float>, radius: Float)],
                 frame: FrameUniforms, commandBuffer: MTLCommandBuffer) throws -> ShadowUniforms {
-        let key = scene.items.map { ShadowKey(mesh: $0.mesh.index, transform: $0.transform) }
+        let key = scene.items.map { ShadowKey(mesh: $0.mesh.index, transform: $0.matrix) }
         if let drawnFor, let drawnUniforms, drawnFor.items == key, drawnFor.cut == scene.cut,
            drawnBy.map({ $0.status != .error && $0.status != .notEnqueued }) ?? true {
             return drawnUniforms
@@ -140,7 +141,7 @@ final class ShadowMaps {
             encoder.setFragmentBytes(&frame, length: MemoryLayout<FrameUniforms>.stride, index: 1)
             for item in scene.items {
                 let mesh = meshes[item.mesh.index]
-                var draw = DrawUniforms(model: item.transform, material: item.material, cutPattern: (0, 0))
+                var draw = DrawUniforms(model: item.matrix, material: item.material, cutPattern: (0, 0))
                 encoder.setVertexBuffer(mesh.vertices, offset: 0, index: 0)
                 encoder.setVertexBytes(&draw, length: MemoryLayout<DrawUniforms>.stride, index: 2)
                 encoder.drawIndexedPrimitives(type: .triangle, indexCount: mesh.indexCount, indexType: .uint32,

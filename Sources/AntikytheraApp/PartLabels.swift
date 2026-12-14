@@ -1,5 +1,6 @@
 import Geometry
 import Mechanism
+import Scene
 import Renderer
 import simd
 
@@ -140,11 +141,11 @@ final class PartLabels {
                     // down once.
                     var seen: [(MeshHandle, simd_float4x4)] = []
                     for parts in snapshots {
-                        guard let at = parts.first(where: { $0.item.mesh == handle })?.item.transform else { continue }
+                        guard let at = parts.first(where: { $0.item.mesh == handle })?.item.matrix else { continue }
                         // Its own mesh is left out wherever it is drawn: the same piece at another
                         // place is the same part (pieces sharing a mesh aren't labeled).
                         for other in parts where other.item.mesh != handle {
-                            let toFace = at.inverse * other.item.transform
+                            let toFace = at.inverse * other.item.matrix
                             let zs = corners(renderer.bounds(of: other.item.mesh)).map { (toFace * SIMD4($0, 1)).z }
                             let low = zs.min()!, high = zs.max()!
                             let touches = low <= level + reach && high >= level - reach

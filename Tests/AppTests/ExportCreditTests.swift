@@ -4,6 +4,7 @@ import ImageIO
 import Testing
 @testable import AntikytheraApp
 import Mechanism
+import Scene
 import Renderer
 
 /// The credit and record on exported pictures (step 56): the lines built from the evidence data

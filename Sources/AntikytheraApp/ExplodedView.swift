@@ -1,5 +1,6 @@
 import Foundation
 import Mechanism
+import Scene
 import Renderer
 import simd
 
@@ -86,7 +87,7 @@ struct ExplodedView: Equatable {
                 let done = Float(min(1, amount / Self.boltsBackBy))
                 change.columns.3 += SIMD4(slide * done, 0)
             }
-            part.item.transform = change * part.item.transform
+            part.item.matrix = change * part.item.matrix
             return part
         }
     }
@@ -201,7 +202,7 @@ struct ExplodedView: Equatable {
     }
 
     static func solid(of item: DrawItem, named name: String, bounds b: (min: SIMD3<Float>, max: SIMD3<Float>)) -> Solid {
-        let t = item.transform
+        let t = item.matrix
         let origin = Double(t.columns.3.z)
         // The mesh's box, turned and moved to where the part is drawn.
         let corners = (0..<8).map { i in

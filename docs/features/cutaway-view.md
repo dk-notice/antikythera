@@ -47,7 +47,7 @@ little is cut.
 
 ## How it works
 
-- **The cut is data** (`Cut`, in the Renderer): a line (b1's axis) and two planes through it, each
+- **The cut is data** (`Cut`, in Scene): a line (b1's axis) and two planes through it, each
   with a normal pointing into the wedge. A point is removed when it is on the normal side of both.
   Equal normals make one plane, a half-section. The App's `Cutaway` turns a kind, an angle and an
   amount open into this; a ray tracer, if one is built, can take the same value.
@@ -77,11 +77,12 @@ little is cut.
 
 ## Files
 
-- `Sources/Renderer/Cut.swift`: the cut, its colors, hatching spacing and per-item pattern.
+- `Sources/Scene/Cut.swift`: the cut, its colors, hatching spacing and per-item pattern.
 - `Sources/Renderer/Shaders.metal` (`meshCutFragment`), `MeshShading.h` (the uniforms),
   `FrameRenderer.swift` (the cut pipeline, culling, `beforeToneMapping`, `uploadedMesh`),
   `RenderScene.swift` (`cut`), `GPUMesh.swift` (`readBack`).
-- `Sources/AntikytheraApp/Cutaway.swift`: kind, angle, amount open, the wedge's planes.
+- `Sources/Scene/Cutaway.swift`: kind, angle, amount open, the wedge's planes;
+  `Sources/AntikytheraApp/CutawayText.swift`: how commands and replies write it.
 - `Sources/AntikytheraApp/Ramp.swift`: a 0-to-1 amount over a movie.
 - `Sources/AntikytheraApp/Viewer.swift` (the `cutaway` command and the easing),
   `ControlCommand.swift`, `LaunchOptions.swift`, `AntikytheraMain.swift`, `Movie.swift`,

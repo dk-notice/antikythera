@@ -1,6 +1,7 @@
 import Foundation
 import Testing
 @testable import AntikytheraApp
+import Scene
 import Renderer
 import simd
 

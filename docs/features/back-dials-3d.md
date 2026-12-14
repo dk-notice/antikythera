@@ -90,7 +90,7 @@ the inscriptions beside the dials average 1.6 mm, 2.5 mm apart [F2014 p.2], whic
 ([lettering.md](lettering.md)),
 its curves cut into pieces at most 0.05 mm long, and is filled and laid on the plate like the
 lines (`LetteringShape`). The original glyphs also give the hour of the eclipse; that waits for
-the ZigZag Model (step 88). The flat `--layout` drawing writes the
+the ZigZag Model (step 90). The flat `--layout` drawing writes the
 same lines as SVG text.
 
 **The dials' other inscriptions** (`BackDialInscriptions.swift`, step 25a), what each says from
@@ -201,8 +201,8 @@ reads "Pale and gray parts: hypothetical or inferred" ([evidence view](evidence-
 - `Sources/Geometry/PointerShape.swift`: the pointers' meshes;
   `SpiralPointerFixingShape.swift`: the shaft's end, the head cap, the bracket and the pin
 - `Sources/AntikytheraApp/BackDialPointers.swift`: placing the pointers for a moment, the depths
-- `Sources/AntikytheraApp/MechanismScene.swift`, `Plate.swift`: the plate's parts and its default
-- `Sources/Renderer/Material.swift`: `darkBronze`, `engraving`
+- `Sources/AntikytheraApp/MechanismScene.swift`, `Sources/Scene/Plate.swift`: the plate's parts and its default
+- `Sources/Scene/Material.swift`: `darkBronze`, `engraving`
 
 - Tests: `BackScaleTests` (the follower in the slot under the pointer and back to the inner turn
   when a cycle ends, the cell lines clear of the slots and spanning their strip, the spiral
@@ -220,7 +220,7 @@ reads "Pale and gray parts: hypothetical or inferred" ([evidence view](evidence-
 
 ## Known limits
 
-- The glyphs' hours wait for step 88. The Back Plate Inscription beside the Saros dial has its own
+- The glyphs' hours wait for step 90. The Back Plate Inscription beside the Saros dial has its own
   page: [back-plate-inscription.md](back-plate-inscription.md).
 - The strips riveted across the slots inside the back plate to hold each spiral in shape are not
   drawn: "a strip which is rivetted to the center plate and the outside limb; it has a width of

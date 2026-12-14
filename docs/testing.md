@@ -6,7 +6,7 @@
 forms. The full log is `build/test.log`. A full run ends with the tests' time per target:
 
 ```
-Tests took 19.7 s: ModernSkyTests 0.0 s, MechanismTests 6.0 s, GeometryTests 1.7 s, ArchitectureTests 0.1 s, AppTests 11.9 s.
+Tests took 30.6 s: SceneTests 0.0 s, ModernSkyTests 0.0 s, MechanismTests 8.2 s, GeometryTests 1.6 s, ArchitectureTests 0.3 s, AppTests 20.5 s.
 ```
 
 ## Keeping the suite lean
@@ -54,7 +54,7 @@ the new one.
 
 **The WebAssembly readout** is compared with the Mac's `--readout` by hand, with
 `Web/readout-probe/compare.mjs` on six dates ([web-core.md](features/web-core.md)). No test runs
-it until step 72, and no CI until step 75.
+it until step 73, and no CI until step 76.
 
 ## What each area's tests cover
 
@@ -64,8 +64,8 @@ numbers and sources.
 **ModernSkyTests:** ΔT against NASA's tables; the mean Sun, Moon, anomaly and node against
 Meeus's examples and JPL's Sun and Moon in 205–150 BC; Standish's planets against JPL.
 
-**ArchitectureTests:** each module imports only what `CLAUDE.md`'s table allows (Mechanism
-and Geometry the C library's math only, no Foundation, and no `simd` in Geometry), Mechanism never reads the clock, the shaders use
+**ArchitectureTests:** each module imports only what `CLAUDE.md`'s table allows (Mechanism,
+Geometry and Scene the C library's math only, no Foundation, and no `simd` in Geometry or Scene), Mechanism never reads the clock, the shaders use
 nothing WebGPU lacks, nor does the Renderer's Swift set it up
 (`shadersUseOnlyWhatWebGPUHas`), every folder under `Sources/` is in the
 table. Each check's own reader is tested on planted text: imports after `;` or a comment, each
@@ -118,6 +118,11 @@ clock read, each WebGPU gap.
   runs only in `scripts/bake-fonts.sh`; its output is what the tests read, and
   `scripts/bake-fonts.sh --check` says whether the committed files still match the fonts.
 
+**SceneTests**, what Scene decides with no GPU (step 71): `AgeColorTests` (only plain bronze
+ages, and only used bronze is worn), `CutawayWedgeTests` (where the cut's wedge falls for its
+kind, angle and opening). The tests that read the drawn parts stay in AppTests until step 72
+moves the placement into Scene.
+
 **AppTests**, the app as a user drives it:
 
 - Commands and options: `LaunchOptionsTests`, `DateEntryTests`, `RunningTests`, `ReadoutTests`,
@@ -140,11 +145,12 @@ clock read, each WebGPU gap.
   way every launch; the marks move with their parts; faint in a whole view; the switch overrides
   every part's own finish; the Parapegma Plate scraped with the Dial Plate; no wood grain on wood tinted to a metal By Evidence; each board of the case's wood has one
   grain along its longest side, its boards covering every face of its part without overlapping),
-  `AgeTests` (only plain bronze ages, and only used bronze is worn; the back draws paler and pinker just
-  polished, darker and browner used),
+  `AgeTests` (the back draws paler and pinker just polished, darker and browner used; that only
+  plain bronze ages, and only used bronze is worn, is Scene's `AgeColorTests`),
   `LayoutDrawingTests`, `FrontLayoutDrawingTests`, `TrainDrawingTests` (the `--layout` SVGs),
   `MovieTests` (each movie setting reaches its frames), `ExportCreditTests`.
-- Views: `ExplodedViewTests`, `CutawayTests` (every drawn mesh closed and facing out),
+- Views: `ExplodedViewTests`, `CutawayTests` (every drawn mesh closed and facing out; where the
+  wedge falls is Scene's `CutawayWedgeTests`),
   `OneTrainTests`, `PartFilterTests`, `EvidenceViewTests` (the looks, and every pin iron, pale only
   where hypothetical), `GearLabelTests`, `PartLabelTests`.
 - The drawn parts fit: `DesignLockTests` (the manifest), `ConnectionAuditTests` (every part named,

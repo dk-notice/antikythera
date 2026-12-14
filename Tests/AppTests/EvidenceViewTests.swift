@@ -1,6 +1,7 @@
 import Testing
 @testable import AntikytheraApp
 import Mechanism
+import Scene
 import Renderer
 
 /// The evidence view (step 11): every drawn part has a class that agrees with how the plain look
@@ -189,7 +190,7 @@ import Renderer
     @Test func theSurvivingRivetIsTheLowerPlates() throws {
         let parts = try Self.parts()
         func heights(_ lowerPlate: Bool) -> [Float] {
-            parts.filter { $0.name == Connections.parapegmaRivet(lowerPlate: lowerPlate) }.map(\.item.transform.columns.3.y)
+            parts.filter { $0.name == Connections.parapegmaRivet(lowerPlate: lowerPlate) }.map(\.item.matrix.columns.3.y)
         }
         #expect(!heights(true).isEmpty && heights(true).allSatisfy { $0 < 0 })
         #expect(!heights(false).isEmpty && heights(false).allSatisfy { $0 > 0 })

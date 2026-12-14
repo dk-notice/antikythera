@@ -2,6 +2,7 @@ import AVFoundation
 import Foundation
 import ImageIO
 import Mechanism
+import Scene
 import Renderer
 
 /// The full record an exported picture keeps inside its file (step 56): the app's version and the
