@@ -66,7 +66,7 @@ itself (step 55). Every item runs the command beside it.
 |---|---|---|
 | View | Front (⌘1), Back (⌘2), Side (⌘3) | `view front\|back\|side` |
 | View | Colors: Bronze, Mark Hypothetical, By Evidence; Hypothetical Parts: Show, Hide ([evidence-view.md](evidence-view.md)) | `colors bronze\|marked\|evidence`, `hypothetical shown\|hidden` |
-| View | Plates, Show Train, Labels (⌥⌘L), English Lettering, Ambient Occlusion, Shadows ([lighting.md](lighting.md)), Finishes ([finishes.md](finishes.md)) | `plates …`, `train …`, `labels on\|off`, `lettering greek\|english`, `occlusion on\|off`, `shadows on\|off`, `finishes on\|off` |
+| View | Plates, Show Train, Labels (⌥⌘L), English Lettering, Ambient Occlusion, Shadows ([lighting.md](lighting.md)), Finishes ([finishes.md](finishes.md)), Age: New, Just Polished, Used ([age.md](age.md)) | `plates …`, `train …`, `labels on\|off`, `lettering greek\|english`, `occlusion on\|off`, `shadows on\|off`, `finishes on\|off`, `age new\|polished\|used` |
 | View | Exploded View (⌥⌘X), Cutaway (⌥⌘K), the cut last picked (half at first) | `explode 1\|0`, `cutaway <last kind>\|off` |
 | View | Show Settings (⌃⌘I), Hide Control Bar (⌥⌘B) | none |
 | Mechanism | Now, Epoch | `now`, `epoch` |
@@ -105,7 +105,7 @@ names any alternative in use in orange ("In use: 354 ring, re-anchored"), so non
 | One train | All parts, or one output's train ([one-train.md](one-train.md)); not kept between launches | `train <output>\|all` |
 | Labels | Gear, plate and bracket labels ([labels.md](labels.md)) | `labels on\|off` |
 | Lettering | The dials' words and the four long inscriptions in Greek or English ([english-lettering.md](english-lettering.md)) | `lettering greek\|english` |
-| Light | Ambient occlusion, Shadows and Finishes, all on by default ([lighting.md](lighting.md), [finishes.md](finishes.md)) | `occlusion on\|off`, `shadows on\|off`, `finishes on\|off` |
+| Light | Ambient occlusion, Shadows and Finishes, all on by default ([lighting.md](lighting.md), [finishes.md](finishes.md)); Age, New by default ([age.md](age.md)) | `occlusion on\|off`, `shadows on\|off`, `finishes on\|off`, `age new\|polished\|used` |
 | Exploded view | A slider from Assembled to Exploded ([exploded-view.md](exploded-view.md)); not kept between launches | `explode <0 to 1>` |
 | Cutaway | Cut: None, Half or Quarter; Facing, 0° to 360° in 15° steps ([cutaway-view.md](cutaway-view.md)); not kept between launches | `cutaway off\|half\|quarter [<angle> [<0 to 1>]]` |
 | *Mechanism tab:* | | |
@@ -151,7 +151,7 @@ one, and it comes from Freeth 2014 [F2014], the same lead author.
 
 ### Saved settings
 
-Each reconstruction option, the colors and hiding the hypothetical parts, the labels, the lettering, the ambient occlusion, the shadows, the finishes and the plates are kept for the next
+Each reconstruction option, the colors and hiding the hypothetical parts, the labels, the lettering, the ambient occlusion, the shadows, the finishes, the age and the plates are kept for the next
 launch, however it was changed (the panel, the menus or the control
 channel). The window opens with them; an option given on the command line replaces its saved
 value for that launch only, and isn't saved:
@@ -289,7 +289,7 @@ and orbits about the point panned to.
 - `Sources/Renderer/`: `FrameRenderer.swift`, `Shaders.metal`, `MeshShading.h`, `Material.swift`,
   `Camera.swift`, `OffscreenImage.swift`, `RenderScene.swift`, `GPUMesh.swift`, `Cut.swift` (the
   cutaway's cut), the ambient occlusion, shadows and supersampling ([lighting.md](lighting.md)), the finishes
-  (`Finish.swift`, `Finishes.h`: [finishes.md](finishes.md)), and the studio
+  (`Finish.swift`, `Finishes.h`: [finishes.md](finishes.md)), the age (`Age.swift`: [age.md](age.md)), and the studio
   light (`StudioEnvironment.swift`, `Environment.metal`, `EnvironmentMapping.h`, the `.hdr` file
   in `Resources/`)
 - `scripts/control.sh`, `scripts/make-app.sh` (with `scripts/make-icon.swift`: [releases.md](releases.md))

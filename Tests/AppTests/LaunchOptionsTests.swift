@@ -207,6 +207,15 @@ import Mechanism
         #expect(try #require(parse("--finishes on")).finishes)
     }
 
+    /// The bronze is new unless another age is chosen (step 63), for the window, `--render` and
+    /// `--video` alike.
+    @Test func ageIsNewUnlessChosen() throws {
+        #expect(try #require(parse("--render a.png")).age == .new)
+        #expect(try #require(parse("--render a.png --age used")).age == .used)
+        #expect(try #require(parse("--age polished")).age == .polished)
+        #expect(try #require(parse("--video a.mp4 --from -204-05-12 --to -204-06-12 --age used")).age == .used)
+    }
+
     @Test func refusesWhatItCantDo() {
         for line in ["--render", "--render a.png --readout", "--readout --control", "--date 2026-02-30",
                      "--view top", "--render a.png --size 0x10", "--render a.png --size 640", "--frobnicate",
@@ -222,7 +231,8 @@ import Mechanism
                      "--lettering", "--lettering latin", "--readout --lettering english", "--layout a.svg --lettering english",
                      "--glyphs --lettering english", "--occlusion", "--occlusion maybe", "--readout --occlusion off",
                      "--layout a.svg --occlusion off", "--shadows", "--shadows maybe", "--readout --shadows off",
-                     "--finishes", "--finishes maybe", "--readout --finishes off"] {
+                     "--finishes", "--finishes maybe", "--readout --finishes off",
+                     "--age", "--age old", "--readout --age used"] {
             #expect(parse(line) == nil, "\(line)")
         }
     }

@@ -112,7 +112,8 @@ days); and runs the mechanism on, forwards or backwards, from an hour to a year 
   where nearby parts close a point in, and View → Shadows casts soft shadows from the studio's
   three brightest lights, both on by default ([lighting](docs/features/lighting.md)); View →
   Finishes draws the marks of how each part was made: hammered and scraped plates, filed teeth,
-  turned arbors, the case's grain ([finishes](docs/features/finishes.md)); View → Exploded View (⌥⌘X) pulls the layers
+  turned arbors, the case's grain ([finishes](docs/features/finishes.md)); View → Age shows the bronze
+  new, just polished or used ([age](docs/features/age.md)); View → Exploded View (⌥⌘X) pulls the layers
   apart; View → Cutaway (⌥⌘K) cuts a wedge away (half at first); View → Hide Control Bar (⌥⌘B)
   clears the view.
 - **Movies:** File → Export Video (⌘E) makes a movie of a date range ([Video](docs/features/video.md)).
@@ -149,7 +150,7 @@ scripts/control.sh date 2026-12-06T18:30                   # ...sent to it from 
 The settings for the readout, pictures and movies are `--calendar-ring`, `--leap-step`,
 `--pointer-reset`, `--moon-phase`, `--planet-calibration`, `--dragon-hand` and `--anchor` (with their
 companions `--last-leap-step`, `--last-reset` and `--sun-distance`);
-pictures and movies also take `--moon-cylinder`, `--knob`, `--plates`, `--train`, `--explode`, `--cutaway`, `--colors`, `--hypothetical`, `--labels`, `--lettering`, `--occlusion`, `--shadows` and `--finishes`, and pictures `--parts` ([single parts](docs/features/single-parts.md)). Every picture, movie
+pictures and movies also take `--moon-cylinder`, `--knob`, `--plates`, `--train`, `--explode`, `--cutaway`, `--colors`, `--hypothetical`, `--labels`, `--lettering`, `--occlusion`, `--shadows`, `--finishes` and `--age`, and pictures `--parts` ([single parts](docs/features/single-parts.md)). Every picture, movie
 and drawing carries a short credit (whose reconstruction, which parts shown are hypothetical) and
 its full settings in the file; `--credit off` leaves them out ([credit on exports](docs/features/export-credit.md)). Options given at launch count for that launch only;
 `--defaults` opens the window with the defaults and keeps nothing

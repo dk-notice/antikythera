@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-13 (step 62 done)
+Updated: 2026-12-13 (step 63 done)
 
 Last workflow retro: 2026-12-12.
 
@@ -29,19 +29,17 @@ Keeping it short without losing anything:
 
 - Batch 7 (v0.7), "Ready for release", closed at step 57 when materials and light moved before
   the release (owner, 2026-12-13). Now: batch 8, "Materials and light" (`v0.8`, steps 58–64);
-  next is step 63, age; then 64, the batch's checks; then batch 9, the release (`v1.0`, step 65)
+  next is step 64, the batch's checks; then batch 9, the release (`v1.0`, step 65)
   (`docs/plan.md`).
-- Step 62, finishes: done ([finishes.md](docs/features/finishes.md)); shimmer while cranking
-  not checked by eye. Step 63's "used" look can use `Finishes.h`.
-- Step 61, colors: done ([materials.md](docs/features/materials.md)); the docs pictures, still
-  the old bronze, are re-made at step 64.
+- Steps 61–63, colors, finishes and age: done ([materials.md](docs/features/materials.md),
+  [finishes.md](docs/features/finishes.md), [age.md](docs/features/age.md)); shimmer while
+  cranking and the Used look not checked by eye.
 - Steps 59–60, occlusion and shadows: done ([lighting.md](docs/features/lighting.md)); with
   the finishes, not seen on an M1.
 - Step 58, materials research: done (`docs/research.md`, "Materials and workmanship").
 - `v0.7` (M1 and M2) and `v0.7.1` (macOS 15) are GitHub pre-releases, neither yet seen
   running there ([releases.md](docs/features/releases.md)); a failure goes in `docs/bugs.md`.
-- The light sessions before step 58 are done (`docs/plan.md`); the GPU-error flake stays
-  watched (`docs/bugs.md`).
+- The GPU-error flake stays watched (`docs/bugs.md`).
 - Fragment A's CT readings and pictures: `reference/PAK2018-CT/step51/`, outside git.
 
 ## Decisions that steer future work
@@ -159,6 +157,7 @@ its page's Decisions (`docs/features/`); read the page before changing that feat
   Plate near d keeps `FrameTests/bridgeOverD1ClearsWhatTurnsBesideIt` passing.
 - The Renderer uses only Metal features WebGPU also has (`CLAUDE.md`, "Architecture", since
   step 59), so step 69 can port it; a new pass or texture keeps to that list.
+- Only `Material.bronze` ages (`AgeTests/onlyPlainBronzeAges`): a part meant to age is drawn in it.
 - A part's finish follows its material and its name's last word (`PartFinish`), with its axis
   along its own z: a round part not named rod, arbor, tube or hub, or built crosswise, gets
   the wrong marks, and nothing fails ([finishes.md](docs/features/finishes.md)).

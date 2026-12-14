@@ -42,6 +42,9 @@ struct DrawUniforms {
     metal::float3 boardMin[4];
     metal::float3 boardMax[4];
     metal::float3 boardGrain[4];  // along each board's longest side, unit length
+    // Used bronze (Age.swift, step 63): the color rubbed edges show, and 1 if the part is worn.
+    metal::float3 rubbedColor;
+    uint worn;
 };
 
 struct Fragment {

@@ -66,13 +66,14 @@ hypothetical, so a new pin can't be left bronze.
 - The dark bronze, iron and pale iron are chosen, for reading against the plates.
 - The crank knob's pin is drawn as part of the knob ("crank knob"), so it stays pale bronze
   rather than pale iron.
-- The marks of how each part was made are drawn over these colors: [finishes.md](finishes.md).
+- The marks of how each part was made are drawn over these colors: [finishes.md](finishes.md);
+  the bronze's age changes the plain bronze: [age.md](age.md).
 
 ## Decisions
 
 - **Lightly toned, not freshly polished** (owner, 2026-12-13): the measured fresh color drew a
   pale salmon that real bronze keeps only for days or weeks; the pale gold of uncirculated cents
-  shows the machine in use. The Age setting (step 63) offers the fresh color.
+  shows the machine in use. The Age setting offers the fresh color, and a used one ([age.md](age.md)).
 - **Dark bronze kept on the pointers and the Main Plate** (the pointers recommended, owner OK'd, 2026-12-13; the Main Plate step 61, after a look): drawn in plain bronze with
   shadows on, b1 and the back gears vanished into the Main Plate and the back pointers into the
   Back Plate.

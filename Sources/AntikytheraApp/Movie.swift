@@ -173,6 +173,7 @@ extension Movie {
     func write(scene: MechanismScene, renderer: FrameRenderer, plates: Set<Plate>, options: ReconstructionOptions,
                evidence: EvidenceView = .off, train: Trains.Output? = nil, labels: Bool = false,
                lettering: LetteringLanguage = .greek, occlusion: Bool = true, shadows: Bool = true, finishes: Bool = true,
+               age: Age = .new,
                progress: (Int) -> Void = { _ in }) async throws {
         if let problem { throw problem }
         // The credit is decided once, from the parts drawn at the first frame: a movie shows the
@@ -183,7 +184,7 @@ extension Movie {
         let record = ExportRecord(settings: arguments + ExportRecord.arguments(plates: plates, evidence: evidence, labels: labels,
                                                                                lettering: lettering, train: train, parts: .all,
                                                                                options: options, occlusion: occlusion, shadows: shadows,
-                                                                               finishes: finishes),
+                                                                               finishes: finishes, age: age),
                                   dates: "\(CalendarDate(from).description) UT to \(CalendarDate(to).description) UT", credit: credit,
                                   camera: ExportRecord.command(camera))
         let output = try MovieWriter(self, record: self.credit ? record : nil)
@@ -197,6 +198,7 @@ extension Movie {
                 drawn.occlusion = occlusion
                 drawn.shadows = shadows
                 drawn.finishes = finishes
+                drawn.age = age
                 var image = try renderer.renderOffscreen(drawn, width: width, height: height,
                                                          passes: Supersampling.stillPasses)
                 image = PictureCaption.drawn(on: image, date: caption ? DateCaption.text(at: moment) : nil,

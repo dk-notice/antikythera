@@ -324,8 +324,10 @@ public final class FrameRenderer {
     private func drawItems(_ scene: RenderScene, encoder: MTLRenderCommandEncoder) {
         for (index, item) in scene.items.enumerated() {
             let mesh = meshes[item.mesh.index]
-            var draw = DrawUniforms(model: item.transform, material: item.material, cutPattern: Cut.pattern(ofItem: index),
-                                    finish: scene.finishes ? item.finish : .plain)
+            let (material, worn) = scene.age.aged(item.material)
+            // Finishes off still keep each part's seed, so used bronze's blotches differ part by part.
+            var draw = DrawUniforms(model: item.transform, material: material, cutPattern: Cut.pattern(ofItem: index),
+                                    finish: scene.finishes ? item.finish : Finish(.plain, seed: item.finish.seed), worn: worn)
             encoder.setVertexBuffer(mesh.vertices, offset: 0, index: 0)
             encoder.setVertexBytes(&draw, length: MemoryLayout<DrawUniforms>.stride, index: 2)
             encoder.setFragmentBytes(&draw, length: MemoryLayout<DrawUniforms>.stride, index: 2)
@@ -455,8 +457,12 @@ struct DrawUniforms {
     var boardMin: (SIMD3<Float>, SIMD3<Float>, SIMD3<Float>, SIMD3<Float>) = (.zero, .zero, .zero, .zero)
     var boardMax: (SIMD3<Float>, SIMD3<Float>, SIMD3<Float>, SIMD3<Float>) = (.zero, .zero, .zero, .zero)
     var boardGrain: (SIMD3<Float>, SIMD3<Float>, SIMD3<Float>, SIMD3<Float>) = (.zero, .zero, .zero, .zero)
+    // Used bronze (`Age.used`): the color its rubbed edges show, and 1 if it is worn at all.
+    var rubbedColor: SIMD3<Float> = .zero
+    var worn: UInt32 = 0
 
-    init(model: simd_float4x4, material: Material, cutPattern: (hatch: Float, fill: Float), finish: Finish = .plain) {
+    init(model: simd_float4x4, material: Material, cutPattern: (hatch: Float, fill: Float), finish: Finish = .plain,
+         worn: Bool = false) {
         self.model = model
         baseColor = material.baseColor
         metallic = material.metallic
@@ -466,6 +472,10 @@ struct DrawUniforms {
         self.finish = finish.kind.rawValue
         finishSeed = finish.seed
         boardCount = UInt32(finish.boards.count)
+        if worn {
+            self.worn = 1
+            rubbedColor = Material.bronze.baseColor
+        }
         // Swift has no fixed arrays to hand Metal: written through a pointer into each tuple.
         for (i, board) in finish.boards.enumerated() {
             withUnsafeMutableBytes(of: &boardMin) { $0.storeBytes(of: board.min, toByteOffset: i * 16, as: SIMD3<Float>.self) }

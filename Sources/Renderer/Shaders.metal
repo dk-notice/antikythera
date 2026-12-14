@@ -105,7 +105,7 @@ static float3 occludedLight(float4 position, float3 p, float3 normal, Surface su
     StudioLight light = studioLight(position, p, surface, roughness, frame, irradianceTerms, prefiltered, dfgTable,
                                     shadows);
     Occlusion o = occlusionAt(position.xy, p, normalize(normal), roughness, frame.cameraPosition, occlusion, targetSize);
-    return light.diffuse * o.diffuse + light.specular * o.specular + light.direct;
+    return light.diffuse * pow(o.diffuse, surface.recess) + light.specular * pow(o.specular, surface.recess) + light.direct;
 }
 
 // Light in the scene's own units; alpha 1 marks a covered sample, so after the multisample
