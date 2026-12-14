@@ -165,7 +165,7 @@ its page's Decisions (`docs/features/`); read the page before changing that feat
 - A part's finish follows its material and its name's last word (`PartFinish`), with its axis
   along its own z: a round part not named rod, arbor, tube or hub, or built crosswise, gets
   the wrong marks, and nothing fails ([finishes.md](docs/features/finishes.md)).
-- Every mesh the scene uploads must be closed (touching closed pieces allowed), since the cutaway
+- Every mesh the scene builds must be closed (touching closed pieces allowed), since the cutaway
   draws each cut part's inside as its cut face, and every piece must face out (an outline's
   outer loop counterclockwise), or it lights as if seen from behind: a new shape or part must keep
   `CutawayTests/everyDrawnMeshIsClosed` passing.

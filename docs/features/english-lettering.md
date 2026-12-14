@@ -127,8 +127,8 @@ measured 2026-12-13).
   `ParapegmaInscription.swift`: each one's `englishLettering` (step 27j).
 - `Sources/Mechanism/LetteringLanguage.swift`: `EnglishLettering.typed` and `fitted`, shared by
   all four.
-- `Sources/AntikytheraApp/`: `FrontDial.swift`, `MechanismScene.swift`, `FrontGearTrains.swift` (both languages' meshes),
-  `Viewer.swift`, `ControlCommand.swift`, `LaunchOptions.swift`, `SavedSettings.swift`,
+- `Sources/Scene/`: `FrontDial.swift`, `MechanismScene.swift`, `FrontGearTrains.swift` (both languages' meshes).
+- `Sources/AntikytheraApp/`: `Viewer.swift`, `ControlCommand.swift`, `LaunchOptions.swift`, `SavedSettings.swift`,
   `SettingsPanel.swift`, `AntikytheraApp.swift` (the View menu), `Movie.swift`.
 
 - Tests: `EnglishLetteringTests` (month names spelled across their lines, lost letters carried

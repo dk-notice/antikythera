@@ -89,7 +89,7 @@ shade of its part's tint.
   the gear, so it never stands into a part pressed against it. Every slab is a closed mesh, as the
   cutaway needs ([cutaway-view.md](cutaway-view.md)).
 - **The plates and brackets** are listed, with the faces to label, in Mechanism's `PartLabel`; the
-  text is the part's `Connections` name and the same source word as a gear's. App's `PartLabels`
+  text is the part's `Connections` name and the same source word as a gear's. Scene's `PartLabels`
   finds what stands on each face from the drawn scene itself: every part reaching within 0.06 mm
   of the face, in the face's own frame, at the epoch and 101 BC and with each set of options that
   changes which parts are drawn. Geometry's `PartLabelShape` lays the face and those parts on a
@@ -108,7 +108,7 @@ shade of its part's tint.
   fits nowhere in view is it fitted clear of what touches the face alone (for a round plate, on
   its rim before any straight label is tried).
 - **Drawing.** Each place that draws gears (`MechanismScene`, `FrontGearTrains`, `FrontDial`,
-  `CrankParts`) hands the App's `GearLabels` each gear's face: its mesh, holes and what passes
+  `CrankParts`) hands Scene's `GearLabels` each gear's face: its mesh, holes and what passes
   through it. The labels are built the first time they are shown (about a second for all of them, gears, plates and brackets), and
   each gear's `ScenePart` carries its label's mesh. The label is drawn right after its gear with
   the same transform, in a darker shade of its material: bronze → dark bronze, pale bronze → dark

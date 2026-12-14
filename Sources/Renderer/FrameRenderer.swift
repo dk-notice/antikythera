@@ -69,10 +69,11 @@ public final class FrameRenderer {
     public func letGoOfShadowMaps() {
         shadowMaps = nil
     }
-    /// The GPU's copy of a scene's `MeshList`, in its order, so a handle indexes both; and which
-    /// list it copies. A frame from another list (a test's own scene, say) starts the copy anew.
+    /// The GPU's copy of a scene's `MeshList`, in its order, so a handle indexes both; and the
+    /// list it copies, held so its address can't be reused by another list while remembered. A
+    /// frame from another list (a test's own scene, say) starts the copy anew.
     private var meshes: [GPUMesh] = []
-    private var copied: ObjectIdentifier?
+    private var copied: MeshList?
     /// The resolved high-range image for each target size in use, reused frame to frame.
     private var resolvedTargets: [SIMD2<Int>: MTLTexture] = [:]
     /// The sum of a supersampled picture's passes, by target size.
@@ -136,9 +137,11 @@ public final class FrameRenderer {
     /// Copies to the GPU the meshes added to `list` since the last frame (step 72): each mesh
     /// is copied once, when it is first drawn, and drawn by its handle from then on.
     private func catchUp(with list: MeshList) throws {
-        if copied != ObjectIdentifier(list) {
+        if copied !== list {
             meshes = []
-            copied = ObjectIdentifier(list)
+            copied = list
+            // The shadow maps are kept by mesh index, which names another mesh in another list.
+            shadowMaps = nil
         }
         while meshes.count < list.count {
             meshes.append(try GPUMesh(list[MeshHandle(index: meshes.count)], device: device))

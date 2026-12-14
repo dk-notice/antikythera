@@ -123,8 +123,8 @@ bronze ages, and only used bronze is worn), `CutawayWedgeTests` (where the cut's
 its kind, angle and opening), `TransformTests` (turns, products and points match Apple's `simd`
 to the last bit on the Mac; the inverse undoes a place), `DesignLockTests` (the drawn model
 against the approved manifest, and the manifest's numbers written as `printf` writes them).
-Most tests of the drawn parts still run in AppTests, from the shared scene; they need no GPU
-either now, but read helpers there.
+Most tests of the drawn parts still run in AppTests, on the shared scene and its renderer
+(`SharedScene`); many only read the scene's meshes and could move here.
 
 **AppTests**, the app as a user drives it:
 

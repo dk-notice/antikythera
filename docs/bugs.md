@@ -21,6 +21,8 @@ bugs: they are under "Known limits" on the feature's page in
   rendered afresh (`MovieTests.swift`, the last `#expect`). It passed alone and in the next full
   run; not reproduced. First guess: the movie is drawn on a background task from the shared
   scene (`SharedScene.get()`) while another `@MainActor` App test changes that scene's state.
+  Seen again (2026-12-14, step 72's branch, a full run): `MovieTests/pngFrameIsExactlyTheRenderedFrame`,
+  the PNG frame 2 unlike the same frame rendered afresh; it passed alone and in the next full run.
 - **A movie from the window ignores the single-parts filter** (2026-12-14, fresh-eyes review,
   step 67; read in the code, not run): after `parts hide Strap`, `capture` leaves the Strap out
   but `video` draws it, and its record says `parts: .all` (`Viewer.startVideo`, `Movie.write`

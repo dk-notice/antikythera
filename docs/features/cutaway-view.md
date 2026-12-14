@@ -86,8 +86,8 @@ little is cut.
 - `Sources/AntikytheraApp/Ramp.swift`: a 0-to-1 amount over a movie.
 - `Sources/AntikytheraApp/Viewer.swift` (the `cutaway` command and the easing),
   `ControlCommand.swift`, `LaunchOptions.swift`, `AntikytheraMain.swift`, `Movie.swift`,
-  `MechanismScene.swift`, `SettingsPanel.swift`, `AntikytheraApp.swift` (View → Cutaway),
-  `SavedSettings.swift` (not kept).
+  `SettingsPanel.swift`, `AntikytheraApp.swift` (View → Cutaway), `SavedSettings.swift` (not
+  kept); `Sources/Scene/MechanismScene.swift`.
 - `Sources/Geometry/Mesh.swift` (`edgeProblems`), `CrownGearShape.swift` (closed tooth bands).
 - `Tests/AppTests/CutawayTests.swift`.
 

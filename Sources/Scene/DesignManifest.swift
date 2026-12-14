@@ -73,7 +73,8 @@ public enum DesignManifest {
     nonisolated static func twoPlaces(_ x: Double) -> String {
         let sign = x.sign == .minus ? "-" : ""
         let a = Swift.abs(x)
-        guard a.isFinite else { return "\(x)" }
+        // Beyond about 10¹⁶ the hundredths overflow 128 bits; no manifest number comes near.
+        guard a.isFinite, a < 1e16 else { return "\(x)" }
         var hundredths: UInt128 = 0
         if a.isNormal {
             // a = significand × 2^shift exactly; the significand times 100 fits in 60 bits.

@@ -141,13 +141,12 @@ enum AntikytheraMain {
     }
 
     /// The frame `--render` writes, averaged over `Supersampling.stillPasses` shifted passes; also
-    /// how the reference-image tests draw. Tests pass a scene already built over `renderer`, since
-    /// building one takes about 2 s, and one pass where they look at single pixels, as the window
-    /// draws them.
+    /// how the reference-image tests draw. Tests pass a shared scene, since building one takes
+    /// about 0.4 s, and its renderer, which already holds the scene's meshes on the GPU; and one
+    /// pass where they look at single pixels, as the window draws them.
     @MainActor
     static func frame(_ options: LaunchOptions, width: Int, height: Int, renderer: FrameRenderer? = nil,
                       scene: MechanismScene? = nil, passes: Int = Supersampling.stillPasses) throws -> OffscreenImage {
-        precondition(scene == nil || renderer != nil, "a scene is drawn by the renderer it was built over")
         let renderer = try renderer ?? FrameRenderer()
         let scene = try scene ?? MechanismScene()
         let moment = options.moment

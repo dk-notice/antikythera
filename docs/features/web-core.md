@@ -114,9 +114,10 @@ the probe's one ModernSky line (ΔT) and exits 1 if any date differs.
   mesh on both sides, and anything that measures meshes (the manifest, the exploded view, the
   labels) needs no GPU. `--design-manifest` now builds no renderer at all.
 - **Apple's turns to the last bit** (step 72): `Transform`'s turns and products copy `simd`'s
-  header formulas with the multiply-adds Apple's compiler fuses, found by comparing 20,000 random
-  quaternions entry by entry (`TransformTests`). Plain Swift arithmetic differed in about 40% of
-  turns. With them, ten `--render` pictures (front, back, side, exploded, cutaway, labels,
+  header formulas with the multiply-adds Apple's compiler fuses, found once by comparing 20,000
+  random quaternions entry by entry; plain Swift arithmetic differed in about 40% of turns.
+  `TransformTests` holds it on the Mac: 1,457 angles about each axis, their products and a point
+  carried, bit for bit. With them, ten `--render` pictures (front, back, side, exploded, cutaway, labels,
   English, evidence, one train, Carman & Di Cocco with Wright's cylinder) and the design manifest
   came out byte for byte as before the move. The inverse (`PartLabels` only) is our own.
 - **Toolchain:** the open-source Swift 6.4.2 through swiftly, the version Xcode 27.2 ships,

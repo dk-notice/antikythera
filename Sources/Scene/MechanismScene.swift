@@ -523,7 +523,10 @@ public final class MechanismScene {
             return try build()
         } catch {
             failedLettering.insert(what)
-            fputs("Antikythera: \(what) left off: \(error)\n", stderr)
+            // To standard error by its descriptor: C's `stderr` is a mutable global, which Swift 6
+            // refuses on Linux.
+            var line = "Antikythera: \(what) left off: \(error)\n"
+            _ = line.withUTF8 { write(2, $0.baseAddress, $0.count) }
             return nil
         }
     }
