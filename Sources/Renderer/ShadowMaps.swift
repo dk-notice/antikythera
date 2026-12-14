@@ -31,8 +31,9 @@ final class ShadowMaps {
     /// What the maps were last drawn for, and the uniforms they were drawn with.
     private var drawnFor: (items: [ShadowKey], cut: Cut?)?
     private var drawnUniforms: ShadowUniforms?
-    /// The command buffer that drew them: if the GPU failed it, the maps are cleared or half
-    /// drawn, and are drawn again rather than kept while nothing moves (fresh-eyes review, step 64).
+    /// The command buffer that drew them: if the GPU failed it, or the frame threw before
+    /// committing it, the maps are cleared or never drawn, and are drawn again rather than kept
+    /// while nothing moves (fresh-eyes review and code review, step 64).
     private var drawnBy: MTLCommandBuffer?
 
     /// An item as the maps see it: its mesh and where it is.
@@ -107,7 +108,7 @@ final class ShadowMaps {
                 frame: FrameUniforms, commandBuffer: MTLCommandBuffer) throws -> ShadowUniforms {
         let key = scene.items.map { ShadowKey(mesh: $0.mesh.index, transform: $0.transform) }
         if let drawnFor, let drawnUniforms, drawnFor.items == key, drawnFor.cut == scene.cut,
-           drawnBy?.status != .error {
+           drawnBy.map({ $0.status != .error && $0.status != .notEnqueued }) ?? true {
             return drawnUniforms
         }
         var uniforms = ShadowUniforms(bounds: Self.bounds(of: spheres), lights: lights,

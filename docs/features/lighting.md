@@ -135,7 +135,7 @@ one slice a pass, and comparison samplers.
 - In the window, zoomed in close, a wide soft edge shows faint bands, copies of the blocker's edge
   from the fixed 32-sample pattern, and a lamp's sharp edge can show the map's 0.11 mm steps.
   Stills and movies smooth the bands; a still zoomed in as close still shows the steps
-  ([labels.png](labels.png), a quarter of a 3840 × 2400 render, round g1 and the Saros
+  ([labels.png](labels.png), a 960 × 600 crop of a 3840 × 2400 render, round g1 and the Saros
   pointer's bracket). Cranking in the window showed no flicker the owner noticed (2026-12-13).
 - At the whole machine's view a half-size pixel is about 1 mm, so gaps much under a millimeter
   show only when zoomed in.

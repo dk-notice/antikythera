@@ -414,10 +414,10 @@ One line per batch: what came back and where it went. The detail is in each batc
   after a failed GPU buffer; the control channel's listener closed by its own thread;
   `Finish.boards` capped), 4 parked under Tools in `docs/ideas.md` (one value for the look; the
   Swift and Metal structs' layout; materials matched by value; lettering failing silently).
-  Docs read by 4 readers: 17 points corrected, history wording left. All 34 docs pictures
+  Docs read by 4 readers: 17 places corrected, history wording left. All 34 docs pictures
   re-made, their recipes given `--credit off`. A full run 654 tests in 28.0 s, so no hunt for
   slow tests. `state.md` 298 → 295 lines (the Now lines, two rules moved to their pages'
-  Decisions with their tests); `plan.md` 477 → 446 (batch 8's section). Accuracy unchanged.
+  Decisions with their tests); `plan.md` 477 → 457 (batch 8's section). Accuracy unchanged.
 - **Batch 6 (step 54, 2026-12-13):** kept lean: only what changed since v0.5 was read (step 65 audits
   all of it), no outside review. Fresh-eyes code review, 8 points: 3 fixed (two tests, each
   proven on a planted fault: every drawn part has an evidence class, every exploded-view anchor

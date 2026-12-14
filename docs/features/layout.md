@@ -273,8 +273,8 @@ Labels on the same or nearby axes would overprint, so each tries the places roun
   [front-dial.md](front-dial.md)), which turn with the rings.
 - The chosen axes stand where their gears' sizes put them, up to 2.9 mm from where step 30 read
   them on the CT (d). The tooth fit of 2026-12-11 puts d at −9.5, −40.0, 2.8 mm from where it is
-  drawn, and c and d 15.6 mm apart where the drawing has them 16.35 mm apart (c2's and d1's pitch
-  radii, 16.1, and a 0.25 mm mesh allowance); step 30's by-eye d had them 18.3 mm apart.
+  drawn, and c and d 15.6 mm apart; the drawing has them 16.35 mm apart (c2's and d1's pitch radii,
+  16.1, and a 0.25 mm mesh allowance); step 30's by-eye d had them 18.3 mm apart.
 - k1 and k2 aren't in the back face's drawing: they turn with the e3/e4 table (`LunarTable`). A
   train's drawing shows them where the table has carried them.
 - The short pillars stand inside the Strap's outline, not at its corners: on Fragment A's CT

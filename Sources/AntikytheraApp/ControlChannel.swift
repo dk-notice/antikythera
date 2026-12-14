@@ -1,4 +1,5 @@
 import Foundation
+import Synchronization
 
 /// A local socket a running window listens on (`--control`), so commands can be sent to it from a
 /// terminal or a test (`scripts/control.sh`): one connection per command, one line in, one reply
@@ -32,6 +33,11 @@ final class ControlChannel: Sendable {
     /// The socket file's inode, so `close` removes only the file this channel made, not one a
     /// later window has put at the same path.
     private let inode: ino_t
+    /// Who closes the listener: the accept thread once `close` has shut it down, or `close` itself
+    /// if the thread has already stopped. One of them, under this lock, so neither touches the
+    /// descriptor's number after the other has closed it and a new socket may have taken it
+    /// (fresh-eyes review and code review, step 64).
+    private let lifecycle = Mutex((closing: false, threadGone: false))
 
     /// How long a connection may take to send its whole line, newline included, and then to take
     /// each write of its reply, before it is dropped: one deadline for the line, not one per
@@ -102,12 +108,18 @@ final class ControlChannel: Sendable {
             while true {
                 let connection = accept(listener, nil, nil)
                 if connection < 0 {
-                    if errno == EINTR { continue }
-                    // Shut down: stop listening. The descriptor is closed here, not in close(),
-                    // so its number can't be reused by another socket while this thread may
-                    // still call accept() on it (fresh-eyes review, step 64).
-                    Darwin.close(listener)
-                    return
+                    let error = errno
+                    let stop = self.lifecycle.withLock { state -> Bool in
+                        if state.closing {
+                            Darwin.close(listener)
+                        } else if error == EINTR || error == ECONNABORTED {
+                            return false  // a signal, or a client gone before it was accepted
+                        }
+                        state.threadGone = true
+                        return true
+                    }
+                    if stop { return }
+                    continue
                 }
                 var sendTimeout = Self.socketTimeout(timeout)
                 setsockopt(connection, SOL_SOCKET, SO_SNDTIMEO, &sendTimeout, socklen_t(MemoryLayout<timeval>.size))
@@ -131,8 +143,13 @@ final class ControlChannel: Sendable {
     /// reply.
     func close() {
         // Shutting down wakes the thread blocked in accept() (closing alone may not on Darwin),
-        // and makes its next accept() fail; the thread then closes the descriptor.
-        shutdown(listener, SHUT_RDWR)
+        // and makes its next accept() fail; the thread then closes the descriptor. A thread
+        // already stopped (an unexpected accept error) left it for us.
+        lifecycle.withLock { state in
+            guard !state.closing else { return }
+            state.closing = true
+            if state.threadGone { Darwin.close(listener) } else { shutdown(listener, SHUT_RDWR) }
+        }
         var status = stat()
         if lstat(path, &status) == 0 && status.st_ino == inode { unlink(path) }
     }
