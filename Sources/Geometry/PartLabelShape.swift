@@ -17,8 +17,10 @@ public enum PartLabelShape {
     public typealias Triangle = (SIMD2<Double>, SIMD2<Double>, SIMD2<Double>)
 
     /// The capitals' heights tried on a plate, largest first: up to 3 mm, so a plate's name can be
-    /// read without zooming close (owner, 2026-12-08, step 20c proposal).
-    public static let plateHeights = [3.0, 2.0, 1.5] + GearLabelShape.heights  // chosen (step 20c)
+    /// read without zooming close (owner, 2026-12-08, step 20c proposal). Down to 0.5 mm since the
+    /// labels' font became Routed Gothic Narrow, about a fifth wider than DIN Condensed: the
+    /// Sub-Plate's front, its only labeled face, kept "· hyp." only at 0.5 (step 69).
+    public static let plateHeights = [3.0, 2.0, 1.5] + GearLabelShape.heights + [0.5]  // chosen (step 20c; 0.5, step 69)
     /// A bracket or bar takes the gears' stamps.
     public static let bracketHeights = GearLabelShape.heights
     /// The finest and coarsest cells: fine enough on a bracket a few millimeters wide, coarse
@@ -63,7 +65,7 @@ public enum PartLabelShape {
                 for degrees in orientations {
                     // The letters turned counterclockwise as read, so a label across a face reads
                     // from bottom to top.
-                    let loops = LetteringShape.letterLoops(text, height: height, font: GearLabelShape.fontName)
+                    let loops = LetteringShape.letterLoops(text, height: height, font: GearLabelShape.font)
                         .map { $0.map { degrees == 0 ? $0 : SIMD2(-$0.y, $0.x) } }
                     let points = loops.flatMap { $0 }
                     guard let minX = points.map(\.x).min(), let maxX = points.map(\.x).max(),

@@ -1,4 +1,3 @@
-import CoreText
 import Foundation
 @testable import Mechanism
 import Testing
@@ -36,14 +35,11 @@ import Testing
     /// 2 is the font's digit, not the hooked alpha the Greek "2" is drawn as: "24" on the Age of
     /// the Moon scale is as wide as the font sets it, narrower than Λ4 (the bug this guards).
     @Test func englishLettersComeFromTheFontAsTheyAre() {
-        let font = LetteringShape.font(LetteringShape.fontName, size: 1)
         let lines = Self.everyEnglishLine.filter { $0.language == .english }
         let characters = Set(lines.flatMap(\.text)).subtracting([" "])
         #expect(characters.isSuperset(of: Set("0123456789ACEHILMNOSTY-")), "\(String(characters.sorted()))")
         for character in characters {
-            let units = Array(String(character).utf16)
-            var glyphs = [CGGlyph](repeating: 0, count: units.count)
-            #expect(CTFontGetGlyphsForCharacters(font, units, &glyphs, units.count), "\(character) isn't in the font")
+            #expect(character.unicodeScalars.allSatisfy { LetteringShape.aegean.glyph(for: $0) != nil }, "\(character) isn't in the font")
         }
         // A straight line at the origin, read from the front: its x runs along the text.
         let greek = Lettering(text: "24", barred: false, center: PlanePoint(x: 0, y: 0), upDegrees: 0, height: 1.4, readFromBack: false)
@@ -62,9 +58,8 @@ import Testing
     /// character the scene engraves is one of its own glyphs, so no letter falls back to a system
     /// font. The drawn letters are all used, and drawn, not taken from the font.
     @Test func everyEngravedLetterComesFromTheBundledFont() {
-        let font = LetteringShape.font(LetteringShape.fontName, size: 1)
-        #expect(CTFontCopyPostScriptName(font) as String == "Aegean")
-        #expect(CTFontCopyName(font, kCTFontVersionNameKey) as String? == "Version 6.14")
+        let font = LetteringShape.aegean
+        #expect(font.name == "Aegean" && abs(font.revision - 6.14) < 0.001, "\(font.name) \(font.revision)")
         let drawn = Set(Self.everyEngravedLine.flatMap(\.text)).filter { DrawnLetter($0) != nil }
         #expect(drawn == [Lettering.thousandSign, "Ϛ", "Θ", Lettering.ovalTheta])
         let characters = Set(Self.everyEngravedLine.flatMap(\.text)).subtracting(drawn).subtracting([" "])
@@ -72,9 +67,7 @@ import Testing
         // characters until step 37 took away the Saros dial's digits 3 and 4, leaving these).
         #expect(characters.isSuperset(of: Set("LΑΒΓΔΕΖΗΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ")), "the scene's letters: \(String(characters.sorted()))")
         for character in characters {
-            let units = Array(String(character).utf16)
-            var glyphs = [CGGlyph](repeating: 0, count: units.count)
-            #expect(CTFontGetGlyphsForCharacters(font, units, &glyphs, units.count), "\(character) isn't in the font")
+            #expect(character.unicodeScalars.allSatisfy { font.glyph(for: $0) != nil }, "\(character) isn't in the font")
         }
     }
 

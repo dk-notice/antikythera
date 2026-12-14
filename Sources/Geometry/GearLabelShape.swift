@@ -12,9 +12,12 @@ import Mechanism
 /// through the center), tried at 12, 6, 3 and 9 o'clock; failing
 /// that a shorter text; failing every one, no label on that face.
 public enum GearLabelShape {
-    /// DIN, the typeface of engraved industrial plates: plain and clearly modern, unlike the
-    /// Aegean of the Greek glyphs (`LetteringShape`); condensed, so more fits on a thin rim.
-    static let fontName = "DINCondensed-Bold"  // chosen (owner, 2026-12-08, step 20b)
+    /// Routed Gothic Narrow (Darren Embry, SIL OFL 1.1; `ASSETS.md`), Leroy-style technical
+    /// lettering: plain and clearly modern, unlike the Aegean of the Greek glyphs
+    /// (`LetteringShape`); narrow, so more fits on a thin rim. Bundled with this module, as
+    /// DIN Condensed, its font until step 69, comes with macOS and can't be shipped (owner,
+    /// 2026-12-14).
+    static let font = TrueTypeFont(resource: "routed-gothic-narrow")
     /// The capitals' heights tried, largest first, millimeters: one size where the rim allows, as
     /// a set of stamps would be, smaller only on thin rims.
     public static let heights = [1.0, 0.8, 0.6]  // chosen: not published (step 20b)
@@ -71,7 +74,7 @@ public enum GearLabelShape {
         }
         for text in texts {
             for height in heights {
-                let loops = LetteringShape.letterLoops(text, height: height, font: fontName)
+                let loops = LetteringShape.letterLoops(text, height: height, font: font)
                 // The letters' tops just inside the roots: by the highest point drawn, as round
                 // letters and digits rise a little above the capitals' height.
                 guard let top = loops.flatMap({ $0.map(\.y) }).max() else { continue }

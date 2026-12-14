@@ -102,7 +102,7 @@ import simd
                     // gear; at the top, in nothing else; the side walls between, neither.
                     let depth = abs(position.z)
                     if depth < top - 0.011 {
-                        if !solids[index].contains(p) { off += 1 }
+                        if !solids[index].contains(p), !solids[index].containsAlongTheSecondRay(p) { off += 1 }
                     } else if depth > top - 1e-4 {
                         for other in near where solids[other].containsConfirmed(p) {
                             buried.insert(parts[other].name)
@@ -217,9 +217,16 @@ import simd
         /// cylinder's spacer, which it is nowhere near), so a point found inside another part is
         /// confirmed with a second ray in another direction, against every triangle: a point
         /// truly inside is inside along both. Used only for the few points the first ray finds
-        /// inside another part, where testing every triangle costs nothing.
+        /// inside another part, where testing every triangle costs nothing; the same for a point
+        /// the first ray finds outside its own gear (`containsAlongTheSecondRay`).
         func containsConfirmed(_ p: SIMD3<Float>) -> Bool {
             contains(p) && Self.crossings(from: p, along: Self.secondDirection, triangles) % 2 == 1
+        }
+        /// Inside along the second ray alone: a point the first ray finds outside its own gear is
+        /// off its metal only if this ray agrees, for the same grazing (step 69: one corner of
+        /// f1's label, 12.2 mm from its center, well inside the metal).
+        func containsAlongTheSecondRay(_ p: SIMD3<Float>) -> Bool {
+            Self.crossings(from: p, along: Self.secondDirection, triangles) % 2 == 1
         }
         static let secondDirection = simd_normalize(SIMD3<Float>(-0.3671, 0.6113, -0.7012))
 

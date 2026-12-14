@@ -17,9 +17,11 @@ let package = Package(
         .target(name: "Mechanism"),
         // The modern sky's formulas, for Re-anchor only: Mechanism never imports it.
         .target(name: "ModernSky"),
-        // The engraved letters' font (Aegean, George Douros) is copied into the module's bundle.
+        // The engraved letters' font (Aegean, George Douros) and the labels' (Routed Gothic
+        // Narrow, Darren Embry, SIL OFL 1.1, with its license) are copied into the module's bundle.
         .target(name: "Geometry", dependencies: ["Mechanism"],
-                resources: [.copy("Resources/Aegean.ttf")]),
+                resources: [.copy("Resources/Aegean.ttf"), .copy("Resources/routed-gothic-narrow.ttf"),
+                            .copy("Resources/routed-gothic-LICENSE.md")]),
         // Renderer knows meshes and materials, not gears: it uses Geometry's types only.
         // The studio image lighting the scene is copied into the module's bundle as it is.
         .target(name: "Renderer", dependencies: ["Geometry"],
