@@ -17,9 +17,6 @@ import Scene
 enum OptionCodes {
     static let count = 8
 
-    /// The codes for the default options: the pure 2021 model.
-    static let standard: [Int32] = [0, 0, 0, 365, 0, 1, 0, 0]
-
     /// The options the codes stand for, at `moment` (where a manual setting counts as just set),
     /// or why not, for codes out of range.
     static func options(_ codes: [Int32], at moment: Moment) -> Result<ReconstructionOptions, Refusal> {

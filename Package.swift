@@ -41,6 +41,8 @@ let package = Package(
         // reference images are read from References/ by path, not bundled.
         .testTarget(name: "AppTests", dependencies: ["AntikytheraApp", "Mechanism", "ModernSky", "Scene", "Renderer"],
                     exclude: ["References"]),
+        // The options' codes JavaScript passes the core (step 73).
+        .testTarget(name: "WebCoreTests", dependencies: ["WebCore", "Mechanism"]),
         // Reads the source files as text; depends on no module.
         .testTarget(name: "ArchitectureTests"),
     ],
