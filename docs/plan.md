@@ -6,7 +6,7 @@ is on its page in `docs/features/`; what a step did and how it was checked is in
 (`git log --grep "Step 7c"`).
 
 **Status:** batches 1 to 10 done, `v1.0.1` released. Batch 11, the web version: steps 75a and
-75b done; next, 76 (re-read with the owner on 2026-12-14). The
+75b done; next, 76a (re-read with the owner on 2026-12-14). The
 design is locked from step 53 on (owner, 2026-12-12): no later step changes a part's shape,
 size or place ([design-lock.md](features/design-lock.md)).
 
@@ -94,10 +94,15 @@ lines and the stale comments: recommended, owner OK'd, 2026-12-14):
 
 ### Batch 11 (v1.1) — The web version
 
-- **76 — The viewer, published:** the mechanism with the date field, the crank, Front, Back and
-  Side, orbit, zoom and pan, in HTML matching the Mac app's bar; mouse and touch through
-  PointerEvent, laid out for the desktop first. The meshes built in a Web Worker, with a loading
-  indicator. The Linux CI: the WASM built, `swift test` on Mechanism, ModernSky, Geometry,
+- **76a — The viewer:** the mechanism with the Mac app's bar in HTML, all but Settings: Front,
+  Back and Side, the date field with its steps, Now and Epoch, the crank knob, running and its
+  speeds, and the date and b1's angle above the bar; orbit, zoom and pan with mouse and touch
+  through PointerEvent, laid out for the desktop first; a loading indicator. The date is held
+  and moved by WebCore in exact fractions, as the Mac's commands move it. Split from 76, the
+  bar beyond the plan's date field, crank and views, and no Web Worker (recommended, owner
+  OK'd, 2026-12-14: building the scene took 0.17 s and each later date 4 ms in Node, so a worker
+  would hide nothing).
+- **76b — Published:** the Linux CI: the WASM built, `swift test` on Mechanism, ModernSky, Geometry,
   Scene and WebCore, `Web/core/check.mjs` run (its readout half needs the Mac app's `--readout`:
   compare with stored output instead), the uniform offsets checked (`UniformLayoutTests` is in
   AppTests, which needs Metal: the CI runs its readers some other way, settled in the proposal),
@@ -107,7 +112,9 @@ lines and the stale comments: recommended, owner OK'd, 2026-12-14):
   Mechanism's `Readout` (step 68's review: two of them use the App's `Anchoring`).
   Likewise the App tests that only read the scene's meshes and parts (no GPU since step 72:
   closed meshes, the exploded view, labels, clearances) move to `SceneTests`, so the Linux CI
-  covers the parts' placing (recommended, owner OK'd, 2026-12-14).
+  covers the parts' placing (recommended, owner OK'd, 2026-12-14). To settle: whether the CI
+  checks the uniform offsets at all, or leaves `UniformLayoutTests` to the Mac's full run that
+  gates every merge (recommended at 76a, not yet agreed).
   - The layouts JavaScript copies by hand checked by `scripts/test.sh` or at load (step 74's
     fresh-eyes review; recommended, owner OK'd, 2026-12-14): the part stride
     (`PartWords.stride`), the plates' order and `Plate.shownByDefault`, the evidence classes'
