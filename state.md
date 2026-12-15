@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-15 (step 76f done; 76e next)
+Updated: 2026-12-15 (step 76e done; 77 next)
 
 Last workflow retro: 2026-12-14.
 
@@ -27,8 +27,9 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Batch 11, the web version: 75a to 76d and 76f done; next 76e, then 77, 78, 78b
-  (`docs/plan.md`). 76f: the iPhone not re-run.
+- Batch 11, the web version: 75a to 76f done; next 77 (Settings), then 78, 78b
+  (`docs/plan.md`). 76e's interface is checked only in Chrome on this Mac (desktop sizes and a
+  simulated phone); Safari, a real touch screen and the iPhone not yet.
 
 ## Decisions that steer future work
 
