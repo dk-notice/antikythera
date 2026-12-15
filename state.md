@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-14 (step 75a: the renderer in WebGPU, studio-lit; step 75b next)
+Updated: 2026-12-14 (step 75b: ambient occlusion and shadows in WebGPU; step 76 next)
 
 Last workflow retro: 2026-12-14.
 
@@ -27,11 +27,11 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Batch 11, the web version: step 75a done, the studio-lit mechanism in WebGPU
-  ([web-renderer.md](docs/features/web-renderer.md)). Next: 75b, shadows and ambient occlusion
-  (`docs/plan.md`).
+- Batch 11, the web version: steps 75a and 75b done, the mechanism in WebGPU lit as on the Mac,
+  occlusion and shadows included ([web-renderer.md](docs/features/web-renderer.md)). Next: 76,
+  the viewer (`docs/plan.md`).
 - The outside review of Scene, WebCore and `Web/` was offered at 75a and put off (owner,
-  2026-12-14): offer it again at 75b or the batch's end.
+  2026-12-14): offer it again at the batch's end.
 - Fragment A's CT readings and pictures: `reference/PAK2018-CT/`, outside git ([ASSETS.md](ASSETS.md)).
 
 ## Decisions that steer future work

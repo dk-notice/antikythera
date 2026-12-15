@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compares the web renderer's pictures with the Mac app's (step 75a), on this Mac, in Chrome.
+"""Compares the web renderer's pictures with the Mac app's (steps 75a and 75b), on this Mac, in Chrome.
 
     Web/renderer/check.py
 
@@ -10,9 +10,13 @@ in WebGPU and measures each against the Mac's picture. Both pictures of each cas
 Web/renderer/.check/ to look at. Prints one line a case and exits 1 if any is past the
 tolerance below. No npm, no packages: Python's standard library and Chrome.
 
-The Mac's pictures are drawn with ambient occlusion and shadows off until step 75b ports them.
-They are `--render`'s stills, averaged over 8 shifted passes, while the web draws one pass, as
-the window does: the edges differ by that much as well as by the two GPUs.
+Each case says whether ambient occlusion and shadows are on ("light"): the cases with both off
+check the studio light alone, as step 75a did; those with both on, the occlusion and the shadows
+(step 75b), the last four at the dates and options of the stored reference pictures
+(Tests/AppTests/References/), drawn in the default look, as the web core can't yet switch to
+their all-bronze one (step 78). The Mac's are `--render`'s stills, averaged over 8 shifted
+passes, while the web draws one pass, as the window does: the edges differ by that much as well
+as by the two GPUs.
 """
 
 import base64
@@ -56,7 +60,9 @@ def render_mac(cases):
     for case in cases:
         run(str(ROOT / ".build" / "release" / "Antikythera"), "--render", str(OUT / f"mac-{case['name']}.png"),
             "--view", case["view"], "--date", case["date"], "--age", case["age"],
-            "--occlusion", "off", "--shadows", "off", "--credit", "off", "--size", f"{SIZE[0]}x{SIZE[1]}",
+            "--occlusion", case["light"], "--shadows", case["light"],
+            "--calendar-ring", str(case.get("ring", 365)), "--dragon-hand", "on" if case.get("dragonHand", True) else "off",
+            "--credit", "off", "--size", f"{SIZE[0]}x{SIZE[1]}",
             stdout=subprocess.DEVNULL)
 
 
@@ -174,8 +180,8 @@ def main():
         server.shutdown()
     if "error" in answer:
         sys.exit(f"check.html failed: {answer['error']}")
-    print(f"WebGPU on {answer['adapter']}, {SIZE[0]} × {SIZE[1]}, against the Mac's --render "
-          f"(occlusion and shadows off); limits over 4 × 4 blocks: mean {TOLERANCE['mean']}, "
+    print(f"WebGPU on {answer['adapter']}, {SIZE[0]} × {SIZE[1]}, against the Mac's --render; "
+          f"limits over 4 × 4 blocks: mean {TOLERANCE['mean']}, "
           f"over 16 in {TOLERANCE['over16']:.2%}")
     failed = 0
     for a in answer["answers"]:
@@ -184,7 +190,7 @@ def main():
         blocks = a["blocks"]
         within = blocks["mean"] <= TOLERANCE["mean"] and blocks["over16"] <= TOLERANCE["over16"]
         failed += not within
-        print(f"{a['name']:<12} blocks: mean {blocks['mean']:4.2f}  over 16 {blocks['over16']:6.2%}  "
+        print(f"{a['name']:<18} blocks: mean {blocks['mean']:4.2f}  over 16 {blocks['over16']:6.2%}  "
               f"{'within' if within else 'PAST THE TOLERANCE'}   pixels: mean {a['mean']:4.2f}  over 16 {a['over16']:6.2%}  "
               f"over 32 {a['over32']:6.2%}")
     print(f"Pictures: {OUT.relative_to(ROOT)}/mac-*.png and web-*.png")

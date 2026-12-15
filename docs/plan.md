@@ -5,8 +5,8 @@ result), committed. How a finished feature works, which tests guard it and why i
 is on its page in `docs/features/`; what a step did and how it was checked is in its merge commit
 (`git log --grep "Step 7c"`).
 
-**Status:** batches 1 to 10 done, `v1.0.1` released. Batch 11, the web version: step 75a
-done; next, 75b (re-read with the owner on 2026-12-14). The
+**Status:** batches 1 to 10 done, `v1.0.1` released. Batch 11, the web version: steps 75a and
+75b done; next, 76 (re-read with the owner on 2026-12-14). The
 design is locked from step 53 on (owner, 2026-12-12): no later step changes a part's shape,
 size or place ([design-lock.md](features/design-lock.md)).
 
@@ -94,17 +94,6 @@ lines and the stale comments: recommended, owner OK'd, 2026-12-14):
 
 ### Batch 11 (v1.1) — The web version
 
-- **75b — Shadows and ambient occlusion in WebGPU:** step 75a's renderer
-  ([web-renderer.md](features/web-renderer.md)) gains the Mac's occlusion and shadow passes, so
-  the web draws what the Mac's window draws.
-  - Shadow maps sized from WebGPU's `device.limits`: 4096 where it fits, as on the Mac, else
-    2048; the occlusion passes.
-  - `UniformLayoutTests` extended to the occlusion's and shadows' structs (`AmbientOcclusion.h`,
-    `CastShadows.h`, `ScreenSpaceOcclusion.swift`). `OcclusionUniforms` has fields after a
-    `float3`: Metal puts them at +16, WGSL at +12 (Gemini review, 2026-12-13).
-  - `Web/renderer/check.py` with occlusion and shadows on, at 4096 shadows, against the Mac's
-    `--render`; and the stored reference pictures (`Tests/AppTests/References/`) as further
-    cases, within the agreed tolerance.
 - **76 — The viewer, published:** the mechanism with the date field, the crank, Front, Back and
   Side, orbit, zoom and pan, in HTML matching the Mac app's bar; mouse and touch through
   PointerEvent, laid out for the desktop first. The meshes built in a Web Worker, with a loading
@@ -130,7 +119,9 @@ lines and the stale comments: recommended, owner OK'd, 2026-12-14):
   the rest of the commands. Re-anchor needs the App's `Anchoring` (ModernSky's sky turned into
   Mechanism's options) where WebCore can call it: WebCore may import ModernSky since step 73;
   where `Anchoring` lives is settled in this step's proposal. Pointer reset and leap step set by
-  hand at another date than the one shown (`--last-reset`) are not in WebCore's options yet. Settings kept in localStorage as `SavedSettings` keeps them on the
+  hand at another date than the one shown (`--last-reset`) are not in WebCore's options yet.
+  With the Occlusion and Shadows switches, the shadow maps' 192 MB let go while Shadows is off,
+  as the Mac does (step 75b makes them at load and keeps them). Settings kept in localStorage as `SavedSettings` keeps them on the
   Mac, with Restore Defaults; shareable URL parameters override them for that visit, as
   command-line options do on the Mac (`CLAUDE.md`, "Exposure").
 - **78 — Views caught up:** plates, evidence, one train, exploded, cutaway and labels (the
@@ -394,6 +385,7 @@ One line each; the feature page has the detail, the merge commit the record.
 | 73 | The core in WebAssembly: WebCore, a seventh module, hands the readout, meshes, parts and design manifest to JavaScript; `Web/core/` builds one 3.24 MB (gzipped) file and `check.sh` compares it with the Mac; step 68's probe folded in ([web-core.md](features/web-core.md)) |
 | 74 | Batch-end checks and v1.0.1: the code and docs changed since v1.0 read; the web core refuses inputs WebAssembly would wrap ([web-core.md](features/web-core.md)) |
 | 75a | The renderer in WebGPU, studio-lit: the Metal shaders ported to WGSL, the studio light decoded and blurred, materials, finishes and age, 4× multisampling; `Web/index.html` draws the front at a date; `check.py` compares four views with the Mac's in Chrome; `UniformLayoutTests` ([web-renderer.md](features/web-renderer.md)) |
+| 75b | Ambient occlusion and shadows in WebGPU: the Mac's occlusion passes, shadow lights, 4096² maps and soft edges ported; `check.py` with both on and at the reference pictures' dates and options; `UniformLayoutTests` covers their structs ([web-renderer.md](features/web-renderer.md)) |
 
 ## Batch-end checks
 
