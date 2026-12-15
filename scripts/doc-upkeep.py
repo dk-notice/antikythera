@@ -52,7 +52,9 @@ if not since:
 # 1. Git.
 print(f"Steps merged into main since {since}\n")
 print(f"{'step':>5} {'code':>5} {'docs':>5} {'pages':>6} {'Files only':>11}")
-merges = git("log", "main", "--first-parent", "--merges", f"--since={since}", "--reverse",
+# Git reads a bare date as that day at the current time: pin it to midnight.
+start = f"{since} 00:00" if re.match(r"\d{4}-\d\d-\d\d$", since) else since
+merges = git("log", "main", "--first-parent", "--merges", f"--since={start}", "--reverse",
              "--format=%H %s").splitlines()
 for line in merges:
     sha, subject = line.split(" ", 1)
@@ -119,7 +121,7 @@ def commit_kind(command):
 phases = ["plan", "code", "docs", "fixes", "state", "land", "fact-check", "other agents"]
 print(f"\nStep sessions' cost by phase (% of the session; total in millions of units)\n")
 print(f"{'session':32} {'total':>6} " + " ".join(f"{p:>12}" for p in phases))
-# Local midnight at the start of that day, as git's --since reads a bare date.
+# Local midnight at the start of that day, as for git above.
 cutoff = (datetime.datetime.strptime(since, "%Y-%m-%d").timestamp()
           if re.match(r"\d{4}-\d\d-\d\d$", since) else 0)
 reports = []
