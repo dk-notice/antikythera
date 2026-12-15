@@ -61,19 +61,22 @@ import Renderer
 
     /// A plate list kept before step 22 drew the Main Plate shows it, the case and the Earth's
     /// dome, as the default does; one kept between steps 22 and 23a shows the case and the dome;
-    /// one kept before the dome had its own entry (step 26c) shows the dome; a list kept since then
+    /// one kept before the dome had its own entry (step 26c) shows the dome; one kept before the
+    /// Moon phase cylinder had one (2026-12-15) shows the cylinder; a list kept since then
     /// that hides them keeps them hidden.
     @Test func aPlateListKeptBeforeTheMainPlateShowsIt() throws {
         let store = Store()
         store.defaults.set("back,front", forKey: "plates")
-        #expect(try Self.launch([], store).plates == [.back, .front, .main, .woodenCase, .earthDome])
+        #expect(try Self.launch([], store).plates == [.back, .front, .main, .woodenCase, .earthDome, .moonCylinder])
         store.defaults.set(true, forKey: "plates-know-main")
-        #expect(try Self.launch([], store).plates == [.back, .front, .woodenCase, .earthDome])
+        #expect(try Self.launch([], store).plates == [.back, .front, .woodenCase, .earthDome, .moonCylinder])
         store.defaults.set(true, forKey: "plates-know-case")
-        #expect(try Self.launch([], store).plates == [.back, .front, .earthDome])
+        #expect(try Self.launch([], store).plates == [.back, .front, .earthDome, .moonCylinder])
         store.defaults.set(true, forKey: "plates-know-dome")
+        #expect(try Self.launch([], store).plates == [.back, .front, .moonCylinder])
+        store.defaults.set(true, forKey: "plates-know-cylinder")
         #expect(try Self.launch([], store).plates == [.back, .front])
-        for key in ["plates-know-main", "plates-know-case", "plates-know-dome"] { store.defaults.removeObject(forKey: key) }
+        for key in ["plates-know-main", "plates-know-case", "plates-know-dome", "plates-know-cylinder"] { store.defaults.removeObject(forKey: key) }
         store.defaults.set("none", forKey: "plates")
         #expect(try Self.launch([], store).plates == [])
         let viewer = try Self.viewer(saving: store)

@@ -537,13 +537,24 @@ public struct FrontDial {
 
     /// The Earth's dome on its collar, standing on the Moon phase cylinder's face and lifted with
     /// it: drawn with its own plates entry (`Plate.earthDome`), so hiding it shows q1 where it
-    /// comes through the disc. The dome's own frame has z = 0 at its rim, the collar's top.
+    /// comes through the disc; drawn only with the cylinder, so it never floats. The dome's own frame has z = 0 at its rim, the collar's top.
     func domeItems(at moment: Moment, options: ReconstructionOptions) -> [ScenePart] {
         let dials = FrontDials(at: moment, options: options)
         let lift = Self.lifts(lunarDay: dials.lunarDayPointer != nil, dragonHand: dials.dragonHand != nil).moon
         let rim = Self.cylinderFront + lift + FrontDialLayout.earthDomeCollar
         return [ScenePart(DrawItem(mesh: earthDome, transform: Self.turned(dials: dials.moonPointer, z: rim),
                                    material: .paleBronze), "Earth's dome")]
+    }
+
+    /// The Moon phase cylinder on the arbor's squared end, and the spacer on its back: drawn with
+    /// its own plates entry (`Plate.moonCylinder`), so hiding it shows b0 and the phase gearing
+    /// under the disc (owner, 2026-12-15).
+    func cylinderItems(at moment: Moment, options: ReconstructionOptions) -> [ScenePart] {
+        let dials = FrontDials(at: moment, options: options)
+        let lift = Self.lifts(lunarDay: dials.lunarDayPointer != nil, dragonHand: dials.dragonHand != nil).moon
+        let cylinder = Self.turned(dials: dials.moonPointer, z: Self.cylinderBack + lift)
+        return [ScenePart(DrawItem(mesh: moonCylinder[options.moonCylinder]!, transform: cylinder, material: .bronze), "Moon phase cylinder"),
+                ScenePart(DrawItem(mesh: moonSpacer, transform: cylinder, material: .bronze), "Moon phase cylinder spacer")]
     }
 
     /// Each planet's stone [F2021-SI §2.3.2].
@@ -574,10 +585,6 @@ public struct FrontDial {
             items.append(draw(dragonHand, Self.turned(dials: hand, z: dragonHand.z + lifts.dragonHand)))
         }
         items.append(draw(moonPointer, Self.turned(dials: dials.moonPointer, z: moonPointer.z + lift)))
-        // The Moon phase cylinder on the arbor's squared end, and the spacer on its back.
-        let cylinder = Self.turned(dials: dials.moonPointer, z: Self.cylinderBack + lift)
-        items.append(ScenePart(DrawItem(mesh: moonCylinder[kind]!, transform: cylinder, material: .bronze), "Moon phase cylinder"))
-        items.append(ScenePart(DrawItem(mesh: moonSpacer, transform: cylinder, material: .bronze), "Moon phase cylinder spacer"))
         // The central arbor reaches the cylinder, so it rises with the lift: stretched along z.
         // Its squared end turns with the cylinder.
         var arborPlace = Self.turned(dials: 0, z: arbor.z + lift / 2)
