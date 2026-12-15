@@ -46,21 +46,41 @@ const readouts = [];
 for (const line of (await readFile(readoutsPath, 'utf8')).split('\n')) {
     if (line.startsWith('## ')) {
         const [date, codes, flags] = line.slice(3).split('|').map(f => f.trim());
-        readouts.push({ date, codes: codes.split(' ').map(Number), flags, lines: [] });
+        readouts.push({ date, codes: codes === '-' ? [] : codes.split(' ').map(Number), flags, lines: [] });
     } else if (!line.startsWith('#') && readouts.length) {
         readouts.at(-1).lines.push(line);
     }
 }
 readouts.at(-1)?.lines.pop(); // the file's last newline
 report(`readouts stored: ${readouts.length} cases`, readouts.length > 0);
-for (const { date, codes, flags, lines } of readouts) {
-    const mac = lines.join('\n');
-    const web = core.readout(date, codes);
-    report(`readout ${date}${flags ? ' ' + flags.split(' ').filter(f => f.startsWith('--')).join(' ') : ''}`, web === mac);
-    if (web !== mac) {
+// Each case twice: by its option codes where it has them, and through the settings the core
+// holds, its flags sent as the Mac's setting commands after showing its date (so a by-hand reset
+// counts as made then, as `--pointer-reset manual` does), which also checks WebCore's copy of
+// `Anchoring` against the App's.
+function commands(flags) {
+    const words = flags.split(' ').filter(Boolean), sent = [];
+    for (let i = 0; i < words.length; i += 2) {
+        const [flag, value] = [words[i].slice(2), words[i + 1]];
+        if (flag === 'sun-distance') sent[sent.findIndex(c => c.startsWith('moon-phase'))] += ` ${value}`;
+        else sent.push(`${flag} ${value}`);
+    }
+    return sent;
+}
+function compare(what, web, lines) {
+    report(what, web === lines.join('\n'));
+    if (web !== lines.join('\n')) {
         web.split('\n').forEach((line, i) => { if (line !== lines[i]) console.log(`  mac: ${lines[i]}\n  web: ${line}`); });
     }
 }
+for (const { date, codes, flags, lines } of readouts) {
+    const named = `readout ${date}${flags ? ' ' + flags.split(' ').filter(f => f.startsWith('--')).join(' ') : ''}`;
+    if (codes.length === 8) compare(named, core.readout(date, codes), lines);
+    core.show(date);
+    core.setting('defaults');
+    for (const command of commands(flags)) core.setting(command);
+    compare(`${named}, by settings`, core.shownReadout(), lines);
+}
+core.setting('defaults');
 
 // Two manifest entries are the same part as `DesignManifest.Entry.matches` has it: the same pieces
 // and triangles, the box's corners within the slack, the volume within it or its fraction.
@@ -236,7 +256,17 @@ core.readout('2026-12-14'); // still alive after them
     const readings = core.shownReadings();
     expect('readings', [readings.moon, readings.sun, readings.saros, readings.nextEclipse, readings.b1].join(' | '),
            'New moon | Sagittarius, 6.6° | Cell 160 of 223 | Lunar, AD 2026 Dec 31 | 216.55°');
-    report('the moment shown: typed, cranked, stepped, run, refused, exploded, read', wrong.length === 0);
+    // The settings: re-anchored, the readings say so; refused, nothing changes; every setting
+    // has its words and a choice.
+    const anchored = core.setting(`anchor ${core.shown().field}`);
+    expect('anchored', anchored.anchor, core.shown().field);
+    expect('anchored reading', core.shownReadings().setting.includes('2026'), true);
+    try { core.setting('dragon-hand maybe'); wrong.push('dragon-hand maybe: accepted'); } catch (error) { if (!(error instanceof CoreError)) wrong.push(`dragon-hand maybe: ${error}`); }
+    expect('after a refused setting', core.settings().anchor, anchored.anchor);
+    expect('setting words', core.settingWords().settings.every(s => s.choices.length > 0 && s.note), true);
+    expect('credits', core.credits().copyright.includes('CC BY-NC 4.0'), true);
+    core.setting('defaults');
+    report('the moment shown: typed, cranked, stepped, run, refused, exploded, read, settings', wrong.length === 0);
     wrong.forEach(w => console.log(`  ${w}`));
 }
 

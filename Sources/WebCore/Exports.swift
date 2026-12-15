@@ -97,32 +97,74 @@ public func wcParts(_ date: UnsafeRawPointer?, _ dateLength: Int32, _ codes: Uns
     }
 }
 
-/// The same at the moment shown (`wc_show` and the moves after it), `explode` apart (0
-/// assembled to 1 fully apart, `ExplodedView`; step 76e).
+/// The same at the moment shown (`wc_show` and the moves after it) with the settings held
+/// (`wc_setting`), `explode` apart (0 assembled to 1 fully apart, `ExplodedView`; step 76e).
 @_expose(wasm, "wc_shown_parts")
 @_cdecl("wc_shown_parts")
-public func wcShownParts(_ codes: UnsafeRawPointer?, _ codeCount: Int32, _ plates: Int32,
-                         _ lettering: Int32, _ age: Int32, _ explode: Double) -> Int32 {
+public func wcShownParts(_ plates: Int32, _ lettering: Int32, _ age: Int32, _ explode: Double) -> Int32 {
     answering {
         guard ExplodedView.amounts.contains(explode) else { throw Refusal("explode needs 0 to 1, not \(explode)") }
-        let moment = Shown.moment.moment
-        try answerParts(at: moment, options: try options(codes, codeCount, at: moment), plates, lettering, age,
+        try answerParts(at: Shown.moment.moment, options: Shown.settings.options, plates, lettering, age,
                         exploded: ExplodedView(amount: explode))
     }
 }
 
-/// What the dials show at the moment shown with the options' codes, for the readings card
+/// What the dials show at the moment shown with the settings held, for the readings card
 /// (`Readings`, step 76e): one `name<tab>value` line a field, in the order `Readings` lists them.
 @_expose(wasm, "wc_shown_readings")
 @_cdecl("wc_shown_readings")
-public func wcShownReadings(_ codes: UnsafeRawPointer?, _ codeCount: Int32) -> Int32 {
+public func wcShownReadings() -> Int32 {
     answering {
-        let moment = Shown.moment.moment
-        let r = Readings(at: moment, options: try options(codes, codeCount, at: moment))
+        let r = Readings(at: Shown.moment.moment, options: Shown.settings.options)
         Handoff.answer([("setting", r.setting), ("moon", r.moon), ("sun", r.sun), ("metonic", r.metonic),
                         ("games", r.games), ("saros", r.saros), ("nextEclipse", r.nextEclipse), ("b1", r.b1)]
             .map { "\($0.0)\t\($0.1)" }.joined(separator: "\n"))
     }
+}
+
+/// The readout at the moment shown with the settings held: the text `--readout` prints.
+@_expose(wasm, "wc_shown_readout")
+@_cdecl("wc_shown_readout")
+public func wcShownReadout() -> Int32 {
+    answering { Handoff.answer(Readout.text(at: Shown.moment.moment, options: Shown.settings.options)) }
+}
+
+// The settings held (`ShownSettings`): each command answers, or refuses changing nothing, with
+// the settings' text (`ShownSettings.text`).
+
+/// One setting command in the Mac's words (`dragon-hand off`, `anchor 2026-12-15`, `reset`).
+@_expose(wasm, "wc_setting")
+@_cdecl("wc_setting")
+public func wcSetting(_ line: UnsafeRawPointer?, _ lineLength: Int32) -> Int32 {
+    answering {
+        // Checked before anything is read, as the date's length is; the control channel's limit.
+        guard lineLength <= 4096 else { throw Refusal("a setting is at most 4096 bytes, not \(lineLength)") }
+        var settings = Shown.settings
+        try settings.perform(Handoff.text(at: line, length: lineLength), at: Shown.moment.moment)
+        Shown.settings = settings
+        Handoff.answer(settings.text(at: Shown.moment.moment))
+    }
+}
+
+/// The settings held, unchanged.
+@_expose(wasm, "wc_settings")
+@_cdecl("wc_settings")
+public func wcSettings() -> Int32 {
+    answering { Handoff.answer(Shown.settings.text(at: Shown.moment.moment)) }
+}
+
+/// The Settings drawer's words (`ShownSettings.words`).
+@_expose(wasm, "wc_setting_words")
+@_cdecl("wc_setting_words")
+public func wcSettingWords() -> Int32 {
+    answering { Handoff.answer(ShownSettings.words) }
+}
+
+/// The credits in Markdown, then a blank line and the license line (`Credits`).
+@_expose(wasm, "wc_credits")
+@_cdecl("wc_credits")
+public func wcCredits() -> Int32 {
+    answering { Handoff.answer("\(Credits.markdown)\n\n\(Credits.copyright)") }
 }
 
 // The moment shown, and the moves that change it (`ShownMoment`). Each answers, or refuses
@@ -237,10 +279,11 @@ private func answering(_ body: () throws -> Void) -> Int32 {
     }
 }
 
-/// The moment shown, kept between calls. Plain data on the page's one thread, as
+/// The moment shown and the settings held, kept between calls. Plain data on the page's one thread, as
 /// `Handoff.answer` is, so it needs no actor.
 private enum Shown {
     nonisolated(unsafe) static var moment = ShownMoment()
+    nonisolated(unsafe) static var settings = ShownSettings()
 }
 
 /// Runs a move on the moment shown; answers with its text, or refuses leaving it as it was.
