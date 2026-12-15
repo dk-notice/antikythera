@@ -1,0 +1,103 @@
+# The Linux CI (step 76b): the portable modules' tests, the WebAssembly core built and checked,
+# and the web viewer published to GitHub Pages on each push to main. The Mac side keeps no CI:
+# GitHub's Macs are slow and have no real GPU, so scripts/test.sh on the Mac gates every merge
+# (CLAUDE.md, "Testing in this project"). See docs/features/ci-and-site.md.
+#
+# Outside code it runs, on GitHub's machines only: Apple's official Swift image, swift.org's
+# Swift SDK for WebAssembly (checked by its checksum), and GitHub's own actions (Node among them),
+# each pinned to a commit.
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer push to a branch makes an older run's result moot; on main nothing is cancelled, so a
+# publish is never cut off halfway.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  # Mechanism, ModernSky, Geometry, Scene, WebCore and ArchitectureTests. On Linux the package
+  # leaves out Renderer, the App and AppTests (Package.swift). Optimized, with `assert` kept, as
+  # scripts/test.sh builds them.
+  portable-tests:
+    runs-on: ubuntu-24.04
+    container: swift:6.4.2-noble
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Test the portable modules
+        run: swift test -c release -Xswiftc -enable-testing -Xswiftc -assert-config -Xswiftc Debug --disable-xctest
+
+  # The docs' links and names (check-docs.py), and no test removed or skipped unagreed
+  # (check-tests.py): against the push's previous commit, or where the branch left main.
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Check the docs
+        run: scripts/check-docs.py
+      - name: Check no test was removed or skipped
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = push ] && [ -n "$BEFORE" ] && [ "${BEFORE//0/}" != "" ] \
+             && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            scripts/check-tests.py --base "$BEFORE"
+          else
+            scripts/check-tests.py
+          fi
+
+  # The core built to WebAssembly and compared with the Mac's stored results (Web/core/check.mjs),
+  # then the site assembled; on main it is handed to the deploy job.
+  web:
+    runs-on: ubuntu-24.04
+    container: swift:6.4.2-noble
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install the Swift SDK for WebAssembly
+        # The same SDK and checksum as on the Mac (docs/howto.md, "WebAssembly toolchain").
+        run: |
+          swift sdk install \
+            https://download.swift.org/swift-6.4.2-release/wasm-sdk/swift-6.4.2-RELEASE/swift-6.4.2-RELEASE_wasm.artifactbundle.tar.gz \
+            --checksum 83baca83553f8c443cda7b84800912e6e709c3acd2e7ebf277794ca5836c0da5
+      # Ubuntu's own Node (18) reads core.js as CommonJS; 22 and later see that it is a module.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Build the core
+        run: Web/core/build.sh
+      - name: Check the core
+        run: node Web/core/check.mjs
+      - name: Assemble the site
+        run: Web/assemble-site.sh _site
+      # On every push, so a branch's run tries the upload too; only main deploys it.
+      - name: Hand the site to the deploy job
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: _site
+
+  # Publishes the site only once every job above passed, from main only.
+  deploy:
+    needs: [portable-tests, checks, web]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

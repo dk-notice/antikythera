@@ -77,7 +77,7 @@ function blocked({ width, pixels }, w, h) {
 async function check() {
     const cases = await (await fetch('check-cases.json', { cache: 'no-store' })).json();
     const [module, renderer] = await Promise.all([
-        fetch('../core/.build/core.wasm', { cache: 'no-store' }).then(r => r.arrayBuffer()).then(b => WebAssembly.compile(b)),
+        fetch('../core/core.wasm', { cache: 'no-store' }).then(r => r.arrayBuffer()).then(b => WebAssembly.compile(b)),
         Renderer.create()]);
     const core = await loadCore(module);
     core.buildScene();

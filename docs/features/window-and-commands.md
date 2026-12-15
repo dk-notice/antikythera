@@ -296,7 +296,7 @@ and orbits about the point panned to.
 - `scripts/control.sh`, `scripts/make-app.sh` (the icon: [releases.md](releases.md)).
 - Tests (what each covers: [docs/testing.md](../testing.md)): `ControlChannelTests`,
   `LaunchOptionsTests`, `SavedSettingsTests`, `SettingsPanelTests`, `OrbitCameraTests`,
-  `RunningTests`, `DateEntryTests` (in MechanismTests), `IdleWindowTests`, `ReadoutTests`, `ReferenceImageTests`,
+  `RunningTests`, `DateEntryTests` (in MechanismTests), `IdleWindowTests`, `ReadoutTests` (in MechanismTests), `AppReadoutTests` (the clock's date), `ReferenceImageTests`,
   and `ReconstructionOptionsTests` (the defaults pure 2021).
 
 ## Known limits

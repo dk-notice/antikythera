@@ -23,15 +23,17 @@ Install the toolchain once ([howto.md](../howto.md#webassembly-toolchain)), then
 repository root:
 
 ```
-Web/core/check.sh                              # builds core.wasm and the Mac app, then compares them
+Web/core/check.sh                              # builds core.wasm, then compares it with the Mac's results
 python3 -m http.server 8765 --bind 127.0.0.1 --directory Web/core
 ```
 
-`check.sh` runs `Web/core/build.sh` (which writes `Web/core/.build/core.wasm`), builds the Mac app
-with `swift build -c release`, then `node Web/core/check.mjs`. Node has to be installed, but no npm
-packages are used. It prints `same` or `DIFFERS` for each comparison and exits 1 if any differs:
+`check.sh` runs `Web/core/build.sh` (which writes `Web/core/core.wasm`, ignored by git), then
+`node Web/core/check.mjs`, which needs no Mac app: the Mac's side is stored in the repository, so
+the Linux CI runs the same check ([ci-and-site.md](ci-and-site.md)). Node has to be installed, but
+no npm packages are used. It prints `same` or `DIFFERS` for each comparison and exits 1 if any differs:
 
 ```
+readouts stored: 9 cases                                 same
 readout -204-05-12                                       same
 ...
 design manifest, written in WebAssembly                  same
@@ -44,8 +46,10 @@ core.wasm: 11.9 MB, 3.24 MB gzipped, limit 10 MB         same
 
 - **Readout:** six dates with the default options (the epoch, an eclipse in the Saros dial's
   first cycle, J2000, a recent date, both ends of the date range), then three dates with every
-  readout option changed from its default, each against `--readout` with the matching flags,
-  character for character.
+  readout option changed from its default, each against the Mac's `--readout` with the matching
+  flags, stored in `Web/core/readouts.txt`, character for character. `StoredReadoutTests` keeps
+  that file true; when it fails, it writes the fresh file to `build/readouts.txt`, to look at and
+  copy over.
 - **Design manifest:** the text the core writes, against
   `Tests/SceneTests/References/design-manifest.txt`, character for character.
 - **Arrays:** what a renderer will read. Every part's piece count, box, triangle count and volume
@@ -129,19 +133,19 @@ readout, the number of parts and meshes, and how long the scene took to build.
   (the moment shown and its moves); the target and
   library product in the root `Package.swift`.
 - In `Web/core/`: the wrapper package (`Package.swift` and its `main.swift`); `build.sh` (the
-  pinned toolchain, debug info stripped); `check.sh`, which builds both sides and runs
-  `check.mjs`, the comparison; `core.js` (the exports as JavaScript functions), `wasi.js` (the
+  pinned toolchain, debug info stripped); `check.sh`, which builds the core and runs
+  `check.mjs`, the comparison, with `readouts.txt`, the Mac's stored readouts; `core.js` (the exports as JavaScript functions), `wasi.js` (the
   WASI layer) and `index.html` (the page).
 - The readout's text and its decimal writing, `Readout`, in Mechanism; the system clock's date
   as a moment (`Moment(Date)`), in App, the one App-only part of the readout.
 - Tests: `OptionCodesTests` (the option codes and their refusals), `ArchitectureTests` (no
   Foundation in the portable modules or WebCore), `ShownMomentTests`, `ReadoutDecimalsTests`,
-  `ReadoutTests`.
+  `ReadoutTests`, `StoredReadoutTests`.
 
 ## Known limits
 
-- `check.sh` is run by hand: `scripts/test.sh` doesn't run it, as it needs the WebAssembly
-  toolchain and a release build of both sides. Step 76b's CI is to run it on every push.
+- `scripts/test.sh` doesn't run `check.sh`, as it needs the WebAssembly toolchain: it is run by
+  hand before merging a change to the portable modules, and by the Linux CI on every push.
 - The core is checked in Node. A browser runs it in the renderer's check
   ([web-renderer.md](web-renderer.md)), which compares pictures, not the readout.
 - No Re-anchor. Re-anchoring needs the App's `Anchoring` to turn ModernSky's sky into Mechanism's
@@ -174,7 +178,7 @@ readout, the number of parts and meshes, and how long the scene took to build.
   Chrome matters once something is drawn: the renderer's `check.py` drives it ([web-renderer.md](web-renderer.md)).
 - **The check outside `scripts/test.sh`** (recommended, owner OK'd, 2026-12-14): it needs the
   separate toolchain and a slow release build. It is run before merging a change to the portable
-  modules, and by CI from step 76b.
+  modules, and by the Linux CI on every push (step 76b).
 - **The readout probe folded into the core** (recommended, owner OK'd, 2026-12-14): step 68's
   probe folder was deleted; one WebAssembly file, so two builds of the same modules can't
   drift apart.

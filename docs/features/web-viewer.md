@@ -15,7 +15,10 @@ The viewer in Chrome at 1200 × 750, as it opens, at today's date:
 
 ## How to use it
 
-Build the core once (`Web/core/build.sh`; toolchain: [howto.md](../howto.md#webassembly-toolchain)),
+Open **https://dk-notice.github.io/antikythera/** in a browser with WebGPU (checked in Chrome).
+It is published from `main` by the Linux CI ([ci-and-site.md](ci-and-site.md)).
+
+To run it from a checkout instead: build the core once (`Web/core/build.sh`; toolchain: [howto.md](../howto.md#webassembly-toolchain)),
 serve `Web/` on this Mac only and open `http://127.0.0.1:8765/` in a browser with WebGPU (checked
 in Chrome):
 
@@ -78,7 +81,6 @@ either end.
 
 - No Settings (step 77) and no views beyond Front, Back and Side (step 78); occlusion and shadows
   always on.
-- Not published yet: it runs only from a local server (step 76b puts it on GitHub Pages).
 - Checked in Chrome on this Mac, with a mouse, keys and simulated touches; never on a real touch
   screen, a phone, Safari or Firefox. Laid out for the desktop: at 1200 px wide the bar takes two
   lines, at 840 three.

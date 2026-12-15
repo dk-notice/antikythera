@@ -100,7 +100,7 @@ date.
   JPL in both windows), `ReanchorTests` (nothing moves when anchored at the epoch; on a 2026
   anchor each correction as above; fixed numbers for other suites), `ReanchorSkyTests` (anchored
   on 1977 May 19 against JPL, two-sided), re-anchored runs in `EclipseGlyphsTests`,
-  `FrontGearingTests` and `PlanetRingSkyTests`, `ReadoutTests` (each of ModernSky's numbers
+  `FrontGearingTests` and `PlanetRingSkyTests`, `AppReadoutTests` (each of ModernSky's numbers
   reaching its field, the re-anchored glyph dates on real full and new moons),
   `ControlChannelTests`, `LaunchOptionsTests`, `SettingsPanelTests` (the commands, options and
   Time group).
@@ -156,7 +156,7 @@ date.
 - Re-anchoring reaches Mechanism only as numbers in `ReconstructionOptions.time` (`Reanchor`):
   shifts in days, the Date pointer and ring by whole holes (`dateHoles`), the planets by their
   places (`Planet.Calibration`), handed over by the App's `Anchoring`
-  (`ReadoutTests/anchoringCarriesEachOfModernSkysNumbersToItsField`); an anchor only from 3000 BC
+  (`AppReadoutTests/anchoringCarriesEachOfModernSkysNumbersToItsField`); an anchor only from 3000 BC
   to AD 3000 (`Anchoring.years`, refused by the option and the command); `ModernSky` holds the
   modern formulas and only the App imports it (`ArchitectureTests`). A change to a train or a
   starting reading must keep `ReanchorTests` and the two-sided `ReanchorSkyTests` passing.

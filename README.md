@@ -27,6 +27,10 @@ with Apple silicon (M1 and later) and macOS 15 or later. The app is signed and n
 Apple, so macOS asks once, the first time, whether to open an app downloaded from the internet.
 What each version adds: [CHANGELOG.md](CHANGELOG.md).
 
+**In a browser:** [dk-notice.github.io/antikythera](https://dk-notice.github.io/antikythera/), a
+web version in progress, in a browser with WebGPU (checked in Chrome): the same mechanism with the
+window's control bar, not yet its Settings ([the web viewer](docs/features/web-viewer.md)).
+
 **Status:** an update of the first full release (v1.0.1). The whole mechanism works, front and back, and the
 inscriptions are drawn: the Front Cover, Back Cover, Parapegma and Back Plate inscriptions, the
 dials' words and the planets' ring markings, with the Earth's dome on the Moon phase cylinder.
@@ -169,9 +173,9 @@ Or `scripts/make-app.sh`, then `open build/Antikythera.app`, for an ordinary Mac
 Tests: `scripts/test.sh` ([docs/testing.md](docs/testing.md)). Making a signed release:
 [releases](docs/features/releases.md).
 
-A web version is in progress: the same mechanism in a browser with WebGPU, with the window's
-control bar but not yet its Settings. It isn't published yet; to try it, build its core and serve
-`Web/` on your own machine ([the web viewer](docs/features/web-viewer.md)).
+The web version is published from `main` by a Linux CI on GitHub, which also runs the portable
+modules' tests on every push ([the CI and the site](docs/features/ci-and-site.md)); to run it
+from a checkout, build its core and serve `Web/` ([the web viewer](docs/features/web-viewer.md)).
 
 ## Documentation
 

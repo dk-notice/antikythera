@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-14 (step 76a: the web viewer; step 76b next)
+Updated: 2026-12-14 (step 76b: the Linux CI and the published site; step 76c next)
 
 Last workflow retro: 2026-12-14.
 
@@ -27,9 +27,9 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Batch 11, the web version: 75a, 75b and 76a done; the viewer runs from a local server
-  ([web-viewer.md](docs/features/web-viewer.md)). Next: 76b, the Linux CI and GitHub Pages
-  (`docs/plan.md`, its open question on `UniformLayoutTests`).
+- Batch 11, the web version: 75a, 75b, 76a and 76b done; the Linux CI publishes the viewer from
+  `main` ([ci-and-site.md](docs/features/ci-and-site.md)). Next: 76c, the scene-only AppTests moved to
+  SceneTests and the hand-copied layouts checked (`docs/plan.md`).
 - The outside review of Scene, WebCore and `Web/` was put off at 75a (owner, 2026-12-14):
   offer it again at the batch's end.
 - Fragment A's CT readings and pictures: `reference/PAK2018-CT/`, outside git ([ASSETS.md](ASSETS.md)).
@@ -132,8 +132,9 @@ its page's Decisions (`docs/features/`); read the page before changing that feat
   rename runs through every module and test.
 - A change to Mechanism, ModernSky, Geometry, Scene or WebCore runs `Web/core/check.sh` before
   merging (`docs/howto.md`, "Checking the portable core"): `scripts/test.sh` doesn't build the
-  WebAssembly side, so a Foundation call or a WebCore layout change passes it unseen until
-  76b's CI. A change to `PartWords`' or `MeshWords`' layout changes `core.js` with it.
+  WebAssembly side, so a Foundation call or a WebCore layout change passes it unseen until the
+  Linux CI runs after the push. A change to `PartWords`' or `MeshWords`' layout changes `core.js`
+  with it; one to the readout's text, `Web/core/readouts.txt` (`StoredReadoutTests`).
 - The web renderer copies the Metal shaders function for function (`Web/renderer/*.wgsl`): a
   change to a shader, a uniform struct or a look the Mac draws is carried to its WGSL twin in the
   same step, and `Web/renderer/check.py` run before merging (`docs/howto.md`, "Checking the web
@@ -225,13 +226,11 @@ later batches.
 
 ## Known limits
 
-Each feature page's "Known limits" holds them; the ones a stranger meets first:
-[case.md](docs/features/case.md) (sizes chosen),
-[frame.md](docs/features/frame.md) (the frame's sizes chosen), [circular-plate.md](docs/features/circular-plate.md)
-(modules chosen to fit), [re-anchor.md](docs/features/re-anchor.md),
-[evidence-view.md](docs/features/evidence-view.md), [releases.md](docs/features/releases.md)
-(Apple silicon, macOS 15 or later), [video.md](docs/features/video.md),
-[window-and-commands.md](docs/features/window-and-commands.md).
+Each feature page's "Known limits" holds them; a stranger meets first the chosen sizes
+([case.md](docs/features/case.md), [frame.md](docs/features/frame.md),
+[circular-plate.md](docs/features/circular-plate.md)) and the limits of
+[re-anchor.md](docs/features/re-anchor.md), [releases.md](docs/features/releases.md) and
+[web-viewer.md](docs/features/web-viewer.md).
 
 ## Workflow changes to upstream
 
