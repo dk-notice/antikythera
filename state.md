@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-14 (step 76a: the web viewer; step 76b next)
+Updated: 2026-12-14 (step 76b: the Linux CI and the published site; step 76c next)
 
 Last workflow retro: 2026-12-14.
 
@@ -27,9 +27,10 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Batch 11, the web version: 75a, 75b and 76a done; the viewer runs from a local server
-  ([web-viewer.md](docs/features/web-viewer.md)). Next: 76b, the Linux CI and GitHub Pages
-  (`docs/plan.md`, its open question on `UniformLayoutTests`).
+- Batch 11, the web version: 75a, 75b, 76a and 76b done; the viewer is published from `main`
+  at https://dk-notice.github.io/antikythera/ by the Linux CI
+  ([ci-and-site.md](docs/features/ci-and-site.md)). Next: 76c, the scene-only AppTests moved to
+  SceneTests and the hand-copied layouts checked (`docs/plan.md`).
 - The outside review of Scene, WebCore and `Web/` was put off at 75a (owner, 2026-12-14):
   offer it again at the batch's end.
 - Fragment A's CT readings and pictures: `reference/PAK2018-CT/`, outside git ([ASSETS.md](ASSETS.md)).
@@ -132,8 +133,13 @@ its page's Decisions (`docs/features/`); read the page before changing that feat
   rename runs through every module and test.
 - A change to Mechanism, ModernSky, Geometry, Scene or WebCore runs `Web/core/check.sh` before
   merging (`docs/howto.md`, "Checking the portable core"): `scripts/test.sh` doesn't build the
-  WebAssembly side, so a Foundation call or a WebCore layout change passes it unseen until
-  76b's CI. A change to `PartWords`' or `MeshWords`' layout changes `core.js` with it.
+  WebAssembly side, so a Foundation call or a WebCore layout change passes it unseen until the
+  Linux CI runs after the push. A change to `PartWords`' or `MeshWords`' layout changes `core.js`
+  with it; a change to the readout's text refreshes `Web/core/readouts.txt`
+  (`StoredReadoutTests`).
+- The Linux CI builds the package without Renderer, the App and AppTests (`Package.swift`): a
+  portable module or its tests that reach for an Apple-only framework fail there, not on the Mac
+  ([ci-and-site.md](docs/features/ci-and-site.md)).
 - The web renderer copies the Metal shaders function for function (`Web/renderer/*.wgsl`): a
   change to a shader, a uniform struct or a look the Mac draws is carried to its WGSL twin in the
   same step, and `Web/renderer/check.py` run before merging (`docs/howto.md`, "Checking the web
