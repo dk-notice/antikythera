@@ -106,10 +106,13 @@ storedTables.forEach(({ title, table }, i) => {
     const other = writtenTables[i]?.table ?? new Map();
     for (const name of new Set([...table.keys(), ...other.keys()])) {
         const a = table.get(name), b = other.get(name);
+        // A change the default shows too is listed once, under the default, as Swift lists it.
+        if (i > 0 && a === storedTables[0].table.get(name) && b === writtenTables[0]?.table.get(name)) continue;
         if (!a || !b || !matches(a, b)) manifestWrong.push(`${title}: ${name}: stored ${a ? JSON.stringify(a) : 'none'}; web ${b ? JSON.stringify(b) : 'none'}`);
     }
 });
-report('design manifest, written in WebAssembly', manifestWrong.length === 0, written === stored ? 'to the character' : 'within the slack');
+report('design manifest, written in WebAssembly', manifestWrong.length === 0,
+       manifestWrong.length ? '' : written === stored ? 'to the character' : 'within the slack');
 manifestWrong.slice(0, 10).forEach(w => console.log(`  ${w}`));
 
 // 3. The arrays. Measured as `DesignManifest.tables` measures: at the epoch, every plate and
