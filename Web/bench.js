@@ -6,6 +6,7 @@
 //   ?shadows=off      start without shadows: the shadow maps (192 MB) are never made
 //   ?occlusion=off    draw without the ambient occlusion
 //   ?dpr=1.5          cap the pixel density (0.5 to 4; the screen's own when absent)
+//   ?msaa=1           draw without multisampling (4, the default, otherwise)
 //   ?blur=panel       a drawer-sized frosted-glass panel over the canvas, as step 76e might have
 //   ?blur=none        no blur anywhere: the bar becomes plain dark glass
 //   ?bench            run the benchmark (the settings above become the first setup's)
@@ -22,6 +23,7 @@ export function testSettings(search) {
         occlusion: onOff('occlusion') ?? true,
         dpr: query.has('dpr') && dpr >= 0.5 && dpr <= 4 ? dpr : null,
         blur: ['bar', 'panel', 'none'].includes(query.get('blur')) ? query.get('blur') : 'bar',
+        msaa: query.get('msaa') === '1' ? 1 : 4,
         bench: query.has('bench'),
     };
 }
@@ -107,7 +109,7 @@ function showTable(box, rows, page) {
     const pad = (text, width) => String(text).padEnd(width);
     const lines = [
         `${navigator.userAgent}`,
-        `GPU: ${page.gpu}`,
+        `GPU: ${page.gpu}; multisampling ${page.msaa}×`,
         `Screen ${screen.width} × ${screen.height} points, density ${devicePixelRatio}`,
         '',
         `${pad('Setup', 32)}${pad('Canvas', 12)}${pad('fps', 6)}${pad('slow 5%', 9)}unpaced`,

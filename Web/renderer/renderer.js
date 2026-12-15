@@ -54,8 +54,11 @@ export class Renderer {
     // Asks the browser for a GPU, compiles the shaders and prepares the studio light (decoded,
     // mipmapped, blurred for each roughness). `studioURL` is the `.hdr` file. With `shadows`
     // false the shadow maps (192 MB) are never made and every frame is drawn without them: a
-    // phone short of memory can still draw (step 76d's `?shadows=off`).
-    static async create(studioURL = new URL('studio_small_09_2k.hdr', import.meta.url), { shadows = true } = {}) {
+    // phone short of memory can still draw (step 76d's `?shadows=off`). With `samples` 1 the lit
+    // pass draws without multisampling (step 76d's `?msaa=1`: Safari shades every sample of a
+    // multisampled pass, WebKit bug 326660).
+    static async create(studioURL = new URL('studio_small_09_2k.hdr', import.meta.url),
+                        { shadows = true, samples = SAMPLE_COUNT } = {}) {
         if (!navigator.gpu) throw new NoWebGPU('This browser has no WebGPU, which the model needs to draw it. Recent versions of Chrome, Edge and Safari have it.');
         // The studio image is kept in half floats (studio.js), as on the Mac.
         if (typeof Float16Array === 'undefined') throw new NoWebGPU('This browser is too old to draw the model: please update it.');
@@ -73,7 +76,7 @@ export class Renderer {
             ...names.map(name => text(here(`${name}.wgsl`)))]);
         const wgsl = Object.fromEntries(names.map((name, i) => [name, sources[i]]));
         // Each module is its file with the shared files it needs put in front, as Metal includes headers.
-        const renderer = new Renderer(device, {
+        const renderer = new Renderer(device, samples, {
             mesh: wgsl.mapping + wgsl.occlusion + wgsl.shadows + wgsl.mesh,
             environment: wgsl.mapping + wgsl.environment, tone: wgsl.tone,
             occlusionPasses: wgsl.occlusion + wgsl['occlusion-passes'], shadowMaps: wgsl.shadows + wgsl['shadow-maps'] });
@@ -83,8 +86,9 @@ export class Renderer {
         return renderer;
     }
 
-    constructor(device, shaders) {
+    constructor(device, sampleCount, shaders) {
         this.device = device;
+        this.sampleCount = sampleCount;
         this.meshes = [];  // the GPU's copy of the core's meshes, in its order, so an index names both
         this.boxes = [];   // each mesh's { min, max }, for the shadow maps' bounds
         this.drawStride = Math.ceil(DRAW.size / device.limits.minUniformBufferOffsetAlignment)
@@ -128,7 +132,7 @@ export class Renderer {
             // Meshes are closed, so back faces are never seen (until the cut, step 78).
             primitive: { topology: 'triangle-list', frontFace: 'ccw', cullMode: 'back' },
             depthStencil: { format: DEPTH_FORMAT, depthWriteEnabled: true, depthCompare: 'less' },
-            multisample: { count: SAMPLE_COUNT },
+            multisample: { count: sampleCount },
         }));
         this.occlusion = new ScreenSpaceOcclusion(device, this.modules.mesh, this.modules.occlusionPasses,
                                                   this.frameLayout, this.drawLayout, vertexBuffers);
@@ -322,8 +326,10 @@ export class Renderer {
             frameGroup = targets.occludedGroup;
         }
         const light = encoder.beginRenderPass({
-            colorAttachments: [{ view: targets.samples, resolveTarget: targets.resolved, loadOp: 'clear',
-                                 clearValue: [0, 0, 0, 0], storeOp: 'discard' }],
+            colorAttachments: [targets.samples
+                ? { view: targets.samples, resolveTarget: targets.resolved, loadOp: 'clear', clearValue: [0, 0, 0, 0],
+                    storeOp: 'discard' }
+                : { view: targets.resolved, loadOp: 'clear', clearValue: [0, 0, 0, 0], storeOp: 'store' }],
             depthStencilAttachment: { view: targets.depths, depthLoadOp: 'clear', depthClearValue: 1,
                                       depthStoreOp: 'discard' },
         });
@@ -395,11 +401,13 @@ export class Renderer {
     // the occlusion at that size (or the open stand-in, with occlusion off).
     #targets(width, height) {
         if (this.targets?.width === width && this.targets?.height === height) return this.targets;
-        if (this.targets) for (const t of ['samplesTexture', 'depthsTexture', 'resolvedTexture', 'sizeBuffer']) this.targets[t].destroy();
+        if (this.targets) for (const t of ['samplesTexture', 'depthsTexture', 'resolvedTexture', 'sizeBuffer']) this.targets[t]?.destroy();
         const make = (format, sampleCount, usage) =>
             this.device.createTexture({ size: [width, height], format, sampleCount, usage });
-        const samplesTexture = make(SCENE_FORMAT, SAMPLE_COUNT, GPUTextureUsage.RENDER_ATTACHMENT);
-        const depthsTexture = make(DEPTH_FORMAT, SAMPLE_COUNT, GPUTextureUsage.RENDER_ATTACHMENT);
+        // Without multisampling the light is drawn straight into the resolved image.
+        const multisampled = this.sampleCount > 1;
+        const samplesTexture = multisampled ? make(SCENE_FORMAT, this.sampleCount, GPUTextureUsage.RENDER_ATTACHMENT) : null;
+        const depthsTexture = make(DEPTH_FORMAT, this.sampleCount, GPUTextureUsage.RENDER_ATTACHMENT);
         const resolvedTexture = make(SCENE_FORMAT, 1, GPUTextureUsage.RENDER_ATTACHMENT | GPUTextureUsage.TEXTURE_BINDING);
         const resolved = resolvedTexture.createView();
         const sizeBuffer = this.device.createBuffer({ size: 16, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
@@ -418,7 +426,7 @@ export class Renderer {
             width, height, samplesTexture, depthsTexture, resolvedTexture, sizeBuffer,
             openGroup: frameGroup(this.occlusion.open.createView()),
             occludedGroup: frameGroup(this.occlusion.view(width, height)),
-            samples: samplesTexture.createView(), depths: depthsTexture.createView(), resolved,
+            samples: samplesTexture?.createView(), depths: depthsTexture.createView(), resolved,
             toneGroup: this.device.createBindGroup({ layout: this.#tonePipeline('rgba8unorm-srgb').getBindGroupLayout(0),
                 entries: [{ binding: 0, resource: resolved }, { binding: 1, resource: { buffer: this.toneBuffer } }] }),
         };

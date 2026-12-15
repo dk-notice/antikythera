@@ -412,7 +412,7 @@ try {
     const [module, made] = await Promise.all([
         fetch('core/core.wasm').then(r => { if (!r.ok) throw new Error(`core.wasm: ${r.status}`); return r.arrayBuffer(); })
             .then(bytes => WebAssembly.compile(bytes)),
-        Renderer.create(undefined, { shadows: test.shadows })]);
+        Renderer.create(undefined, { shadows: test.shadows, samples: test.msaa })]);
     renderer = made;
     core = await loadCore(module);
     say('Building the mechanism…');
@@ -445,6 +445,7 @@ try {
             },
             stop: stopRunning,
             gpu: renderer.gpu,
+            msaa: test.msaa,
             size: () => ({ width: canvas.width, height: canvas.height }),
             // Frames drawn into a texture the canvas's size, a day apart so the shadow maps are
             // redrawn too, then waited for: the GPU's own time a frame, with no display pacing.
