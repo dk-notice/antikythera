@@ -27,12 +27,9 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Batch 11, the web version: 75a to 76c done ([ci-and-site.md](docs/features/ci-and-site.md)).
-- The web interface agreed (2026-12-15): 76d, a Safari and iPhone check, then 76e, 77,
-  78, 78b (`docs/plan.md`).
-- 76d: the Mac measured ([web-viewer.md](docs/features/web-viewer.md#measuring-its-speed));
-  next, the owner's iPhone run of the site's `?bench`, then a step on Safari's slow shadows.
-- Fragment A's CT readings and pictures: `reference/PAK2018-CT/`, outside git ([ASSETS.md](ASSETS.md)).
+- Batch 11, the web version: 75a to 76c done; then 76d to 78b (`docs/plan.md`). 76d: the Mac
+  measured ([web-viewer.md](docs/features/web-viewer.md#measuring-its-speed)); next, the
+  owner's iPhone run of the site's `?bench`, then a step on Safari's slow shadows.
 
 ## Decisions that steer future work
 
