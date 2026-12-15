@@ -8,7 +8,7 @@ import simd
 
 /// Single parts shown or hidden (step 38a): `parts only` draws exactly the parts named and
 /// `parts hide` everything else; every drawn part can be named; the `parts` command and
-/// `--parts` with `--render` reach the same `PartFilter`; the choice isn't kept between launches.
+/// `--parts` with `--render` or `--video` reach the same `PartFilter`; the choice isn't kept between launches.
 @MainActor @Suite struct PartFilterTests {
     /// With `only`, exactly the named parts are drawn; with `hide`, every other part; together
     /// they are the whole scene. On top of a train, only what the train draws is left.

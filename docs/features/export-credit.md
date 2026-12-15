@@ -124,8 +124,6 @@ plain `swift build` has no `Info.plist`, so its record says "commit unknown".
 - The credit can overlap engraving in the corner (the Parapegma's lines on a front view). The
   shadow keeps it readable.
 - A record written by a plain `swift build` says "commit unknown".
-- The record of a movie made in the window doesn't hold the window's single parts shown or
-  hidden: a movie draws every part, whatever `parts` says.
 
 ## Decisions
 
