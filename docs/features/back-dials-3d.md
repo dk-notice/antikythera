@@ -93,7 +93,7 @@ lines (`LetteringShape`). The original glyphs also give the hour of the eclipse;
 the ZigZag Model (step 90). The flat `--layout` drawing writes the
 same lines as SVG text.
 
-**The dials' other inscriptions** (`BackDialInscriptions.swift`, step 25a), what each says from
+**The dials' other inscriptions** (`BackDialLayout`, step 25a), what each says from
 the modern readings [IAM2016 §4.4], in capitals without accents:
 
 - *Metonic cells.* Each cell names its month, split over two or three lines as the dial splits
@@ -143,7 +143,8 @@ the Metonic pointer in Fragment B and reconstructed in the paper's Fig. 5 [ASCE2
 the plate out:
 
 - *The shaft's end.* A round shaft 4.4 mm across from the plate, trimmed to a square tip 3.3 mm
-  a side. Inside the plate and the machine the shaft is its arbor's 3.3 mm, the mean of the four back arbors measured on the CT (step 46).
+  a side. Inside the plate and the machine the shaft is its arbor's 3.3 mm
+  ([back-gearing-3d.md](back-gearing-3d.md#how-it-works), "Shafts").
 - *The head cap*, on the square tip: three cylinders, a narrow end (6.2 mm across), a wider
   middle segment (7.7 mm) and a disc 2.8 mm thick, cut to two flats 10.8 mm apart that face along
   the pointer. The disc's outer face has the four quarter-ring cavities the paper found on the CT
@@ -187,36 +188,26 @@ reads "Pale and gray parts: hypothetical or inferred" ([evidence view](evidence-
 
 ## Files
 
-- `Sources/Mechanism/BackDialLayout.swift`: `followerPoint`, `distanceToSlotLine`,
-  `cellDividers`, `scaleOuterEdge`, `sarosFiducialMarks`, the pointers' sizes; `BackDials.pointerAngle(on:)`
-- `Sources/Mechanism/SpiralPointerFixing.swift`: the sizes and heights of the shaft's end, the
-  head cap, the bracket, the pin and the tip
-- `Sources/Geometry/BackPlateShape.swift`: the plate with its slot and the dial arbors' holes
-- `Sources/Geometry/BackScalesShape.swift`, `EngravingShape.swift`: the engraved lines, the
-  three presumed fiducial marks apart (`presumedFiducialMarks`)
-- `Sources/Mechanism/GlyphMarks.swift`: `Lettering`, `BackDialLayout.glyphMark` (where each
-  glyph's letters go); `Sources/Geometry/LetteringShape.swift`: the letters' meshes
-- `Sources/Mechanism/BackDialInscriptions.swift`: the months, years, skipped days and small
-  dials' words, and where each goes; `MetonicCalendar.swift`: the skipped days
-- `Sources/Geometry/PointerShape.swift`: the pointers' meshes;
-  `SpiralPointerFixingShape.swift`: the shaft's end, the head cap, the bracket and the pin
-- `Sources/Scene/BackDialPointers.swift`: placing the pointers for a moment, the depths
-- `Sources/Scene/MechanismScene.swift`, `Sources/Scene/Plate.swift`: the plate's parts and its default
-- `Sources/Scene/Material.swift`: `darkBronze`, `engraving`
+Where everything on the back face goes is `BackDialLayout`, in Mechanism: the slot, the cell
+lines and the scale's edge, the fiducial marks, the followers' places, the pointers' sizes, each
+glyph's letters (`Lettering`) and the dials' other inscriptions. `BackDials` gives each pointer's
+angle, `MetonicCalendar` the skipped days, and `SpiralPointerFixing` the sizes and heights of
+the parts that carry a spiral pointer. Shaped, in Geometry, by `BackPlateShape` (the plate with
+its slot and the dial arbors' holes), `BackScalesShape` and `EngravingShape` (the engraved
+lines), `LetteringShape` (the letters), `PointerShape` and `SpiralPointerFixingShape`. Placed,
+in Scene, by `BackDialPointers` (the pointers for a moment, and their depths) and
+`MechanismScene`; the plates shown by default are `Plate`'s, and the colors `Material`'s.
 
-- Tests: `BackScaleTests` (the follower in the slot under the pointer and back to the inner turn
-  when a cycle ends, the cell lines clear of the slots and spanning their strip, the spiral
-  pointer through its bracket, `theSarosDialHasFourFiducialMarksInsideItsInnermostTurn`),
-  `SpiralPointerFixingTests` (the cap, bracket and pin stacking as the section draws them; tip
-  and bracket clear of the small pointers), `SpiralPointerFixingShapeTests`,
-  `CoverClearanceTests/eachSpiralPointerStandsOnItsCapAndBracket`, `GlyphMarkTests` (what each
-  mark says, inside its cell, bars over their own letters, letters as closed solids),
-  `BackInscriptionTests` (the months, the cells read on Fragment B [IAM2016 §4.4 i], the skipped
-  days, the small dials' words, `theSharedStripIsSplitBetweenTheDials`),
-  `LayoutDrawingTests/drawingShowsEveryAxisCellAndPointer`, `BackPlateShapeTests` (the plate's
-  area and closed mesh), `LaunchOptionsTests/allPlatesAreShownUnlessListed`,
-  `ControlChannelTests/platesCommandShowsAndHidesThePlates`, `ReferenceImageTests` against
-  `Tests/AppTests/References/back-quarter-year.png` and `front-quarter-year.png`.
+Tests: `BackScaleTests` (the follower in the slot and back at a cycle's end, the cell lines, the
+spiral pointer through its bracket, the fiducial marks), `SpiralPointerFixingTests` and
+`SpiralPointerFixingShapeTests` (cap, bracket and pin stacked as the section draws them, clear of the
+small pointers),
+`CoverClearanceTests` (each spiral pointer on its cap and bracket), `GlyphMarkTests` (what each
+mark says, inside its cell), `BackInscriptionTests` (the months, the cells read on Fragment B
+[IAM2016 §4.4 i], the skipped days, the small dials' words, the shared strip),
+`BackPlateShapeTests`, `LayoutDrawingTests`, `LaunchOptionsTests` and `ControlChannelTests` (the
+plates setting), `ReferenceImageTests` against `back-quarter-year.png` and
+`front-quarter-year.png` in `Tests/AppTests/References/`.
 
 ## Known limits
 
@@ -240,8 +231,7 @@ reads "Pale and gray parts: hypothetical or inferred" ([evidence view](evidence-
   cells reconstructed from the calendar's cycle are blue ([evidence-view.md](evidence-view.md)).
 - Through the slot you see whatever is behind the plate: gears, or the background.
 - The spiral pointers' shafts are 4.4 mm across only behind the plate; the plate's hole and the
-  arbor inside the machine are 3.3 mm, chosen: the mean of the four back arbors measured on the
-  CT (step 46).
+  arbor inside the machine are the arbor's chosen 3.3 mm.
 - The two spiral pointers can meet where the two slots end: with the manual reset, both stop
   there until reset, and are drawn through each other, tips, arrow pins and the ends of their
   bars. Nothing published says what the original did there, so it is left (owner, 2026-12-11,
@@ -304,8 +294,8 @@ reads "Pale and gray parts: hypothetical or inferred" ([evidence view](evidence-
   described (step 25a).
 - The back scales' lines, the followers' places, the pointers' sizes and the glyph marks' places
   are in `BackDialLayout` (`BackScaleTests`, `GlyphMarkTests`); the 3D plate and the `--layout`
-  drawing both draw them from there. So are the dials' other inscriptions
-  (`BackDialInscriptions.swift`): a new line of letters near a slot, a dial or the skipped-day
+  drawing both draw them from there. So are the dials' other inscriptions:
+  a new line of letters near a slot, a dial or the skipped-day
   strip must keep `BackInscriptionTests` passing (inside its cell, 0.3 mm from the slots, the
   small dials clear of the strip, each spiral's lines and letters in its own half of the strip
   shared at the junction, `BackDialLayout.isInOwnScale`). The skipped days come only from
