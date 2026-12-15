@@ -59,8 +59,9 @@ arrays ([web-core.md](features/web-core.md)). `scripts/test.sh` doesn't run it (
 WebAssembly toolchain), so it is run by hand.
 
 **The WebGPU renderer** is compared with the Mac by `Web/renderer/check.py`, run by hand before
-merging a change to the web renderer or to the Metal shaders it copies: four views drawn in
-Chrome without a window, each against the Mac's `--render`, within a tolerance over 4 × 4 blocks
+merging a change to the web renderer or to the Metal shaders it copies: views drawn in Chrome
+without a window, with ambient occlusion and shadows off and on, the stored reference pictures'
+dates and options among them, each against the Mac's `--render`, within a tolerance over 4 × 4 blocks
 ([web-renderer.md](features/web-renderer.md#checked-against-the-mac)).
 
 ## What each group of tests guards
@@ -166,9 +167,9 @@ doesn't cover, so a change there is checked another way.
   how it was made, seeded the same way every launch, the switch overriding it, each board of the
   case's wood with one grain along its longest side (`FinishTests`); the back paler and pinker
   just polished, darker and browner used (`AgeTests`).
-- **The web renderer's uniforms:** each struct laid out alike in Swift, Metal, WGSL and
-  `renderer.js`'s offset tables, and the Mac's settings it copies (`UniformLayoutTests`); its
-  pictures are checked by hand (above).
+- **The web renderer's uniforms:** each struct laid out alike in Swift, Metal, WGSL and the
+  JavaScript's offset tables, the occlusion's and shadows' included, and the Mac's settings it
+  copies (`UniformLayoutTests`); its pictures are checked by hand (above).
 - **Files:** the `--layout` SVGs (`LayoutDrawingTests`, `FrontLayoutDrawingTests`,
   `TrainDrawingTests`), each movie setting reaching its frames, the window's single parts among them (`MovieTests`), the credit and
   record (`ExportCreditTests`).

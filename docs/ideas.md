@@ -129,10 +129,6 @@ Debugging and picture tools parked when the design was locked (owner, 2026-12-12
   draws another look than its record claims. To do: one `Look` value in the Renderer, passed
   whole. Since step 64, `SavedSettingsTests/restoreDefaultsForgetsEverything` holds Restore
   Defaults to a launch's look. Fits the step that next adds a look setting, or step 77, which brings the look settings to the web.
-- **The shadow and occlusion twin structs unchecked** (fresh-eyes review, step 64):
-  `ShadowLight`, `ShadowUniforms` and `OcclusionUniforms` match their `.h` twins only by comment;
-  a field added on one side shifts the rest. `UniformLayoutTests` covers the frame, draw, tone
-  and prefilter structs since step 75a; step 75b extends it to these (`docs/plan.md`).
 - **Behavior keyed on exact material values** (fresh-eyes review, step 64): `Age.aged`,
   `PartFinish.kind`, `EvidenceView.tinted` and `bronzed`, and `ScenePart.labelMaterial` compare
   materials by `==`, so a bronze with a retuned roughness would not age, take a finish or tint.

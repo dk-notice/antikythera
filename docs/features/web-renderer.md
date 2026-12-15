@@ -4,24 +4,34 @@
 
 Draws the mechanism in a web browser the way the Mac app draws it. The Mac's Metal renderer is
 ported by hand to WebGPU and its shading language, WGSL, with no libraries. A page shows the
-front at a typed date, lit by the same photographed studio, with the same materials, finishes and
-bronze age as the Mac app with ambient occlusion and shadows off. Those two, and every control
-of the viewer, come in steps 75b and 76 (`docs/plan.md`, batch 11).
+front at a typed date, lit by the same photographed studio, with the same materials, finishes,
+bronze age, ambient occlusion and shadows as the Mac app ([lighting.md](lighting.md)). The
+viewer's controls come in step 76 (`docs/plan.md`, batch 11).
 
-Mac app (left) and Chrome (right), the front at the epoch, drawn at 960 × 600 by
-`Web/renderer/check.py` (scaled to 1200 wide), which also measured how far apart they are:
+Mac app (left) and Chrome (right), the front at the epoch with occlusion and shadows, drawn at
+960 × 600 by `Web/renderer/check.py` (scaled to 1200 wide), which also measured how far apart
+they are:
 
 ![The Mac's picture and the web's](web-renderer.png)
 
-| Case | Mean difference over 4 × 4 blocks (of 255) | Blocks off by more than 16 | Pixels off by more than 16 |
-|---|---|---|---|
-| Front, the epoch | 0.64 | 0.08% | 2.4% |
-| Back, the epoch | 0.67 | 0.07% | 2.3% |
-| Side, 2026-12-14 | 0.09 | 0.02% | 0.1% |
-| Front, 2026-12-14, used bronze | 0.51 | 0.02% | 2.1% |
+| Case | Occlusion and shadows | Mean difference over 4 × 4 blocks (of 255) | Blocks off by more than 16 | Pixels off by more than 16 |
+|---|---|---|---|---|
+| Front, the epoch | off | 0.64 | 0.08% | 2.4% |
+| Back, the epoch | off | 0.67 | 0.07% | 2.3% |
+| Side, 2026-12-14 | off | 0.09 | 0.02% | 0.1% |
+| Front, 2026-12-14, used bronze | off | 0.51 | 0.02% | 2.1% |
+| Front, the epoch | on | 0.66 | 0.09% | 2.3% |
+| Back, the epoch | on | 0.83 | 0.12% | 3.0% |
+| Side, 2026-12-14 | on | 0.09 | 0.02% | 0.1% |
+| Front, 2026-12-14, used bronze | on | 0.54 | 0.03% | 1.9% |
+| Front, 92 days after the epoch | on | 0.65 | 0.08% | 2.3% |
+| Back, 92 days after the epoch | on | 0.83 | 0.12% | 3.0% |
+| Front, the same, 354-day ring | on | 0.65 | 0.08% | 2.3% |
+| Front, the Dragon Hand's case | on | 0.65 | 0.08% | 2.3% |
 
-The pixels that differ lie on edges: thin lines, letters and the rims of rings. The Mac's
-`--render` averages 8 slightly shifted passes, and the web draws one, as the Mac's window does.
+The last four are the stored reference pictures' dates and options (`ReferenceImageTests`). The
+pixels that differ lie on edges: thin lines, letters and the rims of rings. The Mac's `--render`
+averages 8 slightly shifted passes, and the web draws one, as the Mac's window does.
 
 ## How to use it
 
@@ -47,7 +57,8 @@ To compare with the Mac, run `Web/renderer/check.py` (below).
   studio's blur and DFG table, from `Environment.metal`), `tone.wgsl` (Khronos PBR Neutral) and
   `mapping.wgsl` (the equirectangular mapping both need, put in front of each by `renderer.js`).
   The comments explaining *why* stay in the Metal files.
-- **The passes**, as `FrameRenderer` draws one window frame: the parts lit into a 4×
+- **The passes**, as `FrameRenderer` draws one window frame: the shadow maps, if the parts
+  moved; the occlusion's half-size distances, estimate and blur; the parts lit into a 4×
   multisampled half-float image, resolved, then tone-mapped over the background into an sRGB
   view of the target. The canvas itself is plain 8-bit; its `-srgb` view converts on write, as the
   Mac's `bgra8Unorm_srgb` target does. One uniform buffer holds every part's uniforms, each picked
@@ -62,6 +73,19 @@ To compare with the Mac, run `Web/renderer/check.py` (below).
   grain come from WebCore (`PartWords`), so the age's and finishes' rules stay in Scene
   ([web-core.md](web-core.md)). New meshes (lettering is built the first time it is drawn) are
   copied to the GPU after each `parts`, as `FrameRenderer.catchUp` does.
+- **Ambient occlusion** (`occlusion.js`, `occlusion.wgsl`, `occlusion-passes.wgsl`): the Mac's
+  screen-space GTAO, pass for pass ([lighting.md](lighting.md#how-it-works)). WebGPU has no
+  sampler that reads zero outside an image, so the distances are read with a bounds check, as
+  the Metal file already does for this port.
+- **Shadows** (`shadow-lights.js`, `shadows.js`, `shadows.wgsl`, `shadow-maps.wgsl`): the
+  softbox and two lamps found in the studio image as `ShadowLights` finds them, each blurred as
+  the studio is into a layer of its own, and three 4096² depth maps drawn one layer a pass,
+  again only when a part or its place changes. The lights are worked out in doubles where Swift
+  uses 32-bit floats; they come out as the Mac's (softbox about 13° × 11°, 25° up; lamps about
+  2.7° × 1.2°, 13° up). WGSL counts the shadow bindings as used even where `castShadows` is off,
+  so the pipeline without shadows is given a stand-in of 1 × 1 textures.
+- **Shared WGSL.** As Metal includes a header, `renderer.js` puts the shared files in front of
+  each module: `mapping.wgsl`, `occlusion.wgsl` and `shadows.wgsl` before `mesh.wgsl`.
 - **Uniforms laid out as Metal's.** Metal gives a `float3` 16 bytes, WGSL a `vec3f` 12, so a
   scalar after one lands 4 bytes apart. Each such WGSL field carries `@align(16)`, and the
   byte offsets JavaScript writes are one table per struct in `renderer.js`.
@@ -77,26 +101,37 @@ the same cases in WebGPU and measures each against the Mac's picture. Chrome is 
 its DevTools pipe (`--remote-debugging-pipe`), not a port, since its "virtual time" doesn't wait
 for the GPU. Both pictures of each case are left in `Web/renderer/.check/`.
 
-A case passes when, over 4 × 4 blocks, the mean difference is at most 1.0 of 255 and at most
-0.25% of blocks are off by more than 16. Lowering the exposure by 4% gave a mean of 1.8 to 2.5
-on the front and back, so the check catches an error of that size; the side view is mostly
-background and caught it only weakly (0.68).
+Each case says whether occlusion and shadows are on; the cases at the stored reference
+pictures' dates are drawn in the default look on both sides, since the web core can't switch to
+their all-bronze look until step 78. A case passes when, over 4 × 4 blocks, the mean difference
+is at most 1.0 of 255 and at most 0.25% of blocks are off by more than 16. Lowering the exposure
+by 4% gave a mean of 1.8 to 2.5 on the front and back, so the check catches an error of that
+size; the side view is mostly background and caught it only weakly (0.68). It catches the web
+drawing without shadows or without occlusion on every front and back case, but not on the side.
 
 ## Files
 
 - In `Web/renderer/`: `renderer.js` (the device, the studio's preparation, the meshes, the
-  passes), `studio.js`, `camera.js`, the four WGSL files, and the check (`check.py`,
-  `check.html`, `check-cases.json`). `studio_small_09_2k.hdr` there is a link to the Renderer's
+  passes), `studio.js`, `camera.js`, the occlusion's and shadows' files (above), the WGSL files,
+  and the check (`check.py`, `check.html`, `check-cases.json`). `studio_small_09_2k.hdr` there is a link to the Renderer's
   copy. The page is `Web/index.html`.
 - What the page draws comes from the core, `Web/core/core.js` ([web-core.md](web-core.md)).
 - Tests: `UniformLayoutTests` (in AppTests) lays out each struct by Metal's rules and WGSL's,
-  reads `renderer.js`'s tables, and compares all three with Swift's layout; it also holds the
-  constants `renderer.js` copies (exposure, studio turn, background, samples, blur levels).
+  reads the JavaScript's offset tables, and compares all three with Swift's layout, the
+  occlusion's and shadows' structs included; it also holds the constants the web copies
+  (exposure, studio turn, background, samples, blur levels, the occlusion's reach, the shadow
+  maps' size and bias, the shadow lights' threshold and count).
 
 ## Known limits
 
-- No ambient occlusion and no shadows yet (step 75b); no cut, so no cutaway (step 78). The page
-  shows only the front at a typed date (step 76 brings the viewer).
+- No cut, so no cutaway (step 78). The page shows only the front at a typed date, with occlusion
+  and shadows always on (step 76 brings the viewer, step 77 the switches).
+- The three shadow maps take 192 MB of GPU memory, made at load and kept, where the Mac lets
+  them go when Shadows is turned off. A device short of memory fails at load. Desktop first;
+  phones untried.
+- One pass and no history, as the Mac's window: a line thinner than a pixel, such as the
+  engraved dividers between the back dials' cells at 960 × 600, breaks into dots where the
+  Mac's 8-pass still shows a faint line. The Mac's window draws the same at that size.
 - Checked in Chrome on this Mac (Apple GPU, Metal) only. Safari, Edge, Firefox and other GPUs
   are untested. A browser with no `navigator.gpu` at all shows the message but wasn't tried.
 - `check.py` needs Chrome at its usual place in `/Applications`, and runs only by hand: no test
@@ -112,6 +147,12 @@ background and caught it only weakly (0.68).
   and a WebGL fallback were declined, so both sides draw alike from the same shader logic.
 - **Split in two** (recommended, owner OK'd, 2026-12-14): 75a the studio-lit mechanism, 75b
   occlusion and shadows, each checked against the Mac.
+- **4096² shadow maps everywhere** (recommended, owner OK'd, 2026-12-14): WebGPU guarantees
+  textures up to 8192 on every device, so the planned fallback to 2048 was dropped; one size
+  draws the same shadows as the Mac.
+- **The reference pictures' cases against a fresh Mac render** (recommended, owner OK'd,
+  2026-12-14): not against the stored pictures, whose all-bronze look the web core can't draw
+  until step 78; the same dates and options, in the default look on both sides.
 - **No supersampling on the web** (recommended, owner OK'd, 2026-12-14): the web version exports
   no stills, and the window draws one pass.
 - **WGSL structs laid out as Metal's** (step 75a): with `@align(16)`, JavaScript writes the same
