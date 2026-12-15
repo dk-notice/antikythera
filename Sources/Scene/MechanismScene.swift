@@ -331,7 +331,7 @@ public final class MechanismScene {
                                     width: BackDialLayout.engravingWidth, depth: BackDialPointers.engravingDepth)),
                                 offset: SIMD3(0, 0, Float(BackDialPointers.engravingMiddle))),
                            .engraving, "Saros fiducial marks, reconstructed"),
-                          (try scales(hypothetical: true), .paleBronze, "Callippic Scale")],
+                          (try scales(hypothetical: true), .paleEngraving, "Callippic Scale")],
                   .front: parapegmaPlates + rivets + catches,
                   // The covers (step 23b), each built in place.
                   .frontCover: [(try placed(CaseShape.frontCover()), .bronze, "Front Cover"),
