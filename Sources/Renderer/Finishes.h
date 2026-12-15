@@ -161,7 +161,8 @@ static inline float latewood(metal::float3 p, metal::float3 axis, float ringSpac
 // given. Its toning is uneven, blotches darker and lighter where hands held it or it stayed dry
 // (chosen: about 5 mm and 1.5 mm across, ±12 %); its edges and teeth, the sides along its axis
 // where fingers and meshing teeth rub, show the brighter metal under the toning, unevenly
-// (chosen: 35 to 75 % of the way to the new bronze); and its recesses are darker, by the
+// (chosen: 35 to 75 % of the way to the new bronze), fading out over curved surfaces as they
+// turn to face along the axis; and its recesses are darker, by the
 // ambient occlusion taken squared (chosen). Drawn whether or not the finishes are, as age is
 // the part's color, not a mark of how it was made.
 static inline void wearSurface(thread Surface &s, constant DrawUniforms &draw, metal::float3 objectPosition,
@@ -173,12 +174,12 @@ static inline void wearSurface(thread Surface &s, constant DrawUniforms &draw, m
     float blotch = ((valueNoise(q / 5.0, seed) - 0.5) * shown(5.0, pixel)
                     + 0.5 * (valueNoise(q / 1.5, seed ^ 0x1b873593u) - 0.5) * shown(1.5, pixel)) / 1.5;
     s.baseColor = metal::saturate(s.baseColor * (1 + 0.24 * blotch));
-    metal::float3 on = metal::normalize(objectNormal);
-    if (metal::abs(on.z) < 0.5) {
-        float rub = 0.55 + 0.4 * (valueNoise(objectPosition / 2.0, seed ^ 0x85ebca6bu) - 0.5) * shown(2.0, pixel);
-        s.baseColor = metal::mix(s.baseColor, draw.rubbedColor, rub);
-        s.roughness -= 0.1 * rub;
-    }
+    // How much a surface is a side: faded in between |z| 0.65 and 0.35 (chosen), not switched at
+    // 0.5, or a curved part (the crank's fluted knob) shows a hard, wavy edge where it crosses.
+    float side = 1 - metal::smoothstep(0.35, 0.65, metal::abs(metal::normalize(objectNormal).z));
+    float rub = side * (0.55 + 0.4 * (valueNoise(objectPosition / 2.0, seed ^ 0x85ebca6bu) - 0.5) * shown(2.0, pixel));
+    s.baseColor = metal::mix(s.baseColor, draw.rubbedColor, rub);
+    s.roughness -= 0.1 * rub;
     s.recess = 2;
 }
 
