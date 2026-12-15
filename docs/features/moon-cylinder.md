@@ -54,7 +54,7 @@ scripts/control.sh moon-cylinder 2021                  # reply: moon-cylinder 20
 To see inside it:
 
 ```
-.build/release/Antikythera --render behind.png --date -204-06-03T06:00 --view back --plates none --moon-cylinder wright \
+.build/release/Antikythera --render behind.png --date -204-06-03T06:00 --view back --plates cylinder --moon-cylinder wright \
   --parts "only Moon phase cylinder,Moon phase cylinder spacer,Moon pointer,Moon phase sphere,Moon phase sphere arbor,q1,b0,central arbor"
 .build/release/Antikythera --render cut.png --date -204-05-12T13:21 --view side --cutaway half --plates front,display,dome,cylinder
 ```

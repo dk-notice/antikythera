@@ -9,8 +9,8 @@ with the date, from the same tooth counts that set the front dial's pointers.
 
 ![The gearing on b1 at the epoch, plates hidden, Dragon Hand fitted](front-gearing.png)
 
-(`--render front-gearing.png --date -204-05-12T13:21 --view front --plates none --credit off`; the Moon phase
-cylinder, in front of the Strap, hides its middle.)
+(`--render front-gearing.png --date -204-05-12T13:21 --view front --plates cylinder --credit off`; the Moon phase
+cylinder, in front of the Strap, hides its middle; `--plates none` hides it too.)
 
 Between b1 and the Strap, back to front:
 

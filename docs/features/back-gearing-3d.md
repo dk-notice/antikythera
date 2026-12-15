@@ -31,7 +31,7 @@ scripts/control.sh plates none                                                  
 ```
 
 In the window: View → Plates, a checkbox for each plate: front, back, the Circular Plate, the
-Main Plate ([frame.md](frame.md)), the front's ring display, the case, the Earth's dome and the Front and Back Covers
+Main Plate ([frame.md](frame.md)), the front's ring display, the case, the Earth's dome, the Moon phase cylinder and the Front and Back Covers
 ([case.md](case.md)). All but the two covers are shown unless the list says otherwise.
 
 ## How it works

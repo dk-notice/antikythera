@@ -156,7 +156,8 @@ end. The shape is [F2021 Fig. 6f]'s, which shows the dome from the side. The `do
   Fig. 6f] draws it (owner, 2026-12-11).
 - The dome shown or hidden by its own entry in the plates setting, `dome`, shown by default
   (owner, 2026-12-09): a view choice, as the plates are, not a reconstruction option. It hides
-  only the dome: the Moon phase cylinder under it is always drawn (step 40).
+  only the dome. The Moon phase cylinder under it has its own entry, `cylinder` (owner,
+  2026-12-15), and hiding it takes the dome with it ([moon-cylinder.md](moon-cylinder.md)).
 - The planet rings' synodic marks stand where turning the model finds each event, worked out in
   closed form from each train's geometry plus the ring's calibration turn (`SynodicScale.degrees`);
   a change to a train, a pin geometry or the calibration must keep `SynodicScaleTests` passing (the

@@ -19,8 +19,7 @@
 /// 2026-12-08): the Front Cover with its molding, and the Back Cover with its catches. The
 /// slots in the case's walls the Back Cover's bolts run into stay with the case.
 ///
-/// And the Earth's dome on the Moon phase cylinder (step 26c; the cylinder itself is always
-/// drawn, step 40), which hides q1 where it comes through the cylinder's disc: shown by default, as the 2021 model has it, and switched on its own (owner,
+/// And the Earth's dome on the Moon phase cylinder (step 26c), which hides q1 where it comes through the cylinder's disc: shown by default, as the 2021 model has it, and switched on its own (owner,
 /// 2026-12-09), not with the ring display.
 ///
 /// And the Moon phase cylinder itself (owner, 2026-12-15), whose disc covers b0 and the phase

@@ -8,14 +8,14 @@ it (`BackGearing`, [back-gearing.md](back-gearing.md)).
 
 ![b1 from the front, 92 days after the epoch](main-drive-wheel.png)
 
-*From the front with the plates hidden (`--plates none`), 205 BC August 12, 13:21 UT, 92 days after
+*From the front with the plates hidden but the Moon phase cylinder (`--plates cylinder`), 205 BC August 12, 13:21 UT, 92 days after
 the epoch: b1 has turned about 90.7° since then, 107.2° from where Fragment A shows it, so the two
 spokes with round holes (B and C) stand at about half past 7 and half past 10, mostly under the
 solid gears on b1's front ([front-gearing.md](front-gearing.md)); the back gearing shows below
 b1 ([back-gearing-3d.md](back-gearing-3d.md)). The Moon
-pointer, the Moon phase cylinder with its rod and sphere, and the Dragon Hand, on the central
-arbor and tubes, stay with the plates hidden.
-(`--render main-drive-wheel.png --date -204-08-12T13:21 --view front --plates none --size 1200x750 --credit off`.)*
+pointer, the phase sphere with its rod, and the Dragon Hand, on the central arbor and tubes,
+stay with the plates hidden; the Moon phase cylinder stays by its own entry.
+(`--render main-drive-wheel.png --date -204-08-12T13:21 --view front --plates cylinder --size 1200x750 --credit off`.)*
 
 ## How to use it
 

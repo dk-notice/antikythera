@@ -8,7 +8,7 @@ can be looked at. The D-plate lies under the Strap with r1 and Venus's disk behi
 
 ![The gearing on b1's front with the Strap left out](single-parts.png)
 
-(`--render single-parts.png --date -204-05-12 --plates none --parts "hide Strap" --size 960x640 --credit off`.)
+(`--render single-parts.png --date -204-05-12 --plates cylinder --parts "hide Strap" --size 960x640 --credit off`.)
 
 ## How to use it
 
