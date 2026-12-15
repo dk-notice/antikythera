@@ -152,8 +152,11 @@ page's multisampling check also runs on the first case and must keep Chrome at 4
   up alike at that size in pixels (a guess: the window was looked at only at 4080 × 2420, where
   the dividers are solid lines).
 - Checked in Chrome on this Mac (Apple GPU, Metal) only; Safari on this Mac and on an iPhone 18 Pro
-  only run through the benchmark ([web-viewer.md](web-viewer.md#measuring-its-speed)), its pictures not compared. Edge,
-  Firefox and other GPUs are untested. A browser with no `navigator.gpu` at all shows the message but wasn't tried.
+  only run through the benchmark ([web-viewer.md](web-viewer.md#measuring-its-speed)), its pictures not compared. Firefox
+  with WebGPU turned on, on Linux with an NVIDIA RTX 4090, and Safari on a MacBook and an iPhone
+  reported working (the owner, 2026-12-15), their pictures not compared; Edge untested. Firefox
+  on Linux without WebGPU shows the message saying the browser has no WebGPU (the owner,
+  2026-12-15).
 - Safari draws without multisampling, so its edges are FXAA's, not the Mac's: lines thinner than
   a pixel break up more, and at density 1 the dials' ticks are darker dots where the Mac shows
   faint lines. At the density of Apple's screens (2 or 3) they read as in Chrome. Safari's

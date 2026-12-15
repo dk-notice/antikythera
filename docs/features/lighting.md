@@ -160,7 +160,8 @@ one slice a pass, and comparison samplers.
 - **A 6 mm reach** (step 59, chosen): at Lepine's 3 mm, set there for a watch, the stacked gears
   under the Circular Plate stayed flat at the whole machine's view.
 - **An off switch, on by default** (recommended, owner OK'd, 2026-12-13): for slower Macs; v0.8 ran on
-  an M1 with macOS 15 (2026-12-13), its speed there not measured.
+  an M1 with macOS 15 (2026-12-13), felt as fast as on the M4 Max (the owner, 2026-12-15; not
+  measured).
 - **No reflection capture** (owner, 2026-12-13): one captured from the mechanism's center sees
   only the inside of b1 and the plates, so every polished part would reflect the same close
   bronze. The specular occlusion darkens blocked reflections instead.

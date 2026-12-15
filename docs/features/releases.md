@@ -113,7 +113,7 @@ Once per Mac, it needs:
 - Not tested by a script: opening the download on a Mac that never built it (done by hand on an M1
   with macOS 15 for v0.8, 2026-12-13, and v1.0, 2026-12-14, and again for each release); the quarantine check
   stands in between.
-- Not checked: how the icon looks in the Dock and Finder at every size.
+- The icon looks right in the Dock and Finder (the owner, 2026-12-15).
 
 ## Decisions
 

@@ -245,7 +245,7 @@ plates setting), `ReferenceImageTests` against `back-quarter-year.png` and
   slots' center lines.
 - `back-quarter-year.png`, at 640 × 400, barely shows the fiducial marks and the blank index
   lines of cells 214 and 219 (fewer than 0.2% of its pixels), so it doesn't guard them.
-- Not verified: how the pointers look moving in the window; only still frames were looked at.
+- The pointers move in the window as they should (the owner, 2026-12-15).
 
 ## Decisions
 

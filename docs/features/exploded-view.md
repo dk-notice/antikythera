@@ -166,8 +166,7 @@ below), after the train and the evidence view have chosen them, never from fixed
   moves with that part's layer.
 - A stretched part with sloping faces (a rounded rivet head) is lit as if its faces sloped less.
 - From the front or back the change is hard to see; look from the side or at an angle.
-- Not verified by hand: how View → Exploded View, its shortcut and the slider look and feel in
-  the window, and whether the easing looks smooth to the eye.
+- View → Exploded View, its shortcut and the slider work in the window (the owner, 2026-12-15).
 
 ## Decisions
 

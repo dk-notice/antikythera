@@ -154,8 +154,8 @@ measured 2026-12-13).
 - The layout drawings (`--layout`) are Greek only.
 - The first switch to English, or the first time a cover or the labels are shown, pauses while
   that lettering is built (not measured on its own).
-- Not verified by hand: how the Settings panel's segmented control and the View menu item look
-  and feel, and whether the English reads well at a normal viewing distance.
+- The Settings panel's segmented control and the View menu item work (the owner, 2026-12-15).
+  Not verified: whether the English reads well at a normal viewing distance.
 - Not verified by eye: the Back Cover's Part I in English, mostly behind the gearing in renders
   (a cutaway cuts the cover too). Its lines are placed by the same code as Part II's, which reads
   well, and tested the same way.

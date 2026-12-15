@@ -110,7 +110,8 @@ window (4080 × 2316). The iPhone: an iPhone 18 Pro on battery, Low Power Mode o
   ([web-renderer.md](web-renderer.md#how-it-works)).
 - Step 76f, Safari 27 on the Mac as it now opens: the check measured 46 ms a frame at 4× and
   7 ms without, so it draws without; every setup above at 60 fps, unpaced 7.1 ms as opened,
-  4.7 to 7.2 across them. The iPhone wasn't run again.
+  4.7 to 7.2 across them. The iPhone wasn't benchmarked again; with step 76e's interface it felt
+  smooth, at least 60 fps (the owner, 2026-12-15, by eye).
 - With multisampling, the shadows were two thirds of Safari's frame (about 240 shadow-map
   reads a pixel, done four times); without it they cost 2.6 ms on the Mac.
 - Chrome is held by the page's own work, the same 6.3 ms at every size.
