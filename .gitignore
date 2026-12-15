@@ -20,3 +20,6 @@ reference/
 # SwiftPM build folder when run without scripts/test.sh (e.g. `swift build -c release`)
 .build/
 __pycache__/
+
+# The web renderer check's pictures (Web/renderer/check.py)
+Web/renderer/.check/

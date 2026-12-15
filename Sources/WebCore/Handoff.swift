@@ -36,6 +36,11 @@ enum Handoff {
     /// Words as the answer: each `UInt32` as it is, each `Float` by its bits, little-endian as
     /// WebAssembly's memory is.
     static func answer(_ words: [UInt32]) {
+        answer(bytes: littleEndian(words))
+    }
+
+    /// Words as bytes, little-endian, for an answer that also carries text (`PartWords`).
+    static func littleEndian(_ words: [UInt32]) -> [UInt8] {
         var bytes: [UInt8] = []
         bytes.reserveCapacity(words.count * 4)
         for word in words {
@@ -44,6 +49,6 @@ enum Handoff {
             bytes.append(UInt8(truncatingIfNeeded: word >> 16))
             bytes.append(UInt8(truncatingIfNeeded: word >> 24))
         }
-        answer(bytes: bytes)
+        return bytes
     }
 }

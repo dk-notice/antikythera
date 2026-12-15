@@ -58,6 +58,11 @@ manifest, and every part's box, triangles and volume recomputed in JavaScript fr
 arrays ([web-core.md](features/web-core.md)). `scripts/test.sh` doesn't run it (it needs the
 WebAssembly toolchain), so it is run by hand.
 
+**The WebGPU renderer** is compared with the Mac by `Web/renderer/check.py`, run by hand before
+merging a change to the web renderer or to the Metal shaders it copies: four views drawn in
+Chrome without a window, each against the Mac's `--render`, within a tolerance over 4 × 4 blocks
+([web-renderer.md](features/web-renderer.md#checked-against-the-mac)).
+
 ## What each group of tests guards
 
 Grouped by what they protect; a group's suites are named so `scripts/test.sh <Suite>` can run
@@ -140,7 +145,8 @@ doesn't cover, so a change there is checked another way.
 
 - **Guards:** each option's number reaches its own option, and a number out of range, too many or
   too few is refused (`OptionCodesTests`).
-- **Doesn't guard:** what crosses to JavaScript, which `Web/core/check.sh` checks by hand (above).
+- **Doesn't guard:** what crosses to JavaScript, which `Web/core/check.sh` checks by hand (above);
+  `core.js`'s names for the ages are checked only by the renderer's pictures.
 
 ### The app as a user drives it (AppTests)
 
@@ -160,6 +166,9 @@ doesn't cover, so a change there is checked another way.
   how it was made, seeded the same way every launch, the switch overriding it, each board of the
   case's wood with one grain along its longest side (`FinishTests`); the back paler and pinker
   just polished, darker and browner used (`AgeTests`).
+- **The web renderer's uniforms:** each struct laid out alike in Swift, Metal, WGSL and
+  `renderer.js`'s offset tables, and the Mac's settings it copies (`UniformLayoutTests`); its
+  pictures are checked by hand (above).
 - **Files:** the `--layout` SVGs (`LayoutDrawingTests`, `FrontLayoutDrawingTests`,
   `TrainDrawingTests`), each movie setting reaching its frames, the window's single parts among them (`MovieTests`), the credit and
   record (`ExportCreditTests`).

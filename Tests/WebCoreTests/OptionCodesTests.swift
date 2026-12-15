@@ -46,5 +46,8 @@ import Testing
         #expect(OptionCodes.plates(-1) == nil)
         #expect(OptionCodes.plates(1 << 9) == nil)
         #expect(OptionCodes.plates((1 << 9) - 1)?.count == 9)
+        #expect(OptionCodes.age(-1) == nil)
+        #expect(OptionCodes.age(3) == nil)
+        #expect((0...2).map { OptionCodes.age(Int32($0)) } == [.polished, .toned, .used])
     }
 }

@@ -5,8 +5,8 @@ result), committed. How a finished feature works, which tests guard it and why i
 is on its page in `docs/features/`; what a step did and how it was checked is in its merge commit
 (`git log --grep "Step 7c"`).
 
-**Status:** batches 1 to 10 done, `v1.0.1` released. Next, batch 11, the web version, from
-step 75 (re-read with the owner on 2026-12-14). The
+**Status:** batches 1 to 10 done, `v1.0.1` released. Batch 11, the web version: step 75a
+done; next, 75b (re-read with the owner on 2026-12-14). The
 design is locked from step 53 on (owner, 2026-12-12): no later step changes a part's shape,
 size or place ([design-lock.md](features/design-lock.md)).
 
@@ -94,37 +94,25 @@ lines and the stale comments: recommended, owner OK'd, 2026-12-14):
 
 ### Batch 11 (v1.1) — The web version
 
-- **75 — The renderer in WebGPU:** our Metal renderer ported by hand to WGSL (not Three.js), so
-  both look the same. Our own mipmap pass, the studio image at 16-bit float, 4× multisampling; a
-  clear message where the browser has no WebGPU (no WebGL fallback). It ports batch 8's
-  lighting, materials and age setting too.
-  - The studio light from the raw `studio_small_09_2k.hdr`: our own RGBE decoder in JavaScript
-    (`CLAUDE.md`, "Exposure") and the GPU prefiltering the Mac does.
+- **75b — Shadows and ambient occlusion in WebGPU:** step 75a's renderer
+  ([web-renderer.md](features/web-renderer.md)) gains the Mac's occlusion and shadow passes, so
+  the web draws what the Mac's window draws.
   - Shadow maps sized from WebGPU's `device.limits`: 4096 where it fits, as on the Mac, else
-    2048.
-  - A test of the uniform structs' field offsets and sizes across Swift, Metal and WGSL
-    (`FrameRenderer.swift`, `MeshShading.h`, `Shaders.metal`, `Environment.metal`,
-    `AmbientOcclusion.h`, `ScreenSpaceOcclusion.swift`). Five fields
-    follow a `float3` (in `FrameUniforms`, `DrawUniforms`, `OcclusionUniforms`): Metal puts them
-    at +16, WGSL at +12 (Gemini review, 2026-12-13).
-  - A local Chrome check on the Mac, with no npm (no `package.json`, no `node_modules`),
-    comparing WebGPU renders with the Mac reference pictures within a stated tolerance (two GPUs
-    never match pixel for pixel), at 4096 shadows; run before merging any WebGPU change and
-    written into `docs/howto.md`.
-  - The web core's loose ends a renderer meets (step 74's fresh-eyes review, read in the code,
-    not run; recommended, owner OK'd, 2026-12-14): `core.js` checks each answer's length
-    (`wc_answer_length()`) against what it decodes in `parts()` and `mesh()`, so a drifted layout
-    can't read neighbouring memory silently; `parts()` says when it names meshes past the count
-    read after `buildScene` (lettering and label meshes are added on first use), so the renderer
-    catches up as `FrameRenderer` does; lettering the scene couldn't build is reported on every
-    call, not only the first (`MechanismScene.buildOnce`); `wc_part_names` tied to the
-    `wc_parts` answer it names.
+    2048; the occlusion passes.
+  - `UniformLayoutTests` extended to the occlusion's and shadows' structs (`AmbientOcclusion.h`,
+    `CastShadows.h`, `ScreenSpaceOcclusion.swift`). `OcclusionUniforms` has fields after a
+    `float3`: Metal puts them at +16, WGSL at +12 (Gemini review, 2026-12-13).
+  - `Web/renderer/check.py` with occlusion and shadows on, at 4096 shadows, against the Mac's
+    `--render`; and the stored reference pictures (`Tests/AppTests/References/`) as further
+    cases, within the agreed tolerance.
 - **76 — The viewer, published:** the mechanism with the date field, the crank, Front, Back and
   Side, orbit, zoom and pan, in HTML matching the Mac app's bar; mouse and touch through
   PointerEvent, laid out for the desktop first. The meshes built in a Web Worker, with a loading
   indicator. The Linux CI: the WASM built, `swift test` on Mechanism, ModernSky, Geometry,
   Scene and WebCore, `Web/core/check.mjs` run (its readout half needs the Mac app's `--readout`:
-  compare with stored output instead), the uniform offsets checked, and
+  compare with stored output instead), the uniform offsets checked (`UniformLayoutTests` is in
+  AppTests, which needs Metal: the CI runs its readers some other way, settled in the proposal),
+  the studio image copied into the site (`Web/renderer/` has a link to it), and
   GitHub Pages published on each merge to `main`. `CLAUDE.md`'s "No CI" rule rewritten to match.
   `ReadoutTests`' tests that need no App move to `MechanismTests` first, so the Linux CI covers
   Mechanism's `Readout` (step 68's review: two of them use the App's `Anchoring`).
@@ -145,7 +133,8 @@ lines and the stale comments: recommended, owner OK'd, 2026-12-14):
   hand at another date than the one shown (`--last-reset`) are not in WebCore's options yet. Settings kept in localStorage as `SavedSettings` keeps them on the
   Mac, with Restore Defaults; shareable URL parameters override them for that visit, as
   command-line options do on the Mac (`CLAUDE.md`, "Exposure").
-- **78 — Views caught up:** plates, evidence, one train, exploded, cutaway and labels. Video
+- **78 — Views caught up:** plates, evidence, one train, exploded, cutaway and labels (the
+  cutaway with the cut's shader, `meshCutFragment`, which step 75a left unported). Video
   stays Mac-only (`docs/ideas.md`).
 - **79 — Batch-end checks and v1.1:** the two tracks written into `CLAUDE.md`'s project
   sections and `docs/howto.md` (not into `/next-step`, which comes from the template).
@@ -404,6 +393,7 @@ One line each; the feature page has the detail, the merge commit the record.
 | 72 | The parts placed in Scene: every part's place for a moment, the exploded view, the labels, the parts filter and the design manifest moved from the App; Scene's `MeshList` numbers every mesh and the renderer copies it to the GPU; `Transform` with Apple's turns to the last bit; `DesignLockTests` in `SceneTests`, with no GPU ([web-core.md](features/web-core.md)) |
 | 73 | The core in WebAssembly: WebCore, a seventh module, hands the readout, meshes, parts and design manifest to JavaScript; `Web/core/` builds one 3.24 MB (gzipped) file and `check.sh` compares it with the Mac; step 68's probe folded in ([web-core.md](features/web-core.md)) |
 | 74 | Batch-end checks and v1.0.1: the code and docs changed since v1.0 read; the web core refuses inputs WebAssembly would wrap ([web-core.md](features/web-core.md)) |
+| 75a | The renderer in WebGPU, studio-lit: the Metal shaders ported to WGSL, the studio light decoded and blurred, materials, finishes and age, 4× multisampling; `Web/index.html` draws the front at a date; `check.py` compares four views with the Mac's in Chrome; `UniformLayoutTests` ([web-renderer.md](features/web-renderer.md)) |
 
 ## Batch-end checks
 
