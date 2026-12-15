@@ -485,6 +485,17 @@ they differ (workflow retro, recommended, owner OK'd, 2026-12-14):
   code that has changed since is checked against today's code, not dropped unread: a review
   can read a copy dozens of commits old.
 
+### Workflow retro
+
+- **Docs upkeep, measured the same way each time:** `scripts/doc-upkeep.py` (default: since
+  state.md's "Last workflow retro"; `--since YYYY-MM-DD`; `--reports` adds each fact-check
+  agent's report). Per step: files changed outside the docs, docs changed, feature pages
+  changed and how many changed only in "Files"; each step session's cost by phase (plan, code,
+  docs, fixes, state, land, fact-check). The 2026-12-14 retro's baseline, steps 68 to 73: docs
+  and the fact-check about a quarter of a session; in the code-move steps (68, 71, 72), 43 of
+  59 feature-page edits only in "Files". It reads the transcripts on this Mac only and changes
+  nothing; sorting the fact-check's findings by kind is still done by reading them.
+
 ### Checking a cleanup
 
 What to record before and after (the cleanup before step 23 used all three; none is kept in the
