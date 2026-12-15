@@ -156,7 +156,9 @@ function moved(answer) {
     if (document.activeElement !== dateField) showDate();
     // Cut, not rounded, so 359.999° never reads 360.00° (as the Mac's label).
     const degrees = Math.floor(answer.b1 * 180 / Math.PI * 100) / 100;
-    $('label').textContent = `${answer.label}\nb1 ${degrees.toFixed(2)}°`;
+    // The key to the colors under them, as the Mac's label: the core draws the standard look, all
+    // bronze, so this says the hypothetical parts are among them (`EvidenceView.legend`).
+    $('label').textContent = `${answer.label}\nb1 ${degrees.toFixed(2)}°\nHypothetical parts shown in bronze`;
     $('crank-grip').setAttribute('transform', `rotate(${answer.a1 * 180 / Math.PI} 13 13)`);
     $('crank').setAttribute('aria-valuenow', Math.round(answer.a1 * 180 / Math.PI));
     $('crank').setAttribute('aria-valuetext', `${Math.round(answer.a1 * 180 / Math.PI)}° clockwise`);
