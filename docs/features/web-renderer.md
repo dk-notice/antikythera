@@ -142,9 +142,8 @@ drawing without shadows or without occlusion on every front and back case, but n
   textures up to 8192 on every device, so the planned fallback to 2048 was dropped; one size
   draws the same shadows as the Mac.
 - **The reference pictures' cases against a fresh Mac render** (recommended, owner OK'd,
-  2026-12-14): not against the stored pictures (their age and the 8 passes aside, the same
-  look since Bronze became the default, owner, 2026-12-14); the same dates and options, in the
-  default look on both sides.
+  2026-12-14): not against the stored pictures, which are 640 × 400; the same dates and
+  options, in the default look, all bronze, on both sides (since owner, 2026-12-14).
 - **No supersampling on the web** (recommended, owner OK'd, 2026-12-14): the web version exports
   no stills, and the window draws one pass.
 - **WGSL structs laid out as Metal's** (step 75a): with `@align(16)`, JavaScript writes the same
