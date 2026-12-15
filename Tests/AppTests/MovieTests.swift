@@ -174,10 +174,10 @@ import Renderer
         let expected = try drawn()
         let url = URL(fileURLWithPath: movie.path).appendingPathComponent(MovieWriter.pngName(1))
         #expect(GPUNoise.sameUpToNoise(ReferenceImageTests.readBGRA(url, width: movie.width, height: movie.height), expected))
-        #expect(try drawn(options: .standard) != expected, "the 354-day ring changes nothing seen")
-        #expect(try drawn(exploded: 0) != expected, "the exploded view changes nothing seen")
-        #expect(try drawn(cut: 0) != expected, "the cut changes nothing seen")
-        #expect(try drawn(occlusion: true) != expected, "occlusion changes nothing seen")
+        #expect(!GPUNoise.sameUpToNoise(try drawn(options: .standard), expected), "the 354-day ring changes nothing seen")
+        #expect(!GPUNoise.sameUpToNoise(try drawn(exploded: 0), expected), "the exploded view changes nothing seen")
+        #expect(!GPUNoise.sameUpToNoise(try drawn(cut: 0), expected), "the cut changes nothing seen")
+        #expect(!GPUNoise.sameUpToNoise(try drawn(occlusion: true), expected), "occlusion changes nothing seen")
     }
 
     /// The noise allowance (`GPUNoise`) passes a few pixels one level out and fails the next

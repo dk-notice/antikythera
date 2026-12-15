@@ -15,8 +15,8 @@
 # Pictures and drawings use `--credit off`: their embedded record names the app's version, which
 # a version bump changes and a cleanup must not be blamed for.
 #
-# Every output names its date: without --date the app draws the clock's moment, which moves
-# between runs.
+# Every output that depends on the date names it: without --date the app draws the clock's
+# moment, which moves between runs.
 #
 # Every output is made twice. Text must come out the same both times, or the recording stops: it
 # would change from run to run on unchanged code, and no comparison could be trusted. A picture
@@ -30,11 +30,28 @@
 # build is quicker), and never touches the checkout you work in.
 
 set -eu
+# Folders given as arguments are taken from where the script was run, before moving to the root.
+absolute() { case "$1" in /*) echo "$1" ;; *) echo "$(pwd)/$1" ;; esac; }
+args=()
+for arg in "$@"; do args+=("$arg"); done
+[ $# -ge 2 ] && args[1]=$(absolute "$2")
+[ $# -ge 3 ] && [ "$1" = compare ] && args[2]=$(absolute "$3")
+set -- "${args[@]+"${args[@]}"}"
 cd "$(dirname "$0")/.."
 root=$(pwd)
 
+# Runs the app with the output's options, saying which output failed if it does.
+run() {
+    local name=$1
+    shift
+    if ! "$app" "$@"; then
+        echo "The app failed on $name ($*): an option this commit doesn't have, or a crash" >&2
+        exit 1
+    fi
+}
+
 usage() {
-    sed -n '4,6p' "$0" | sed 's/^# *//' >&2
+    sed -n '5,7p' "$root/scripts/compare-outputs.sh" | sed 's/^# *//' >&2
     exit 2
 }
 
@@ -108,8 +125,7 @@ record() {
         exit 1
     fi
     mkdir -p "$folder" "$root/build"
-    local app
-    app=$(build "$commit")
+    app=$(build "$commit")  # global, for run
     scratch=$(mktemp -d)  # global, for the trap
     trap 'rm -rf "$scratch"' EXIT
 
@@ -117,8 +133,8 @@ record() {
     local name options
     while read -r name options; do
         # shellcheck disable=SC2086  # the options are words on purpose
-        "$app" $options > "$folder/$name.txt"
-        "$app" $options > "$scratch/$name.txt"
+        run "$name" $options > "$folder/$name.txt"
+        run "$name" $options > "$scratch/$name.txt"
         if ! cmp -s "$folder/$name.txt" "$scratch/$name.txt"; then
             echo "$name came out differently on a second run of the same code: fix that first" >&2
             exit 1
@@ -127,8 +143,8 @@ record() {
 
     while read -r name options; do
         # shellcheck disable=SC2086
-        "$app" --layout "$folder/$name.svg" $options --credit off > /dev/null
-        "$app" --layout "$scratch/$name.svg" $options --credit off > /dev/null
+        run "$name" --layout "$folder/$name.svg" $options --credit off > /dev/null
+        run "$name" --layout "$scratch/$name.svg" $options --credit off > /dev/null
         if ! cmp -s "$folder/$name.svg" "$scratch/$name.svg"; then
             echo "$name came out differently on a second run of the same code: fix that first" >&2
             exit 1
@@ -138,13 +154,13 @@ record() {
     local noisy=0
     while read -r name options; do
         # shellcheck disable=SC2086
-        "$app" --render "$folder/$name.png" $options --size 640x400 --credit off > /dev/null
-        "$app" --render "$scratch/$name.png" $options --size 640x400 --credit off > /dev/null
+        run "$name" --render "$folder/$name.png" $options --size 640x400 --credit off > /dev/null
+        run "$name" --render "$scratch/$name.png" $options --size 640x400 --credit off > /dev/null
         if ! cmp -s "$folder/$name.png" "$scratch/$name.png"; then
             # The GPU's rounding noise: keep both, and a third if it differs from both.
             noisy=$((noisy + 1))
             mv "$scratch/$name.png" "$folder/$name.2.png"
-            "$app" --render "$scratch/$name.png" $options --size 640x400 --credit off > /dev/null
+            run "$name" --render "$scratch/$name.png" $options --size 640x400 --credit off > /dev/null
             if ! cmp -s "$scratch/$name.png" "$folder/$name.png" && ! cmp -s "$scratch/$name.png" "$folder/$name.2.png"; then
                 mv "$scratch/$name.png" "$folder/$name.3.png"
             fi

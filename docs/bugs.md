@@ -19,10 +19,11 @@ bugs: they are under "Known limits" on the feature's page in
 - **Other tests compare two supersampled renders to the byte** (2026-12-14, found with the
   movie flake; not seen failing): the GPU's rounding noise ([lighting.md](features/lighting.md),
   "Known limits": 1 to 5 pixels one level out, about one render in 200 to 700) can fail an `==`
-  between two 8-pass renders in `ShadowTests`, `FinishTests`, `CutawayTests`,
-  `AmbientOcclusionTests` and `PartFilterTests`, as it failed `MovieTests` (fixed with
-  `GPUNoise`). Fix: the same allowance wherever both sides are 8-pass renders; a single-pass
-  comparison showed no noise in 2,000 renders.
+  between two 8-pass renders, as it failed `MovieTests` (fixed with `GPUNoise`). The 8-pass `==`
+  comparisons left, all through `AntikytheraMain.frame`, whose default is 8 passes: in
+  `PartFilterTests`, `ExplodedViewTests`, `OneTrainTests` and `EvidenceViewTests`. Fix: the same
+  allowance there; the single-pass comparisons (`ShadowTests`, `FinishTests`, `CutawayTests`,
+  `AmbientOcclusionTests`) showed no noise in 2,000 renders.
 - **A movie from the window ignores the single-parts filter** (2026-12-14, fresh-eyes review,
   step 67; read in the code, not run): after `parts hide Strap`, `capture` leaves the Strap out
   but `video` draws it, and its record says `parts: .all` (`Viewer.startVideo`, `Movie.write`

@@ -507,9 +507,9 @@ repository):
   `compare build/before build/after`. It records 14 `--render` pictures (each view, other dates,
   exploded, cut away, labels, English, the evidence view, one train, the light off, polished, the
   354-day ring), four `--readout`s, `--design-manifest`, `--glyphs`, `--connections`, a
-  `--train` and three `--layout` drawings, about a minute with the build. Each names its date
-  (without `--date` the app draws the clock's moment) and uses `--credit off` (a record names the
-  version). Every output is made twice: text that differs stops the recording; a picture that
+  `--train` and three `--layout` drawings, about a minute with the build. Each output that
+  depends on the date names it (without `--date` the app draws the clock's moment); pictures and
+  drawings use `--credit off` (a record names the version). Every output is made twice: text that differs stops the recording; a picture that
   differs is the GPU's rounding noise ([lighting.md](features/lighting.md), "Known limits"), and
   its versions are kept so `compare` can match any of them. Add an output to its lists when a
   cleanup touches something none of them shows.

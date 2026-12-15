@@ -7,7 +7,7 @@ is on its page in `docs/features/`; what a step did and how it was checked is in
 
 **Status:** batches 1 to 9 done, `v1.0` released (the first full release). Batch 10, the
 portable core, under way: steps 68 to 73 done (finished-steps table) and the docs rewritten to
-the retro's rules (a light session); next, a light session (the movie flake), then step 74, batch-end checks and `v1.0.1`. Then batch 11, the web version. Both re-read with
+the retro's rules and the movie flake and a compare script (two light sessions); next, step 74, batch-end checks and `v1.0.1`. Then batch 11, the web version. Both re-read with
 the owner on 2026-12-14. The
 design is locked from step 53 on (owner, 2026-12-12): no later step changes a part's shape,
 size or place ([design-lock.md](features/design-lock.md)).
@@ -96,11 +96,6 @@ lines and the stale comments: recommended, owner OK'd, 2026-12-14):
 
 ### Batch 10 (v1.0.1) — The portable core
 
-- **Light session — the movie flake and a compare script** (same retro): find and fix the
-  `MovieTests` flake (`docs/bugs.md`, seen in steps 67 and 72); write
-  `scripts/compare-outputs.sh`, recording before a change and comparing after, from
-  "Checking a cleanup" (`docs/howto.md`), which five sessions wrote by hand (steps 64, 70, 71,
-  72 and a light session).
 - **74 — Batch-end checks and v1.0.1:** the Mac release, its new labels its visible change.
 
 ### Batch 11 (v1.1) — The web version
