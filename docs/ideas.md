@@ -91,27 +91,6 @@ worth keeping goes in the feature page's "Decisions".
 
 Debugging and picture tools parked when the design was locked (owner, 2026-12-12).
 
-- **The web core's hand-kept layouts and loose ends** (fresh-eyes review, step 74; read in the
-  code, not run). Fits steps 75 and 76, where the renderer first reads these and CI can run
-  `check.mjs`:
-  - `core.js` copies Swift's layout by hand (the part stride from `PartWords.stride`, the plates'
-    order and `Plate.shownByDefault`, the evidence classes' order, the standard options), and
-    nothing in `scripts/test.sh` compares them: a test reading `core.js` as text, as
-    `ArchitectureTests` reads sources, or the core exporting them for `core.js` to check at load.
-  - `core.js` never checks an answer's length against what it decodes, so a drifted layout reads
-    neighbouring memory silently: assert `wc_answer_length()` in `parts()` and `mesh()`.
-  - No Swift test decodes `PartWords.words` or `MeshWords.words` field by field (`check.mjs`
-    ignores material and finish), so swapping two blocks passes.
-  - Lettering the scene couldn't build is printed once (`MechanismScene.buildOnce`): the first
-    `parts()` throws, later ones return parts with it silently missing. WebCore could report the
-    failed set on every call.
-  - Lettering and label meshes are added on first use, so `parts()` can name meshes past the
-    count read after `buildScene`; `parts()` should say so, as `FrameRenderer` catches up on the
-    Mac.
-  - `check.mjs` compares the design manifest to the character across two maths libraries (WASI's
-    and Darwin's `sin`, `cos`): a last-bit difference on a rounding edge would show `DIFFERS`.
-    Compare with `DesignManifest.slack`, as its arrays check does.
-  - `wc_part_names` returns what the last successful `wc_parts` left; nothing ties the two.
 - **One list of the option sets that change what is drawn** (fresh-eyes review, step 54): six
   lists are kept by hand (`PartLabels.optionSets`, `Connections.classes`,
   `DesignManifest.settings`, and the tests' in `ConnectionAuditTests`, `ExplodedViewTests` and

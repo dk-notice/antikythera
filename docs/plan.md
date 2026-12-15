@@ -111,6 +111,14 @@ lines and the stale comments: recommended, owner OK'd, 2026-12-14):
     comparing WebGPU renders with the Mac reference pictures within a stated tolerance (two GPUs
     never match pixel for pixel), at 4096 shadows; run before merging any WebGPU change and
     written into `docs/howto.md`.
+  - The web core's loose ends a renderer meets (step 74's fresh-eyes review, read in the code,
+    not run; recommended, owner OK'd, 2026-12-14): `core.js` checks each answer's length
+    (`wc_answer_length()`) against what it decodes in `parts()` and `mesh()`, so a drifted layout
+    can't read neighbouring memory silently; `parts()` says when it names meshes past the count
+    read after `buildScene` (lettering and label meshes are added on first use), so the renderer
+    catches up as `FrameRenderer` does; lettering the scene couldn't build is reported on every
+    call, not only the first (`MechanismScene.buildOnce`); `wc_part_names` tied to the
+    `wc_parts` answer it names.
 - **76 — The viewer, published:** the mechanism with the date field, the crank, Front, Back and
   Side, orbit, zoom and pan, in HTML matching the Mac app's bar; mouse and touch through
   PointerEvent, laid out for the desktop first. The meshes built in a Web Worker, with a loading
@@ -123,6 +131,13 @@ lines and the stale comments: recommended, owner OK'd, 2026-12-14):
   Likewise the App tests that only read the scene's meshes and parts (no GPU since step 72:
   closed meshes, the exploded view, labels, clearances) move to `SceneTests`, so the Linux CI
   covers the parts' placing (recommended, owner OK'd, 2026-12-14).
+  - The layouts JavaScript copies by hand checked by `scripts/test.sh` or at load (step 74's
+    fresh-eyes review; recommended, owner OK'd, 2026-12-14): the part stride
+    (`PartWords.stride`), the plates' order and `Plate.shownByDefault`, the evidence classes'
+    order and the standard options, by a test reading `core.js` as text or by the core
+    exporting them; a Swift test decoding `PartWords.words` and `MeshWords.words` field by field
+    (`check.mjs` ignores material and finish); `check.mjs`'s manifest comparison within
+    `DesignManifest.slack`, as WASI's and Darwin's `sin` and `cos` may differ in the last bit.
 - **77 — Settings caught up:** the Settings panel and every reconstruction option, Re-anchor and
   the rest of the commands. Re-anchor needs the App's `Anchoring` (ModernSky's sky turned into
   Mechanism's options) where WebCore can call it: WebCore may import ModernSky since step 73;
@@ -399,8 +414,8 @@ One line per batch: what came back and where it went. The detail is in each batc
   since v1.0, 10 points: 3 fixed (`core.js` refuses numbers WebAssembly would wrap; WebCore
   refuses a wrong option count or long date before reading, which trapped the core, with a
   refusals check in `check.mjs` shown failing on the planted fault; a parts-filter test that
-  GPU noise alone could pass), 7 parked under Tools in `docs/ideas.md` for steps 75 and 76 (the
-  web core's hand-kept layouts and loose ends). Docs: the 57 changed since v1.0 read by 4
+  GPU noise alone could pass), 7 moved into steps 75 and 76 (the web core's hand-kept
+  layouts and loose ends; recommended, owner OK'd, 2026-12-14). Docs: the 57 changed since v1.0 read by 4
   Sonnet readers, 16 points: 9 corrected, 7 not taken (step numbers as history in
   `how-it-works.md`, `testing.md`, `ASSETS.md`, `accuracy.md`, and the step-68 probe's sizes in
   `web-core.md`, left as before). No outside review (offered before batch 11, owner,
