@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-15 (step 76e done; 77 next)
+Updated: 2026-12-15 (step 77a done; 77b next)
 
 Last workflow retro: 2026-12-14.
 
@@ -27,9 +27,10 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Batch 11, the web version: 75a to 76f done; next 77a (Settings; 77a in progress), then 77b, 78, 78b
-  (`docs/plan.md`). 76e's interface reported working in Chrome and Safari on the owner's
-  MacBook and on their iPhone (owner, 2026-12-15).
+- Batch 11, the web version: 75a to 76f and 77a done; next 77b (settings kept in the browser,
+  Restore Defaults, shareable links), then 78, 78b (`docs/plan.md`). 77a's Settings drawer was
+  checked in the in-app browser (Chrome) at desktop and phone sizes; not yet in Safari, on an
+  iPhone, or the Mac's Settings panel by eye (its words moved to Mechanism, unchanged).
 
 ## Decisions that steer future work
 
