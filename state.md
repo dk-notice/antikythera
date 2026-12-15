@@ -29,6 +29,15 @@ Keeping it short without losing anything:
 
 - Batch 11, the web version: 75a to 76c done ([ci-and-site.md](docs/features/ci-and-site.md)).
   Next: 77, Settings caught up (`docs/plan.md`).
+- Open, not yet agreed (2026-12-15): the web UI shell's design, before 77 and 78. Proposed: a
+  new step 76d (the shell: a full-window view, a time bar, a plain-English readings placard,
+  one panel that is a side drawer on desktop and a bottom sheet on phones, every control sending
+  the Mac's command strings), with 77, 78 and 80 filling that panel. Peel-back as presets of the
+  plate list, its order following the face in view. Open questions: panel contents exported by
+  WebCore so both apps share the wording; clicking a part for its sources (declined 2026-12-08);
+  framing fixed on the Mac too; a Safari blur and pixel-density check first; an Explore/Study
+  switch; a scroll-driven story beside the viewer (parked idea or front door). Mock-up (private):
+  https://claude.ai/artifact/K5GCoWMAKF7anA4ieToqUn. Settle these with the owner before 77.
 - The outside review of Scene, WebCore and `Web/` was put off at 75a (owner, 2026-12-14):
   offer it again at the batch's end.
 - Fragment A's CT readings and pictures: `reference/PAK2018-CT/`, outside git ([ASSETS.md](ASSETS.md)).
