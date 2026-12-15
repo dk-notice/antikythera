@@ -401,9 +401,9 @@ import Renderer
         #expect(try await Self.send("hypothetical hidden", to: path) == "hypothetical hidden\n")
         #expect(viewer.evidence == EvidenceView(colors: .evidence, hidesHypothetical: true))
         #expect(viewer.currentScene().items.count < viewer.scene.parts(at: viewer.moment, plates: viewer.plates).count)
-        #expect(try await Self.send("colors marked", to: path) == "colors marked\n")
+        #expect(try await Self.send("colors bronze", to: path) == "colors bronze\n")
         #expect(try await Self.send("hypothetical shown", to: path) == "hypothetical shown\n")
-        #expect(viewer.evidence == .off)
+        #expect(viewer.evidence == .standard)
         // Gear labels: each label one more item drawn, then back.
         let unlabeled = viewer.currentScene().items.count
         #expect(try await Self.send("labels on", to: path) == "labels on\n")

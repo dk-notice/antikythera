@@ -5,11 +5,11 @@
 It shows how much of the machine is evidence and how much is reconstruction. Two settings: the
 colors, one of three looks, and whether the hypothetical parts are shown.
 
-- **Mark Hypothetical**, the default, is the plain look: what is hypothetical or inferred pale,
+- **Mark Hypothetical** is the plain look: what is hypothetical or inferred pale,
   the rest bronze, the inscriptions as they survive. The window's corner reads "Pale and gray
   parts: hypothetical or inferred (View → Colors → By Evidence tells them apart)". With the hypothetical parts hidden, the
   window's corner says the pale parts left are inferred, not hypothetical.
-- **Bronze** draws every metal part in bronze (the pins iron), the machine as it might have looked new, and adds the
+- **Bronze**, the default, draws every metal part in bronze (the pins iron), the machine as it might have looked new, and adds the
   letters the editors restore in the four long inscriptions, as a complete machine had them. Only
   the pale metals change (pale iron to iron), and the hypothetical Callippic Scale's pale lines
   turn dark engraving like every other dial's: the wood, the stones, the golden Sun and the spheres keep their colors.
@@ -249,7 +249,10 @@ are "Saros fiducial marks, reconstructed" [J2020 §2] (step 37).
   survives; By Evidence adds the editions' restorations in blue, the class "reconstructed"
   (step 27e), and Bronze in plain engraving, as a complete machine had them (step 55). A lost
   letter nobody restores stays blank.
-- **Three looks in one choice** (owner, 2026-12-10; step 55): Bronze, Mark Hypothetical (the
+- **Bronze the default** (owner, 2026-12-14): the window, `--render`, `--video` and the web viewer
+  open in Bronze, its corner saying the hypothetical parts are shown in bronze; Mark Hypothetical
+  was the default until then. The preset is `EvidenceView.standard`.
+- **Three looks in one choice** (owner, 2026-12-10; step 55): Bronze, Mark Hypothetical (then the
   default) and By Evidence replace the tint's on/off switch. The command is `colors
   bronze|marked|evidence` and `--colors` (recommended, owner OK'd, 2026-12-13); `evidence on|off`
   and `--evidence` were dropped, not kept as old spellings, as v1.0 is the first public release,

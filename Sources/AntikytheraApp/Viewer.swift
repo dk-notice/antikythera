@@ -76,7 +76,7 @@ final class Viewer {
 
     init(renderer: FrameRenderer, scene: MechanismScene, moment: Moment, view: OrbitCamera.View,
          plates: Set<Plate> = Plate.shownByDefault, options: ReconstructionOptions = .standard,
-         evidence: EvidenceView = .off, labels: Bool = false, lettering: LetteringLanguage = .greek) {
+         evidence: EvidenceView = .standard, labels: Bool = false, lettering: LetteringLanguage = .greek) {
         self.renderer = renderer
         self.scene = scene
         self.moment = moment
@@ -351,7 +351,7 @@ final class Viewer {
             return "anchor \(Readout.time(options.time))"
         case .defaults:
             options = .standard
-            evidence = .off
+            evidence = .standard
             labels = false
             lettering = .greek
             occlusion = true

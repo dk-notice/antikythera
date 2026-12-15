@@ -95,7 +95,10 @@ readout, the number of parts and meshes, and how long the scene took to build.
     up to four wood boards with their grain. The parts' names follow the words in the same
     answer, one a line, so they can't belong to another call's parts.
   - The age (`OptionCodes.age`) is one more number beside the options: a look, not a
-    reconstruction choice, so the Mac's renderer and the core apply `Age.aged` alike.
+    reconstruction choice, so the Mac's renderer and the core apply `Age.aged` alike. The
+    parts come in the window's default look (`EvidenceView.standard`: all bronze, the restored
+    letters drawn), recolored in the core as the Mac's window recolors them; choosing another
+    is step 78's.
   - The options (`OptionCodes`) are eight whole numbers in a fixed order, each range-checked, so
     a value out of range is refused rather than read as the nearest setting. `core.js` first
     refuses anything but a whole 32-bit number, since WebAssembly would wrap it into one, and

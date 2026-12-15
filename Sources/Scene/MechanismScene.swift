@@ -357,7 +357,7 @@ public final class MechanismScene {
     /// worked out from the same parts at the epoch and kept while the date runs, so no part jumps
     /// as the gears turn (`ExplodedView.Layout`).
     public func shownParts(at moment: Moment, plates shown: Set<Plate> = Plate.shownByDefault,
-                    options: ReconstructionOptions = .standard, evidence: EvidenceView = .off,
+                    options: ReconstructionOptions = .standard, evidence: EvidenceView = .standard,
                     train: Trains.Output? = nil, exploded: ExplodedView, labels: Bool = false,
                     lettering: LetteringLanguage = .greek, only filter: PartFilter = .all) -> [ScenePart] {
         func drawn(at moment: Moment) -> [ScenePart] {

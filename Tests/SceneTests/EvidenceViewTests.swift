@@ -45,7 +45,7 @@ import Scene
         let shown = EvidenceView(hidesHypothetical: true).items(parts)
         #expect(shown.count == parts.filter { $0.evidence != .hypothetical }.count)
         #expect(shown.count < parts.count)
-        #expect(EvidenceView.off.items(parts).map(\.material) == parts.map(\.item.material))
+        #expect(EvidenceView(colors: .marked).items(parts).map(\.material) == parts.map(\.item.material))
     }
 
     /// Hidden, Mark Hypothetical still draws pale parts, all inferred and none gray, unlike Bronze:

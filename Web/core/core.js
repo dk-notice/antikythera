@@ -91,29 +91,30 @@ class Core {
         };
     }
 
-    // Every part drawn at `date`, and what the renderer must know with them:
+    // Every part drawn at `date`, in the standard look (all bronze, the restored letters drawn;
+    // `EvidenceView.standard`), and what the renderer must know with them:
     // { parts, meshCount, leftOff }. Each part is { name, mesh, label, evidence, transform (16
     // floats, column by column), material { baseColor, metallic, roughness, reflectance } (aged),
     // finish { kind, seed, boards: [{ min, max, grain }] }, worn, rubbedColor }. `meshCount` is
     // the scene's mesh count after drawing them (`meshCount()`), and `leftOff` every piece of
     // lettering the scene couldn't build, on every call, not only the one that found it.
-    parts(date, { options = STANDARD_OPTIONS, plates = DEFAULT_PLATES, restored = false, english = false,
+    parts(date, { options = STANDARD_OPTIONS, plates = DEFAULT_PLATES, english = false,
                   age = 'used' } = {}) {
         const ageCode = AGES.indexOf(age);
         if (ageCode < 0) throw new CoreError(`no age ${age}: ${AGES.join(', ')}`);
         this.#withInputs(date, options, (d, dl, o, ol) =>
-            this.#check(this.x.wc_parts(d, dl, o, ol, whole32(plates, 'the plates'), restored ? 1 : 0, english ? 1 : 0,
+            this.#check(this.x.wc_parts(d, dl, o, ol, whole32(plates, 'the plates'), english ? 1 : 0,
                                         ageCode)));
         return this.#readParts();
     }
 
     // The parts at the moment shown (`show` and the moves below), as `parts` gives them.
-    shownParts({ options = STANDARD_OPTIONS, plates = DEFAULT_PLATES, restored = false, english = false,
+    shownParts({ options = STANDARD_OPTIONS, plates = DEFAULT_PLATES, english = false,
                  age = 'used' } = {}) {
         const ageCode = AGES.indexOf(age);
         if (ageCode < 0) throw new CoreError(`no age ${age}: ${AGES.join(', ')}`);
         this.#withOptions(options, (o, ol) =>
-            this.#check(this.x.wc_shown_parts(o, ol, whole32(plates, 'the plates'), restored ? 1 : 0, english ? 1 : 0, ageCode)));
+            this.#check(this.x.wc_shown_parts(o, ol, whole32(plates, 'the plates'), english ? 1 : 0, ageCode)));
         return this.#readParts();
     }
 

@@ -2,16 +2,17 @@ import Mechanism
 
 /// How the scene shows the evidence (step 11; three looks since step 55): a view setting, like
 /// the plates shown, not a reconstruction option, since it moves nothing (owner, 2026-12-07). By
-/// default the scene looks as it always has: pale for what is hypothetical, and for the three lost
-/// gears m3, n1 and n3 and the plates the pillars carried, inferred but drawn pale since Part 1;
-/// bronze for the rest.
+/// default every part is bronze (owner, 2026-12-14); the plain look, Mark Hypothetical, draws pale
+/// what is hypothetical, and the three lost gears m3, n1 and n3 and the plates the pillars
+/// carried, inferred but drawn pale since Part 1; bronze for the rest.
 public struct EvidenceView: Equatable, Sendable {
     /// How parts are colored (owner, 2026-12-10: one choice replacing the tint's switch).
     public enum Colors: String, CaseIterable, Sendable {
         /// Every part in bronze, the machine as it might have looked new, the inscriptions' restored
-        /// letters drawn, as a complete machine had them.
+        /// letters drawn, as a complete machine had them. The default (owner, 2026-12-14).
         case bronze
-        /// The plain look: what is hypothetical or inferred pale, the rest bronze. The default.
+        /// The plain look: what is hypothetical or inferred pale, the rest bronze; the default until
+        /// 2026-12-14.
         case marked
         /// Every part by its class: what survives bronze, what is reconstructed blue steel, what is
         /// hypothetical pale; the restored letters drawn, blue.
@@ -32,12 +33,13 @@ public struct EvidenceView: Equatable, Sendable {
     /// models include only what is proven [AUTH2019].
     public var hidesHypothetical: Bool
 
-    public init(colors: Colors = .marked, hidesHypothetical: Bool = false) {
+    public init(colors: Colors = .bronze, hidesHypothetical: Bool = false) {
         self.colors = colors
         self.hidesHypothetical = hidesHypothetical
     }
 
-    public static let off = EvidenceView()
+    /// What the window, `--render`, `--video` and the web viewer draw unless asked otherwise.
+    public static let standard = EvidenceView()
 
     /// Whether the inscriptions' restored letters are drawn: in every look but the plain one, which
     /// shows the bronze as it survives (step 27e; Bronze too since step 55).
@@ -46,8 +48,14 @@ public struct EvidenceView: Equatable, Sendable {
     /// The draw items for these parts, each followed by its label if it has one: the
     /// hypothetical ones dropped if hidden, each recolored by the look chosen.
     public func items(_ parts: [ScenePart]) -> [DrawItem] {
-        parts.flatMap { part -> [DrawItem] in
-            guard shows(part) else { return [] }
+        self.parts(parts).flatMap { part in [part.item] + (part.labelItem.map { [$0] } ?? []) }
+    }
+
+    /// The parts as this look draws them: the hypothetical ones dropped if hidden, each recolored.
+    /// The web core draws these (`PartWords`), the window their items.
+    public func parts(_ parts: [ScenePart]) -> [ScenePart] {
+        parts.compactMap { part -> ScenePart? in
+            guard shows(part) else { return nil }
             var part = part
             switch colors {
             case .marked: break
@@ -60,7 +68,7 @@ public struct EvidenceView: Equatable, Sendable {
                     part.item.finish.kind = .plain
                 }
             }
-            return [part.item] + (part.labelItem.map { [$0] } ?? [])
+            return part
         }
     }
 

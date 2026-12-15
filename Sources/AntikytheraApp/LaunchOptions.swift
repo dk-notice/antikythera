@@ -68,7 +68,7 @@ import Renderer
 ///
 /// `<evidence>` is `--colors bronze|marked|evidence` and `--hypothetical shown|hidden` (the
 /// window, `--render` and `--video`): how parts are colored, and whether hypothetical parts are
-/// drawn (`EvidenceView`); marked and shown by default.
+/// drawn (`EvidenceView`); bronze and shown by default.
 ///
 /// `--credit on|off` (`--render`, `--video`, `--layout`, and the window for its `capture`): the
 /// credit line in the picture's corner and the full record in its file (`ExportCredit`,
@@ -141,9 +141,9 @@ struct LaunchOptions: Equatable {
     var date: CalendarDate?
     var view = OrbitCamera.View.front
     var plates = Plate.shownByDefault
-    /// `--colors` picks the look (`EvidenceView.Colors`, marked by default), `--hypothetical hidden`
+    /// `--colors` picks the look (`EvidenceView.Colors`, bronze by default), `--hypothetical hidden`
     /// leaves hypothetical ones out.
-    var evidence = EvidenceView.off
+    var evidence = EvidenceView.standard
     /// `--labels on`: each gear, plate and bracket drawn with its label (steps 20b, 20c); off by default.
     var labels = false
     /// `--lettering english`: the dials' words and all four long inscriptions in English (steps 27h,

@@ -4,8 +4,9 @@
 
 The mechanism in a web browser, with the Mac window's control bar: Front, Back and Side; the
 date field with its year, month and day steps, Now and Epoch; the crank knob; running backwards
-or forwards at the bar's speeds. The date and b1's angle sit above the bar's left end, as on the
-Mac. Dragging, the wheel and a trackpad or touch screen move the camera. It draws what the Mac app
+or forwards at the bar's speeds. The date, b1's angle and "Hypothetical parts shown in bronze"
+sit above the bar's left end, as on the Mac. It draws the Mac's default look, all bronze, the
+inscriptions' restored letters drawn ([evidence-view.md](evidence-view.md)). Dragging, the wheel and a trackpad or touch screen move the camera. It draws what the Mac app
 draws, lit the same way ([web-renderer.md](web-renderer.md)). The Settings panel and the views
 (plates, evidence, labels, cutaway and the rest) come in steps 77 and 78.
 
@@ -80,7 +81,7 @@ either end.
 ## Known limits
 
 - No Settings (step 77) and no views beyond Front, Back and Side (step 78); occlusion and shadows
-  always on.
+  always on, and the look always Bronze.
 - Checked in Chrome on this Mac, with a mouse, keys and simulated touches; never on a real touch
   screen, a phone, Safari or Firefox. Laid out for the desktop: at 1200 px wide the bar takes two
   lines, at 840 three.

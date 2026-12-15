@@ -128,7 +128,7 @@ import Renderer
         _ = try viewer.perform(.finishes(false))
         _ = try viewer.perform(.age(.polished))
         #expect(try viewer.perform(.defaults) == "settings at their defaults")
-        #expect(viewer.options == .standard && viewer.evidence == .off && viewer.plates == Plate.shownByDefault)
+        #expect(viewer.options == .standard && viewer.evidence == .standard && viewer.plates == Plate.shownByDefault)
         // The look comes back as a launch with no options has it: the window's and the command
         // line's defaults are written in two places (fresh-eyes review, step 64).
         let launch = try LaunchOptions.parse([]).get()

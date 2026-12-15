@@ -120,7 +120,7 @@ manifestWrong.slice(0, 10).forEach(w => console.log(`  ${w}`));
 // 3. The arrays. Measured as `DesignManifest.tables` measures: at the epoch, every plate and
 // cover, the restored letters drawn, in Greek; each mesh's own box carried by its part's
 // transform, its triangles counted, its volume summed in doubles from its Float32 corners.
-const { parts, leftOff } = core.parts(EPOCH, { plates: ALL_PLATES, restored: true });
+const { parts, leftOff } = core.parts(EPOCH, { plates: ALL_PLATES });
 report('lettering: nothing left off', leftOff.length === 0);
 leftOff.forEach(line => console.log(`  ${line}`));
 const measured = new Map();
@@ -185,7 +185,7 @@ const refusals = [
         const text = new TextEncoder().encode('2026-12-14'), d = core.x.wc_alloc(text.length), o = core.x.wc_alloc(32);
         new Uint8Array(core.memory.buffer, d, text.length).set(text);
         new Int32Array(core.memory.buffer, o, 8).set(STANDARD_OPTIONS);
-        try { if (core.x.wc_parts(d, text.length, o, 8, 1, 0, 0, 3) !== 0) throw new CoreError('refused'); }
+        try { if (core.x.wc_parts(d, text.length, o, 8, 1, 0, 3) !== 0) throw new CoreError('refused'); }
         finally { core.x.wc_free(d); core.x.wc_free(o); }
     }],
     ['a mesh index of NaN', () => core.mesh(NaN)],

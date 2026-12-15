@@ -20,7 +20,7 @@ import Renderer
             let labels = Set(parts.compactMap(\.label))
             return zip(items, items.dropFirst()).filter { labels.contains($1.mesh) }.map { ($0, $1) }
         }
-        let cases: [(EvidenceView, Trains.Output?)] = [(.off, nil), (EvidenceView(colors: .evidence, hidesHypothetical: true), nil), (.off, .saros)]
+        let cases: [(EvidenceView, Trains.Output?)] = [(.standard, nil), (EvidenceView(colors: .evidence, hidesHypothetical: true), nil), (.standard, .saros)]
         for (evidence, train) in cases {
             let parts = scene.shownParts(at: Self.later, plates: Set(Plate.allCases), evidence: evidence, train: train,
                                          exploded: ExplodedView(amount: 1), labels: true)
