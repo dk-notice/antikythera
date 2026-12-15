@@ -39,6 +39,18 @@
     /* The crank knob: a round knob dragged round, its grip and dot turning with a1. */
     #crank { width: 26px; height: 26px; border-radius: 50%; touch-action: none; cursor: grab; flex: none; }
     #crank:focus-visible { outline: 2px solid #0a84ff; }
+    /* Testing aids (bench.js, step 76d), shown only when the address asks for them. */
+    body.blur-none #bar { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(36, 36, 40, .96); }
+    #test-panel { position: fixed; top: 10px; right: 10px; bottom: 10px; width: 340px; padding: 16px; box-sizing: border-box;
+                  background: var(--bar); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+                  border-radius: 12px; color: var(--muted); pointer-events: none; }
+    @media (orientation: portrait) and (max-width: 600px) {
+        #test-panel { top: auto; left: 0; right: 0; bottom: 0; width: auto; height: 50vh; border-radius: 12px 12px 0 0; }
+    }
+    #test-panel[hidden], #bench[hidden] { display: none; }
+    #bench { position: fixed; top: 10px; left: 10px; max-width: calc(100vw - 20px); box-sizing: border-box; margin: 0;
+             padding: 10px 12px; background: rgba(0, 0, 0, .85); border-radius: 8px; color: var(--text);
+             font: 11px/1.4 ui-monospace, Menlo, monospace; white-space: pre-wrap; z-index: 1; }
 </style>
 </head>
 <body>
@@ -47,6 +59,8 @@
      date is held and moved by the core (WebCore's `ShownMoment`), as the Mac's commands move it. -->
 <canvas id="canvas"></canvas>
 <div id="message">Loading…</div>
+<div id="test-panel" hidden>A frosted panel the size of a drawer, for measuring what its blur costs.</div>
+<pre id="bench" hidden></pre>
 <div id="bottom" hidden>
     <div id="stack">
     <div id="label"></div>
@@ -92,12 +106,18 @@
 import { loadCore, CoreError } from './core/core.js';
 import { Renderer, NoWebGPU } from './renderer/renderer.js';
 import { orbit, dragged, panned, zoomed, cameraOf } from './renderer/camera.js';
+import { testSettings, showBlur, runBench } from './bench.js';
 
 const $ = id => document.getElementById(id);
 const canvas = $('canvas'), message = $('message'), dateField = $('date');
 let core, renderer, context, format;
 // What is drawn: the parts at the moment shown, and where the camera is.
 let parts = [], camera = orbit('front'), shown;
+// Testing aids from the address (bench.js): shadows, occlusion, a pixel density cap, the blur.
+const test = testSettings(location.search);
+let look = { shadows: test.shadows, occlusion: test.occlusion, dpr: test.dpr };
+// Told of each frame drawn, while the benchmark measures one.
+const benchPage = { onFrame: null };
 // The speed Play starts at, signed by the last run's direction: 1 day a second at first, as
 // on the Mac (`Viewer.speed`). `running` is { startedAt } while the date runs on.
 let speed, running = null;
@@ -135,13 +155,15 @@ function frame() {
 
 function draw() {
     if (!renderer || !shown) return;
-    const width = Math.max(1, Math.round(canvas.clientWidth * devicePixelRatio));
-    const height = Math.max(1, Math.round(canvas.clientHeight * devicePixelRatio));
+    const density = Math.min(devicePixelRatio, look.dpr ?? Infinity);
+    const width = Math.max(1, Math.round(canvas.clientWidth * density));
+    const height = Math.max(1, Math.round(canvas.clientHeight * density));
     if (canvas.width !== width || canvas.height !== height) { canvas.width = width; canvas.height = height; }
     // The canvas is plain 8-bit; its sRGB view converts the linear light on write, as the Mac's
     // bgra8Unorm_srgb target does.
-    renderer.draw({ parts, camera: cameraOf(camera), finishes: true },
+    renderer.draw({ parts, camera: cameraOf(camera), finishes: true, shadows: look.shadows, occlusion: look.occlusion },
                   context.getCurrentTexture().createView({ format: format + '-srgb' }), format + '-srgb', width, height);
+    benchPage.onFrame?.();
 }
 
 // --- The date: every move goes through the core, which answers with what to show.
@@ -390,7 +412,7 @@ try {
     const [module, made] = await Promise.all([
         fetch('core/core.wasm').then(r => { if (!r.ok) throw new Error(`core.wasm: ${r.status}`); return r.arrayBuffer(); })
             .then(bytes => WebAssembly.compile(bytes)),
-        Renderer.create()]);
+        Renderer.create(undefined, { shadows: test.shadows })]);
     renderer = made;
     core = await loadCore(module);
     say('Building the mechanism…');
@@ -411,6 +433,43 @@ try {
     say('');
     moved(core.now());
     $('bottom').hidden = false;
+    showBlur(test.blur);
+    if (test.bench) {
+        const weekly = speeds.find(s => s.numerator === 7 && s.denominator === 1);
+        Object.assign(benchPage, {
+            apply(setup) { look = { shadows: setup.shadows, occlusion: setup.occlusion, dpr: setup.dpr }; showBlur(setup.blur); camera = orbit('front'); requestFrame(); },
+            run() {
+                speed = { numerator: weekly.numerator, denominator: weekly.denominator };
+                $('speed').selectedIndex = speeds.indexOf(weekly);
+                run(1);
+            },
+            stop: stopRunning,
+            gpu: renderer.gpu,
+            size: () => ({ width: canvas.width, height: canvas.height }),
+            // Frames drawn into a texture the canvas's size, a day apart so the shadow maps are
+            // redrawn too, then waited for: the GPU's own time a frame, with no display pacing.
+            async unpaced(count) {
+                const target = renderer.device.createTexture({ size: [canvas.width, canvas.height], format: format + '-srgb',
+                                                               usage: GPUTextureUsage.RENDER_ATTACHMENT });
+                const start = performance.now();
+                // The parts taken straight from the core, not through `moved`, which would queue a
+                // frame on the canvas inside the timing.
+                for (let i = 0; i < count; i++) {
+                    shown = core.step(1, 'day');
+                    const result = core.shownParts();
+                    renderer.catchUp(core, result.meshCount);
+                    parts = result.parts;
+                    renderer.draw({ parts, camera: cameraOf(camera), finishes: true, shadows: look.shadows,
+                                    occlusion: look.occlusion }, target.createView(), format + '-srgb', canvas.width, canvas.height);
+                }
+                await renderer.device.queue.onSubmittedWorkDone();
+                target.destroy();
+                return (performance.now() - start) / count;
+            },
+        });
+        runBench(benchPage, { shadows: test.shadows, occlusion: test.occlusion, dpr: test.dpr, blur: test.blur },
+                 test.shadows).catch(error => say(`Benchmark failed: ${error.message}`, true));
+    }
 } catch (error) {
     say(error instanceof NoWebGPU ? error.message : `Failed: ${error.message}`, true);
 }

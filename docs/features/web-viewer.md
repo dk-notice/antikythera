@@ -42,6 +42,51 @@ Stop the server when done.
 A step, crank or date past 4713 BC or AD 999,999 is refused and the date stays; a run stops at
 either end.
 
+## Measuring its speed
+
+Testing aids, read from the page's address (`Web/bench.js`); nothing changes without them.
+
+| Address | Effect |
+|---|---|
+| `?shadows=off` | Starts without shadows; the shadow maps (192 MB) are never made |
+| `?occlusion=off` | Draws without the ambient occlusion |
+| `?dpr=1.5` | Caps the pixel density (0.5 to 4) |
+| `?blur=panel` / `?blur=none` | Adds a drawer-sized frosted-glass panel over the canvas / removes all blur: the bar becomes plain dark glass |
+| `?bench` | Runs the date at 1 week a second through each setup in turn (one per switch, the densities below the screen's own, then the cheapest combined: eight on this Mac), each warmed up 1 s and measured 6 s, then shows a table |
+
+The table gives, for each setup, the canvas's pixels, frames a second, the slowest 5% of frames,
+and "unpaced": the milliseconds a frame takes drawn off screen back to back, a day apart, the
+page's own work included: whichever of the processor or the GPU is slower, without the
+display's 60 or 120 Hz cap. Browsers report a frame's GPU work done only at the next display
+refresh, so the GPU's own time isn't measured apart. A setup during which the tab went to the
+back is marked "(interrupted)": its numbers mean nothing. A browser that slows a page it isn't
+showing without calling it hidden (the Claude app's browser pane, folded away) gives low fps
+with a normal unpaced time, unmarked: run it in view. Above the table, the GPU the browser
+gave (WebGPU's adapter information): a user agent says "Intel Mac OS X" on every Mac, Apple
+silicon included.
+
+Step 76d's results, at the same canvas (4080 × 2316, a full-screen window on this MacBook Pro,
+M4 Max, macOS 27):
+
+| Setup | Chrome 156: fps, unpaced ms | Safari 27: fps, unpaced ms |
+|---|---|---|
+| As opened | 120, 6.4 | 18, 65.4 |
+| Frosted panel | 120, 6.3 | 15, 68.8 |
+| No blur | 120, 6.5 | 15, 68.5 |
+| Shadows off | 103, 5.8 | 47, 22.1 |
+| Occlusion off | 120, 6.3 | 16, 63.8 |
+| Density 1.5 (3060 × 1737) | 120, 6.3 | 25, 43.3 |
+| Density 1 (2040 × 1158) | 120, 6.3 | 40, 26.4 |
+| Shadows off, density 1.5, panel | 120, 6.0 | 60, 13.8 |
+
+- Safari draws the same frame about ten times slower than Chrome; Chrome is held by the page's
+  own work (the same 6.3 ms at every size), Safari by the GPU's.
+- In Safari the shadows are two thirds of a frame, and their cost falls with the pixel count:
+  it is the shading of each pixel from the shadow maps, not drawing the maps.
+- The frosted blur costs nothing measurable in either browser (its rows are within the runs'
+  scatter).
+- The iPhone: not measured yet.
+
 ## How it works
 
 - **The date lives in the core.** WebCore's `ShownMoment` holds the moment shown as an exact
@@ -69,7 +114,7 @@ either end.
 
 ## Files
 
-- The page, `Web/index.html`; the camera, `Web/renderer/camera.js`; the core's moves in
+- The page, `Web/index.html`; the benchmark and test settings, `Web/bench.js`; the camera, `Web/renderer/camera.js`; the core's moves in
   `core.js` (`show`, `step`, `crank`, `epoch`, `now`, `shown`, `runStart`, `runTo`,
   `speeds`, `shownParts`).
 - `ShownMoment` and its exports, in WebCore; `DateEntry`, `ShownDates` and `Run`, in Mechanism,
@@ -80,10 +125,13 @@ either end.
 
 ## Known limits
 
-- No Settings (step 77) and no views beyond Front, Back and Side (step 78); occlusion and shadows
-  always on, and the look always Bronze.
-- Checked in Chrome on this Mac, with a mouse, keys and simulated touches; never on a real touch
-  screen, a phone, Safari or Firefox. Laid out for the desktop: at 1200 px wide the bar takes two
+- No Settings (step 77) and no views beyond Front, Back and Side (step 78); no switch for occlusion
+  or shadows on the page (only the test settings in the address, above), and the look always Bronze.
+- Checked in Chrome on this Mac, with a mouse, keys and simulated touches; in Safari on this Mac
+  only by the benchmark above, which also shows it drawing ten times slower there; never on a
+  real touch screen or a phone. Reported working well in Firefox with WebGPU turned on, on
+  CachyOS Linux with an Intel i9-12900K and an NVIDIA RTX 4090 (the owner, 2026-12-15; not
+  benchmarked). Laid out for the desktop: at 1200 px wide the bar takes two
   lines, at 840 three.
 - No page test runs in `scripts/test.sh`: the bar's buttons, keys and gestures were checked by
   hand in the browser.
@@ -100,6 +148,10 @@ either end.
 - **The date's arithmetic in the core, not JavaScript** (step 76a): exact fractions on the
   Mac's grid, through the same Mechanism functions; `DateEntry`, the range and a run's moment
   moved from the App into Mechanism so both sides share them.
+- **Test settings only from the address** (step 76d): the benchmark and its switches have no
+  control on the page, so a visitor never meets them; each value is checked and anything else
+  ignored, as `CLAUDE.md`'s "Exposure" asks of URL parameters. Step 77's Settings drawer takes
+  over shadows and occlusion for visitors.
 - **A wheel notch capped at the Mac's one line** (step 76a): browsers send a notch as about 100
   pixels, and five notches at 0.01 a pixel zoomed from the default all the way in; a trackpad's
   small deltas pass unchanged.

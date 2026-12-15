@@ -52,14 +52,20 @@ async function text(url) {
 
 export class Renderer {
     // Asks the browser for a GPU, compiles the shaders and prepares the studio light (decoded,
-    // mipmapped, blurred for each roughness). `studioURL` is the `.hdr` file.
-    static async create(studioURL = new URL('studio_small_09_2k.hdr', import.meta.url)) {
+    // mipmapped, blurred for each roughness). `studioURL` is the `.hdr` file. With `shadows`
+    // false the shadow maps (192 MB) are never made and every frame is drawn without them: a
+    // phone short of memory can still draw (step 76d's `?shadows=off`).
+    static async create(studioURL = new URL('studio_small_09_2k.hdr', import.meta.url), { shadows = true } = {}) {
         if (!navigator.gpu) throw new NoWebGPU('This browser has no WebGPU, which the model needs to draw it. Recent versions of Chrome, Edge and Safari have it.');
         // The studio image is kept in half floats (studio.js), as on the Mac.
         if (typeof Float16Array === 'undefined') throw new NoWebGPU('This browser is too old to draw the model: please update it.');
         const adapter = await navigator.gpu.requestAdapter();
         if (!adapter) throw new NoWebGPU('WebGPU is turned off or this GPU isn\'t supported, so the model can\'t be drawn.');
         const device = await adapter.requestDevice();
+        // Which GPU the browser gave, for the benchmark's table: a user agent says "Intel Mac" on
+        // every Mac. Fields the browser keeps back are empty strings.
+        const info = adapter.info ?? {};
+        const gpu = [info.vendor, info.architecture, info.description].filter(Boolean).join(', ') || 'not reported';
         const here = name => new URL(name, import.meta.url);
         const names = ['mapping', 'mesh', 'environment', 'tone', 'occlusion', 'occlusion-passes', 'shadows', 'shadow-maps'];
         const [studio, ...sources] = await Promise.all([
@@ -72,7 +78,8 @@ export class Renderer {
             environment: wgsl.mapping + wgsl.environment, tone: wgsl.tone,
             occlusionPasses: wgsl.occlusion + wgsl['occlusion-passes'], shadowMaps: wgsl.shadows + wgsl['shadow-maps'] });
         const image = decodeRadiance(studio);
-        await renderer.#prepareStudio(image, shadowLights(image));
+        await renderer.#prepareStudio(image, shadowLights(image), shadows);
+        renderer.gpu = gpu;
         return renderer;
     }
 
@@ -141,7 +148,7 @@ export class Renderer {
     // floats, the diffuse light's terms from level 3, then on the GPU the blur for each
     // roughness and the DFG table. Then the shadow lights, as `ShadowMaps.init`: each light alone
     // blurred the same way into its own layer, and the maps they draw into.
-    async #prepareStudio(image, lights) {
+    async #prepareStudio(image, lights, withShadowMaps) {
         const device = this.device;
         const used = [];  // destroyed once the GPU is done with them
         // An image and its mip levels, made on the CPU (WebGPU has no `generateMipmaps`).
@@ -215,8 +222,8 @@ export class Renderer {
         await device.queue.onSubmittedWorkDone();
         used.forEach(resource => resource.destroy());
 
-        this.shadowMaps = new ShadowMaps(device, lights, lightPrefiltered, this.modules.shadowMaps, this.drawLayout,
-                                         ENVIRONMENT_TURN);
+        this.shadowMaps = withShadowMaps ? new ShadowMaps(device, lights, lightPrefiltered, this.modules.shadowMaps,
+                                                          this.drawLayout, ENVIRONMENT_TURN) : null;
         const samplers = [device.createSampler({ magFilter: 'nearest', minFilter: 'nearest' }),
                           device.createSampler({ magFilter: 'linear', minFilter: 'linear', compare: 'less-equal' })];
         const shadowGroup = (uniforms, irradiance, prefiltered, maps) => device.createBindGroup({
@@ -225,8 +232,8 @@ export class Renderer {
                 { binding: 2, resource: prefiltered.createView({ dimension: '2d-array' }) },
                 { binding: 3, resource: maps.createView({ dimension: '2d-array' }) },
                 { binding: 4, resource: samplers[0] }, { binding: 5, resource: samplers[1] }] });
-        this.shadowGroup = shadowGroup(this.shadowMaps.uniforms, this.shadowMaps.irradiance, lightPrefiltered,
-                                       this.shadowMaps.maps);
+        this.shadowGroup = this.shadowMaps && shadowGroup(this.shadowMaps.uniforms, this.shadowMaps.irradiance,
+                                                          lightPrefiltered, this.shadowMaps.maps);
         // Without shadows the pipeline still takes group 2 (mesh.wgsl says why): a stand-in of the
         // smallest size, never read.
         const tiny = (format, size) => device.createTexture({ size: [1, 1, LIGHT_COUNT], format,
@@ -274,7 +281,7 @@ export class Renderer {
     draw(scene, view, format, width, height) {
         const device = this.device;
         const targets = this.#targets(width, height);
-        const occluded = scene.occlusion !== false, shadowed = scene.shadows !== false;
+        const occluded = scene.occlusion !== false, shadowed = scene.shadows !== false && !!this.shadowMaps;
         // The frame: the camera, the studio's turn and blur levels; the cut's fields stay zero.
         const frame = new DataView(new ArrayBuffer(FRAME.size));
         const matrix = viewProjection(scene.camera, width / Math.max(height, 1));
@@ -333,7 +340,7 @@ export class Renderer {
         tone.draw(3);
         tone.end();
         device.queue.submit([encoder.finish()]);
-        this.shadowMaps.submitted(mapped);
+        this.shadowMaps?.submitted(mapped);
     }
 
     // Draws `scene` offscreen and reads it back: { width, height, pixels } with pixels RGBA,
