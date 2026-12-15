@@ -51,7 +51,7 @@ Testing aids, read from the page's address (`Web/bench.js`); nothing changes wit
 | `?shadows=off` | Starts without shadows; the shadow maps (192 MB) are never made |
 | `?occlusion=off` | Draws without the ambient occlusion |
 | `?dpr=1.5` | Caps the pixel density (0.5 to 4) |
-| `?msaa=1` | Draws without multisampling (4× otherwise): Safari shades every sample of a multisampled pass, four times a pixel (WebKit bug 326660) |
+| `?msaa=1`, `?msaa=4` | Draws without multisampling, or with 4×, instead of letting the page decide from its first frames ([web-renderer.md](web-renderer.md#how-it-works)) |
 | `?blur=panel` / `?blur=none` | Adds a drawer-sized frosted-glass panel over the canvas / removes all blur: the bar becomes plain dark glass |
 | `?bench` | Runs the date at 1 week a second through each setup in turn (one per switch, the densities below the screen's own, then the cheapest combined: eight on this Mac), each warmed up 1 s and measured 6 s, then shows a table |
 
@@ -63,8 +63,8 @@ refresh, so the GPU's own time isn't measured apart. A setup during which the ta
 back is marked "(interrupted)": its numbers mean nothing. A browser that slows a page it isn't
 showing without calling it hidden (the Claude app's browser pane, folded away) gives low fps
 with a normal unpaced time, unmarked: run it in view. Above the table, the GPU the browser
-gave (WebGPU's adapter information) and the multisampling: a user agent says "Intel Mac OS X" on every Mac, Apple
-silicon included.
+gave (WebGPU's adapter information) and the multisampling, with the frame times that decided it:
+a user agent says "Intel Mac OS X" on every Mac, Apple silicon included.
 
 Step 76d's results (fps, unpaced ms). The Mac: a MacBook Pro, M4 Max, macOS 27, a full-screen
 window (4080 × 2316). The iPhone: an iPhone 18 Pro on battery, Low Power Mode off, Safari 27.2
@@ -86,8 +86,12 @@ window (4080 × 2316). The iPhone: an iPhone 18 Pro on battery, Low Power Mode o
   measured the same way by [NiiVue](https://github.com/niivue/niivue/issues/1619)), where
   Chrome and Firefox shade once a pixel. That is all of Safari's slowness: without
   multisampling it is 9× faster on the Mac, level with Chrome, and 5× faster on the iPhone,
-  which then runs at 60 fps with shadows at full density. Step 76f draws without
-  multisampling where the bug is.
+  which then runs at 60 fps with shadows at full density. Since step 76f the page draws
+  without multisampling where its first frames show it is slow
+  ([web-renderer.md](web-renderer.md#how-it-works)).
+- Step 76f, Safari 27 on the Mac as it now opens: the check measured 46 ms a frame at 4× and
+  7 ms without, so it draws without; every setup above at 60 fps, unpaced 7.1 ms as opened,
+  4.7 to 7.2 across them. The iPhone wasn't run again.
 - With multisampling, the shadows were two thirds of Safari's frame (about 240 shadow-map
   reads a pixel, done four times); without it they cost 2.6 ms on the Mac.
 - Chrome is held by the page's own work, the same 6.3 ms at every size.
@@ -136,8 +140,6 @@ window (4080 × 2316). The iPhone: an iPhone 18 Pro on battery, Low Power Mode o
 
 - No Settings (step 77) and no views beyond Front, Back and Side (step 78); no switch for occlusion
   or shadows on the page (only the test settings in the address, above), and the look always Bronze.
-- Safari, on the Mac and the iPhone, draws 5 to 9 times slower than it could, from its
-  per-sample shading under multisampling (above), until step 76f.
 - Checked in Chrome on this Mac, with a mouse, keys and simulated touches; in Safari on this Mac
   and on an iPhone 18 Pro only by the benchmark above, so never with touch on a real touch
   screen. Reported working well in Firefox with WebGPU turned on, on

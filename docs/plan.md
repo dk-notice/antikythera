@@ -6,8 +6,7 @@ is on its page in `docs/features/`; what a step did and how it was checked is in
 (`git log --grep "Step 7c"`).
 
 **Status:** batches 1 to 10 done, `v1.0.1` released. Batch 11, the web version: steps 75a, 75b,
-76a, 76b, 76c and 76d done, the viewer published; next, 76f (Safari's multisampling), built
-before 76e (owner, 2026-12-15). The
+76a, 76b, 76c, 76d and 76f done, the viewer published; next, 76e (the web interface's shell). The
 design is locked from step 53 on (owner, 2026-12-12): no later step changes a part's shape,
 size or place ([design-lock.md](features/design-lock.md)).
 
@@ -133,20 +132,8 @@ which 76e builds and 77, 78 and 78b fill, so no step writes throwaway HTML or CS
 
 - Measured at 76d ([web-viewer.md](features/web-viewer.md#measuring-its-speed)): the panels
   are frosted glass, the blur costing nothing measurable on the Mac or an iPhone (owner,
-  2026-12-15); phones start at full quality, shadows and full density, once 76f is in.
-- **76f — Safari without multisampling** (built before 76e, owner, 2026-12-15; its number
-  kept by the plan's numbering rule): Safari shades every sample of a multisampled pass (WebKit
-  bug 326660), so the lit pass's 4× multisampling makes it 9× slower on the Mac and 5× on an
-  iPhone 18 Pro than without; without it, both run at 60 fps at full quality. At load, find
-  whether the browser has the bug by drawing a small picture with 4× multisampling and
-  counting how often the shader runs (a storage-buffer counter: about 4 times a pixel with the
-  bug, once without), and draw without multisampling only there, so a fixed Safari gets it back
-  by itself; Chrome and Firefox keep the Mac's 4×. `check.py` keeps comparing Chrome's
-  pictures with the Mac's.
-  To settle: how edges are smoothed without multisampling (an edge filter such as FXAA, or
-  drawing at a higher density, compared in pictures); whether the probe's counter itself
-  makes a browser shade per sample (check in Chrome first, as the probe's idea came with that
-  warning).
+  2026-12-15); phones start at full quality, shadows and full density, since 76f draws Safari
+  without multisampling.
 - **76e — The web interface's shell:** the layout above, with Front/Back, Greek/English,
   Explode, the time bar, the date popover, Live, the crank and the readings card, every
   control sending the Mac's command strings. The readings card reads fields from WebCore
@@ -455,6 +442,7 @@ One line each; the feature page has the detail, the merge commit the record.
 | 76b | Published: the Linux CI (the portable modules' tests, `check-docs`, `check-tests`, the core built and checked against the Mac's stored readouts) and the web viewer on GitHub Pages from `main`; the readout tests that need no App moved to MechanismTests; `UniformLayoutTests` left to the Mac ([ci-and-site.md](features/ci-and-site.md)) |
 | 76c | Scene tests on Linux: the App tests that only read the scene's parts moved to SceneTests, so the Linux CI covers where every part goes; `core.js`'s hand-copied constants and word offsets held to Swift (`CoreLayoutTests`); `check.mjs`'s manifest within the slack; the Linux test folders' imports checked ([testing.md](testing.md)) |
 | 76d | Safari and iPhone measured: a benchmark and test settings from the address (`?bench`, `?shadows=off`, which never makes the shadow maps, `?occlusion`, `?dpr`, `?blur`, `?msaa=1`); the blur free, and Safari's slowness all from shading every sample under multisampling ([web-viewer.md](features/web-viewer.md#measuring-its-speed)) |
+| 76f | Safari without multisampling: the page times its first frames at 4× and, only if slow, without, and keeps the faster by a clear margin; FXAA smooths the edges then; Safari on the Mac at 60 fps, 7 ms a frame; `check.py` draws two cases with FXAA and holds Chrome at 4× ([web-renderer.md](features/web-renderer.md#how-it-works)) |
 
 ## Batch-end checks
 

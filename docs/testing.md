@@ -69,7 +69,9 @@ WebAssembly toolchain), so it is run by hand.
 merging a change to the web renderer or to the Metal shaders it copies: views drawn in Chrome
 without a window, with ambient occlusion and shadows off and on, the stored reference pictures'
 dates and options among them, each against the Mac's `--render`, within a tolerance over 4 × 4 blocks
-([web-renderer.md](features/web-renderer.md#checked-against-the-mac)).
+([web-renderer.md](features/web-renderer.md#checked-against-the-mac)). Two cases are also drawn
+without multisampling, with FXAA, as Safari draws them, and the page's multisampling check must
+keep Chrome at 4×. Safari itself is checked by hand, through the benchmark.
 
 ## What each group of tests guards
 

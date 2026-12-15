@@ -55,6 +55,20 @@ To compare with the Mac, run `Web/renderer/check.py` (below).
   view of the target. The canvas itself is plain 8-bit; its `-srgb` view converts on write, as the
   Mac's `bgra8Unorm_srgb` target does. One uniform buffer holds every part's uniforms, each picked
   by a dynamic offset.
+- **Without multisampling where it is slow** (step 76f). Safari shades every sample of a
+  multisampled pass, four times a pixel (WebKit bug 326660), so its frames were 5 to 9 times
+  slower than without ([web-viewer.md](web-viewer.md#measuring-its-speed)). Once the page has
+  opened, `multisampling-check.js` times the real scene, offscreen: one untimed frame, then the
+  quicker of two. At 4× under 25 ms (Chrome: 1 to 3 ms), it stops there. Slower, it times the
+  scene without multisampling too, and keeps that only if at least twice as fast; a slow GPU
+  without the bug keeps 4×. Safari on this Mac: 46 ms at 4×, 7 ms without. The browser's name is
+  never read, so a fixed Safari gets 4× back by itself.
+- **FXAA without multisampling** (`fxaa.wgsl`): the tone mapping then goes into an 8-bit sRGB
+  picture, which FXAA 3.11's quality algorithm (Timothy Lottes, NVIDIA, 2011) smooths on its way
+  to the screen: it finds a jump in brightness, follows the edge to its ends and blends across it.
+  Its softening of single-pixel specks is turned down from Lottes's 0.75 to 0.25: at 0.75 the
+  dials' engraved ticks and letters came out washed out at density 2. Web only: the Mac keeps 4×
+  multisampling, so this pass has no Metal twin.
 - **The studio light** (`studio.js`): the same `studio_small_09_2k.hdr`, decoded by our own reader
   of Radiance's RGBE format into half floats. Each value is mantissa · 2^(exponent − 136), which is
   how Apple's ImageIO decodes it: all 6.3 million values of this file came out equal. WebGPU has
@@ -100,10 +114,18 @@ by 4% gave a mean of 1.8 to 2.5 on the front and back, so the check catches an e
 size; the side view is mostly background and caught it only weakly (0.68). It catches the web
 drawing without shadows or without occlusion on every front and back case, but not on the side.
 
+Two cases are marked `fxaa` and drawn a second time without multisampling, with FXAA, as Safari
+draws them, and compared with the same Mac picture (`<name>-fxaa`). Their limits are looser,
+a mean of 3.0 and 5% of blocks: one sample a pixel at 960 × 600, where the dials' ticks are
+thinner than a pixel, against the Mac's 8-pass average (measured 1.27 and 2.16, 1.3% and 3.5%).
+They catch a broken pass, not a shade; how FXAA looks was judged in pictures at density 2. The
+page's multisampling check also runs on the first case and must keep Chrome at 4×.
+
 ## Files
 
 - In `Web/renderer/`: `renderer.js` (the device, the studio's preparation, the meshes, the
-  passes), `studio.js`, `camera.js`, the occlusion's and shadows' files (above), the WGSL files,
+  passes), `studio.js`, `camera.js`, the occlusion's and shadows' files (above),
+  `multisampling-check.js` and `fxaa.wgsl` (step 76f), the WGSL files,
   and the check (`check.py`, `check.html`, `check-cases.json`). `studio_small_09_2k.hdr` there is a link to the Renderer's
   copy. The page is `Web/index.html`.
 - What the page draws comes from the core, `Web/core/core.js` ([web-core.md](web-core.md)).
@@ -129,9 +151,15 @@ drawing without shadows or without occlusion on every front and back case, but n
   the dividers are solid lines).
 - Checked in Chrome on this Mac (Apple GPU, Metal) only; Safari on this Mac and on an iPhone 18 Pro
   only run through the benchmark ([web-viewer.md](web-viewer.md#measuring-its-speed)), its pictures not compared. Edge,
-  Firefox and other GPUs are untested. Safari is 5 to 9 times slower than it could be under the
-  4× multisampling, which it shades a sample at a time (WebKit bug 326660; measured in
-  [web-viewer.md](web-viewer.md#measuring-its-speed); step 76f). A browser with no `navigator.gpu` at all shows the message but wasn't tried.
+  Firefox and other GPUs are untested. A browser with no `navigator.gpu` at all shows the message but wasn't tried.
+- Safari draws without multisampling, so its edges are FXAA's, not the Mac's: lines thinner than
+  a pixel break up more, and at density 1 the dials' ticks are darker dots where the Mac shows
+  faint lines. At the density of Apple's screens (2 or 3) they read as in Chrome. Safari's
+  pictures were looked at on this Mac, not compared by `check.py`.
+- The multisampling check costs a Safari visitor about five slow frames at load (a quarter of a
+  second on this Mac), and it is repeated at every load. A frame slowed by something else at
+  that moment (another program on the GPU) could keep 4× in Safari, or, if the 4× frames alone
+  were slowed, drop it in Chrome; neither was seen.
 - `check.py` needs Chrome at its usual place in `/Applications`, and runs only by hand: no test
   in `scripts/test.sh` drives a browser.
 - `UniformLayoutTests` lives in AppTests, which needs Metal, so it runs only in the Mac's
@@ -160,5 +188,14 @@ drawing without shadows or without occlusion on every front and back case, but n
   returned before the GPU had drawn, and a pipe opens no port.
 - **The mip levels on the CPU** (step 75a): WebGPU has no `generateMipmaps`, and level 3 is
   needed on the CPU for the diffuse light anyway.
+- **The scene itself decides multisampling** (owner, 2026-12-15, from Gemini's suggestion):
+  not the browser's name, so a fixed Safari gets 4× back. Two probes on a small test drawing
+  were tried first and failed in Chrome: counting the shader's runs with a storage-buffer counter
+  (the write itself made Chrome shade every sample: 4 a pixel) and reading each sample's position
+  (it stays at the pixel's center even when shading per sample). Anything that shows per-sample
+  shading also causes it.
+- **FXAA, not a higher density** (step 76f): drawing at twice the density shades four times the
+  pixels, the very cost being removed. FXAA's softening at 0.25 (Lottes: 0.75), chosen in pictures
+  at densities 1 and 2.
 - **The studio file linked, not copied** (step 75a): one file in the repository, so the web and
   the Mac can't light from different images.
