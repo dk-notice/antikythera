@@ -7,11 +7,12 @@ part, run in a browser as one WebAssembly file, `core.wasm`. JavaScript calls it
 
 - the readout for a date and options, the same text the Mac app's `--readout --date` prints;
 - every mesh, as arrays of points, normals and triangles;
-- every part drawn at a date, with its mesh, place, material, finish and evidence class;
+- every part drawn at a date, with its mesh, place, material (aged), finish, wear and evidence
+  class, and its name;
 - the design manifest, as `--design-manifest` prints it.
 
 A check compares all of it with the Mac app. A small page shows the readout and the scene's size
-for a typed date. Nothing is drawn yet: the WebGPU renderer is step 75 (`docs/plan.md`, batch 11).
+for a typed date. The WebGPU renderer draws what it gives ([web-renderer.md](web-renderer.md)).
 
 ## How to use it
 
@@ -31,8 +32,9 @@ packages are used. It prints `same` or `DIFFERS` for each comparison and exits 1
 readout -204-05-12                                       same
 ...
 design manifest, written in WebAssembly                  same
+lettering: nothing left off                              same
 arrays: 333 parts, 312 meshes, against the manifest      same  252 names
-refusals: 7 bad inputs                                   same
+refusals: 8 bad inputs                                   same
 core.wasm: 11.9 MB, 3.24 MB gzipped, limit 10 MB         same
 ```
 
@@ -46,9 +48,10 @@ core.wasm: 11.9 MB, 3.24 MB gzipped, limit 10 MB         same
   are worked out in JavaScript from the exported parts and meshes. They must match the stored
   manifest's first section within the manifest's own slack (0.011 mm, and a millionth of a large
   volume).
-- **Refusals:** seven bad inputs must each be refused as a `CoreError`, not run and not a
+- **Refusals:** eight bad inputs must each be refused as a `CoreError`, not run and not a
   trap: numbers JavaScript would wrap into valid ones (2^32 + 365 arrives as 365, NaN as 0), the
-  wrong number of options, and lengths that would read past the memory.
+  wrong number of options, an age past the last, and lengths that would read past the memory.
+- **Lettering:** none left off (below).
 - **Size:** fails above 10 MB gzipped.
 
 Run it before merging any change to Mechanism, ModernSky, Geometry, Scene or WebCore
@@ -73,17 +76,24 @@ readout, the number of parts and meshes, and how long the scene took to build.
 - **The layouts:**
   - A mesh (`MeshWords`) is its vertex and index counts, then its points, normals and indices,
     ready for GPU buffers.
-  - A part (`PartWords`) is a fixed run of 52 words: mesh, label, evidence class, sixteen-number
-    transform, material, finish and up to four wood boards. The parts' names come in a second call,
-    one a line.
+  - A part (`PartWords`) is a fixed run of 68 words: mesh, label, evidence class, sixteen-number
+    transform, material as aged, finish, whether it shows wear and the rubbed metal's color, and
+    up to four wood boards with their grain. The parts' names follow the words in the same
+    answer, one a line, so they can't belong to another call's parts.
+  - The age (`OptionCodes.age`) is one more number beside the options: a look, not a
+    reconstruction choice, so the Mac's renderer and the core apply `Age.aged` alike.
   - The options (`OptionCodes`) are eight whole numbers in a fixed order, each range-checked, so
     a value out of range is refused rather than read as the nearest setting. `core.js` first
     refuses anything but a whole 32-bit number, since WebAssembly would wrap it into one, and
     WebCore refuses a wrong count of options or a date over 64 bytes before reading them. The plates shown are
     one bit each.
 - **`core.js`** is the only JavaScript that knows those layouts. The page, `check.mjs` and the
-  renderer to come read plain objects from it (`readout`, `buildScene`, `mesh`, `parts`,
-  `designManifest`).
+  renderer read plain objects from it (`readout`, `buildScene`, `mesh`, `parts`,
+  `designManifest`). It checks each answer's length against what it decodes, so a layout that
+  drifted from Swift's is refused rather than read. `parts` also returns the scene's mesh count
+  after drawing (lettering is built the first time it is drawn) and every piece of lettering the
+  scene couldn't build. The scene says that once, on standard error; `core.js` keeps it, so every
+  later answer says it too.
 - **`wasi.js`** is our own small WASI layer (WASI is the system interface Swift's WebAssembly
   programs call). It collects what the core prints and gives the clock and random bytes. Every
   file or directory call is refused, so the core can read nothing from the machine.
@@ -122,12 +132,12 @@ readout, the number of parts and meshes, and how long the scene took to build.
 
 - `check.sh` is run by hand: `scripts/test.sh` doesn't run it, as it needs the WebAssembly
   toolchain and a release build of both sides. Step 76's CI runs it on every push.
-- Checked in Node only. The page was opened by hand in the desktop app's built-in browser, but no check drives a
-  browser until step 75.
+- The core is checked in Node. A browser runs it in the renderer's check
+  ([web-renderer.md](web-renderer.md)), which compares pictures, not the readout.
 - No Re-anchor. Re-anchoring needs the App's `Anchoring` to turn ModernSky's sky into Mechanism's
   options; step 77 brings it over. Nothing in WebCore imports ModernSky yet: it is
   built with the core, but nothing calls it, so no check runs it in WebAssembly until then.
-- The exports cover what the check and step 75 need: a date as text (not yet a moment on the
+- The exports cover what the check and the renderer need: a date as text (not yet a moment on the
   crank's grid), the parts as `MechanismScene.parts` gives them (no labels, exploded view, one
   train or parts filter: steps 76 to 78).
 - A trap, Swift stopping on a broken precondition, ends the core: JavaScript gets WebAssembly's

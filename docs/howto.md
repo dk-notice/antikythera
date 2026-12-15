@@ -112,7 +112,7 @@ build output outside `build/`. There is no CI: [testing.md](testing.md#no-ci).
 
 ## Checking it works
 
-Three ways, from the step that adds each (step 1 for all three). None needs the owner's
+Four ways, from the step that adds each (step 1 for the first three, step 75a for the web page). None needs the owner's
 permission; computer use is the last resort.
 
 1. **Numbers:** `--readout --date <date>` prints every dial reading as text. The main check for
@@ -136,6 +136,11 @@ permission; computer use is the last resort.
    gets `--defaults` too, or it starts from the owner's saved settings and saves what it changes
    into them.
 
+4. **The web page:** `Web/renderer/check.py` draws the check's cases in Chrome without a window
+   and leaves each picture beside the Mac's in `Web/renderer/.check/`. To look at the page
+   itself, serve `Web/` on loopback and open it in the desktop app's built-in browser
+   ([web-renderer.md](features/web-renderer.md#how-to-use-it)).
+
 What Claude can't check: how the controls feel (dragging the crank knob, orbiting, panning), and whether the
 look is right to the eye. List those for the owner to try by hand.
 
@@ -145,6 +150,8 @@ look is right to the eye. List those for the owner to try by hand.
 sections it should read first. E.g. "A shader change: 'Timing a shader change'". Empty is fine. -->
 
 - A change to Mechanism, ModernSky, Geometry, Scene or WebCore: "Checking the portable core".
+- A change to `Web/renderer/`, `Web/index.html`, the Renderer's shaders, or what WebCore hands
+  the renderer: "Checking the web renderer".
 
 <!-- template:start procedures -->
 <!-- Shared by every project made from the template; /update-from-template replaces it. This
@@ -440,6 +447,15 @@ Before merging a change to Mechanism, ModernSky, Geometry, Scene or WebCore, run
 design manifest and arrays against the Mac's ([web-core.md](features/web-core.md)). A `DIFFERS`
 is looked at like a failed reference comparison. Only Mac-only code changed (Renderer, App): not
 needed.
+
+### Checking the web renderer
+
+Before merging a change to the web renderer, to the Metal shaders it copies, or to what WebCore
+hands it, run `Web/renderer/check.py` as a command of its own and read its result: each case
+`within` the tolerance, or the case's two pictures in `Web/renderer/.check/` looked at like a
+failed reference comparison ([web-renderer.md](features/web-renderer.md#checked-against-the-mac)).
+A change to a Metal shader is carried to its WGSL twin in the same step (the files are kept
+function for function), and `UniformLayoutTests` runs with `scripts/test.sh`.
 
 ### Docs for a step
 
