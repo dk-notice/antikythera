@@ -14,9 +14,11 @@
 //   3. the arrays a renderer reads: every part's triangle count, box and volume worked out here
 //      from `parts` and `mesh`, against the stored manifest's first section, within the
 //      manifest's own slack (`DesignManifest.slack`, `volumeSlack`).
+//   4. refusals: numbers JavaScript would wrap, and wild lengths that would read past the memory,
+//      are refused as a CoreError, not run and not a trap.
 import { readFile } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
-import { loadCore, ALL_PLATES, STANDARD_OPTIONS } from './core.js';
+import { loadCore, ALL_PLATES, STANDARD_OPTIONS, CoreError } from './core.js';
 
 const [wasmPath = 'Web/core/.build/core.wasm', appPath = '.build/release/Antikythera'] = process.argv.slice(2);
 const manifestPath = 'Tests/SceneTests/References/design-manifest.txt';
@@ -125,6 +127,33 @@ for (const name of measured.keys()) {
 report(`arrays: ${parts.length} parts, ${meshes.size} meshes, against the manifest`, wrong.length === 0,
        `${measured.size} names`);
 wrong.slice(0, 10).forEach(w => console.log(`  ${w}`));
+
+// 4. Refusals. Each must throw a CoreError (a RuntimeError is a trap, after which the core is
+// dead); the raw exports are called with lengths core.js would never send.
+const refusals = [
+    ['an option of 2^32 + 365', () => core.readout('2026-12-14', [0, 0, 0, 2 ** 32 + 365, 0, 1, 0, 0])],
+    ['an option of NaN', () => core.readout('2026-12-14', [0, 0, 0, NaN, 0, 1, 0, 0])],
+    ['plates of 2^32 + 3', () => core.parts('2026-12-14', { plates: 2 ** 32 + 3 })],
+    ['a mesh index of NaN', () => core.mesh(NaN)],
+    ['ten options', () => core.readout('2026-12-14', [...STANDARD_OPTIONS, 0, 0])],
+    ['a billion options', () => {
+        // A real date, and the options' place a real block (a null one reads as none), so the
+        // count is what gets refused.
+        const text = new TextEncoder().encode('2026-12-14'), d = core.x.wc_alloc(text.length);
+        new Uint8Array(core.memory.buffer, d, text.length).set(text);
+        try { if (core.x.wc_readout(d, text.length, d, 1e9) !== 0) throw new CoreError('refused'); }
+        finally { core.x.wc_free(d); }
+    }],
+    ['a billion-byte date', () => { if (core.x.wc_readout(0, 1e9, 0, 8) !== 0) throw new CoreError('refused'); }],
+];
+const accepted = [];
+for (const [what, call] of refusals) {
+    try { call(); accepted.push(`${what}: accepted`); }
+    catch (error) { if (!(error instanceof CoreError)) accepted.push(`${what}: ${error}`); }
+}
+report(`refusals: ${refusals.length} bad inputs`, accepted.length === 0);
+accepted.forEach(w => console.log(`  ${w}`));
+core.readout('2026-12-14'); // still alive after them
 
 const gzipped = (await import('node:zlib')).gzipSync(bytes, { level: 9 }).length;
 // The limit on the file's download (owner, 2026-12-14: docs/plan.md, batch 10).

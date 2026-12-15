@@ -151,6 +151,12 @@ private func answering(_ body: () throws -> Void) -> Int32 {
 
 private func momentAndOptions(_ date: UnsafeRawPointer?, _ dateLength: Int32, _ codes: UnsafeRawPointer?,
                               _ codeCount: Int32) throws(Refusal) -> (Moment, ReconstructionOptions) {
+    // Checked before anything is read: a wild length from JavaScript would otherwise read
+    // past the memory, a trap that leaves the core unusable (fresh-eyes review, step 74).
+    guard dateLength <= 64 else { throw Refusal("a date is at most 64 bytes, not \(dateLength)") }
+    guard codeCount == OptionCodes.count else {
+        throw Refusal("options need \(OptionCodes.count) numbers, not \(codeCount)")
+    }
     let text = Handoff.text(at: date, length: dateLength)
     guard let calendarDate = CalendarDate(text) else {
         throw Refusal("not a date: \(text) (e.g. -204-05-12, 2026-12-06T18:30)")

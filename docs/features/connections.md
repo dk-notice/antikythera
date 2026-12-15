@@ -81,9 +81,9 @@ options (the lunar-day pointer by default).
     Scale`, `Callippic Scale`), and so are the systems (`Mercury`, `Nodes`, `true Sun`); generic
     parts stay lowercase (`arbor e`, `Mercury output tube`, `back dial scales`). The papers
     aren't fully consistent: IAM2016 writes "Back Plate" 178 times and "back plate" 9.
-  Identical parts in one role share a name: the four long pillars are all `long pillar`. The App tags each
-  `ScenePart` with its name; the part's evidence class comes from the same entry, so the App
-  decides no class of its own.
+  Identical parts in one role share a name: the four long pillars are all `long pillar`. The scene tags each
+  `ScenePart` with its name; the part's evidence class comes from the same entry, so nothing
+  outside Mechanism decides a class.
 - **A surviving gear's fragment** comes from `Evidence.fragment(ofGear:)`: 27 in Fragment A, o1
   in B, q1 in C, r1 in D [F2021 p.1; F2008-SI Fig. 13; F2006-SN Notes 3; F2021-SI Fig. S13].
 - **Mechanism's `Connections` holds the table.** One entry per name: its class, its drive and its
@@ -158,7 +158,7 @@ options (the lunar-day pointer by default).
   time and can't disagree with the audit (owner, 2026-12-08, with the step 15 proposal).
 - The test runs both ways: a part drawn with no entry fails, and so does an entry never drawn.
   So the table can't go stale (step 15).
-- The table lives in Mechanism, with each part's evidence class, and the App only tags parts with
+- The table lives in Mechanism, with each part's evidence class, and Scene only tags parts with
   names: Mechanism is the source of truth for what turns and how (step 15).
 - A gap may be "not planned" instead of naming a step, but only by an owner's decision written in
   the gap with its date: the lunar-day pointer's train (owner, 2026-12-08, keeping the decision of

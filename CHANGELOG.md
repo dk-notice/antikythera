@@ -3,6 +3,25 @@
 What each version adds. `scripts/publish-release.sh` puts a version's section in its GitHub
 release notes.
 
+## v1.0.1
+
+The same mechanism, with its core made ready for a web version. New since v1.0:
+
+- The gear and part labels are drawn in Antikythera Labels, made from Routed Gothic Narrow by
+  Darren Embry (SIL Open Font License 1.1), a technical lettering in the style of a Leroy
+  template; the About panel credits it.
+- The Callippic dial's scale is engraved in the Bronze look, as the other markings are, instead
+  of vanishing into the Back Plate; By Evidence shows it gray, as the other hypothetical
+  markings.
+- A movie, from the window or `--video`, draws only the parts shown when some are hidden
+  (`parts hide`, `--parts`), and its record says which.
+- The four Greek letters drawn rather than taken from the font (the thousand sign, the 6 and
+  both thetas) are computed outlines: the small 6 no longer has a thin, slanting upright, the
+  large one keeps its outer corners, and the thousand sign its nub where the strokes meet.
+- Inside: the letters' outlines are built into the app instead of read from font files, and the
+  mechanism's model, shapes and scene no longer depend on Apple's frameworks, so the same code
+  builds to WebAssembly for the web version to come.
+
 ## v1.0
 
 The first full release. A working 3D model of the Antikythera Mechanism as Freeth et al.
