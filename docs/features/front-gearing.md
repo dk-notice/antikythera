@@ -185,11 +185,9 @@ with its axle along the Moon pointer's radius and its teeth facing the center [W
 §6.2.4]. b0, 20 teeth on the mean Sun's tube [F2021-SI §6.2.6], meshes it from below, inside the
 cylinder. As the cylinder turns against the mean Sun, q1 turns the phase sphere by the Moon's
 phase. q1 turns in a rectangular hole in the cylinder's disc, on the sphere's arbor: by default the
-rod across the cylinder's front, 3.7 mm across, its middle 3.85 mm above the disc's inside face;
-with the cylinder as Fragment C has it (`--moon-cylinder wright`), an arbor 1.53 mm across (1.7 ×
-0.9 [CDC2016 §1]), its middle 0.19 mm in front of the disc's inside face, from q1 out to the
-sphere's center
-(step 16a; in the cylinder since step 40, the two arrangements step 41: [moon-cylinder.md](moon-cylinder.md)). q1's turn is set from b0's angle and the pointer's, so a tip of q1 always sits in a
+rod across the cylinder's front, or, with `--moon-cylinder wright`, an arbor behind the disc
+(step 16a; in the cylinder since step 40, the two arrangements step 41; their sizes and heights:
+[moon-cylinder.md](moon-cylinder.md#how-it-works)). q1's turn is set from b0's angle and the pointer's, so a tip of q1 always sits in a
 gap of b0's; 20 teeth each, so q1 turns as far as the pointer turns against b0.
 
 **Colors.** Pale bronze marks the hypothetical parts: the gears but r1, the arbors but r1's, Mercury's pipe,
@@ -202,41 +200,23 @@ reconstructed from their holes, and bronze too; the evidence view tints them blu
 
 ## Files
 
-- `Sources/Mechanism/FrontGearing.swift`: each gear's spec, which part it belongs to and its turns
-  relative to b1; the meshes; each planet's pin gear.
-- `Sources/Mechanism/FrontGearLayout.swift`: the axes on b1, the layers and their depths, the
-  arbors, disks, pins and followers, the bar with its fork and pin, Spoke D's block, the D-plate,
-  the Strap's bearings for Mercury's arbors, the tubes; the
-  fixings on b1's spokes (`venusBracket`, `mercuryPipe`, the central disk and spoke rivets).
-- `Sources/Mechanism/FragmentD.swift`: Fragment D's arbor, cross pin, rivets and letters, and the
-  Strap's hole over the arbor's end; the pillars' pin holes are in `FrontLayout.swift`.
-- `Sources/Mechanism/FrontGearAngles.swift`: each gear's angle at a moment, the pins and the
-  followers.
-- `Sources/Geometry/FragmentDShape.swift` (the arbor, pin, rivets, the disk and r1 with
-  their square hole, and the D-plate), `Sources/Geometry/PiercedLugShape.swift` (Spoke D's block
-  and the pillars' pierced ends), `Sources/Geometry/MeanSunBarShape.swift` (the bar's fork).
-- `Sources/Geometry/CrownGearShape.swift` (q1), `Sources/Geometry/FollowerShape.swift`,
-  `Sources/Geometry/MoonCylinderShape.swift` (the cylinder with q1's hole and the sphere's);
-  the phase device's sizes in `Sources/Mechanism/FrontDialLayout.swift`.
-- `Sources/Scene/FrontGearTrains.swift`: draws the pillars, Strap and gearing, and the
-  fixings on b1's spokes with Spoke C's flat;
-  `Sources/Scene/FrontDial.swift` draws b0, q1, the phase sphere's axle and the mean Sun's and nodes' tubes.
-
-- Tests: `FrontGearingTests` (the trains' rates, each follower agreeing with its ring),
-  `FrontGearLayoutTests` (bearings and pin gears in their places, the layers and the two joins,
-  the tubes, the D-plate, the bar's fork and pin, Mercury's arbors through the Strap, Venus's
-  bracket, Mercury's pipe, nothing colliding at 401 dates), `FrontGearMeshTests` (teeth never
-  cross), `FragmentDTests` and `FragmentDShapeTests` (Fragment D's arbor, pin, rivets, plate and
-  letters), `PiercedLugShapeTests`, `StrapHoleTests` (the Strap's hole and the D-plate's bearing
-  over r1's arbor; `theFixedGearsSquareHolesSitOnTheTubesSquare`), `FrontLayoutTests` (the pillars, their pins, the Strap's 11°),
-  `PhaseDeviceTests` and `FrontDialStackTests` (b0 and q1),
-  `CircularPlateLayoutTests/nothingCollides` (the pillars' pins and Mercury's arbor ends among
-  what stands in front of the Strap).
+- The gears, their turns relative to b1 and each planet's pin gear in `FrontGearing`; the axes,
+  layers, arbors, pins, followers, bar, block, D-plate, tubes and the fixings on b1's spokes in
+  `FrontGearLayout`; Fragment D's arbor, pin, rivets and letters in `FragmentD`; each gear's angle
+  at a moment in `FrontGearAngles`; the pillars' pin holes in `FrontLayout`: all in Mechanism.
+- Shaped by `FragmentDShape`, `PiercedLugShape` (Spoke D's block, the pillars' ends),
+  `MeanSunBarShape` (the bar's fork), `CrownGearShape` (q1), `FollowerShape` and
+  `MoonCylinderShape`, in Geometry. Placed by `FrontGearTrains` (pillars, Strap, gearing, the
+  fixings) and `FrontDial` (b0, q1, the phase sphere's axle, the mean Sun's and nodes' tubes), in
+  Scene.
+- Tests: `FrontGearingTests` (the trains' rates), `FrontGearLayoutTests` (places, layers, joins,
+  nothing colliding at 401 dates), `FrontGearMeshTests` (teeth never cross), `FragmentDTests` and
+  `FragmentDShapeTests`, `PiercedLugShapeTests`, `StrapHoleTests` (the Strap's hole, the square
+  holes on the fixed tube), `FrontLayoutTests` (the pillars, their pins, the Strap's 11°),
+  `PhaseDeviceTests` and `FrontDialStackTests` (b0 and q1), `CircularPlateLayoutTests` (the pins
+  and Mercury's arbor ends among what stands in front of the Strap).
 
 ## Known limits
-
-- With Carman & Di Cocco's phase setting b0 is not drawn: the mean Sun's tube carries their
-  input gear in its place, a layer lower ([moon.md](moon.md)).
 
 - The axle has no bearings, straps or groove drawn: it lies half sunk in the pointer's front face.
 - The layer order isn't the 2021 model's own, which isn't published: only its outputs' order
@@ -278,8 +258,8 @@ reconstructed from their holes, and bronze too; the evidence view tints them blu
   superior planets: `FrontGearLayout.slot(forTravel:)`), where they had been 0.5 mm, chosen
   (step 50, `PublishedSizesTests/theFrontPlatesHoleAndPinsAreFreethAndJoness`).
 
-- **The Strap's B end turned anticlockwise, towards Spoke A,** as F2021-SI Fig. S21 draws it;
-  step 3b had chosen clockwise (step 7c). Fragment A's CT bears out its 11°: the two short
+- **The Strap's B end turned anticlockwise, towards Spoke A,** 11° of Spokes B and D [F2021-SI
+  p.37], as F2021-SI Fig. S21 draws it; step 3b had chosen clockwise (step 7c). Fragment A's CT bears out its 11°: the two short
   pillars standing at Spoke B have their middle 9.7° ± 2° anticlockwise of it (step 51,
   `FragmentACTReadingsTests`).
 - **The pillars on Fragment A's CT** (step 51; docs/research.md, "The CT checks"): three stand,
@@ -322,11 +302,12 @@ reconstructed from their holes, and bronze too; the evidence view tints them blu
   radius, and b0 the same, as a flat gear meshing a crown gear of as many teeth must be. Step 7c
   had chosen 2.9 mm to fit under the pointer; the larger pair lifts the Moon's parts about 2 mm
   and needs the taller dome ([ring-markings.md](ring-markings.md)). b0 is
-  hidden with Carman & Di Cocco's phase setting, which draws its own gears and turns q1 round
-  (step 43, [moon.md](moon.md)).
-- **The lunar-day pointer's train isn't drawn:** BTDR2020 mount it on Spoke D's block, which the
-  2021 model uses for the mean Sun's bar, and it needs about three more layers in a space the 2021
-  trains fill; the train has drawn little interest beyond the 354-hole count (owner, 2026-12-07).
+  hidden with Carman & Di Cocco's phase setting, which draws its own gears and turns q1 round:
+  the mean Sun's tube carries their input gear in b0's place, a layer lower (step 43,
+  [moon.md](moon.md)).
+- **The lunar-day pointer's train isn't drawn** (owner, 2026-12-07): it needs Spoke D's block and
+  about three more layers, and has drawn little interest beyond the 354-hole count; the full
+  reason is in [lunar-ring.md](lunar-ring.md#known-limits).
 - **Venus's bracket's arm at the D-plate's depth,** not in a layer of its own: adding a layer
   would move every depth in the 15.0 mm; the D-plate, from r1 over Spoke D in to the idler,
   is clear of Spoke C, so the depth is free there (step 16b).
@@ -334,8 +315,10 @@ reconstructed from their holes, and bronze too; the evidence view tints them blu
   behind b1's middle plane, in place of the nine's innermost size; Price's "6.3 mm square" [P1974 p.28]
   differs by 0.3 mm, within the CT's error. In the fragment the square ends 0.8 mm in front of b1's hub;
   here it runs on to carry the fixed 51 and 49 on square holes [W2005c p.2; FJ2012 §3] (owner, 2026-12-12).
-- **The nine tubes hollow, spaced evenly from the 4.2 mm arbor to 8.8 mm, with 0.5 mm walls**
-  as FJ2012's own model has [FJ2012 §3.8] (owner, 2026-12-11, step 38).
+- **The nine tubes hollow, spaced evenly from the 4.2 mm arbor to the Date tube's 8.8 mm**
+  [F2021-SI §3.4], 0.744 mm apart, **with 0.5 mm walls** as FJ2012's own model has [FJ2012 §3.8]
+  (owner, 2026-12-11, step 38). From step 7d the Circular Plate's five were spread from Venus's
+  3.9 mm, 0.98 mm apart, while the inner four stood closer.
 - **Fragment D's arbor at the sizes Fig. S14 draws,** 3.6 mm square, and round at the CT
   slices' 4.6 mm since step 52 (5.2 on Fig. S14), in place of a chosen 1.2 mm; three rivets, as FJ2012 counts them; the cross pin and the pillars' pins
   drawn in their holes; "ME" engraved where the 2021 text puts it, though the Strap hides it

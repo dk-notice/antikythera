@@ -58,124 +58,126 @@ manifest, and every part's box, triangles and volume recomputed in JavaScript fr
 arrays ([web-core.md](features/web-core.md)). `scripts/test.sh` doesn't run it (it needs the
 WebAssembly toolchain); CI does from step 76.
 
-## What each area's tests cover
+## What each group of tests guards
 
-One line per suite: what it guards, not each assertion. The test files' doc comments give the
-numbers and sources.
+Grouped by what they protect; a group's suites are named so `scripts/test.sh <Suite>` can run
+them. The test files' doc comments give the numbers and sources. Each group says what it
+doesn't cover, so a change there is checked another way.
 
-**ModernSkyTests:** ΔT against NASA's tables; the mean Sun, Moon, anomaly and node against
-Meeus's examples and JPL's Sun and Moon in 205–150 BC; Standish's planets against JPL.
+### The rules of the code (ArchitectureTests)
 
-**ArchitectureTests:** each module imports only what `CLAUDE.md`'s table allows (Mechanism,
-Geometry and Scene the C library's math only, no Foundation, and no `simd` in Geometry or Scene), Mechanism never reads the clock, the shaders use
-nothing WebGPU lacks, nor does the Renderer's Swift set it up
-(`shadersUseOnlyWhatWebGPUHas`), every folder under `Sources/` is in the
-table. Each check's own reader is tested on planted text: imports after `;` or a comment, each
-clock read, each WebGPU gap.
+- **Guards:** each module imports only what `CLAUDE.md`'s table allows (Mechanism, ModernSky,
+  Geometry and Scene only the C library's math, no Foundation; no `simd` in Geometry or Scene);
+  Mechanism never reads the clock; the shaders, and the Renderer's Swift that sets them up, use
+  nothing WebGPU lacks; every folder under `Sources/` is in the table. Each check's own reader is
+  tested on planted text (imports after `;` or a comment, each clock read, each WebGPU gap).
+- **Doesn't guard:** memoryless render targets; whether a module's code belongs where it is.
 
-**MechanismTests**, the model as numbers:
+### The model as numbers (MechanismTests, ModernSkyTests)
 
-- Time and arithmetic: `FractionTests` (exact fractions, no overflow at AD 999,999),
+- **Time and arithmetic:** `FractionTests` (exact fractions, no overflow at AD 999,999),
   `CalendarDateTests` (Meeus both ways, every day 600 BC–AD 2200, the 1582 reform, typed forms
-  and their refusals), `MainDriveTests`, `EpochTests`, `ReadoutDecimalsTests` (the readout's
-  own decimal writing, which replaced `String(format:)`).
-- The trains: `BackGearingTests` and `FrontGearingTests` (each ratio against its period
-  relation), `PlanetTests` (the planet trains, pin geometry and calibration), `TrainsTests` (each output's train from the crank, link by link), `CrankTests`
-  (a1's turns and its clearances), `LunarTableTests` (k1/k2's pin and slot, e6's uneven turn).
-- The dials: `BackDialsTests` (each cycle closes), `MetonicCalendarTests` (the months and skipped
-  days against the dial), `BackPointerTests`, `PointerResetTests`, `MoonTests`, `MoonPhaseTests`,
-  `MoonPhaseAnomalyTests` (Carman & Di Cocco's gears fit and turn), `SunTests`,
-  `CalendarRingTests`, `LunarRingTests` (the 354-day ring), `DragonHandTests`, `FrontDialTests`,
-  `SynodicScaleTests` and `AgeOfTheMoonScaleTests` (the ring marks where the motion puts them),
-  `EclipseGlyphsTests` (F2014's 51 glyphs and every surviving one).
-- Against the sky, two-sided: `SkyTests` (Sun and Moon), `PlanetSkyTests` and
-  `PlanetRingSkyTests` (planets in both windows), `EclipseRecordTests` (NASA's canon),
-  `ReanchorTests` and `ReanchorSkyTests` (re-anchored on the modern sky).
-- Layout and evidence: `BackLayoutTests`, `FrameTests`, `FrontLayoutTests`,
-  `FrontGearLayoutTests`, `CircularPlateLayoutTests` (places, meshing distances, no collisions),
-  `FragmentACTReadingsTests` and `FragmentDTests` (parts against the CT readings), `CaseTests`,
-  `CoverTests`, `BackScaleTests`, `SpiralPointerFixingTests`, `EvidenceTests` and
-  `MarkingEvidenceTests` (what survives, and the markings against the editions),
-  `GearLabelTextTests`, `EnglishLetteringTests`, `ReconstructionOptionsTests` (the defaults are
-  the 2021 model), `ReconstructionCreditTests` (every hypothetical part in a credit group).
+  and their refusals), `MainDriveTests`, `EpochTests`, `ReadoutDecimalsTests` (the readout's own
+  decimal writing, which replaced `String(format:)`).
+- **The trains:** every ratio against its period relation (`BackGearingTests`,
+  `FrontGearingTests`, `PlanetTests` with the pins and calibration), each output's train from the
+  crank link by link (`TrainsTests`), a1's turns and clearances (`CrankTests`), k1/k2's pin and
+  slot and e6's uneven turn (`LunarTableTests`).
+- **The dials:** each cycle closes and each pointer reads where the gearing puts it
+  (`BackDialsTests`, `MetonicCalendarTests`, `BackPointerTests`, `PointerResetTests`,
+  `MoonTests`, `MoonPhaseTests`, `MoonPhaseAnomalyTests`, `SunTests`, `CalendarRingTests`,
+  `LunarRingTests`, `DragonHandTests`, `FrontDialTests`); the ring marks where the motion puts
+  them (`SynodicScaleTests`, `AgeOfTheMoonScaleTests`); F2014's 51 glyphs and every surviving one
+  (`EclipseGlyphsTests`).
+- **Against the sky, two-sided** (the model must be wrong in its published ways, not more and not
+  less): Sun and Moon (`SkyTests`), the planets in both windows (`PlanetSkyTests`,
+  `PlanetRingSkyTests`), NASA's eclipse canon (`EclipseRecordTests`), re-anchored on the modern
+  sky (`ReanchorTests`, `ReanchorSkyTests`). ModernSkyTests check the modern formulas themselves:
+  ΔT against NASA's tables, the mean Sun, Moon, anomaly and node against Meeus's examples and JPL
+  in 205–150 BC, Standish's planets against JPL.
+- **Layout and evidence:** places, meshing distances and no collisions (`BackLayoutTests`,
+  `FrameTests`, `FrontLayoutTests`, `FrontGearLayoutTests`, `CircularPlateLayoutTests`); parts
+  against the CT readings (`FragmentACTReadingsTests`, `FragmentDTests`); `CaseTests`,
+  `CoverTests`, `BackScaleTests`, `SpiralPointerFixingTests`; what survives and the markings
+  against the editions (`EvidenceTests`, `MarkingEvidenceTests`); labels and English
+  (`GearLabelTextTests`, `EnglishLetteringTests`); the defaults are the 2021 model
+  (`ReconstructionOptionsTests`); every hypothetical part in a credit group
+  (`ReconstructionCreditTests`).
+- **Doesn't guard:** that a published number was read right from its paper (the parts audit
+  below is a reading, not a test); sizes on the drawn meshes (AppTests do that).
 
-**GeometryTests**, the meshes:
+### The meshes (GeometryTests)
 
-- Shapes closed, facing out and at their sizes: `GearShapeTests`, `TurnedShapeTests`,
+- **Guards:** shapes closed, facing out and at their sizes (`GearShapeTests`, `TurnedShapeTests`,
   `CaseShapeTests`, `BackPlateShapeTests`, `FrontDialShapeTests`, `PiercedLugShapeTests`,
-  `FragmentDShapeTests`, `SpiralPointerFixingShapeTests`, `PartLabelShapeTests`.
-- The crown gears' (q1's, a1's) flat-shaded triangles lit as they face, within 0.5°:
-  `CrownGearShapeTests`.
-- Teeth never cross at 241 moments: `BackGearMeshTests`, `FrontGearMeshTests`.
-- Lettering in its place and clear of everything: `GlyphMarkTests`, `MarkingSplitTests`,
-  `FrontDialWordsTests`, `LetteringFontTests` (every character engraved, in Greek and in English, from the baked font),
+  `FragmentDShapeTests`, `SpiralPointerFixingShapeTests`, `PartLabelShapeTests`); the crown gears'
+  flat-shaded triangles lit as they face, within 0.5° (`CrownGearShapeTests`); teeth never cross
+  at 241 moments (`BackGearMeshTests`, `FrontGearMeshTests`); lettering in its place and clear of
+  everything (`GlyphMarkTests`, `MarkingSplitTests`, `FrontDialWordsTests`, `LetteringFontTests`
+  with every character engraved in Greek and English from the baked font,
   `BackInscriptionTests`, `BackPlateInscriptionTests`, `BackCoverInscriptionTests`,
   `FrontCoverInscriptionTests`, `ParapegmaInscriptionTests`, `LongInscriptionEnglishTests`,
-  `RingMarkingsTests`.
-- The baked outlines (step 70) against what Core Text gave when our own reader took over
-  (step 69: then all 15,629 engraved letter loops matched point for point, a one-off check):
-  `TrueTypeFontTests`, with Core Text's numbers stored, so it needs no Apple framework (sizes,
-  advances, the boxes of a simple and a composite glyph, kerning, a contour of control points
-  only, every label character in the labels' baked font). Not tested: the reader itself, which
-  runs only in `scripts/bake-fonts.sh`; its output is what the tests read, and
-  `scripts/bake-fonts.sh --check` says whether the committed files still match the fonts.
+  `RingMarkingsTests`); the baked outlines against Core Text's stored numbers
+  (`TrueTypeFontTests`: sizes, advances, the boxes of a simple and a composite glyph, kerning, a
+  contour of control points only, every label character in the labels' font), so no Apple
+  framework is needed.
+- **Doesn't guard:** our TrueType reader itself, which runs only in `scripts/bake-fonts.sh`
+  (when it took over in step 69, all 15,629 engraved letter loops matched Core Text point for
+  point, a one-off check); whether the committed baked files still match the fonts:
+  `scripts/bake-fonts.sh --check` does that.
 
-**SceneTests**, what Scene decides with no GPU (steps 71, 72): `AgeColorTests` (only plain
-bronze ages, and only used bronze is worn), `CutawayWedgeTests` (where the cut's wedge falls for
-its kind, angle and opening), `TransformTests` (turns, products and points match Apple's `simd`
-to the last bit on the Mac; the inverse undoes a place), `DesignLockTests` (the drawn model
-against the approved manifest, and the manifest's numbers written as `printf` writes them).
-Most tests of the drawn parts still run in AppTests, on the shared scene and its renderer
-(`SharedScene`); many only read the scene's meshes and could move here.
+### What Scene decides (SceneTests)
 
-**WebCoreTests**, the exports' inputs (step 73): `OptionCodesTests` (each option's number reaches
-its own option, and a number out of range, too many or too few is refused). What crosses to
-JavaScript is checked by `Web/core/check.sh`, not here.
+- **Guards:** only plain bronze ages, and only used bronze is worn (`AgeColorTests`); where the
+  cut's wedge falls for its kind, angle and opening (`CutawayWedgeTests`); turns, products and
+  points match Apple's `simd` to the last bit on the Mac, and the inverse undoes a place
+  (`TransformTests`); the drawn model against the approved manifest, written as `printf` writes it
+  (`DesignLockTests`, above).
+- **Doesn't guard:** most tests of the drawn parts still run in AppTests, on the shared scene
+  and its renderer (`SharedScene`); many only read the scene's meshes and could move here.
 
-**AppTests**, the app as a user drives it:
+### The web exports (WebCoreTests)
 
-- Commands and options: `LaunchOptionsTests`, `DateEntryTests`, `RunningTests`, `ReadoutTests`,
-  `ControlChannelTests` (commands over a real socket, refusals, only whole lines in time run,
-  the socket's folder and its `0600` mode),
-  `SettingsPanelTests`, `SavedSettingsTests`, `OrbitCameraTests`, `CrankKnobTests`,
-  `IdleWindowTests`.
-- Pictures and files: `ReferenceImageTests` (stored frames, all bronze since step 60: the pale
-  look of hypothetical parts is held by `EvidenceViewTests`; a pixel's change and the whole
-  picture's mean change both bounded), `StudioLightTests`,
-  `AmbientOcclusionTests` (occlusion only darkens, darkens gaps and leaves open faces, drawn in
-  step 59's bronze, which its limits were measured in; with every part a mirror metal, the
-  back view darkened in over 3.6% of its pixels, halfway between the angle clamped at 90°
-  (3.35%) and not (3.83%); an off
-  frame keeps nothing of an occluded one; `--render` follows `--occlusion`; a supersampled still
-  keeps one pass's brightness; where the darkening falls, on a made-up block on a plate; the
-  occlusion seeing a cutaway), `ShadowTests` (the studio's three shadow lights found where they
-  are; shadows only darken, and darken a fair share; the maps are drawn again when the parts move, and let go when the window's Shadows goes off; `--render` follows `--shadows`),
-  `FinishTests` (each part takes the finish of how it was made, seeded from its name the same
-  way every launch; the marks move with their parts; faint in a whole view; the switch overrides
-  every part's own finish; the Parapegma Plate scraped with the Dial Plate; no wood grain on wood tinted to a metal By Evidence; each board of the case's wood has one
-  grain along its longest side, its boards covering every face of its part without overlapping),
-  `AgeTests` (the back draws paler and pinker just polished, darker and browner used; that only
-  plain bronze ages, and only used bronze is worn, is Scene's `AgeColorTests`),
-  `LayoutDrawingTests`, `FrontLayoutDrawingTests`, `TrainDrawingTests` (the `--layout` SVGs),
-  `MovieTests` (each movie setting reaches its frames), `ExportCreditTests`.
-- Views: `ExplodedViewTests`, `CutawayTests` (every drawn mesh closed and facing out; where the
-  wedge falls is Scene's `CutawayWedgeTests`),
-  `OneTrainTests`, `PartFilterTests`, `EvidenceViewTests` (the looks, and every pin iron, pale only
+- **Guards:** each option's number reaches its own option, and a number out of range, too many or
+  too few is refused (`OptionCodesTests`).
+- **Doesn't guard:** what crosses to JavaScript, which `Web/core/check.sh` checks by hand (above).
+
+### The app as a user drives it (AppTests)
+
+- **Commands and options:** `LaunchOptionsTests`, `DateEntryTests`, `RunningTests`,
+  `ReadoutTests`, `SettingsPanelTests`, `SavedSettingsTests`, `OrbitCameraTests`,
+  `CrankKnobTests`, `IdleWindowTests`, and `ControlChannelTests` (commands over a real socket,
+  refusals, only whole lines in time run, the socket's folder and its `0600` mode).
+- **Pictures:** stored frames, all bronze since step 60, with a pixel's change and the whole
+  picture's mean change both bounded (`ReferenceImageTests`); the studio image held exactly in
+  half floats, so M1 and M2 get the light the tests use (`StudioLightTests`, reading the `.hdr`
+  file by path); occlusion only darkens, darkens gaps and leaves open faces, follows
+  `--occlusion`, keeps one pass's brightness when supersampled and sees a cutaway
+  (`AmbientOcclusionTests`; its limits were measured in step 59's bronze: with every part a
+  mirror metal the back view darkened in over 3.6% of its pixels, between the angle clamped at
+  90°, 3.35%, and not, 3.83%); the three shadow lights, shadows that only darken and are drawn
+  again when parts move and let go when Shadows goes off (`ShadowTests`); each part's finish from
+  how it was made, seeded the same way every launch, the switch overriding it, each board of the
+  case's wood with one grain along its longest side (`FinishTests`); the back paler and pinker
+  just polished, darker and browner used (`AgeTests`).
+- **Files:** the `--layout` SVGs (`LayoutDrawingTests`, `FrontLayoutDrawingTests`,
+  `TrainDrawingTests`), each movie setting reaching its frames (`MovieTests`), the credit and
+  record (`ExportCreditTests`).
+- **Views:** `ExplodedViewTests`, `CutawayTests` (every drawn mesh closed and facing out),
+  `OneTrainTests`, `PartFilterTests`, `EvidenceViewTests` (the looks; every pin iron; pale only
   where hypothetical), `GearLabelTests`, `PartLabelTests`.
-- The drawn parts fit: `DesignLockTests` (the manifest), `ConnectionAuditTests` (every part named,
-  driven and held), `CoverClearanceTests`, `CrankMeshTests`, `PhaseDeviceTests`,
-  `FrontDialStackTests`, `StrapHoleTests`, `PublishedSizesTests` and `CTRedrawsTests` (sizes
-  measured on the drawn meshes).
-
-`RendererTests` doesn't exist yet: the renderer is tested through `ReferenceImageTests`,
-`AmbientOcclusionTests`, `ShadowTests`, `FinishTests` and `AgeTests`, and
-`StudioLightTests` (in `AppTests`, reading the `.hdr` file by path) checks that half floats hold the
-studio image exactly, so M1 and M2 get the same studio light the tests use (the rounding in its
-blurred levels is checked only by `ReferenceImageTests`' tolerance). Not tested: an M1 or M2 itself (the
-tests run on an M4), the window's frame rate with occlusion, shadows and finishes on, whether shadow edges or finishes flicker while cranking, whether each finish looks like what it stands for, how the window feels (dragging, zooming) and whether the look is right, which
-are checked by hand ([howto.md](howto.md#checking-it-works)). The release scripts (signing,
-notarizing, the draft release) have no automated test: they need the owner's certificate and
-Apple's service, and are checked by running them ([releases.md](features/releases.md)).
+- **The drawn parts fit:** every part named, driven and held (`ConnectionAuditTests`);
+  `CoverClearanceTests`, `CrankMeshTests`, `PhaseDeviceTests`, `FrontDialStackTests`,
+  `StrapHoleTests`; sizes measured on the drawn meshes (`PublishedSizesTests`, `CTRedrawsTests`).
+- **Doesn't guard:** there is no `RendererTests`: the renderer is tested only through the
+  pictures above, and the rounding in the studio image's blurred levels only within
+  `ReferenceImageTests`' tolerance. Checked by hand instead ([howto.md](howto.md#checking-it-works)):
+  an M1 or M2 itself (the tests run on an M4), the window's frame rate with occlusion, shadows and
+  finishes on, whether shadow edges or finishes flicker while cranking, whether each finish looks
+  like what it stands for, how the window feels (dragging, zooming) and whether the look is
+  right. The release scripts (signing, notarizing, the draft release) have no automated test:
+  they need the owner's certificate and Apple's service, and are checked by running them
+  ([releases.md](features/releases.md)).
 
 ## The parts audit
 

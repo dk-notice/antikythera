@@ -51,15 +51,15 @@ scripts/control.sh leap-step auto
 The replies: `leap-step manual, last set -0204-05-12 13:21:00 UT`, `calendar ring set right at
 -0194-09-01 00:00:00 UT`, `leap-step automatic`, and in automatic `leap step is automatic: the
 ring steps by itself`. Mechanism → Step Calendar Ring does what `step-ring` does, and an orange line
-under the date says how many days the ring is off.
+under the date says how many days the ring is off. The Settings panel's Leap step group switches
+it too ([window-and-commands.md](window-and-commands.md#the-settings-panel)).
 
 ## How it works
 
-**The true Sun** (`Sun`). A fixed 56-tooth gear at the center drives an idler 52 on the Circular
-Plate, which drives a second 56 on the plate [F2021-SI §4.3.1, Fig. S23]. The plate turns once a
-year with b1. On the plate, the fixed gear turns −1, the idler +56/52, the second 56 −1; outside,
-the second 56 turns 1 − 1 = 0. So it keeps one orientation, and a pin on it always points the same
-way (`Sun.pinGearTurnsPerYear` is exactly 0). A follower pivoted on the central axis tracks the
+**The true Sun** (`Sun`). On the Circular Plate a fixed 56, an idler 52 and a second 56 keep that
+second 56 at one orientation all year, so a pin on it always points the same way
+(`Sun.pinGearTurnsPerYear` is exactly 0; the gears and their turns:
+[circular-plate.md](circular-plate.md#how-it-works)). A follower pivoted on the central axis tracks the
 pin and carries the true Sun's pointer. This is Hipparchos' eccentre [FJ2012 §3.3.3]: the pin is
 the Sun, its gear's center the eccentre's center, the pivot the Earth. With the mean Sun M past
 the apogee, the true Sun stands at apogee + atan2(sin M, cos M + e), the same geometry as the
@@ -72,7 +72,7 @@ a gear 51.2 mm from the axis [FJ2012 Fig. 42]. The largest correction is arcsin(
 largest equation, 2;23°.
 
 **Against the sky** (JPL, 205–150 BC), the true Sun is off only in the model's known ways: 0.22°
-behind at the epoch (46.53° against 46.75° [F2014-SI Note S5]), falling behind 0.0076° a year
+behind at the epoch ([back-gearing.md](back-gearing.md#the-epoch-check)), falling behind 0.0076° a year
 (the 365¼-day year against the Sun's mean motion [M1998 ch.25]), and a yearly swing 0.37° too
 large, Hipparchos' 2.39° against the real 2.02° at 177 BC [M1998 ch.25], with the apogee measured
 at 65.5°. Together they reach 1.02° at most.
@@ -103,22 +103,15 @@ begins on the plate, in day marks clockwise from 12 o'clock (365 to the turn).
 
 ## Files
 
-- `Sources/Mechanism/Sun.swift`, `PinAndSlot.swift` (the shared eccentre geometry)
-- `Sources/Mechanism/EgyptianCalendar.swift`, `CalendarRing.swift`, `Epoch.swift`
-  (`metonicStart`), `ReconstructionOptions.swift` (`LeapStep`)
-- `Sources/AntikytheraApp/LaunchOptions.swift` (`--leap-step`, `--last-leap-step`),
-  `ControlCommand.swift` and `Viewer.swift` (`leap-step`, `step-ring`), `AntikytheraApp.swift`
-  (the menu item, the orange line), `SettingsPanel.swift` (the Leap step group), `Sources/Mechanism/Readout.swift` (the `true sun longitude`, `egyptian date` and
-  `calendar ring` lines)
-- `scripts/fetch-sky.py`, `Tests/MechanismTests/Data/jpl-sun-moon.csv`
-
-- Tests: `SunTests` (the pin gear still, the follower's swing, the epoch's 0.75°), `SkyTests`
-  against JPL's Sun for 205–150 BC, two-sided: `sunStartsAQuarterDegreeBehind`,
-  `sunDriftsBehindByTheYearsDifference`, `sunsYearlySwingIsHipparchos`, `sunsApogeeIsHipparchos`,
-  `sunIsNeverFartherThanItsKnownErrors`; `CalendarRingTests` (the eras, never more than half a
-  day off with the automatic step, a step one hole, 19 a Callippic cycle, manual falling behind),
-  `ReadoutTests`, `LaunchOptionsTests/leapStepAndMoonPhaseTakeTheirSettings`,
-  `ControlChannelTests/leapStepStepRingAndMoonPhaseCommands`.
+- In Mechanism: `Sun`, with the eccentre geometry it shares with the Moon in `PinAndSlot`;
+  `EgyptianCalendar`, `CalendarRing`, `Epoch` (the start of Metonic year 1), the setting in
+  `ReconstructionOptions`, the readout's lines in `Readout`. In App: the setting taken by
+  `LaunchOptions`, `ControlCommand`, `Viewer` and `SettingsPanel`; the menu item and the orange
+  line in `AntikytheraApp`.
+- JPL's Sun: `scripts/fetch-sky.py` writes `Tests/MechanismTests/Data/jpl-sun-moon.csv`.
+- Tests: `SunTests` (the pin gear still, the follower's swing), `SkyTests` (against JPL's Sun for
+  205–150 BC, two-sided), `CalendarRingTests` (the eras, the steps, never more than half a day off,
+  manual falling behind), `ReadoutTests`, `LaunchOptionsTests`, `ControlChannelTests`.
 
 ## Known limits
 

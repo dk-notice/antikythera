@@ -47,21 +47,18 @@ A date that doesn't exist (`2026-02-30`, `1582-10-10`, `-203-02-29`) is refused.
   time; a day the month lacks becomes its last, a day dropped in October 1582 becomes the 15th.
   It counts in 128 bits and returns nil before 4713 BC January 1 or after AD 999,999.
 - Mechanism never reads the clock (`ArchitectureTests`). The App turns the system clock into a
-  moment (`Moment(Date)` in `MomentFromClock.swift`) when no date is given.
+  moment (`Moment(Date)`, in App) when no date is given.
 
 ## Files
 
-- `Sources/Mechanism/Fraction.swift`, `Moment.swift`, `CalendarDate.swift`, `Epoch.swift`
-- `Sources/AntikytheraApp/MomentFromClock.swift` (the clock's date as a moment)
-
+- `Fraction`, `Moment`, `CalendarDate` and `Epoch`, in Mechanism; the clock's date as a moment
+  (`Moment(Date)`), in App.
 - Tests: `CalendarDateTests` (Meeus's worked examples [M1998 ch.7, Table 7.a] both ways, every
   day from 600 BC to AD 2200 round trip, adding months, the 1582 reform, leap days, the written
-  form, rounding to the second, years outside the range refused),
-  `ControlChannelTests/computesAtBothEndsAndRefusesPastTheLatest` (both ends of the range
-  computed with every setting), `EpochTests/epochIsTheFirstFullMoonAt1321UT` and
-  `ReadoutTests/epochReadsAsTheFirstFullMoonWithTheDatePointerOnTheMeanSun` (the epoch),
-  `FractionTests` (lowest terms, floors of negative numbers, exact arithmetic),
-  `ReadoutTests/systemDatesBecomeJulianDays` (the clock's date as a Julian day).
+  form, rounding to the second, years outside the range refused), `FractionTests` (lowest terms,
+  floors of negative numbers, exact arithmetic), `EpochTests` and `ReadoutTests` (the epoch, and
+  the clock's date as a Julian day), `ControlChannelTests` (both ends of the range computed with
+  every setting).
 
 ## Known limits
 
@@ -77,7 +74,7 @@ A date that doesn't exist (`2026-02-30`, `1582-10-10`, `-203-02-29`) is refused.
 - Calendar conversion is part of step 1, since `--date` needs it (owner, 2026-12-06).
 - Exact fractions, not floating point, for every moment: no dial can drift from rounding
   (`CLAUDE.md`, "Exact arithmetic").
-- The epoch is FM1's real time, 13:21 UT, not 0h UT (owner, 2026-12-06).
+- Why the epoch is FM1's real time, not 0h UT: [back-gearing.md](back-gearing.md#decisions).
 - Dates end at AD 999,999, well short of where the 128-bit arithmetic traps: with a setting off
   its default, `--readout` trapped at year 800,000,000,000,000,000 and not at 10^17, and a limit
   raised that far crashed the control channel's test at both ends (step 9b).

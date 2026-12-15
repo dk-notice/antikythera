@@ -37,10 +37,8 @@ with the date under the cut.
   it closed.
 - Pictures: `--render out.png --view side --cutaway quarter --cut-angle 45` (`--cut-open 0.5` for
   part of the wedge).
-- Movies: `--video … --cutaway half --cut-open 0:1` opens over the movie, the first frame uncut and
-  the last fully open (`1:0` closes it). The `video` command takes `cutaway half 45` (the angle 90
-  if left out) and `cut-open 0:1` (1 if left out); without them, a movie from the window is cut as the window is
-  ([video.md](video.md)).
+- Movies: `--video … --cutaway half --cut-open 0:1` opens over the movie; the options, and the
+  `video` command's `cutaway` and `cut-open`: [video.md](video.md#how-to-use-it).
 
 Look at an angle to the cut: straight at the cut plane, little but cut faces shows; along it,
 little is cut.
@@ -49,7 +47,7 @@ little is cut.
 
 - **The cut is data** (`Cut`, in Scene): a line (b1's axis) and two planes through it, each
   with a normal pointing into the wedge. A point is removed when it is on the normal side of both.
-  Equal normals make one plane, a half-section. The App's `Cutaway` turns a kind, an angle and an
+  Equal normals make one plane, a half-section. Scene's `Cutaway` turns a kind, an angle and an
   amount open into this; a ray tracer, if one is built, can take the same value.
 - **Opening:** the wedge widens about its middle from nothing to its full 180° or 90° as the amount
   goes from 0 to 1. Each normal is the wedge's middle direction turned by half the wedge's width
@@ -64,6 +62,10 @@ little is cut.
   out where they would be as they close in: full strength down to 5 pixels apart, gone at about 3.3. Each item drawn takes its own angle
   (spread by the golden ratio) and one of two fills, by its place in the scene's list
   (`Cut.pattern(ofItem:)`).
+- **Solid on the axis:** only the central arbor, b3 and the Moon phase cylinder are solid on
+  b1's axis; every other part there is hollow, so the cut shows the arbor inside hollow tubes,
+  not one part's metal across another's. b0 and the Dragon Hand have holes that let the central
+  arbor and the mean Sun's tube through ([front-dial.md](front-dial.md)).
 - **Exact colors:** the cut colors are written as the light that the exposure and the tone
   mapping turn back into exactly the sRGB chosen (`FrameRenderer.beforeToneMapping`).
 - **Closed meshes:** `Mesh.edgeProblems(touchingShells:)` finds edges not used as often one way as
@@ -77,28 +79,21 @@ little is cut.
 
 ## Files
 
-- `Sources/Scene/Cut.swift`: the cut, its colors, hatching spacing and per-item pattern.
-- `Sources/Renderer/Shaders.metal` (`meshCutFragment`), `MeshShading.h` (the uniforms),
-  `FrameRenderer.swift` (the cut pipeline, culling, `beforeToneMapping`),
-  `RenderScene.swift` (`cut`); the meshes the closed-mesh test reads are Scene's (`MeshList`).
-- `Sources/Scene/Cutaway.swift`: kind, angle, amount open, the wedge's planes;
-  `Sources/AntikytheraApp/CutawayText.swift`: how commands and replies write it.
-- `Sources/AntikytheraApp/Ramp.swift`: a 0-to-1 amount over a movie.
-- `Sources/AntikytheraApp/Viewer.swift` (the `cutaway` command and the easing),
-  `ControlCommand.swift`, `LaunchOptions.swift`, `AntikytheraMain.swift`, `Movie.swift`,
-  `SettingsPanel.swift`, `AntikytheraApp.swift` (View → Cutaway), `SavedSettings.swift` (not
-  kept); `Sources/Scene/MechanismScene.swift`.
-- `Sources/Geometry/Mesh.swift` (`edgeProblems`), `CrownGearShape.swift` (closed tooth bands).
-- `Tests/AppTests/CutawayTests.swift`.
+- The cut as data in `Cut` (colors, hatching, each item's pattern) and the kind, angle, amount
+  open and the wedge's planes in `Cutaway`, in Scene; meshes closed by `Mesh.edgeProblems` and
+  `CrownGearShape`, in Geometry.
+- Drawn by `FrameRenderer` (the cut pipeline, culling, `beforeToneMapping`) and the shader
+  function `meshCutFragment`, with the cut in `RenderScene`, in Renderer.
+- In App: the `cutaway` command and the easing in `Viewer`, read by `ControlCommand`,
+  `LaunchOptions` and `AntikytheraMain`; written as text by `Cutaway.text`; a movie's ramp in
+  `Movie` and `Ramp`; the menu item in `AntikytheraApp` and the panel's group in
+  `SettingsPanel`; `SavedSettings` keeps none of it.
 
 - Tests: `CutawayTests` (every drawn mesh closed; the wedge where its angle says; cut faces only
-  where something is cut, and the uncut picture exactly at amount 0; the command's easing on the
-  window's clock; `--render` and `--video` taking the cut; nothing kept between launches),
-  `CutawayTests/onlyTheCentralArborAndWhatIsFixedOnItIsSolidOnTheAxis` (only the central arbor,
-  b3 and the Moon phase cylinder are solid on the axis, so the cut shows the arbor inside hollow
-  tubes, not one part's metal across another's),
-  `FrontDialStackTests/b0AndTheDragonHandHaveHolesForWhatPassesThrough` (b0 and the Dragon Hand
-  let the central arbor and the mean Sun's tube through, [front-dial.md](front-dial.md)).
+  where something is cut, and the uncut picture exactly at amount 0; only what is fixed on the
+  central arbor solid on the axis; the command's easing on the window's clock; `--render` and
+  `--video` taking the cut; nothing kept between launches), `FrontDialStackTests` (b0's and the
+  Dragon Hand's holes).
 
 ## Known limits
 

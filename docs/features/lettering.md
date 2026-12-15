@@ -34,13 +34,13 @@ scripts/control.sh camera 180 0 45 69.8 -51.0 -25
 
 ## How it works
 
-- **The font** is `fonts/Aegean.ttf`, which neither the app nor the website ships. Our own
+- **The font** is Aegean 6.14, `fonts/Aegean.ttf`, which neither the app nor the website ships. Our own
   TrueType reader (`scripts/fonts/TrueTypeFont.swift`, step 69) reads it in
   `scripts/bake-fonts.sh` (step 70): the outlines (`glyf`, composite glyphs moved and scaled into
   place), which glyph draws which character (`cmap`), each letter's advance (`hmtx`), the
   capitals' height (`OS/2`) and kerning (the old `kern` table; Aegean has none). The script
-  writes those numbers, for ASCII and the Greek block only, into
-  `Sources/Geometry/AegeanOutlines.swift`, as plain text Geometry reads once (`BakedFont`), with
+  writes those numbers, for ASCII and the Greek block only, into Geometry
+  (`BakedFont.aegean`), as plain text Geometry reads once (`BakedFont`), with
   no font file and no Foundation. Numbers are written as Swift prints a Double, so they read back
   exactly: the baked letters are point for point the reader's. An Aegean installed on the Mac is
   never looked at. The gear and plate labels have their own font (Routed Gothic Narrow,
@@ -73,28 +73,22 @@ scripts/control.sh camera 180 0 45 69.8 -51.0 -25
 
 ## Files
 
-- `fonts/Aegean.ttf`: the font, unchanged, not shipped (`fonts/README.md`).
-- `scripts/bake-fonts.sh`, `scripts/fonts/main.swift` (which characters are baked, the file
-  written) and `scripts/fonts/TrueTypeFont.swift` (reading a font file).
-- `Sources/Geometry/AegeanOutlines.swift`: the baked outlines, generated.
-  `Sources/Geometry/BakedFont.swift`: reading them back.
-- `Sources/Geometry/CurvePath.swift`: curves cut into straight pieces, a glyph's contours into
-  loops.
-- `Sources/Geometry/LetteringShape.swift`: the baked font, laying out a line, the bars.
-- `Sources/Geometry/DrawnLetter.swift`: the four drawn letters.
-- `Sources/Mechanism/GlyphMarks.swift`: `Lettering.thousandSign` and `Lettering.ovalTheta`.
-
+- The font, `fonts/Aegean.ttf` (`fonts/README.md`), and the bake: `scripts/bake-fonts.sh`, with
+  `scripts/fonts/main.swift` (which characters are baked, the file written) and
+  `scripts/fonts/TrueTypeFont.swift` (reading a font file).
+- In Geometry: the baked outlines, `BakedFont.aegean`, read back by `BakedFont`; `CurvePath`
+  (curves cut into straight pieces, a glyph's contours into loops); `LetteringShape` (laying out
+  a line, the bars); `DrawnLetter` (the four drawn letters).
+- In Mechanism: `Lettering.thousandSign` and `Lettering.ovalTheta`.
 - Tests: `LetteringFontTests` (every character engraved, in Greek and in English, all four
-  inscriptions included, a glyph of the baked font, version 6.14; the four drawn letters'
-  shapes and where each is used), `TrueTypeFontTests` (the baked outlines against numbers Core
-  Text gave: sizes, advances, boxes of simple and composite glyphs, kerning, a contour of
-  control points only),
-  `BackPlateInscriptionTests/barsSitOverTheirOwnLetters` and
-  `GlyphMarkTests/barsSitOverTheirOwnLetters` (each bar over its own letter and nearer it than the line above),
-  the placement and clearance tests of every inscription and dial (`BackInscriptionTests`,
-  `BackCoverInscriptionTests`, `ParapegmaInscriptionTests`, `FrontCoverInscriptionTests`,
-  `RingMarkingsTests`), and `ReferenceImageTests` (the stored pictures in
-  `Tests/AppTests/References/` include the letters).
+  inscriptions, a glyph of the baked font; the drawn letters' shapes and where each is used),
+  `TrueTypeFontTests` (the baked outlines against numbers Core Text gave: sizes, advances, boxes
+  of simple and composite glyphs, kerning, a contour of control points only),
+  `BackPlateInscriptionTests` and `GlyphMarkTests` (each bar over its own letter, nearer it than
+  the line above), the placement and clearance tests of every inscription and dial
+  (`BackInscriptionTests`, `BackCoverInscriptionTests`, `ParapegmaInscriptionTests`,
+  `FrontCoverInscriptionTests`, `RingMarkingsTests`), and `ReferenceImageTests` (the stored
+  pictures in `Tests/AppTests/References/` include the letters).
 
 ## Known limits
 

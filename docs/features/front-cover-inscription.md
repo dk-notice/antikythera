@@ -62,14 +62,10 @@ camera 0 0 160` looks at it closer.
 ## How it works
 
 **The text** is `FrontCoverInscription.lines`, one string per line, one character per letter's
-place, typed as `InscriptionLetter` reads them (as the other plate inscriptions are):
-
-- a capital is a letter read on the plate (uncertain, dotted ones included);
-- a small letter is one the editors restore;
-- `·` is a letter lost but not restored, or a trace;
-- `_` is a letter's width left blank (the edition's *v*);
-- a combining macron after a letter would put a bar over it; none is typed here, as the bronze's
-  numerals have none (step 29).
+place, typed as the Back Plate Inscription's lines are
+([back-plate-inscription.md](back-plate-inscription.md#how-it-works)) and read by
+`InscriptionLetter`. No combining macron (a bar over a letter) is typed here, as the bronze's
+numerals have none (step 29).
 
 Each line's comment gives the edition's line as printed, its numerals' bars included. A line
 starts with the letters the
@@ -132,21 +128,14 @@ line is fitted is shared with the other inscriptions ([english-lettering.md](eng
 
 ## Files
 
-- `Sources/Mechanism/FrontCoverInscription.swift`: the text, the sizes, the measured offsets,
-  where each line goes
-- `Sources/Geometry/LetteringShape.swift`: the letters drawn in Aegean
-- `Sources/Scene/MechanismScene.swift`: the engraved letters on the Front Cover
-- `Sources/Mechanism/Connections.swift`: the part's entry
-- `Sources/Mechanism/IAM2016Translations.swift`: the English (CC BY-NC 4.0, step 27j)
-- `scripts/relight-ptm.swift`: relights NYU's PTMs of the fragments ([ASSETS.md](../../ASSETS.md))
-
-- Tests: `FrontCoverInscriptionTests` (each line shows what IAM2016 prints outside its brackets,
-  taken from the edition apart from the typed lines; each letter in its place, read from the
-  front; on the cover 2 mm from its edges and not touching, in both languages; no numeral barred;
-  lines where measured; `longLinesAreNarrowedToFit`), `LongInscriptionEnglishTests` (the English
-  lines' starts and sizes, the bracketed words restored, the untranslated lines in Greek),
-  `CoverClearanceTests/everythingStaysClearOfTheCovers` (the letters 0.05 mm proud of the outside
-  face, behind the molding's lip).
+- The text, sizes, measured offsets and placing in `FrontCoverInscription`, the part's entry in
+  `Connections`, the English in `IAM2016Translations` (its own license, CC BY-NC 4.0:
+  [english-lettering.md](english-lettering.md)), all in Mechanism; the letters shaped by
+  `LetteringShape`, in Geometry, and engraved on the cover by `MechanismScene`, in Scene.
+- `scripts/relight-ptm.swift` relights NYU's PTMs of the fragments ([ASSETS.md](../../ASSETS.md)).
+- Tests: `FrontCoverInscriptionTests` (the text against the edition, each letter in its place on
+  the cover and clear of the others, in both languages), `LongInscriptionEnglishTests` (the
+  English lines), `CoverClearanceTests` (the letters proud of the face, behind the molding's lip).
 
 ## Known limits
 
@@ -175,8 +164,8 @@ line is fitted is shared with the other inscriptions ([english-lettering.md](eng
 
 - On the outside face, read from the front with the cover on, as the evidence has it [IAM2016
   §6.1]. (Step 26b.)
-- The 2021 dial-only cover kept: the inscription fits it, 49 lines at 2.6 mm on 128.8 mm; the
-  whole-face cover is not wanted (owner, 2026-12-09; [ideas.md](../ideas.md), "Not wanted").
+- The inscription fits the 2021 dial-only cover, 49 lines at 2.6 mm on 128.8 mm. Which cover is
+  drawn, and why not the whole-face one: [case.md](case.md#decisions).
 - Side to side: each line's first place at the plate's broken edge measured on IAM2016 Fig. 6.1,
   line 33's restored start at a 2 mm margin; not the edition's printed layout, whose spacing
   between words doesn't match the bronze (owner, 2026-12-09). (Step 26b.)

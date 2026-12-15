@@ -3,7 +3,8 @@
 ## What it does
 
 The mechanism is lit by a photographed studio, "Studio Small 09" by Sergej Majboroda (Poly Haven,
-CC0; `StudioEnvironment`, [Window, render and commands](window-and-commands.md)). On top of that light:
+CC0; `StudioEnvironment`; how each part takes its light: [Window, render and
+commands](window-and-commands.md#how-it-works)). On top of that light:
 
 - **Ambient occlusion** (step 59): where nearby parts close a point in, less of the studio reaches
   it. The gaps between gears, the roots of teeth, the spiral slots, the case's inner corners and
@@ -109,22 +110,19 @@ one slice a pass, and comparison samplers.
 
 ## Files
 
-- `Sources/Renderer/`: `ScreenSpaceOcclusion.swift`, `AmbientOcclusion.metal`,
-  `AmbientOcclusion.h`, `Supersampling.swift`; `ShadowLights.swift`, `ShadowMaps.swift`,
-  `ShadowMaps.metal`, `CastShadows.h`, the lights' blur in `StudioEnvironment.prefilter`; the
-  passes in `FrameRenderer.swift` (`renderFrame`), the shading in `Shaders.metal`;
-  `RenderScene.occlusion`, `RenderScene.shadows`
-- `Sources/AntikytheraApp/`: `--occlusion` and `--shadows` in `LaunchOptions.swift`, the
-  `occlusion` and `shadows` commands in `ControlCommand.swift` and `Viewer.swift`, the menu items
-  in `AntikytheraApp.swift`, the panel's "Light" in `SettingsPanel.swift`, `SavedSettings.swift`,
-  `ExportRecord.swift`; the passes for `--render` in `AntikytheraMain.frame` and for movies in
-  `Movie.write`
-- Tests: `AmbientOcclusionTests` (with `renderFollowsTheOcclusionOption`, drawn without shadows;
-  `darkeningFallsAtTheFootOfAWall` on a made-up block and plate, `occlusionSeesTheCut`),
-  `ShadowTests` (with `renderFollowsTheShadowsOption`), `ReferenceImageTests` (the stored pictures,
-  drawn with both, all bronze), `LaunchOptionsTests/occlusionIsOnUnlessTurnedOff`,
-  `LaunchOptionsTests/shadowsAreOnUnlessTurnedOff`, `ControlChannelTests`, `SavedSettingsTests`,
-  `ExportCreditTests`
+- In the Renderer: the occlusion in `ScreenSpaceOcclusion` and its shaders; the shadows in
+  `ShadowLights` and `ShadowMaps`, their soft edges in `CastShadows.h`, each light blurred as the
+  studio image is (`StudioEnvironment`); `Supersampling`; the passes in
+  `FrameRenderer.renderFrame`; the switches `RenderScene.occlusion` and `RenderScene.shadows`.
+- The switches, in App: `LaunchOptions`, `ControlCommand` and `Viewer`, the View menu and
+  `SettingsPanel`'s Light group, `SavedSettings`, `ExportRecord`; the passes for `--render` in
+  `AntikytheraMain` and for movies in `Movie`.
+- Tests: `AmbientOcclusionTests` (gaps darkened, a wall's foot on a made-up block and plate,
+  slanted reflections, the cut, off, supersampling's brightness; drawn without shadows),
+  `ShadowTests` (the three lights, shadows only darkening, the maps following the parts and let
+  go), `StudioLightTests` (the studio image in half floats), `ReferenceImageTests` (the stored
+  pictures, drawn with both, all bronze); the switches in `LaunchOptionsTests` (both on unless
+  turned off), `ControlChannelTests`, `SavedSettingsTests`, `ExportCreditTests`.
 
 ## Known limits
 
@@ -185,3 +183,12 @@ one slice a pass, and comparison samplers.
 - **The window and `capture` draw one pass** (step 59): `capture` must show what the window does.
   A test that looks at single pixels of a `--render` picture draws one pass
   (`AntikytheraMain.frame(…, passes: 1)`, as `CutawayTests` does), or the averaged edges move it.
+- **The studio as Lepine set it** (step 1): its turn (1.0 rad) and exposure (1.15) are kept as
+  they were chosen there.
+- **The studio light decoded as half floats** (step 57), which every Apple GPU filters, on every
+  Mac alike, so every Mac lights the parts from the same image the reference pictures were made
+  with. Lepine's 32-bit floats only M3 and later filter. The image itself loses nothing: the
+  `.hdr` file's 8-bit mantissas fit half floats exactly and its brightest lamp is 548, against
+  half floats' 65,504 (`StudioLightTests`, which fails if a new studio image doesn't fit). Its
+  blurred levels are averaged in half floats, so pictures differed from the 32-bit ones by at
+  most 1 in 255 on under 2% of channels.

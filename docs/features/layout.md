@@ -230,28 +230,23 @@ Labels on the same or nearby axes would overprint, so each tries the places roun
 
 ## Files
 
-- `Sources/Mechanism/BackLayout.swift`: `PlanePoint`, `Provenance`, the axes, meshes, layers and plate
-- `Sources/Mechanism/BackDialLayout.swift`: the spirals, the small dials, each pointer's angle on
-  the plate (`BackDials.metonicPointerAngle` and the others), the Games dividers' tilt
-- `Sources/Mechanism/GearSpec.swift`: `GearSpec.back`, every gear behind b1 [F2021-SI Table S8]
-  and the hypothetical ones
-- `Sources/Mechanism/FrontLayout.swift`: the front rings, the zodiac's place, the Date
-  pointer on b1, the pillars, the Strap, the Circular Plate and the front plates;
-  `MainDrive.swift`: b1's turn at the epoch and the Date pointer's direction
-- `Sources/AntikytheraApp/LayoutDrawing.swift` (back) and `FrontLayoutDrawing.swift` (front): the
-  SVG drawings; `TrainDrawing.swift`: one train's; `LaunchOptions.swift` (`--layout`, `--face`,
-  `--train` with `--layout`)
+- The back face in `BackLayout` (the axes, meshes, layers and plate, each point a `PlanePoint`
+  with its `Provenance`) and `BackDialLayout` (the spirals, the small dials, the pointers'
+  angles, the Games dividers' tilt); every gear behind b1 in `GearSpec.back` [F2021-SI Table S8],
+  the hypothetical ones too. The front face in `FrontLayout`, and b1's turn and the Date pointer
+  in `MainDrive`. All in Mechanism.
+- Drawn as SVG by `LayoutDrawing` (back), `FrontLayoutDrawing` (front) and `TrainDrawing` (one
+  train), in App; `--layout`, `--face` and `--train` read by `LaunchOptions`.
 
-- Tests: `BackLayoutTests` (meshing distances, the measured distances, the plate, the spirals,
-  shafts clear of other gears; `axesStandWhereFragmentAsCTHasThem`,
-  `gearsThatShareDepthAreApartUnlessTheyMesh`, `theTwoSpiralsEndAtOnePoint`), `BackPointerTests`
-  (the pointers at the start of Metonic year 1 [J2020 §5] and on Carman's date [C2017]),
-  `MetonicCalendarTests/gamesYearChangesAtTheTiltedDividers`, `LayoutDrawingTests` and
-  `FrontLayoutDrawingTests` (the SVGs well formed, with what each face draws), `FrontLayoutTests`
-  (the rings, the zodiac's place, the Date pointer and b1's angle, the pillars, Strap and plates),
-  `TrainDrawingTests` (`drawsEachGearOfEveryTrainAndItsTable`, `eachTrainIsOnTheFacesItsGearsAreOn`,
-  `everyMeshInEveryTrainTouches`, `launchOptions`), `LaunchOptionsTests` (`--layout`, `--face`),
-  `ReferenceImageTests` (`back-quarter-year`, the gears seen through the slots).
+- Tests: `BackLayoutTests` (meshing and measured distances, the axes near the CT's, gears apart
+  unless they mesh, the plate, the spirals ending at one point), `BackPointerTests` (the pointers
+  at the start of Metonic year 1 [J2020 §5] and on Carman's date [C2017]),
+  `MetonicCalendarTests` (the Games year at the tilted dividers), `FrontLayoutTests` (the rings,
+  the zodiac, the Date pointer and b1's angle, the pillars, Strap and plates),
+  `LayoutDrawingTests` and `FrontLayoutDrawingTests` (each SVG well formed, with what its face
+  draws), `TrainDrawingTests` (every train's gears and table, on its faces, every mesh
+  touching), `LaunchOptionsTests`, `ReferenceImageTests` (`back-quarter-year`, the gears seen
+  through the slots).
 
 ## Known limits
 
@@ -336,9 +331,10 @@ Labels on the same or nearby axes would overprint, so each tries the places roun
   2026-12-06).
 - The zodiac's 0° straight up: Aries points "straight upwards" [IAM2016 §3.2, §3.9], and F2021 Fig. 7 agrees (step 3b; source found by the step 49 audit).
 - The Date pointer stands on b1 along Spoke A (chosen: not published); b1's angle follows from it
-  so the pointer reads the mean Sun (owner, 2026-12-06).
-- Short pillars where Fragment A's CT has them (step 52; under the Strap's corners from step 3b), the Strap 11° anticlockwise of Spokes B and D,
-  its B end towards Spoke A, as [F2021-SI Fig. S21] draws it (step 7c; step 3b had chosen clockwise).
+  so the pointer reads the mean Sun: at the epoch b1 has turned 16.53° from where Fragment A shows
+  its spokes (step 3b, owner, 2026-12-06).
+- Short pillars where Fragment A's CT has them (step 52; under the Strap's corners from step 3b).
+  Which way the Strap is turned: [front-gearing.md](front-gearing.md#decisions).
 - The front face's layout, as drawn here, approved (owner, 2026-12-06).
 - The back face's layout, as drawn here, approved (owner, 2026-12-06; again with axes e, c, d
   and f moved, owner, 2026-12-11, step 31).

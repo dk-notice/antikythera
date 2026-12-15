@@ -83,17 +83,15 @@ change of their own.
 
 ## Files
 
-- `Sources/Mechanism/ReconstructionOptions.swift`: the options value and `PointerReset`
-- `Sources/Mechanism/BackDials.swift`: `spiralReading`, `SpiralStop`, `metonicStop`, `sarosStop`
-- `Sources/AntikytheraApp/LaunchOptions.swift` (`--pointer-reset`, `--last-reset`),
-  `ControlCommand.swift` and `Viewer.swift` (`pointer-reset`, `reset`), `AntikytheraApp.swift`
-  (the menu item, "Reset needed"), `Sources/Mechanism/Readout.swift` (the `pointer reset` line, "reset needed")
+In Mechanism: the options value and `PointerReset` are `ReconstructionOptions`; the readings and
+stops are `BackDials` (`spiralReading`, `SpiralStop`); the `pointer reset` line and "reset needed"
+are `Readout`. In App: `--pointer-reset` and `--last-reset` in `LaunchOptions`, the
+`pointer-reset` and `reset` commands in `ControlCommand` and `Viewer`, the menu item and the
+"Reset needed" line in `AntikytheraApp`.
 
-- Tests: `PointerResetTests` (automatic the default; manual free within the reset's cycle,
-  stopped at the outer end after it and the inner end before it; a reset back to the gearing),
-  `ReadoutTests/theReadoutSaysWhichPointersNeedAReset`,
-  `LaunchOptionsTests/pointerResetTakesAModeAndALastReset` (and its misuses refused),
-  `ControlChannelTests/pointerResetAndResetCommands`.
+Tests: `PointerResetTests` (automatic the default; manual free within the reset's cycle and
+stopped outside it; a reset back to the gearing), `ReadoutTests`, `LaunchOptionsTests` and
+`ControlChannelTests` (the readout's lines, the options and the commands, misuses refused).
 
 ## Known limits
 
@@ -102,9 +100,9 @@ change of their own.
   only the stopped pointer stops: the other spiral pointer, the small dials and the gears carry
   on. So the Exeligmos dial's hours can belong to a different Saros cycle from the stopped Saros
   pointer's, and no glyph dates are given while it is stopped.
-- **Both pins at the meeting point.** The two slots meet at their outer ends, so with both pointers
-  stopped there the two pins are drawn in the same place; on the original they would have
-  collided.
+- **Both pins at the meeting point.** The two slots meet at their outer ends, so both pointers
+  stopped there are drawn through each other, where the original's would have collided
+  ([back-dials-3d.md](back-dials-3d.md#known-limits)).
 - Not verified by a test: the window's orange "Reset needed" line and the Mechanism → Reset Spiral
   Pointers menu item (enabled only in manual). `capture` leaves out the window's text and menus,
   so these need checking by hand.

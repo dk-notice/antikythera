@@ -114,9 +114,9 @@ Model [F2014]: at FM1 the Sun is 49 of the model's 446 units short of the descen
 descending node is 49/446 of a turn (39.55°) past the mean Sun, at 86.08°, and the ascending node
 at 266.08°. Meeus's mean node, to its T² term, was at 266.73° [M1998 ch.47].
 
-**On the dial** (`FrontDial`, sizes in `FrontDialLayout`). The rings nest inside out Mercury,
-Venus, the true Sun, Mars, Jupiter, Saturn [F2021 Fig. 7], open rings with their faces flush, each
-held by arms on its own tube ([front-dial.md](front-dial.md)), each turned to its ring's direction (`FrontDials.planets`).
+**On the dial** (`FrontDial`, sizes in `FrontDialLayout`). Each planet's ring, in the ring
+display's nest ([front-dial.md](front-dial.md#how-it-works)), is turned to its ring's direction
+(`FrontDials.planets`).
 
 - **Stones:** a round cabochon (a smooth dome) 3.6 mm across and 1 mm high on the middle of each
   ring, in the Astrologer's Board's stones [F2021-SI §2.3.2]: Mercury turquoise, Venus lapis
@@ -152,33 +152,21 @@ So on 7 December 2026, calibrated exactly, the rings read 7° (Mercury) to 32° 
 
 ## Files
 
-- `Sources/Mechanism/Planet.swift` (the trains, the synodic angle, the ring's direction,
-  calibration), `DragonHand.swift`, `ReconstructionOptions.swift` (`PlanetCalibration`,
-  `dragonHand`), `FrontDials.swift` (`planets`, `dragonHand`: the directions drawn),
-  `FrontDialLayout.swift` (stone sizes, the hand's shape, the eclipse limits and their triangles)
-- `Sources/Geometry/SphereShape.swift` (`cabochon`), `PointerShape.swift` (`dragonHandMesh`),
-  `FrontScalesShape.swift` (`eclipseLimits`); `Sources/Scene/Material.swift` (the five stones,
-  `darkPaleBronze`); `Sources/Scene/FrontDial.swift` (the rings, stones, hand and
-  triangles placed for a moment)
-- `Sources/AntikytheraApp/LaunchOptions.swift` (`--planet-calibration`, `--dragon-hand`),
-  `ControlCommand.swift` and `Viewer.swift` (`planet-calibration`, `dragon-hand`); `Sources/Mechanism/Readout.swift`
-  (the planet and `dragon hand` lines)
-- `scripts/fetch-planets.py`, `Tests/MechanismTests/Data/jpl-planets.csv`,
-  `jpl-planets-geocentric.csv` and `jpl-planets-epoch.csv`
-
-- Tests: `PlanetTests` (trains against their period relations, the pin distances, every ring on
-  JPL's sky at the epoch with either calibration, the deferent and epicycle's elongations),
-  `PlanetSkyTests` (each synodic angle's drift and missing equation of center against JPL,
-  two-sided), `PlanetRingSkyTests` (each ring's error against what circles leave out of Kepler's
-  ellipses: `ringErrsExactlyAsCirclesDo`, `reanchoredRingErrsAsAtTheEpoch`,
-  `faithfulRingRunsOnByItsGearingForTwoThousandYears`), `DragonHandTests` (the −5/93 train, the
-  ends at the glyphs' node points, the start and drift, `handIsShownOnlyWhenFitted`),
-  `ReadoutTests/epochReadsThePlanetsWhereTheyWere`, `LaunchOptionsTests`, `ControlChannelTests`,
-  `FrontDialTests/eclipseLimitTrianglesMarkTheGlyphsLimits`, `FrontDialTests/stonesFitTheirRings`,
-  `FrontDialTests/dragonHandReachesTheZodiac`, `FrontDialShapeTests/stoneIsAClosedDomeOfItsSize`,
-  `FrontDialShapeTests/dragonHandIsClosedAndReachesBothWays`, `FrontDialStackTests` (every front
-  layer clear of the next, the hand and triangles only when fitted), `ReferenceImageTests` (case
-  `front-dragon-hand`).
+- In Mechanism: `Planet` (the trains, the synodic angle, the ring's direction, calibration),
+  `DragonHand`, the settings in `ReconstructionOptions`, the directions drawn in `FrontDials`, the
+  stones', hand's and triangles' sizes in `FrontDialLayout`, the readout's lines in `Readout`.
+  Shaped by `SphereShape` (the stones), `PointerShape` (the hand) and `FrontScalesShape` (the
+  triangles), in Geometry; placed for a moment by `FrontDial`, with the stones' colors from
+  `Material`, in Scene; the settings taken by `LaunchOptions`, `ControlCommand` and `Viewer`, in
+  App.
+- JPL's planets: `scripts/fetch-planets.py` writes `jpl-planets.csv`,
+  `jpl-planets-geocentric.csv` and `jpl-planets-epoch.csv` in `Tests/MechanismTests/Data/`.
+- Tests: `PlanetTests` (trains, pin distances, every ring on JPL's sky at the epoch),
+  `PlanetSkyTests` (each synodic angle's drift and missing equation of center, two-sided),
+  `PlanetRingSkyTests` (each ring's error against circles less Kepler's ellipses, faithful and
+  re-anchored), `DragonHandTests`, `ReadoutTests`, `LaunchOptionsTests`, `ControlChannelTests`,
+  `FrontDialTests`, `FrontDialShapeTests` and `FrontDialStackTests` (stones, hand and triangles as
+  drawn, the hand and triangles only when fitted), `ReferenceImageTests` (`front-dragon-hand`).
 
 ## Known limits
 
@@ -215,8 +203,8 @@ So on 7 December 2026, calibrated exactly, the rings read 7° (Mercury) to 32° 
   nutation, comes to 0.66° at most) (step 21b).
 - **Stones on the rings, an opposition stone on the superior planets' only,** as F2021-SI
   Fig. S24; chosen low (1 mm) so the pointers pass over them (step 7b), and 3.6 mm across,
-  not Fig. 7's 3.8, so each keeps a rim of more than 0.3 mm on Mercury's ring
-  (`stonesFitTheirRings`; step 42).
+  not Fig. 7's 3.8, so each keeps a rim on Mercury's ring: 0.4 mm on the figure's 4.4 mm band,
+  more than 0.3 mm as drawn (`stonesFitTheirRings`; step 42).
 - **The eclipse-limit triangles at the glyphs' limits, both sizes on both sides,** since which
   side takes a solar eclipse's narrower limit depends on the node and the Moon's side of it;
   drawn only with the Dragon Hand (step 7b).

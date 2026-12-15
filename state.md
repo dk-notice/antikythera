@@ -30,9 +30,8 @@ Keeping it short without losing anything:
 - `v1.0` is published (batch 9; `docs/plan.md`, finished batches).
 - Batch 10, the portable core (`v1.0.1`), under way; then batch 11, the web version (`v1.1`).
   Both re-read with the owner and written out (owner, 2026-12-14: `docs/plan.md`).
-- Steps 68 to 73 done (`docs/plan.md`, finished steps).
-- Next: two light sessions (the docs rewritten to the retro's rules; the movie flake and
-  `scripts/compare-outputs.sh`), then step 74, batch-end checks and `v1.0.1` (`docs/plan.md`,
+- Steps 68 to 73 and the docs' rewrite done (`docs/plan.md`, finished steps).
+- Next: a light session (the movie flake and `scripts/compare-outputs.sh`), then step 74, batch-end checks and `v1.0.1` (`docs/plan.md`,
   batch 10).
 - Fragment A's CT readings and pictures: `reference/PAK2018-CT/`, outside git ([ASSETS.md](ASSETS.md)).
 
@@ -117,7 +116,7 @@ its page's Decisions (`docs/features/`); read the page before changing that feat
   formulas to the last bit (`TransformTests`): a new turn or product goes through it, or pictures
   shift by a pixel unnoticed. Mechanism's numbers are written out
   by its `Readout`, not `String(format:)`; a Scene type's text for commands stays in the App
-  (`CutawayText`).
+  (`Cutaway.text`).
 - Dates run from 4713 BC to the end of AD 999,999 (`CalendarDate.latestYear`, `Viewer.earliest`,
   `Viewer.latest`); a run's moments are on the millisecond and a crank's on `Crank.momentGrid`.
   A new way of moving the date keeps its moments in range and on a fixed grid: Mechanism's

@@ -135,26 +135,19 @@ carman-di-cocco 12`, `scripts/control.sh moon-phase differential`; the replies a
 
 ## Files
 
-- `Sources/Mechanism/Moon.swift`, `PinAndSlot.swift`, `Epoch.swift` (`moonLongitude`);
-  `LunarTable.swift` for the gears' angles; `ReconstructionOptions.swift` (`MoonPhase`,
-  `sunDistanceRange`); `MoonPhaseAnomaly.swift` (Carman & Di Cocco's gears: names, sizes,
-  places, and where each stands at a moment), with their entries in `Connections.swift`,
-  `Evidence.swift` (`phaseAnomaly`), `Trains.swift` and `GearLabel.swift`
-- `Sources/Mechanism/Readout.swift`; `Sources/AntikytheraApp/LaunchOptions.swift` (`--moon-phase`,
-  `--sun-distance`), `ControlCommand.swift` and `Viewer.swift` (`moon-phase`), `TrainDrawing.swift`;
-  `Sources/Scene/FrontDial.swift` (the gears drawn in the cylinder), `Sources/Scene/PartLabels.swift` (`optionSets`)
-
-- Tests: `MoonTests` (the pin-and-slot's swing, the start at FM1, the mean motion, the phase
-  names), `MoonPhaseTests` (the differential by default; Carman & Di Cocco's half moon 3.0° from
-  quadrature at 19:1), `MoonPhaseAnomalyTests` (their gears as placed, at Sun distances 2 to
-  1000), `PhaseDeviceTests/carmanDiCoccosGearsMesh` and
-  `carmanDiCoccosGearsAreDrawnInsideTheCylinder` (the same gears as drawn, in both cylinder
-  arrangements), `TrainsTests/dependsOnTheOptions` (the Moon's train under the setting),
-  `SkyTests` against JPL Horizons' DE441 Moon for 205–150 BC in
-  `Tests/MechanismTests/Data/jpl-sun-moon.csv` (from `scripts/fetch-sky.py`), two-sided
-  (`moonDriftsBehindByItsPeriodRelation`, `moonMissesEvectionVariationAndTheAnnualEquation`,
-  `moonsSecondHarmonicIsThePinAndSlots`, `moonsAnomalyIsNearlyInStep`,
-  `moonIsWrongOnlyInThoseWays`), `ReadoutTests` (the moon lines at the epoch).
+- In Mechanism: `Moon` (longitude, phase, elongation), `PinAndSlot`, `Epoch` (the start), the
+  uneven train's angles in `LunarTable`, the setting in `ReconstructionOptions`; Carman & Di
+  Cocco's gears (names, sizes, places, angles) in `MoonPhaseAnomaly`, with their entries in
+  `Connections`, `Evidence`, `Trains` and `GearLabel`; the readout's lines in `Readout`.
+- Those gears drawn in the cylinder by `FrontDial`, and labeled under each setting through
+  `PartLabels`, in Scene; the setting taken by `LaunchOptions`, `ControlCommand` and `Viewer`, and
+  the train drawn by `TrainDrawing`, in App.
+- Tests: `MoonTests` (the swing, the start, the mean motion, the phase names), `MoonPhaseTests`
+  (both phase gearings), `MoonPhaseAnomalyTests` (Carman & Di Cocco's gears as placed, Sun
+  distances 2 to 1000), `PhaseDeviceTests` (the same gears as drawn, in both cylinders),
+  `TrainsTests` (the Moon's train under the setting), `ReadoutTests`, and `SkyTests`, two-sided,
+  against JPL Horizons' DE441 Moon for 205–150 BC in `Tests/MechanismTests/Data/jpl-sun-moon.csv`
+  (from `scripts/fetch-sky.py`).
 
 ## Known limits
 
