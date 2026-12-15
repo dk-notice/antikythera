@@ -27,9 +27,8 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Batch 11, the web version: 75a, 75b, 76a and 76b done; the viewer is published from `main`
-  at https://dk-notice.github.io/antikythera/ by the Linux CI
-  ([ci-and-site.md](docs/features/ci-and-site.md)). Next: 76c, the scene-only AppTests moved to
+- Batch 11, the web version: 75a, 75b, 76a and 76b done; the Linux CI publishes the viewer from
+  `main` ([ci-and-site.md](docs/features/ci-and-site.md)). Next: 76c, the scene-only AppTests moved to
   SceneTests and the hand-copied layouts checked (`docs/plan.md`).
 - The outside review of Scene, WebCore and `Web/` was put off at 75a (owner, 2026-12-14):
   offer it again at the batch's end.
@@ -135,11 +134,7 @@ its page's Decisions (`docs/features/`); read the page before changing that feat
   merging (`docs/howto.md`, "Checking the portable core"): `scripts/test.sh` doesn't build the
   WebAssembly side, so a Foundation call or a WebCore layout change passes it unseen until the
   Linux CI runs after the push. A change to `PartWords`' or `MeshWords`' layout changes `core.js`
-  with it; a change to the readout's text refreshes `Web/core/readouts.txt`
-  (`StoredReadoutTests`).
-- The Linux CI builds the package without Renderer, the App and AppTests (`Package.swift`): a
-  portable module or its tests that reach for an Apple-only framework fail there, not on the Mac
-  ([ci-and-site.md](docs/features/ci-and-site.md)).
+  with it; one to the readout's text, `Web/core/readouts.txt` (`StoredReadoutTests`).
 - The web renderer copies the Metal shaders function for function (`Web/renderer/*.wgsl`): a
   change to a shader, a uniform struct or a look the Mac draws is carried to its WGSL twin in the
   same step, and `Web/renderer/check.py` run before merging (`docs/howto.md`, "Checking the web
@@ -231,13 +226,11 @@ later batches.
 
 ## Known limits
 
-Each feature page's "Known limits" holds them; the ones a stranger meets first:
-[case.md](docs/features/case.md) (sizes chosen),
-[frame.md](docs/features/frame.md) (the frame's sizes chosen), [circular-plate.md](docs/features/circular-plate.md)
-(modules chosen to fit), [re-anchor.md](docs/features/re-anchor.md),
-[evidence-view.md](docs/features/evidence-view.md), [releases.md](docs/features/releases.md)
-(Apple silicon, macOS 15 or later), [video.md](docs/features/video.md),
-[window-and-commands.md](docs/features/window-and-commands.md).
+Each feature page's "Known limits" holds them; a stranger meets first the chosen sizes
+([case.md](docs/features/case.md), [frame.md](docs/features/frame.md),
+[circular-plate.md](docs/features/circular-plate.md)) and the limits of
+[re-anchor.md](docs/features/re-anchor.md), [releases.md](docs/features/releases.md) and
+[web-viewer.md](docs/features/web-viewer.md).
 
 ## Workflow changes to upstream
 
