@@ -79,12 +79,14 @@ Everything is measured from Scene's own meshes, with no GPU (since step 72), so 
 
 ## Files
 
-- `Sources/Scene/DesignManifest.swift`: the settings, measuring, the text and reading it
-  back, the differences.
-- `Sources/AntikytheraApp/LaunchOptions.swift`, `AntikytheraMain.swift`: `--design-manifest`.
-- `Tests/SceneTests/References/design-manifest.txt`: the approved manifest.
-- `Tests/SceneTests/DesignLockTests.swift`; `LaunchOptionsTests/versionStandsAlone` (the option
-  stands alone).
+- The settings, the measuring, the text, reading it back and the differences in
+  `DesignManifest`, in Scene; `--design-manifest` read by `LaunchOptions` and run by
+  `AntikytheraMain`, in App.
+- The approved manifest: `Tests/SceneTests/References/design-manifest.txt`.
+
+- Tests: `DesignLockTests` (the drawn model against the approved manifest, each kind of
+  difference listed, the numbers written as `printf` wrote them), `LaunchOptionsTests` (the
+  option stands alone).
 
 ## Known limits
 

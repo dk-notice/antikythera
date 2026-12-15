@@ -91,7 +91,8 @@ below), after the train and the evidence view have chosen them, never from fixed
     the right wall's hole. Everything else slides out of the sleeve, front or back, with the
     wood that holds it: the battens with the Main Plate, the back plate's ledge with the back
     plate, the rails with the Parapegma Plates riveted to them. The Dial Plate's catches and the
-    Parapegma Plates' rivets and catch bearings go with their plates, the Back Cover's catches
+    Parapegma Plates' rivets and catch bearings go with their plates, rather than making thin
+    layers of their own, the Back Cover's catches
     with the Back Cover, and the Front Cover's molding with the Front Cover, since as a layer
     it would span the front's pointers (step 23b).
   - **The Back Cover's bolts** are drawn back out of their slots in the walls over the first
@@ -103,7 +104,8 @@ below), after the train and the evidence view have chosen them, never from fixed
     before the cover, off the bar that passes through its holes.
   - Spoke D's block and its pin stay on b1, and the mean Sun's bar's fork, astride the block,
     goes with the bar (step 44). The block stands 5 mm tall and the fork as deep: as layers
-    they held every gear between b1 and the bar together.
+    they held every gear between b1 and the bar together. One train that draws the bar draws
+    its fork with it ([one-train.md](one-train.md#how-to-use-it)).
 - **Worked out once, kept while the date runs** (2026-12-12): the layout above is worked out
   from the parts as they stand at the epoch, and each part keeps that move and stretch at every
   date (`ExplodedView.Layout`, kept by `MechanismScene` until the plates, options, evidence
@@ -124,32 +126,22 @@ below), after the train and the evidence view have chosen them, never from fixed
 
 ## Files
 
-- `Sources/Scene/ExplodedView.swift`: the kinds, the layers, the joining parts' ends and the anchors;
-  `Sources/AntikytheraApp/Ramp.swift`: the amount's text and the movie's ramp, shared with the cutaway ([cutaway-view.md](cutaway-view.md)).
-- `Sources/Scene/MechanismScene.swift` (`shownParts`, the Back Cover's bolts),
-  `Sources/Scene/ScenePart.swift` (`drawnBack`), `Sources/Scene/FrontGearTrains.swift` (the bar's fork under its own name),
-  `Sources/Mechanism/Connections.swift` (`barFork`, "Back Plate ledge"), `Sources/Mechanism/Trains.swift`
-  (one train draws the fork with the bar), `Sources/Renderer/FrameRenderer.swift`
-  (`bounds(of:)`; `reach(of:)`, for the tests' swept circles), `Sources/Scene/DrawItem.swift` (`DrawItem.transform` allows a stretch),
-  `Sources/Geometry/CaseShape.swift` (the ledge and each Back Cover catch's two meshes).
-- `Sources/AntikytheraApp/Viewer.swift` (the `explode` command and the easing),
-  `ControlCommand.swift`, `LaunchOptions.swift`, `AntikytheraMain.swift`, `Movie.swift`,
-  `SettingsPanel.swift` (the slider), `AntikytheraApp.swift` (View → Exploded View),
-  `SavedSettings.swift` (not kept).
-- `Tests/AppTests/ExplodedViewTests.swift`; `CoverClearanceTests.wood` (the case's wood as boxes).
+- The kinds, the layers, the joining parts' ends and the anchors in `ExplodedView`, in Scene,
+  from the boxes and reaches `MeshList` keeps; applied by `MechanismScene`, which keeps the
+  layout, through each `DrawItem`'s transform; the Back Cover catches' two meshes from
+  `CaseShape`, in Geometry; the fork's own name in `Connections`, in Mechanism.
+- In App: the `explode` command and the easing in `Viewer`, read by `ControlCommand`,
+  `LaunchOptions` and `AntikytheraMain`; the amount's text and a movie's ramp in `Ramp`, shared
+  with the cutaway ([cutaway-view.md](cutaway-view.md)), and `Movie`; the menu item in
+  `AntikytheraApp` and the slider in `SettingsPanel`; `SavedSettings` keeps none of it.
 
-- Tests: `ExplodedViewTests`: assembled at 0 and halfway at 0.5;
-  `fullyApartEveryLayerIsClearAndEveryShaftStillReaches` (for the whole machine and every train,
-  each option set, two dates: layers clear and in order, every joining part still reaching what
-  it reached and crosses, b1 still); `backGearsComeApartInTheDiagramsRows`;
-  `stubsKeepTheirLengthAndSpokeDsBlockHoldsNoLayerTogether`; `noPartJumpsAsTheDateRuns` (the
-  whole machine and two trains with each option set, moments 0.37 days apart: every part's move
-  and stretch the same, the parts drawn the epoch's); `aTrainExplodesOnItsOwnLayers`;
-  `everyCrosswisePartHasAnAnchor` and `phaseSphereStaysCrosswiseAtNewMoon`;
-  `spiralPointerBracketsMoveWholeWithTheirPointers`; `wallsStayAndEveryPlateTakesWhatHoldsIt`;
-  `nothingPassesThroughTheWoodComingApart` (a part on an axis along b1's taken as the circle it
-  sweeps, `CoverClearanceTests.sweptBox`); the command's easing, `--render` and `--video`, and
-  nothing kept between launches.
+- Tests: `ExplodedViewTests`, for the whole machine and every train, with each option set:
+  assembled at 0 and halfway at 0.5; fully apart, every layer clear and in order and every
+  joining part still reaching what it reached; the back gears in the diagram's rows; free ends
+  keeping their length; no part jumping as the date runs; every crosswise part anchored; the
+  spiral pointers' brackets moving whole; the walls staying and nothing passing through the wood
+  (taken as `CoverClearanceTests` takes it, [case.md](case.md#how-it-works)); the command's
+  easing, `--render`, `--video`, and nothing kept between launches.
 
 ## Known limits
 
@@ -196,7 +188,7 @@ below), after the train and the evidence view have chosen them, never from fixed
   together): a change to those depths needs
   `ExplodedViewTests/backGearsComeApartInTheDiagramsRows` to keep passing.
 - The case comes apart as a sleeve (owner, 2026-12-11, step 44, over hiding the case when
-  apart): the walls stay, and the battens, ledge and rails go with the plates they hold; the
+  apart): the walls stay, so the crank stays in the right wall's hole (step 23a), and the battens, ledge and rails go with the plates they hold; the
   Back Cover's bolts slide back first
   (`ExplodedViewTests/nothingPassesThroughTheWoodComingApart`).
 - A joining part's free end keeps its length, and Spoke D's block, its pin and the bar's fork

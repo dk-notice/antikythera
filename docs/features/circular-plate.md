@@ -173,31 +173,24 @@ tube. Mercury's and Venus's tubes run on from the Strap to their rings too.
 
 ## Files
 
-- `Sources/Mechanism/FrontGearing.swift`: the Circular Plate's gears, their turns and meshes; the
-  superior planets' modules and labels (`superiorTrain`).
-- `Sources/Mechanism/CircularPlateLayout.swift`: the plate's depths, the front layer, the
-  sub-plate, the five layers behind the plate, the axes and layers of every gear, the arbors and
-  studs, the true Sun's crank, pin and follower, the slots, the pins' depths, the tubes.
-- `Sources/Mechanism/FrontGearAngles.swift`: `trueSunPin`, `trueSunFollower`, `superiorPin`, and
-  the slot and output gears' uneven angles.
-- `Sources/Mechanism/FrontGearLayout.swift`: the Circular Plate's gears' axes and depths, through
-  `CircularPlateLayout`.
-- `Sources/Geometry/GearShape.swift`: the fixed 56 and the output gears drawn as solid rings round
-  their holes; the slot gears with their slots.
-- `Sources/Scene/CircularPlate.swift`: draws the plate, the sub-plate, its bar and the
-  rivets' heads, the arbors and studs, the crank, the pins, the follower and the tubes. `Sources/Scene/FrontGearTrains.swift` draws the gears.
-- `Sources/Scene/Plate.swift`: `circular` in the plates setting.
+- The gears, their turns, meshes, modules and labels in `FrontGearing`, in Mechanism; their
+  places, layers, studs, the true Sun's crank, pin and follower, the slots and the tubes in
+  `CircularPlateLayout` (read through `FrontGearLayout`); the pins' and the uneven gears'
+  angles in `FrontGearAngles`.
+- Shaped by `GearShape`, in Geometry (the fixed 56 and the output gears as solid rings, the slot
+  gears with their slots).
+- Drawn by `CircularPlate` (the plate, sub-plate and bar, rivet heads, arbors, studs, crank, pins,
+  follower and tubes) and `FrontGearTrains` (the gears), in Scene; `Plate.circular` in the
+  plates setting.
 
-- Tests: `FrontGearingTests` (`trueSunPinGearKeepsItsDirection`,
-  `trueSunFollowerPointsWhereThePointerDoes`, `superiorPinGearsTurnAtThePeriodRelations`,
-  `superiorOutputPointsWhereTheRingDoes` with either calibration, `fixedGearsDontTurn`),
-  `CircularPlateLayoutTests` (the gears' places on their spokes, the layers and
-  `superiorLayersFollowThe2021OrderAtSurvivingSizes`, pins in their slots, `nothingCollides` at
-  401 dates (the studs' pins included), everything but the bar inside the plate's edge, `subPlateIsHeldByItsBar` with the
-  56's rivet heads), `FrontGearLayoutTests/tubesNestRoundTheCentralArborOutToThePublishedRadius`
-  and `meshingGearsAreTheirPitchRadiiApart`, `FrontGearMeshTests`,
-  `CrankTests/a1ClearsWhatTurnsOnB1`, `ControlChannelTests/platesCommandShowsAndHidesThePlates`,
-  `ReferenceImageTests` (the front plate covers this gearing in the front pictures).
+- Tests: `FrontGearingTests` (the true Sun's pin gear keeping its direction, the follower and
+  each superior output on its pointer or ring with either calibration, the period relations),
+  `CircularPlateLayoutTests` (the places on the spokes, the layers, pins in their slots, nothing
+  colliding at 401 dates, the studs' pins included, everything but the bar inside the plate's
+  edge, the sub-plate held by its bar), `FrontGearLayoutTests` (meshing distances, the tubes'
+  nesting), `FrontGearMeshTests`, `CrankTests` (a1 clear of what turns on b1),
+  `ControlChannelTests`, `ReferenceImageTests` (the front plate covers this gearing in the front
+  pictures).
 
 ## Known limits
 

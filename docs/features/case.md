@@ -56,10 +56,9 @@ shown, the side view shows the right wall with the crank's knob, and hiding the 
 gearing. The Front Cover goes with its molding, the Back Cover with its catches; the slots for
 the Back Cover's bolts stay in the walls.
 
-In the exploded view the walls stay where they are, a sleeve round b1 and the crank. The plates
-and the gearing slide out of it, front and back, the covers furthest: the battens go with the
-Main Plate, the ledge with the back plate, the rails with the Parapegma Plates, and the Back
-Cover's bolts slide back out of their slots first ([exploded-view.md](exploded-view.md)).
+In the exploded view the walls stay, a sleeve round b1 and the crank, and the plates slide out
+of it front and back with the wood that holds each, the covers furthest
+([exploded-view.md](exploded-view.md#how-it-works), "The case").
 
 ## How it works
 
@@ -170,15 +169,13 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
     place round the cover is the 2021 model's suggestion.
   - In the evidence view, wood keeps its color where it survives and turns blue where
     reconstructed (`EvidenceView.tinted`).
-- **The exploded view** (`ExplodedView.anchors`): the walls stay with b1.
-  Stretched with the layers, the right wall's hole would slide off the crank's axle. The battens
-  go with the Main Plate, the ledge with the back plate and the rails with the Parapegma Plates
-  (step 44). The catches,
-  catch bearings and rivets go with their plates, rather than making thin layers of their own.
-  The covers' catches and molding go with their covers: the molding reaches from the Dial
-  Plate past the front's pointers, and as a layer would hold them all together. Each Back Cover
-  catch is drawn as two meshes of one name, its bearing and its button with the bolt
-  (`CaseShape.backCoverCatch`), so the bolt can slide back out of its slot.
+- **The exploded view** (`ExplodedView.anchors`): how the case and its fixings come apart, and
+  why, is in [exploded-view.md](exploded-view.md#how-it-works), "The case". Each Back Cover
+  catch is drawn as two meshes of one name (`CaseShape.backCoverCatch`) for it.
+- **The checks against the wood:** the tests take the case's wood as boxes
+  (`CoverClearanceTests.wood`), and a part on an axis along b1's as its box cut down to the
+  circle it sweeps (`MeshList.reach(of:)`, in Scene): a box alone overstates a turned gear at its
+  corners (step 44).
 - **Drawing:** the box, ledge, battens and rails are `Plate.woodenCase` (`case` on the command line) in
   `Material.wood`, a matte brown chosen by eye. The rivets, catches and bearings are bronze,
   with the front plates. The covers are `Plate.frontCover` and `Plate.backCover`
@@ -186,30 +183,20 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
 
 ## Files
 
-- `Sources/Mechanism/Case.swift`; `Connections.swift`, `Evidence.swift` (the case's parts);
-  `BackLayout.swift` (`backPlateFront`, `backPlateBack`); `FrontLayout.swift` (`plateFront`,
-  `plateBack`)
-- `Sources/Geometry/CaseShape.swift`
-- `Sources/Scene/Material.swift` (`wood`); `FrameRenderer.swift` (`reach(of:)`: the circle a
-  turning part sweeps, for the checks against the wood)
-- `Tests/AppTests/CoverClearanceTests.swift` (`wood`: the case's wood as boxes; `sweptBox`)
-- `Sources/Scene/MechanismScene.swift`, `Sources/AntikytheraApp/SavedSettings.swift` (`laterPlates`),
-  `Sources/Scene/ExplodedView.swift` (`anchors`)
-- `Sources/Scene/Plate.swift` (`woodenCase`, `frontCover`, `backCover`), `EvidenceView.swift`
+- Sized and placed by `Case`, in Mechanism, against the plates' depths in `BackLayout` and
+  `FrontLayout`; its holders in `Connections` and its evidence classes in `Evidence`.
+- Shaped by `CaseShape`, in Geometry. Drawn as `Plate.woodenCase`, `frontCover` and `backCover`
+  in `Material.wood` and bronze, by `MechanismScene`, in Scene; moved apart by `ExplodedView`.
+  A plate list saved before the case is read by `SavedSettings`, in App.
 
-- Tests: `CaseTests` (the outside within the published estimates, each plate held: rebate,
-  battens, rails and rivets, catches; the crank's hole; `nothingThatTurnsTouchesTheWood`,
-  `railsLieBeyondEverythingOnB1`), `CaseShapeTests` (the drawn box and its slots, the bottom
-  placed from the bottom edge, `frontCoverMoldingIsClosedAndMolded`), `CoverTests` (the Back
-  Cover filling the back and held by its catches, `frontCoverIsThe2021PlateInItsMolding`),
-  `CoverClearanceTests/nothingThatTurnsReachesTheWood` and `everythingStaysClearOfTheCovers` (at
-  40 dates in four option sets), `ExplodedViewTests/nothingPassesThroughTheWoodComingApart` and
-  `wallsStayAndEveryPlateTakesWhatHoldsIt`, `ConnectionAuditTests/everyChainOfHoldersEndsAtTheCase`
-  and `printsEveryDrawnPartAndItsGaps`, `EvidenceViewTests/tintColorsEachMetalPartByItsClass`,
-  `CutawayTests/everyDrawnMeshIsClosed`, `GearLabelTests`, `PartLabelTests`,
-  `SavedSettingsTests/aPlateListKeptBeforeTheMainPlateShowsIt`, `LaunchOptionsTests`,
-  `ControlChannelTests/platesCommandShowsAndHidesThePlates` (`case`, `back-cover`),
-  `ReferenceImageTests`.
+- Tests: `CaseTests` (the outside within the published estimates, each plate held, the crank's
+  hole, nothing turning touching the wood, the rails beyond everything on b1), `CaseShapeTests`
+  (the drawn box, its slots, the bottom placed from the bottom edge, the molding),
+  `CoverTests` (both covers' size, place and catches), `CoverClearanceTests` (the turning parts
+  against the wood and the covers, at 40 dates in four option sets), `ExplodedViewTests`,
+  `ConnectionAuditTests`, `EvidenceViewTests`, `CutawayTests`, `GearLabelTests`,
+  `PartLabelTests`, `SavedSettingsTests`, `LaunchOptionsTests`, `ControlChannelTests`
+  (`case`, `back-cover`), `ReferenceImageTests`.
 
 ## Known limits
 
@@ -239,8 +226,8 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
 - The case shown by default, one more item under View → Plates (owner, 2026-12-08).
 - Rails behind the Parapegma Plates' dial-side edges, as the rivet at the middle of that edge
   needs wood behind it (step 23a).
-- The walls stay put in the exploded view, so the crank stays in its hole (step 23a); the
-  ledge, battens and rails leave them with the plates they hold (owner, 2026-12-11, step 44).
+- How the case comes apart in the exploded view:
+  [exploded-view.md](exploded-view.md#decisions).
 - A plate list saved before the case existed shows it.
 - The covers hidden by default, each its own item under View → Plates (owner, 2026-12-08). Not in
   `SavedSettings.laterPlates`, which would show them to anyone with an older saved list.
