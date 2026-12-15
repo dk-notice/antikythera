@@ -295,8 +295,9 @@ packages, so there is nothing for a dependency audit.
 
 - Run `scripts/test.sh` with nothing after it (no `| tail`, `;` or `&&`): its summary is already
   short, and the guard blocks a chained run.
-- CI on Linux only (owner, 2026-12-10; step 76b): every push runs the portable modules' tests,
-  `check-docs.py`, `check-tests.py` and the WebAssembly core's check, and a push to `main` that
+- CI on Linux only (owner, 2026-12-10; step 76b): every push and pull request runs the portable
+  modules' tests (`swift test`, not `scripts/test.sh`, which needs the Mac), `check-docs.py`,
+  `check-tests.py` and the WebAssembly core's check, and a push to `main` that
   passes publishes the web viewer to GitHub Pages ([ci-and-site.md](docs/features/ci-and-site.md)).
   The Mac side has none (owner, 2026-12-06: GitHub's Macs are slow, virtual and have no real
   GPU), so `scripts/test.sh` on the Mac before each merge stays the check.

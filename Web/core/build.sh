@@ -15,7 +15,7 @@ else
     TOOLCHAIN="$HOME/Library/Developer/Toolchains/swift-$VERSION-RELEASE.xctoolchain/usr/bin"
 fi
 SDK="swift-$VERSION-RELEASE_wasm"
-if [ ! -x "$TOOLCHAIN/swift" ]; then
+if [ ! -x "$TOOLCHAIN/swift" ] || ! "$TOOLCHAIN/swift" --version 2>&1 | grep -q "Swift version $VERSION "; then
     echo "No Swift $VERSION toolchain at $TOOLCHAIN: install it as docs/howto.md says." >&2
     exit 1
 fi

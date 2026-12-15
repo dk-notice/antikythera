@@ -16,11 +16,11 @@ on:
 permissions:
   contents: read
 
-# A newer push to the same branch makes an older run's result moot; publishing is never cut off
-# halfway (deploy's own group below).
+# A newer push to a branch makes an older run's result moot; on main nothing is cancelled, so a
+# publish is never cut off halfway.
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   # Mechanism, ModernSky, Geometry, Scene, WebCore and ArchitectureTests. On Linux the package
@@ -78,8 +78,8 @@ jobs:
         run: node Web/core/check.mjs
       - name: Assemble the site
         run: Web/assemble-site.sh _site
+      # On every push, so a branch's run tries the upload too; only main deploys it.
       - name: Hand the site to the deploy job
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: _site

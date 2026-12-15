@@ -33,6 +33,7 @@ the Linux CI runs the same check ([ci-and-site.md](ci-and-site.md)). Node has to
 no npm packages are used. It prints `same` or `DIFFERS` for each comparison and exits 1 if any differs:
 
 ```
+readouts stored: 9 cases                                 same
 readout -204-05-12                                       same
 ...
 design manifest, written in WebAssembly                  same

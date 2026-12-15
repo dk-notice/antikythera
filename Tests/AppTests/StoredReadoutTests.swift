@@ -16,10 +16,14 @@ import Mechanism
         let stored = try String(contentsOf: Self.root.appending(path: "Web/core/readouts.txt"), encoding: .utf8)
         var fresh: [String] = []
         var cases = 0
-        for line in stored.split(separator: "\n", omittingEmptySubsequences: false) {
-            if line.hasPrefix("#") && !line.hasPrefix("## ") {
-                fresh.append(String(line))
-            } else if line.hasPrefix("## ") {
+        var inReadout = false
+        for line in stored.split(separator: "\n", omittingEmptySubsequences: false).dropLast() {
+            if !line.hasPrefix("## ") {
+                // A readout's own lines are written afresh below; anything before the first case
+                // (the file's notes) is kept as it is.
+                if !inReadout { fresh.append(String(line)) }
+            } else {
+                inReadout = true
                 let fields = line.dropFirst(3).split(separator: "|", omittingEmptySubsequences: false)
                     .map { $0.trimmingCharacters(in: .whitespaces) }
                 #expect(fields.count == 3, "\(line)")
@@ -32,7 +36,7 @@ import Mechanism
                 cases += 1
             }
         }
-        #expect(cases == 9)
+        #expect(cases > 0)
         let written = fresh.joined(separator: "\n") + "\n"
         if written != stored {
             let build = Self.root.appending(path: "build/readouts.txt")

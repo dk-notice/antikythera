@@ -13,8 +13,16 @@ if [ ! -f core/core.wasm ]; then
     echo "No Web/core/core.wasm: run Web/core/build.sh first." >&2
     exit 1
 fi
+# Replaces only a site this script assembled (its marker file) or an empty folder: never a
+# folder holding anything else, such as the checkout or Web/ itself.
+MARKER=.assembled-site
+if [ -e "$OUT" ] && [ -n "$(ls -A "$OUT")" ] && [ ! -f "$OUT/$MARKER" ]; then
+    echo "$OUT holds something other than an assembled site: give an empty or new folder." >&2
+    exit 1
+fi
 rm -rf "$OUT"
 mkdir -p "$OUT/core" "$OUT/renderer"
+touch "$OUT/$MARKER"
 cp index.html "$OUT/"
 cp core/core.js core/wasi.js core/core.wasm "$OUT/core/"
 cp renderer/*.js renderer/*.wgsl "$OUT/renderer/"
