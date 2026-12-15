@@ -15,7 +15,7 @@ Gives each part the color of what it was made of, from the research in
   rust [V2018-DS]. Hypothetical pins (the planets' and their studs', the true Sun's, the Moon phase device's)
   are a pale iron.
 - **The rest**, unchanged from earlier steps and chosen by eye: pale bronze for hypothetical
-  parts, the engraving's dark brown, the case's wood, the knob's boxwood, the golden sphere, the
+  parts (and the hypothetical Callippic Scale's lines, as pale engraving: [evidence-view.md](evidence-view.md)), the engraving's dark brown, the case's wood, the knob's boxwood, the golden sphere, the
   silvered Moon and the planets' stones.
 
 Every plate and cover is the same alloy (the Main Plate drawn dark bronze): the 15 % tin and tin-rich inscription fragments are

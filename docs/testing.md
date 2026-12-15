@@ -165,7 +165,7 @@ doesn't cover, so a change there is checked another way.
   record (`ExportCreditTests`).
 - **Views:** `ExplodedViewTests`, `CutawayTests` (every drawn mesh closed and facing out),
   `OneTrainTests`, `PartFilterTests`, `EvidenceViewTests` (the looks; every pin iron; pale only
-  where hypothetical), `GearLabelTests`, `PartLabelTests`.
+  where hypothetical; hypothetical markings engraved in every look), `GearLabelTests`, `PartLabelTests`.
 - **The drawn parts fit:** every part named, driven and held (`ConnectionAuditTests`);
   `CoverClearanceTests`, `CrankMeshTests`, `PhaseDeviceTests`, `FrontDialStackTests`,
   `StrapHoleTests`; sizes measured on the drawn meshes (`PublishedSizesTests`, `CTRedrawsTests`).
