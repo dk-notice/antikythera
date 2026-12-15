@@ -243,6 +243,7 @@ import Renderer
         #expect(try frame("--colors evidence") != plain)
         #expect(try frame("--colors bronze") != plain)
         #expect(try frame("--hypothetical hidden") != plain)
-        #expect(try frame("--colors marked --hypothetical shown") == plain)
+        // Two 8-pass renders may differ by the GPU's rounding noise (`GPUNoise`).
+        #expect(GPUNoise.sameUpToNoise(try frame("--colors marked --hypothetical shown"), plain))
     }
 }

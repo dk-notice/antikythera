@@ -16,8 +16,9 @@ can be looked at. The D-plate lies under the Strap with r1 and Venus's disk behi
   - `scripts/control.sh parts only D-plate, D-plate letters` draws only those;
   - `scripts/control.sh parts hide Strap, r1` draws everything but those;
   - `scripts/control.sh parts all` draws every part again.
-- For a picture: `--render out.png --parts "hide Strap, r1"` (one argument, so in quotes);
-  `--parts all` is the default.
+- For a picture or a movie: `--render out.png --parts "hide Strap, r1"` (one argument, so in
+  quotes), or the same with `--video`; `--parts all` is the default. A movie from the window
+  draws the parts the window shows.
 - The names are the ones `--connections` prints in its first column
   ([connections.md](connections.md)), with commas between. Capitals don't matter (`strap`). A
   name with a comma of its own (`Dial Plate catch, lower left`) is typed as it is.
@@ -52,19 +53,18 @@ Hiding a part doesn't change the date, the gearing or any reading: the part is o
 
 - The filter in `PartFilter`, applied by `MechanismScene`, in Scene; its text and how a list of
   names is read in `PartFilter.text` and the rest of that extension, in App, where `Viewer`,
-  `ControlCommand`, `LaunchOptions` and `AntikytheraMain` take it, and `SavedSettings` keeps
+  `ControlCommand`, `LaunchOptions`, `AntikytheraMain` and `Movie` take it, and `SavedSettings` keeps
   none of it.
 
 - Tests: `PartFilterTests` (only and hide splitting the scene, every drawn part nameable, the
-  list read, the command and `--render`, nothing kept between launches).
+  list read, the command and `--render`, nothing kept between launches); `MovieTests`
+  (a window movie draws and records the parts the window shows).
 
 ## Known limits
 
-- Not in the window's menus or Settings panel: only the control channel and `--render`.
-- Movies ignore it: `--video` refuses `--parts`, and the window's `video` command writes every
-  part whatever `parts` says.
+- Not in the window's menus or Settings panel: only the control channel, `--render` and `--video`.
 - The flat drawings (`--layout`) and the printed lists (`--connections`, `--train`) don't take
-  it: `--parts` is refused with anything but `--render`.
+  it: `--parts` is refused with anything but `--render` and `--video`.
 - A part is hidden whole, by name: one of several pieces sharing a name can't be hidden alone.
 - The cutaway's cut faces and the evidence tint are drawn for what is left; nothing is ghosted.
 - Nothing in the window says that parts are hidden; `parts all` or `defaults` draws them again,

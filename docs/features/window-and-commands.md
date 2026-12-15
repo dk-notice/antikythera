@@ -25,7 +25,7 @@ Everything it does can also be done without the window, or sent to a running win
 - `--connections` prints what drives and holds every drawn part ([connections.md](connections.md));
 - `--train <output>` prints one output's train, or with `--render` or `--video` draws only it
   ([one-train.md](one-train.md));
-- `--parts "hide <names>"` with `--render` leaves single parts out of the picture, or with `only` draws only them: a
+- `--parts "hide <names>"` with `--render` or `--video` leaves single parts out of the picture or movie, or with `only` draws only them: a
   debugging aid, with a `parts` command for a running window but no control in it
   ([single-parts.md](single-parts.md));
 - `--version` prints the version and the credits;

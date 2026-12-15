@@ -161,7 +161,7 @@ doesn't cover, so a change there is checked another way.
   case's wood with one grain along its longest side (`FinishTests`); the back paler and pinker
   just polished, darker and browner used (`AgeTests`).
 - **Files:** the `--layout` SVGs (`LayoutDrawingTests`, `FrontLayoutDrawingTests`,
-  `TrainDrawingTests`), each movie setting reaching its frames (`MovieTests`), the credit and
+  `TrainDrawingTests`), each movie setting reaching its frames, the window's single parts among them (`MovieTests`), the credit and
   record (`ExportCreditTests`).
 - **Views:** `ExplodedViewTests`, `CutawayTests` (every drawn mesh closed and facing out),
   `OneTrainTests`, `PartFilterTests`, `EvidenceViewTests` (the looks; every pin iron; pale only

@@ -174,16 +174,16 @@ extension Movie {
     func write(scene: MechanismScene, renderer: FrameRenderer, plates: Set<Plate>, options: ReconstructionOptions,
                evidence: EvidenceView = .off, train: Trains.Output? = nil, labels: Bool = false,
                lettering: LetteringLanguage = .greek, occlusion: Bool = true, shadows: Bool = true, finishes: Bool = true,
-               age: Age = .used,
+               age: Age = .used, parts: PartFilter = .all,
                progress: (Int) -> Void = { _ in }) async throws {
         if let problem { throw problem }
         // The credit is decided once, from the parts drawn at the first frame: a movie shows the
         // same parts throughout.
         let names = scene.shownParts(at: from, plates: plates, options: options, evidence: evidence, train: train,
-                                     exploded: exploded(ofFrame: 0), lettering: lettering).map(\.name)
+                                     exploded: exploded(ofFrame: 0), lettering: lettering, only: parts).map(\.name)
         let credit = ExportCredit(drawn: names, options: options)
         let record = ExportRecord(settings: arguments + ExportRecord.arguments(plates: plates, evidence: evidence, labels: labels,
-                                                                               lettering: lettering, train: train, parts: .all,
+                                                                               lettering: lettering, train: train, parts: parts,
                                                                                options: options, occlusion: occlusion, shadows: shadows,
                                                                                finishes: finishes, age: age),
                                   dates: "\(CalendarDate(from).description) UT to \(CalendarDate(to).description) UT", credit: credit,
@@ -195,7 +195,7 @@ extension Movie {
                 let moment = moment(ofFrame: index)
                 var drawn = scene.scene(at: moment, camera: camera(ofFrame: index).camera, plates: plates, options: options,
                                         evidence: evidence, train: train, exploded: exploded(ofFrame: index),
-                                        cutaway: cutaway(ofFrame: index), labels: labels, lettering: lettering)
+                                        cutaway: cutaway(ofFrame: index), labels: labels, lettering: lettering, only: parts)
                 drawn.occlusion = occlusion
                 drawn.shadows = shadows
                 drawn.finishes = finishes

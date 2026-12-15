@@ -8,7 +8,7 @@ import simd
 
 /// Single parts shown or hidden (step 38a): `parts only` draws exactly the parts named and
 /// `parts hide` everything else; every drawn part can be named; the `parts` command and
-/// `--parts` with `--render` reach the same `PartFilter`; the choice isn't kept between launches.
+/// `--parts` with `--render` or `--video` reach the same `PartFilter`; the choice isn't kept between launches.
 @MainActor @Suite struct PartFilterTests {
     /// With `only`, exactly the named parts are drawn; with `hide`, every other part; together
     /// they are the whole scene. On top of a train, only what the train draws is left.
@@ -95,7 +95,7 @@ import simd
         #expect(viewer.parts == .all)
     }
 
-    /// `--render --parts` draws what the command does; `--parts` is refused without `--render`
+    /// `--render --parts` draws what the command does; `--parts` is refused without `--render` or `--video`
     /// and with a name no part has.
     @Test func renderDrawsThePartsAskedFor() throws {
         let (renderer, scene) = try SharedScene.get()
@@ -108,18 +108,21 @@ import simd
         let viewer = Viewer(renderer: renderer, scene: scene, moment: CalendarDate("-204-05-12")!.moment, view: .side, plates: [])
         _ = try viewer.perform(.parts(.hidden(["Strap"])))
         let hidden = try frame(["--parts", "hide Strap"])
-        #expect(hidden == (try renderer.renderOffscreen(viewer.currentScene(), width: 160, height: 100,
-                                                        passes: Supersampling.stillPasses).bgraBytes))
+        // Two 8-pass renders may differ by the GPU's rounding noise (`GPUNoise`).
+        #expect(GPUNoise.sameUpToNoise(hidden, try renderer.renderOffscreen(viewer.currentScene(), width: 160, height: 100,
+                                                                            passes: Supersampling.stillPasses).bgraBytes))
         #expect(hidden != (try frame([])))
-        #expect(try frame(["--parts", "all"]) == (try frame([])))
+        #expect(GPUNoise.sameUpToNoise(try frame(["--parts", "all"]), try frame([])))
         for refused in [["--parts"], ["--parts", "hide Strapp"], ["--parts", "Strap"]] {
             guard case .failure = parse(refused) else { Issue.record("accepted: \(refused)"); continue }
         }
         #expect(parse(["--parts", "Strap"]) == .failure(CommandError(PartFilter.optionNeeds)))
-        for other in [["--parts", "hide Strap"], ["--readout", "--parts", "hide Strap"],
-                      ["--video", "a.mp4", "--from", "-204-05-12", "--to", "-204-06-12", "--parts", "hide Strap"]] {
+        for other in [["--parts", "hide Strap"], ["--readout", "--parts", "hide Strap"]] {
             guard case .failure = LaunchOptions.parse(other) else { Issue.record("accepted: \(other)"); continue }
         }
+        // A movie takes it too, so a window movie's record reads back (`MovieTests/windowMovieKeepsThePartsFilter`).
+        let video = LaunchOptions.parse(["--video", "a.mp4", "--from", "-204-05-12", "--to", "-204-06-12", "--parts", "hide Strap"])
+        #expect(try video.get().parts == .hidden(["Strap"]))
     }
 
     /// The parts shown or hidden aren't kept: the next window opens on every part.
