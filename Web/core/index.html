@@ -61,11 +61,12 @@ function triangles(mesh) {
 
 function read(date) {
     output.textContent = core.readout(date);
-    const parts = core.parts(date);
+    const { parts, leftOff } = core.parts(date);
     let total = 0;
     for (const mesh of new Set(parts.map(p => p.mesh))) total += triangles(mesh);
     scene.textContent = `Scene built in ${window.coreTimes.scene.toFixed(2)} s: ${parts.length} parts drawn with the default plates, ` +
-        `${core.meshCount()} meshes, ${total.toLocaleString('en-US')} triangles in the meshes they use.`;
+        `${core.meshCount()} meshes, ${total.toLocaleString('en-US')} triangles in the meshes they use.` +
+        (leftOff.length ? ` Left off: ${leftOff.join('; ')}` : '');
 }
 
 document.getElementById('form').addEventListener('submit', event => {

@@ -13,8 +13,8 @@
 //      character for character;
 //   3. the arrays a renderer reads: every part's triangle count, box and volume worked out here
 //      from `parts` and `mesh`, against the stored manifest's first section, within the
-//      manifest's own slack (`DesignManifest.slack`, `volumeSlack`).
-//   4. refusals: numbers JavaScript would wrap, and wild lengths that would read past the memory,
+//      manifest's own slack (`DesignManifest.slack`, `volumeSlack`); and no lettering left off.
+//   4. refusals: numbers JavaScript would wrap, an age past the last, and wild lengths that would read past the memory,
 //      are refused as a CoreError, not run and not a trap.
 import { readFile } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
@@ -69,7 +69,9 @@ if (written !== stored) {
 // 3. The arrays. Measured as `DesignManifest.tables` measures: at the epoch, every plate and
 // cover, the restored letters drawn, in Greek; each mesh's own box carried by its part's
 // transform, its triangles counted, its volume summed in doubles from its Float32 corners.
-const parts = core.parts(EPOCH, { plates: ALL_PLATES, restored: true });
+const { parts, leftOff } = core.parts(EPOCH, { plates: ALL_PLATES, restored: true });
+report('lettering: nothing left off', leftOff.length === 0);
+leftOff.forEach(line => console.log(`  ${line}`));
 const measured = new Map();
 const meshes = new Map();
 for (const part of parts) {
@@ -134,6 +136,14 @@ const refusals = [
     ['an option of 2^32 + 365', () => core.readout('2026-12-14', [0, 0, 0, 2 ** 32 + 365, 0, 1, 0, 0])],
     ['an option of NaN', () => core.readout('2026-12-14', [0, 0, 0, NaN, 0, 1, 0, 0])],
     ['plates of 2^32 + 3', () => core.parts('2026-12-14', { plates: 2 ** 32 + 3 })],
+    ['an age of 3', () => {
+        // core.js refuses an unknown age by name, so the raw export is called with a code past the last.
+        const text = new TextEncoder().encode('2026-12-14'), d = core.x.wc_alloc(text.length), o = core.x.wc_alloc(32);
+        new Uint8Array(core.memory.buffer, d, text.length).set(text);
+        new Int32Array(core.memory.buffer, o, 8).set(STANDARD_OPTIONS);
+        try { if (core.x.wc_parts(d, text.length, o, 8, 1, 0, 0, 3) !== 0) throw new CoreError('refused'); }
+        finally { core.x.wc_free(d); core.x.wc_free(o); }
+    }],
     ['a mesh index of NaN', () => core.mesh(NaN)],
     ['ten options', () => core.readout('2026-12-14', [...STANDARD_OPTIONS, 0, 0])],
     ['a billion options', () => {

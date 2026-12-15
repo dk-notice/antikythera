@@ -84,32 +84,24 @@ public func wcMesh(_ index: Int32) -> Int32 {
 }
 
 /// Every part drawn at a date with the options' codes, the plates shown (`OptionCodes.plates`),
-/// the restored letters (1) or not (0), and the lettering (0 Greek, 1 English), as words
-/// (`PartWords`). Their names, one a line in the same order, are `wc_part_names`'s answer.
+/// the restored letters (1) or not (0), the lettering (0 Greek, 1 English) and the bronze's age
+/// (`OptionCodes.age`), as words followed by their names (`PartWords`).
 @_expose(wasm, "wc_parts")
 @_cdecl("wc_parts")
 public func wcParts(_ date: UnsafeRawPointer?, _ dateLength: Int32, _ codes: UnsafeRawPointer?, _ codeCount: Int32,
-                    _ plates: Int32, _ restored: Int32, _ lettering: Int32) -> Int32 {
+                    _ plates: Int32, _ restored: Int32, _ lettering: Int32, _ age: Int32) -> Int32 {
     answering {
         let (moment, options) = try momentAndOptions(date, dateLength, codes, codeCount)
         guard let shown = OptionCodes.plates(plates) else { throw Refusal("no plate has bit \(plates)") }
         guard restored == 0 || restored == 1 else { throw Refusal("restored letters need 0 or 1, not \(restored)") }
         guard lettering == 0 || lettering == 1 else { throw Refusal("lettering needs 0 (Greek) or 1 (English), not \(lettering)") }
+        guard let aged = OptionCodes.age(age) else { throw Refusal("the age needs 0 to \(Age.allCases.count - 1), not \(age)") }
         try MainActor.assumeIsolated {
             let parts = try Built.needed().parts(at: moment, plates: shown, options: options, restored: restored == 1,
                                                  lettering: lettering == 1 ? .english : .greek)
-            Built.partNames = parts.map(\.name).joined(separator: "\n")
-            Handoff.answer(PartWords.words(of: parts))
+            Handoff.answer(bytes: PartWords.answer(of: parts, age: aged))
         }
     }
-}
-
-/// The names of the parts the last `wc_parts` answered, one a line.
-@_expose(wasm, "wc_part_names")
-@_cdecl("wc_part_names")
-public func wcPartNames() -> Int32 {
-    MainActor.assumeIsolated { Handoff.answer(Built.partNames) }
-    return 0
 }
 
 /// The design manifest, as `--design-manifest` prints it (`DesignManifest`).
@@ -127,7 +119,6 @@ public func wcDesignManifest() -> Int32 {
 @MainActor
 private enum Built {
     static var scene: MechanismScene?
-    static var partNames = ""
 
     static func needed() throws(Refusal) -> MechanismScene {
         guard let scene else { throw Refusal("the scene isn't built: call wc_build_scene first") }

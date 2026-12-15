@@ -15,8 +15,11 @@ export const DEFAULT_PLATES = plateBits(['front', 'back', 'circular', 'display',
 // says what each number means).
 export const STANDARD_OPTIONS = [0, 0, 0, 365, 0, 1, 0, 0];
 export const EVIDENCE = ['survives', 'reconstructed', 'hypothetical'];
+// The bronze's ages, by code (`Age.allCases` in Sources/Scene/Age.swift); the window's default
+// is lightly toned (`LaunchOptions.age`).
+export const AGES = ['polished', 'toned', 'used'];
 // Words a part takes in wc_parts's answer (`PartWords.stride`).
-const PART_STRIDE = 28 + 6 * 4;
+const PART_STRIDE = 32 + 9 * 4;
 
 export function plateBits(names) {
     return names.reduce((bits, name) => {
@@ -61,16 +64,21 @@ class Core {
     // Builds every mesh; call once before meshes, parts or the manifest.
     buildScene() {
         this.#text(this.x.wc_build_scene());
-        this.#noComplaints();
+        this.#collectLeftOff();
     }
 
+    // How many meshes the scene holds now. It grows: lettering's meshes are built the first time
+    // `parts` draws them, so a renderer copies any past its last count after each `parts`.
     meshCount() { return this.x.wc_mesh_count(); }
 
     // One mesh: { positions, normals } as Float32Arrays (x y z per vertex), indices a Uint32Array.
     mesh(index) {
         this.#check(this.x.wc_mesh(whole32(index, 'a mesh index')));
+        const length = this.x.wc_answer_length();
         const words = this.#words();
         const vertices = words.getUint32(0, true), indices = words.getUint32(4, true);
+        // A layout that drifted from `MeshWords` would read the wrong bytes without a sound.
+        this.#expectLength(length, 8 + vertices * 24 + indices * 4, 'a mesh');
         const floats = (start, count) => new Float32Array(this.#copy(start, count * 4));
         return {
             positions: floats(8, vertices * 3),
@@ -79,26 +87,36 @@ class Core {
         };
     }
 
-    // Every part drawn at `date`: { name, mesh, label, evidence, transform (16 floats, column
-    // by column), material { baseColor, metallic, roughness, reflectance }, finish { kind, seed,
-    // boards } }.
-    parts(date, { options = STANDARD_OPTIONS, plates = DEFAULT_PLATES, restored = false, english = false } = {}) {
+    // Every part drawn at `date`, and what the renderer must know with them:
+    // { parts, meshCount, leftOff }. Each part is { name, mesh, label, evidence, transform (16
+    // floats, column by column), material { baseColor, metallic, roughness, reflectance } (aged),
+    // finish { kind, seed, boards: [{ min, max, grain }] }, worn, rubbedColor }. `meshCount` is
+    // the scene's mesh count after drawing them (`meshCount()`), and `leftOff` every piece of
+    // lettering the scene couldn't build, on every call, not only the one that found it.
+    parts(date, { options = STANDARD_OPTIONS, plates = DEFAULT_PLATES, restored = false, english = false,
+                  age = 'toned' } = {}) {
+        const ageCode = AGES.indexOf(age);
+        if (ageCode < 0) throw new CoreError(`no age ${age}: ${AGES.join(', ')}`);
         this.#withInputs(date, options, (d, dl, o, ol) =>
-            this.#check(this.x.wc_parts(d, dl, o, ol, whole32(plates, 'the plates'), restored ? 1 : 0, english ? 1 : 0)));
-        const words = this.#words();
-        const count = words.getUint32(0, true);
+            this.#check(this.x.wc_parts(d, dl, o, ol, whole32(plates, 'the plates'), restored ? 1 : 0, english ? 1 : 0,
+                                        ageCode)));
+        this.#collectLeftOff();
+        const length = this.x.wc_answer_length();
+        const count = this.#words().getUint32(0, true);
+        const wordBytes = 4 + count * PART_STRIDE * 4;
+        if (length < wordBytes) this.#expectLength(length, wordBytes, 'the parts');
         const all = new Float32Array(this.#copy(4, count * PART_STRIDE * 4));
         const ints = new Int32Array(all.buffer);
-        this.#check(this.x.wc_part_names());
-        this.#noComplaints();
-        const names = this.#answerText().split('\n');
+        const names = new TextDecoder().decode(this.#copy(wordBytes, length - wordBytes)).split('\n');
+        if (names.length !== count) throw new CoreError(`${count} parts but ${names.length} names: core.js and PartWords disagree`);
         const parts = [];
         for (let i = 0; i < count; i++) {
             const at = i * PART_STRIDE;
             const boards = [];
             for (let b = 0; b < ints[at + 27]; b++) {
-                const s = at + 28 + 6 * b;
-                boards.push({ min: [...all.subarray(s, s + 3)], max: [...all.subarray(s + 3, s + 6)] });
+                const s = at + 32 + 9 * b;
+                boards.push({ min: [...all.subarray(s, s + 3)], max: [...all.subarray(s + 3, s + 6)],
+                              grain: [...all.subarray(s + 6, s + 9)] });
             }
             parts.push({
                 name: names[i],
@@ -109,9 +127,11 @@ class Core {
                 material: { baseColor: [...all.subarray(at + 19, at + 22)], metallic: all[at + 22],
                             roughness: all[at + 23], reflectance: all[at + 24] },
                 finish: { kind: ints[at + 25], seed: ints[at + 26] >>> 0, boards },
+                worn: ints[at + 28] === 1,
+                rubbedColor: [...all.subarray(at + 29, at + 32)],
             });
         }
-        return parts;
+        return { parts, meshCount: this.meshCount(), leftOff: [...this.leftOff] };
     }
 
     // The design manifest, as `--design-manifest` prints it.
@@ -141,13 +161,18 @@ class Core {
     }
 
     // Scene writes to standard error only what it had to leave out (lettering it couldn't
-    // build: `MechanismScene.buildOnce`), so anything there means parts are missing.
-    #noComplaints() {
+    // build: `MechanismScene.buildOnce`), once, the first time. Kept here for good, so every
+    // later answer says so too (fresh-eyes review, step 74).
+    leftOff = [];
+    #collectLeftOff() {
         if (this.output[2]) {
-            const complaint = this.output[2];
+            this.leftOff.push(...this.output[2].trimEnd().split('\n'));
             this.output[2] = '';
-            throw new CoreError(complaint.trimEnd());
         }
+    }
+
+    #expectLength(length, expected, what) {
+        if (length !== expected) throw new CoreError(`${what}: the answer is ${length} bytes, ${expected} expected: core.js and WebCore disagree`);
     }
 
     #text(code) {

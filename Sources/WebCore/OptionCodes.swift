@@ -59,4 +59,10 @@ enum OptionCodes {
         guard mask >= 0, mask < 1 << Plate.allCases.count else { return nil }
         return Set(Plate.allCases.enumerated().filter { mask & (1 << $0.offset) != 0 }.map(\.element))
     }
+
+    /// The bronze's age, by its place in `Age.allCases` (0 freshly polished, 1 lightly toned,
+    /// 2 used); nil past the last. A look, not a reconstruction option, so not one of the codes.
+    static func age(_ code: Int32) -> Age? {
+        code >= 0 && Int(code) < Age.allCases.count ? Age.allCases[Int(code)] : nil
+    }
 }
