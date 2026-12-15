@@ -51,6 +51,7 @@ Testing aids, read from the page's address (`Web/bench.js`); nothing changes wit
 | `?shadows=off` | Starts without shadows; the shadow maps (192 MB) are never made |
 | `?occlusion=off` | Draws without the ambient occlusion |
 | `?dpr=1.5` | Caps the pixel density (0.5 to 4) |
+| `?msaa=1` | Draws without multisampling (4× otherwise): Safari shades every sample of a multisampled pass, four times a pixel (WebKit bug 326660) |
 | `?blur=panel` / `?blur=none` | Adds a drawer-sized frosted-glass panel over the canvas / removes all blur: the bar becomes plain dark glass |
 | `?bench` | Runs the date at 1 week a second through each setup in turn (one per switch, the densities below the screen's own, then the cheapest combined: eight on this Mac), each warmed up 1 s and measured 6 s, then shows a table |
 
@@ -62,7 +63,7 @@ refresh, so the GPU's own time isn't measured apart. A setup during which the ta
 back is marked "(interrupted)": its numbers mean nothing. A browser that slows a page it isn't
 showing without calling it hidden (the Claude app's browser pane, folded away) gives low fps
 with a normal unpaced time, unmarked: run it in view. Above the table, the GPU the browser
-gave (WebGPU's adapter information): a user agent says "Intel Mac OS X" on every Mac, Apple
+gave (WebGPU's adapter information) and the multisampling: a user agent says "Intel Mac OS X" on every Mac, Apple
 silicon included.
 
 Step 76d's results, at the same canvas (4080 × 2316, a full-screen window on this MacBook Pro,
