@@ -27,7 +27,7 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Batch 11, the web version: 75a to 76f done; next 77 (Settings), then 78, 78b
+- Batch 11, the web version: 75a to 76f done; next 77a (Settings; 77a in progress), then 77b, 78, 78b
   (`docs/plan.md`). 76e's interface reported working in Chrome and Safari on the owner's
   MacBook and on their iPhone (owner, 2026-12-15).
 

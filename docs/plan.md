@@ -6,7 +6,7 @@ is on its page in `docs/features/`; what a step did and how it was checked is in
 (`git log --grep "Step 7c"`).
 
 **Status:** batches 1 to 10 done, `v1.0.1` released. Batch 11, the web version: steps 75a, 75b,
-76a to 76f done, the viewer published in the web interface's shell; next, 77 (Settings). The
+76a to 76f done, the viewer published in the web interface's shell; next, 77a (Settings). The
 design is locked from step 53 on (owner, 2026-12-12): no later step changes a part's shape,
 size or place ([design-lock.md](features/design-lock.md)).
 
@@ -95,7 +95,7 @@ lines and the stale comments: recommended, owner OK'd, 2026-12-14):
 ### Batch 11 (v1.1) — The web version
 
 The web interface (agreed 2026-12-15; recommended, owner OK'd, except where marked "owner"),
-which 76e built and 77, 78 and 78b fill, so no step writes throwaway HTML or CSS:
+which 76e built and 77a, 77b, 78 and 78b fill, so no step writes throwaway HTML or CSS:
 
 - A museum instrument, not a web page: the mechanism full-window on a dark ground, with quiet
   floating controls and no page chrome. Plain HTML, CSS and JavaScript, no libraries.
@@ -134,22 +134,26 @@ which 76e built and 77, 78 and 78b fill, so no step writes throwaway HTML or CSS
   are frosted glass, the blur costing nothing measurable on the Mac or an iPhone (owner,
   2026-12-15); phones start at full quality, shadows and full density, since 76f draws Safari
   without multisampling.
-- **77 — Settings caught up:** the Settings panel and every reconstruction option, Re-anchor and
-  the rest of the commands. Re-anchor needs the App's `Anchoring` (ModernSky's sky turned into
-  Mechanism's options) where WebCore can call it: WebCore may import ModernSky since step 73;
-  where `Anchoring` lives is settled in this step's proposal. Pointer reset and leap step set by
-  hand at another date than the one shown (`--last-reset`) are not in WebCore's options yet.
-  With the Occlusion and Shadows switches, the shadow maps' 192 MB let go while Shadows is off,
-  as the Mac does (step 75b makes them at load and keeps them). Settings kept in localStorage as `SavedSettings` keeps them on the
-  Mac, with Restore Defaults; shareable URL parameters override them for that visit, as
-  command-line options do on the Mac (`CLAUDE.md`, "Exposure"). In the Settings drawer, in
-  this order: the alternatives, each with one plain line (the Sun-distance field only while
-  Carman & Di Cocco is picked); Display (Shadows, Occlusion); then, folded, Calibration and
-  resets (Faithful or Re-anchored, Re-anchor to Date Shown, planet calibration, pointer reset
-  and leap step as two Automatic/By hand choices with the reset control, b1's angle). At the
-  foot, Copy Link, Restore Defaults and About and credits, opened in place: the inscription
-  translations' CC BY 4.0 and CC BY-NC 4.0 require their credit on the web too. The
-  re-anchored first open above lands here.
+- **77a — Settings caught up** (split from 77, recommended, owner OK'd, 2026-12-15): the
+  Settings panel and every reconstruction option, Re-anchor and the rest of the commands.
+  Re-anchor needs the App's `Anchoring` (ModernSky's sky turned into Mechanism's options) where
+  WebCore can call it: a copy in WebCore, as the architecture allows no shared one, held equal by
+  the stored readouts. The core holds the options, the anchor and the moments the pointers were
+  last reset and the ring last stepped (`--last-reset`), as the Mac's `Viewer` does. With the
+  Occlusion and Shadows switches, the shadow maps' 192 MB let go while Shadows is off, as the Mac
+  does (step 75b makes them at load and keeps them). In the Settings drawer, in this order: the
+  alternatives, each with one plain line (the Sun-distance field only while Carman & Di Cocco is
+  picked); Display (Shadows, Occlusion); then, folded, Calibration and resets (Faithful or
+  Re-anchored, Re-anchor to Date Shown, planet calibration, pointer reset and leap step as two
+  Automatic/By hand choices with the reset control, b1's angle). At the foot, About and credits,
+  opened in place: the inscription translations' CC BY 4.0 and CC BY-NC 4.0 require their credit
+  on the web too. The options' words and the credits move into Mechanism, shared with the Mac.
+  The re-anchored first open above lands here.
+- **77b — Settings kept and shared:** settings kept in localStorage as `SavedSettings` keeps them
+  on the Mac, with Restore Defaults; shareable URL parameters override them for that visit, as
+  command-line options do on the Mac (`CLAUDE.md`, "Exposure"), and `bench.js`'s `shadows` and
+  `occlusion` become two of them. Copy Link and Restore Defaults at the Settings drawer's foot.
+  To settle: whether a link carries the date and the face in view.
 - **78 — Views caught up:** plates, evidence, one train, exploded, cutaway and labels (the
   cutaway with the cut's shader, `meshCutFragment`, which step 75a left unported). Video
   stays Mac-only (`docs/ideas.md`). In the Views drawer (which has Explode and Dial text since
