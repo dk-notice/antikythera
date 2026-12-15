@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-14 (docs rewrite done; movie-flake light session, then step 74)
+Updated: 2026-12-14 (movie-flake light session done; step 74 next)
 
 Last workflow retro: 2026-12-14.
 
@@ -30,9 +30,8 @@ Keeping it short without losing anything:
 - `v1.0` is published (batch 9; `docs/plan.md`, finished batches).
 - Batch 10, the portable core (`v1.0.1`), under way; then batch 11, the web version (`v1.1`).
   Both re-read with the owner and written out (owner, 2026-12-14: `docs/plan.md`).
-- Steps 68 to 73 and the docs' rewrite done (`docs/plan.md`, finished steps).
-- Next: a light session (the movie flake and `scripts/compare-outputs.sh`), then step 74, batch-end checks and `v1.0.1` (`docs/plan.md`,
-  batch 10).
+- Steps 68 to 73, the docs' rewrite and the movie-flake light session done.
+- Next: step 74, batch-end checks and `v1.0.1` (`docs/plan.md`, batch 10).
 - Fragment A's CT readings and pictures: `reference/PAK2018-CT/`, outside git ([ASSETS.md](ASSETS.md)).
 
 ## Decisions that steer future work

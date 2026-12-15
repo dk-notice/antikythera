@@ -41,17 +41,20 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-EXTENSIONS = (".swift", ".metal")
+EXTENSIONS = (".swift", ".metal", ".h")
 
 # Files and folders whose numbers draw no part of the machine.
 APP_OWN = (
     "Sources/Renderer/",
-    "Sources/AntikytheraApp/ExplodedView.swift",
-    "Sources/AntikytheraApp/PartLabels.swift",
+    "Sources/Scene/ExplodedView.swift",
+    "Sources/Scene/PartLabels.swift",
+    "Sources/Scene/DesignManifest.swift",
     "Sources/AntikytheraApp/Running.swift",
     "Sources/AntikytheraApp/LayoutDrawing.swift",
     "Sources/AntikytheraApp/TrainDrawing.swift",
-    "Sources/AntikytheraApp/Cutaway.swift",
+    "Sources/Scene/Cutaway.swift",
+    "Sources/AntikytheraApp/ExportCredit.swift",
+    "Sources/AntikytheraApp/PictureCaption.swift",
     "Sources/Geometry/GearLabelShape.swift",
     "Sources/Geometry/PartLabelShape.swift",
     "Sources/Mechanism/LetteringLanguage.swift",

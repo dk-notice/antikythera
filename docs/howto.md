@@ -501,12 +501,18 @@ they differ (workflow retro, recommended, owner OK'd, 2026-12-14):
 What to record before and after (the cleanup before step 23 used all three; none is kept in the
 repository):
 
-- The command line's outputs, compared byte for byte: `--readout` at both ends of the date range
-  and with each option, `--glyphs`, `--connections`, `--train` for every output, `--layout` for both
-  faces and every train, and `--render` of each view, the plates hidden, exploded, cut away, the
-  evidence view and one train, with `--credit off` (a record names the commit the app was built
-  from). Renders and SVGs come out byte-identical run to run on the same Mac;
-  the "Wrote … to <path>" lines need the path blanked.
+- The command line's outputs, compared byte for byte, by `scripts/compare-outputs.sh`:
+  `record build/before main` before starting (it builds that commit in a worktree,
+  `build/compare-src`, and leaves your checkout alone), `record build/after` when done, then
+  `compare build/before build/after`. It records 14 `--render` pictures (each view, other dates,
+  exploded, cut away, labels, English, the evidence view, one train, the light off, polished, the
+  354-day ring), four `--readout`s, `--design-manifest`, `--glyphs`, `--connections`, a
+  `--train` and three `--layout` drawings, about a minute with the build. Each output that
+  depends on the date names it (without `--date` the app draws the clock's moment); pictures and
+  drawings use `--credit off` (a record names the version). Every output is made twice: text that differs stops the recording; a picture that
+  differs is the GPU's rounding noise ([lighting.md](features/lighting.md), "Known limits"), and
+  its versions are kept so `compare` can match any of them. Add an output to its lists when a
+  cleanup touches something none of them shows.
 - A throwaway test that writes every drawn part's name, class, transform and material bits, and a
   hash of every mesh in the scene's `MeshList`, for several moments, option sets, explode amounts,
   evidence views and labels. Compare with each mesh handle replaced by its mesh's hash, so the
