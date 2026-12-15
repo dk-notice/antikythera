@@ -81,7 +81,7 @@ To compare with the Mac, run `Web/renderer/check.py` (below).
   softbox and two lamps found in the studio image as `ShadowLights` finds them, each blurred as
   the studio is into a layer of its own, and three 4096² depth maps drawn one layer a pass,
   again only when a part or its place changes. The lights are worked out in doubles where Swift
-  uses 32-bit floats; they come out as the Mac's (softbox about 13° × 11°, 25° up; lamps about
+  uses 32-bit floats; they come out as the Mac's (softbox half-widths about 13° × 11°, 25° up; lamps about
   2.7° × 1.2°, 13° up). WGSL counts the shadow bindings as used even where `castShadows` is off,
   so the pipeline without shadows is given a stand-in of 1 × 1 textures.
 - **Shared WGSL.** As Metal includes a header, `renderer.js` puts the shared files in front of
@@ -95,7 +95,7 @@ To compare with the Mac, run `Web/renderer/check.py` (below).
 ### Checked against the Mac
 
 `Web/renderer/check.py` builds the core and the Mac app and has the Mac render each case of
-`check-cases.json` with `--render` (occlusion and shadows off). It serves `Web/` on a loopback
+`check-cases.json` with `--render`, with occlusion and shadows and the options as the case says. It serves `Web/` on a loopback
 port for the check's length and opens `check.html` in Chrome without a window. The page draws
 the same cases in WebGPU and measures each against the Mac's picture. Chrome is driven through
 its DevTools pipe (`--remote-debugging-pipe`), not a port, since its "virtual time" doesn't wait
@@ -131,7 +131,9 @@ drawing without shadows or without occlusion on every front and back case, but n
   phones untried.
 - One pass and no history, as the Mac's window: a line thinner than a pixel, such as the
   engraved dividers between the back dials' cells at 960 × 600, breaks into dots where the
-  Mac's 8-pass still shows a faint line. The Mac's window draws the same at that size.
+  Mac's 8-pass still shows a faint line. The Mac's window draws one pass too, so it should break
+  up alike at that size in pixels (a guess: the window was looked at only at 4080 × 2420, where
+  the dividers are solid lines).
 - Checked in Chrome on this Mac (Apple GPU, Metal) only. Safari, Edge, Firefox and other GPUs
   are untested. A browser with no `navigator.gpu` at all shows the message but wasn't tried.
 - `check.py` needs Chrome at its usual place in `/Applications`, and runs only by hand: no test

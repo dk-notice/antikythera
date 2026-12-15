@@ -25,7 +25,8 @@ export class ShadowMaps {
             throw new Error(`shadow lights: the studio has ${lights.length} bright patches, not ${LIGHT_COUNT}`);
         }
         this.device = device;
-        this.lights = lights;
+        // Only what the maps need: each light's own image (16 MB) is let go once it is blurred.
+        this.lights = lights.map(({ direction, axes, halfWidths }) => ({ direction, axes, halfWidths }));
         this.prefiltered = prefiltered;
         this.environmentTurn = environmentTurn;
         this.maps = device.createTexture({ size: [SHADOW_MAP_SIZE, SHADOW_MAP_SIZE, LIGHT_COUNT], format: 'depth32float',
@@ -59,11 +60,14 @@ export class ShadowMaps {
 
     // Draws the maps for `parts` unless they were last drawn for the same meshes in the same
     // places. `boxes[mesh]` is each mesh's { min, max }; `drawParts(pass)` draws every part with
-    // its draw uniforms bound, the pipeline already set. The Mac also redraws after a frame the
-    // GPU failed; WebGPU reports such a failure by losing the device, after which nothing draws.
+    // its draw uniforms bound, the pipeline already set. Returns what was drawn, or null if
+    // nothing was; the maps count as drawn only once the caller has submitted the commands and
+    // passed that to `submitted`, so a frame that throws before its submit leaves them to be
+    // drawn again, as the Mac's `drawnBy` does. A failure on the GPU itself WebGPU reports
+    // by losing the device, after which nothing draws.
     encode(encoder, parts, boxes, drawParts) {
         const key = parts.map(part => [part.mesh, ...part.transform]).flat();
-        if (this.drawnFor && this.drawnFor.length === key.length && this.drawnFor.every((v, i) => v === key[i])) return;
+        if (this.drawnFor && this.drawnFor.length === key.length && this.drawnFor.every((v, i) => v === key[i])) return null;
         const bounds = boundsOf(parts.map(part => sphereOf(boxes[part.mesh], part.transform)));
         const uniforms = new DataView(new ArrayBuffer(SHADOWS.size));
         this.lights.forEach((light, k) => writeLight(uniforms, k * SHADOW_LIGHT.size, light, bounds, this.environmentTurn));
@@ -80,7 +84,12 @@ export class ShadowMaps {
             drawParts(pass);
             pass.end();
         }
-        this.drawnFor = key;
+        return key;
+    }
+
+    // The commands `encode` made for `drawn` were submitted: the maps now hold it.
+    submitted(drawn) {
+        if (drawn) this.drawnFor = drawn;
     }
 }
 

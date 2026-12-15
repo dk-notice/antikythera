@@ -307,7 +307,7 @@ export class Renderer {
         });
 
         const encoder = device.createCommandEncoder();
-        if (shadowed) this.shadowMaps.encode(encoder, parts, this.boxes, drawParts);
+        const mapped = shadowed ? this.shadowMaps.encode(encoder, parts, this.boxes, drawParts) : null;
         let frameGroup = targets.openGroup;
         if (occluded) {
             this.occlusion.encode(encoder, { camera: scene.camera, viewProjection: matrix, width, height,
@@ -333,6 +333,7 @@ export class Renderer {
         tone.draw(3);
         tone.end();
         device.queue.submit([encoder.finish()]);
+        this.shadowMaps.submitted(mapped);
     }
 
     // Draws `scene` offscreen and reads it back: { width, height, pixels } with pixels RGBA,
