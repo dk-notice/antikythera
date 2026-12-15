@@ -13,8 +13,7 @@ tolerance below. No npm, no packages: Python's standard library and Chrome.
 Each case says whether ambient occlusion and shadows are on ("light"): the cases with both off
 check the studio light alone, as step 75a did; those with both on, the occlusion and the shadows
 (step 75b), the last four at the dates and options of the stored reference pictures
-(Tests/AppTests/References/), drawn in the default look, as the web core can't yet switch to
-their all-bronze one (step 78). The Mac's are `--render`'s stills, averaged over 8 shifted
+(Tests/AppTests/References/), all bronze, the default look on both sides since 2026-12-14. The Mac's are `--render`'s stills, averaged over 8 shifted
 passes, while the web draws one pass, as the window does: the edges differ by that much as well
 as by the two GPUs.
 """

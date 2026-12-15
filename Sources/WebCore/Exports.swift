@@ -84,26 +84,27 @@ public func wcMesh(_ index: Int32) -> Int32 {
 }
 
 /// Every part drawn at a date with the options' codes, the plates shown (`OptionCodes.plates`),
-/// the restored letters (1) or not (0), the lettering (0 Greek, 1 English) and the bronze's age
-/// (`OptionCodes.age`), as words followed by their names (`PartWords`).
+/// the lettering (0 Greek, 1 English) and the bronze's age (`OptionCodes.age`), in the standard
+/// look (`EvidenceView.standard`: all bronze, the restored letters drawn), as words followed by
+/// their names (`PartWords`).
 @_expose(wasm, "wc_parts")
 @_cdecl("wc_parts")
 public func wcParts(_ date: UnsafeRawPointer?, _ dateLength: Int32, _ codes: UnsafeRawPointer?, _ codeCount: Int32,
-                    _ plates: Int32, _ restored: Int32, _ lettering: Int32, _ age: Int32) -> Int32 {
+                    _ plates: Int32, _ lettering: Int32, _ age: Int32) -> Int32 {
     answering {
         let (moment, options) = try momentAndOptions(date, dateLength, codes, codeCount)
-        try answerParts(at: moment, options: options, plates, restored, lettering, age)
+        try answerParts(at: moment, options: options, plates, lettering, age)
     }
 }
 
 /// The same at the moment shown (`wc_show` and the moves after it).
 @_expose(wasm, "wc_shown_parts")
 @_cdecl("wc_shown_parts")
-public func wcShownParts(_ codes: UnsafeRawPointer?, _ codeCount: Int32, _ plates: Int32, _ restored: Int32,
+public func wcShownParts(_ codes: UnsafeRawPointer?, _ codeCount: Int32, _ plates: Int32,
                          _ lettering: Int32, _ age: Int32) -> Int32 {
     answering {
         let moment = Shown.moment.moment
-        try answerParts(at: moment, options: try options(codes, codeCount, at: moment), plates, restored, lettering, age)
+        try answerParts(at: moment, options: try options(codes, codeCount, at: moment), plates, lettering, age)
     }
 }
 
@@ -235,16 +236,18 @@ private func moving(_ move: (inout ShownMoment) throws(Refusal) -> Void) -> Int3
     }
 }
 
-private func answerParts(at moment: Moment, options: ReconstructionOptions, _ plates: Int32, _ restored: Int32,
+private func answerParts(at moment: Moment, options: ReconstructionOptions, _ plates: Int32,
                          _ lettering: Int32, _ age: Int32) throws {
     guard let shown = OptionCodes.plates(plates) else { throw Refusal("no plate has bit \(plates)") }
-    guard restored == 0 || restored == 1 else { throw Refusal("restored letters need 0 or 1, not \(restored)") }
     guard lettering == 0 || lettering == 1 else { throw Refusal("lettering needs 0 (Greek) or 1 (English), not \(lettering)") }
     guard let aged = OptionCodes.age(age) else { throw Refusal("the age needs 0 to \(Age.allCases.count - 1), not \(age)") }
     try MainActor.assumeIsolated {
-        let parts = try Built.needed().parts(at: moment, plates: shown, options: options, restored: restored == 1,
+        // The window's default look (owner, 2026-12-14); the web's Colors choice is step 78's.
+        let look = EvidenceView.standard
+        let parts = try Built.needed().parts(at: moment, plates: shown, options: options,
+                                             restored: look.restoresLetters,
                                              lettering: lettering == 1 ? .english : .greek)
-        Handoff.answer(bytes: PartWords.answer(of: parts, age: aged))
+        Handoff.answer(bytes: PartWords.answer(of: look.parts(parts), age: aged))
     }
 }
 

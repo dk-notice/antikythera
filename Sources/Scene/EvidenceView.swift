@@ -48,8 +48,14 @@ public struct EvidenceView: Equatable, Sendable {
     /// The draw items for these parts, each followed by its label if it has one: the
     /// hypothetical ones dropped if hidden, each recolored by the look chosen.
     public func items(_ parts: [ScenePart]) -> [DrawItem] {
-        parts.flatMap { part -> [DrawItem] in
-            guard shows(part) else { return [] }
+        self.parts(parts).flatMap { part in [part.item] + (part.labelItem.map { [$0] } ?? []) }
+    }
+
+    /// The parts as this look draws them: the hypothetical ones dropped if hidden, each recolored.
+    /// The web core draws these (`PartWords`), the window their items.
+    public func parts(_ parts: [ScenePart]) -> [ScenePart] {
+        parts.compactMap { part -> ScenePart? in
+            guard shows(part) else { return nil }
             var part = part
             switch colors {
             case .marked: break
@@ -62,7 +68,7 @@ public struct EvidenceView: Equatable, Sendable {
                     part.item.finish.kind = .plain
                 }
             }
-            return [part.item] + (part.labelItem.map { [$0] } ?? [])
+            return part
         }
     }
 
