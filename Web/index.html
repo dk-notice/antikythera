@@ -1185,17 +1185,19 @@ try {
     $('ui').hidden = false;
     buildSettings();
     settings = core.settings();
-    defaultValues = currentValues();
+    // The core opens at the 2021 model's defaults; the page's look may already be the kept one.
+    defaultValues = { ...currentValues(), lettering: 'greek', shadows: 'on', occlusion: 'on', b1: 'off' };
     moved(core.now());
     // The visit's opening settings: the link's date first, so a by-hand reset counts as made
     // there; then the web's first open, re-anchored to the date shown (docs/plan.md, batch 11; the
     // Mac, the command line and the tests stay faithful, Pure 2021); then the kept and linked
-    // settings, each refused one left at its default; then the face.
+    // settings, the kept first, so a link's refused value leaves the kept one (and a kept
+    // refused value the default); then the face.
     restoring = true;
     const dated = starting.date !== undefined && perform(`date ${starting.date}`);
     perform(`anchor ${shown.field}`);
-    for (const line of commands(starting)) perform(line);
-    if (starting.b1 === 'on') { showB1 = true; $('show-b1').checked = true; showReadings(); }
+    for (const line of [...commands(kept), ...commands(starting)]) perform(line);
+    if (starting.b1 === 'on' || (starting.b1 !== 'off' && kept.b1 === 'on')) { showB1 = true; $('show-b1').checked = true; showReadings(); }
     if (['front', 'back'].includes(starting.view)) perform(`view ${starting.view}`);
     restoring = false;
     if (!test.bench && !dated) goLive();
