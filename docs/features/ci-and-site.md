@@ -64,7 +64,8 @@ The Mac side has no CI: `scripts/test.sh` on a Mac gates every merge into `main`
 
 - The CI runs on Linux only. What needs Metal or AppKit (AppTests: rendering, the window, the
   control channel, `UniformLayoutTests`) runs only in `scripts/test.sh` on a Mac, which every
-  merge requires. About 80 AppTests that only read the scene move to `SceneTests` in step 76c.
+  merge requires. The tests that only read the scene's parts are in `SceneTests` since step 76c,
+  so the CI covers where every part goes; how the parts look drawn it doesn't.
 - `Web/renderer/check.py` (the web renderer against the Mac's pictures) needs the Mac app and
   Chrome with a GPU, so the CI doesn't run it.
 - A run's result isn't waited for: sessions merge after the Mac's checks, and the next session

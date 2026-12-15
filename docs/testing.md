@@ -13,13 +13,14 @@ Tests took 31.5 s: WebCoreTests 0.0 s, SceneTests 2.2 s, ModernSkyTests 0.0 s, M
 
 - **Budget:** a full run's tests take at most 60 s (owner, 2026-12-10); `scripts/test.sh` warns
   above it.
-- **The scene-building App tests run one after another** (their suites are `@MainActor`), so
+- **The scene-building tests run one after another** (their suites are `@MainActor`), so
   their time adds up;
   in a full run's log a main-actor test's time includes its wait, so time a slow suite alone
   (`scripts/test.sh <Suite>`).
-- **One scene:** an App test that only reads the renderer and scene takes them from
-  `SharedScene.get()` (`Tests/AppTests/SharedScene.swift`); building one costs about 0.4 s, its lettering built only when first drawn. A test
-  that reads the scene's whole mesh list builds its own (`CutawayTests/everyDrawnMeshIsClosed`).
+- **One scene per target:** a test that only reads the scene takes it from `SharedScene.get()`,
+  SceneTests' the scene alone, AppTests' the scene with its renderer; building one costs about
+  0.4 s, its lettering built only when first drawn. A test that reads the scene's whole mesh list
+  builds its own (`CutawayTests/everyDrawnMeshIsClosed`).
 - **Over budget, or at a batch end:** `docs/howto.md`, "Tests still lean"; a test is removed
   only with the owner's OK (below).
 
@@ -81,7 +82,9 @@ doesn't cover, so a change there is checked another way.
 - **Guards:** each module imports only what `CLAUDE.md`'s table allows (Mechanism, ModernSky,
   Geometry and Scene only the C library's math, no Foundation; no `simd` in Geometry or Scene);
   Mechanism never reads the clock; the shaders, and the Renderer's Swift that sets them up, use
-  nothing WebGPU lacks; every folder under `Sources/` is in the table. Each check's own reader is
+  nothing WebGPU lacks; every folder under `Sources/` is in the table; the test folders the Linux
+  CI builds import only the portable modules, the C library, Foundation and Swift Testing (on the Mac every
+  module is visible to every test, so a stray `import Renderer` passes there). Each check's own reader is
   tested on planted text (imports after `;` or a comment, each clock read, each WebGPU gap).
 - **Doesn't guard:** memoryless render targets; whether a module's code belongs where it is.
 
@@ -118,7 +121,7 @@ doesn't cover, so a change there is checked another way.
   (`ReconstructionOptionsTests`); every hypothetical part in a credit group
   (`ReconstructionCreditTests`).
 - **Doesn't guard:** that a published number was read right from its paper (the parts audit
-  below is a reading, not a test); sizes on the drawn meshes (AppTests do that).
+  below is a reading, not a test); sizes on the drawn meshes (SceneTests do that).
 
 ### The meshes (GeometryTests)
 
@@ -146,17 +149,31 @@ doesn't cover, so a change there is checked another way.
   cut's wedge falls for its kind, angle and opening (`CutawayWedgeTests`); turns, products and
   points match Apple's `simd` to the last bit on the Mac, and the inverse undoes a place
   (`TransformTests`); the drawn model against the approved manifest, written as `printf` writes it
-  (`DesignLockTests`, above).
-- **Doesn't guard:** most tests of the drawn parts still run in AppTests, on the shared scene
-  and its renderer (`SharedScene`); many only read the scene's meshes and could move here.
+  (`DesignLockTests`, above). The drawn parts, with no GPU, so on Linux too (moved from AppTests
+  in step 76c): every part named, driven and held (`ConnectionAuditTests`); each view's parts
+  (`ExplodedViewTests`, `CutawayTests`: every mesh closed and facing out, only the central arbor
+  solid on the axis; `OneTrainTests`, `PartFilterTests`, `EvidenceViewTests`: the classes, every
+  pin iron, pale only where hypothetical); labels on their own metal (`GearLabelTests`,
+  `PartLabelTests`); clearances (`CoverClearanceTests`, `CrankMeshTests`, `PhaseDeviceTests`,
+  `FrontDialStackTests`, `StrapHoleTests`); sizes on the drawn meshes (`PublishedSizesTests`,
+  `CTRedrawsTests`); each part's finish from how it was made (`FinishTests`).
+- **Doesn't guard:** how those parts look drawn, and the commands that reach them: AppTests keeps
+  a suite of the same name for the views, `GearLabelTests`, `FinishTests` and
+  `ConnectionAuditTests` (below). The connection audit's printout and its marks for what
+  hiding leaves unheld come from the App's `ConnectionAudit`, so they stay in AppTests.
 
 ### The web exports (WebCoreTests)
 
 - **Guards:** each option's number reaches its own option, and a number out of range, too many or
   too few is refused (`OptionCodesTests`); the web viewer's date, typed, stepped, cranked, set to
-  now or run, lands where the Mac's command does, and a refused move leaves it (`ShownMomentTests`).
-- **Doesn't guard:** what crosses to JavaScript, which `Web/core/check.sh` checks, by hand and in the Linux CI (above);
-  `core.js`'s names for the ages are checked only by the renderer's pictures.
+  now or run, lands where the Mac's command does, and a refused move leaves it (`ShownMomentTests`);
+  what `core.js` copies by hand: its plates' order, default plates, evidence classes, ages,
+  standard options and part stride, read from the file as text, and the parts' and meshes'
+  words read back at the offsets it uses, material and finish included (`CoreLayoutTests`).
+- **Doesn't guard:** what crosses to JavaScript in WebAssembly, which `Web/core/check.sh` checks,
+  by hand and in the Linux CI (above). `CoreLayoutTests` reads the words at the offsets
+  `PartWords` documents, not `core.js`'s own code: a typo in `core.js`'s reader shows only in
+  `check.mjs` (the places) or the renderer's pictures (material and finish).
 
 ### The app as a user drives it (AppTests)
 
@@ -174,9 +191,9 @@ doesn't cover, so a change there is checked another way.
   (`AmbientOcclusionTests`; its limits were measured in step 59's bronze: with every part a
   mirror metal the back view darkened in over 3.6% of its pixels, between the angle clamped at
   90°, 3.35%, and not, 3.83%); the three shadow lights, shadows that only darken and are drawn
-  again when parts move and let go when Shadows goes off (`ShadowTests`); each part's finish from
-  how it was made, seeded the same way every launch, the switch overriding it, each board of the
-  case's wood with one grain along its longest side (`FinishTests`); the back paler and pinker
+  again when parts move and let go when Shadows goes off (`ShadowTests`); finishes that move with
+  their parts and are faint in a whole view, the switch overriding every part's own
+  (`FinishTests`); the back paler and pinker
   just polished, darker and browner used (`AgeTests`).
 - **The web renderer's uniforms:** each struct laid out alike in Swift, Metal, WGSL and the
   JavaScript's offset tables, the occlusion's and shadows' included, and the Mac's settings it
@@ -184,12 +201,12 @@ doesn't cover, so a change there is checked another way.
 - **Files:** the `--layout` SVGs (`LayoutDrawingTests`, `FrontLayoutDrawingTests`,
   `TrainDrawingTests`), each movie setting reaching its frames, the window's single parts among them (`MovieTests`), the credit and
   record (`ExportCreditTests`).
-- **Views:** `ExplodedViewTests`, `CutawayTests` (every drawn mesh closed and facing out),
-  `OneTrainTests`, `PartFilterTests`, `EvidenceViewTests` (the looks; every pin iron; pale only
-  where hypothetical; hypothetical markings engraved in every look), `GearLabelTests`, `PartLabelTests`.
-- **The drawn parts fit:** every part named, driven and held (`ConnectionAuditTests`);
-  `CoverClearanceTests`, `CrankMeshTests`, `PhaseDeviceTests`, `FrontDialStackTests`,
-  `StrapHoleTests`; sizes measured on the drawn meshes (`PublishedSizesTests`, `CTRedrawsTests`).
+- **Views through the window and the command line:** each view's command, its easing in the
+  window, `--render` and `--video`, and that it isn't kept between launches (`ExplodedViewTests`,
+  `CutawayTests` with the cut faces in a picture, `OneTrainTests` with `--train`'s printout,
+  `PartFilterTests` with every drawn part nameable, `EvidenceViewTests`); a label carried into the
+  Mac's frame (`GearLabelTests`); the `--connections` printout and what hiding hypothetical parts
+  leaves unheld (`ConnectionAuditTests`). Where the parts go is in SceneTests.
 - **Doesn't guard:** there is no `RendererTests`: the renderer is tested only through the
   pictures above, and the rounding in the studio image's blurred levels only within
   `ReferenceImageTests`' tolerance. Checked by hand instead ([howto.md](howto.md#checking-it-works)):

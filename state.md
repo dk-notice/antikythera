@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-14 (step 76b: the Linux CI and the published site; step 76c next)
+Updated: 2026-12-14 (step 76c: Scene tests on Linux; step 77 next)
 
 Last workflow retro: 2026-12-14.
 
@@ -27,9 +27,9 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Batch 11, the web version: 75a, 75b, 76a and 76b done; the Linux CI publishes the viewer from
-  `main` ([ci-and-site.md](docs/features/ci-and-site.md)). Next: 76c, the scene-only AppTests moved to
-  SceneTests and the hand-copied layouts checked (`docs/plan.md`).
+- Batch 11, the web version: 75a, 75b, 76a, 76b and 76c done; the Linux CI publishes the viewer
+  from `main` and runs the tests of where every part goes ([ci-and-site.md](docs/features/ci-and-site.md)).
+  Next: 77, Settings caught up (`docs/plan.md`).
 - The outside review of Scene, WebCore and `Web/` was put off at 75a (owner, 2026-12-14):
   offer it again at the batch's end.
 - Fragment A's CT readings and pictures: `reference/PAK2018-CT/`, outside git ([ASSETS.md](ASSETS.md)).
@@ -133,8 +133,12 @@ its page's Decisions (`docs/features/`); read the page before changing that feat
 - A change to Mechanism, ModernSky, Geometry, Scene or WebCore runs `Web/core/check.sh` before
   merging (`docs/howto.md`, "Checking the portable core"): `scripts/test.sh` doesn't build the
   WebAssembly side, so a Foundation call or a WebCore layout change passes it unseen until the
-  Linux CI runs after the push. A change to `PartWords`' or `MeshWords`' layout changes `core.js`
-  with it; one to the readout's text, `Web/core/readouts.txt` (`StoredReadoutTests`).
+  Linux CI runs after the push. A change to `PartWords`' or `MeshWords`' layout, or to a list
+  `core.js` copies, changes `core.js` with it (`CoreLayoutTests`); one to the readout's text,
+  `Web/core/readouts.txt` (`StoredReadoutTests`).
+- A test that only reads the scene goes in SceneTests, where the Linux CI runs it, and takes the
+  scene from its `SharedScene`; AppTests is for what renders, drives the `Viewer` or parses the
+  command line. A split suite keeps its name in both targets ([testing.md](docs/testing.md)).
 - The web renderer copies the Metal shaders function for function (`Web/renderer/*.wgsl`): a
   change to a shader, a uniform struct or a look the Mac draws is carried to its WGSL twin in the
   same step, and `Web/renderer/check.py` run before merging (`docs/howto.md`, "Checking the web
