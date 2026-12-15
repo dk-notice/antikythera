@@ -11,7 +11,8 @@ colors, one of three looks, and whether the hypothetical parts are shown.
   window's corner says the pale parts left are inferred, not hypothetical.
 - **Bronze** draws every metal part in bronze (the pins iron), the machine as it might have looked new, and adds the
   letters the editors restore in the four long inscriptions, as a complete machine had them. Only
-  the pale metals change (pale iron to iron): the wood, the stones, the golden Sun and the spheres keep their colors.
+  the pale metals change (pale iron to iron), and the hypothetical Callippic Scale's pale lines
+  turn dark engraving like every other dial's: the wood, the stones, the golden Sun and the spheres keep their colors.
   Since nothing in it marks what is hypothetical, the window's corner says "Hypothetical parts
   shown in bronze" while it is on and they are shown ("Hypothetical parts hidden" when hidden).
 - **By Evidence** colors every part by its class:
@@ -34,7 +35,8 @@ colors, one of three looks, and whether the hypothetical parts are shown.
     Earth's dome, and Carman & Di Cocco's phase gears with their pin, stud and bridge).
 
   The engraving takes its part's class too: surviving markings keep their dark engraving color,
-  the hypothetical ones (the planet rings' marks, the true Sun's eclipse limits) turn gray. And the
+  the hypothetical ones (the planet rings' marks, the true Sun's eclipse limits and Age of the
+  Moon scale, the Callippic Scale) turn gray. And the
   look adds the letters the editors restore in the four long inscriptions (the Back Plate
   Inscription, its wholly lost line 0 included, the Back Cover's, the Front Cover's and the
   Parapegma), in dark blue, each in the place the lost letter had, beside the surviving ones; in
@@ -94,8 +96,13 @@ takes from its name's entry in Mechanism's `Connections` ([connections.md](conne
 name missing there counts as hypothetical, and `ConnectionAuditTests` fails. The scene builds the
 full list of parts. `EvidenceView` then turns it into draw items: it drops the hypothetical ones
 if they are hidden, then recolors by the look chosen (`EvidenceView.Colors`). Bronze swaps pale
-bronze for bronze, dark pale bronze for dark bronze and pale iron for iron (the pins,
-[materials.md](materials.md)), and nothing else. By Evidence swaps each
+bronze for bronze, dark pale bronze for dark bronze, pale iron for iron (the pins,
+[materials.md](materials.md)) and the Callippic Scale's pale engraving for engraving, and nothing
+else. The Callippic Scale is the one marking drawn pale in the plain look, since it lies on the
+surviving Back Plate; the other hypothetical markings lie on pale rings and are dark there, or
+they would vanish into the ring. Its material, `paleEngraving`, has pale bronze's color and sheen
+and a cut line's plain finish; it is a material of its own, so the other looks treat it as engraving
+(`EvidenceViewTests/hypotheticalMarkingsAreEngravedInEveryLook`). By Evidence swaps each
 metal material, iron included, and the wood of parts that don't survive, for its class's color: the surviving case keeps its wood, the reconstructed
 rails turn blue steel. A dark pointer gets the class's dark shade, so it still shows against its
 plate.
@@ -246,7 +253,7 @@ are "Saros fiducial marks, reconstructed" [J2020 §2] (step 37).
   default) and By Evidence replace the tint's on/off switch. The command is `colors
   bronze|marked|evidence` and `--colors` (recommended, owner OK'd, 2026-12-13); `evidence on|off`
   and `--evidence` were dropped, not kept as old spellings, as v1.0 is the first public release,
-  and a tint saved by an earlier version is ignored. Bronze changes only the pale metals and
+  and a tint saved by an earlier version is ignored. Bronze changes only the pale metals (and engraves the Callippic Scale's pale lines) and
   says so in the corner while they are shown, since nothing in it marks a hypothetical part. Mark Hypothetical
   stays enabled while hypothetical parts are hidden (recommended, owner OK'd, 2026-12-13): it was
   grayed out from 2026-12-10 as looking the same as Bronze but for the restored letters, but it

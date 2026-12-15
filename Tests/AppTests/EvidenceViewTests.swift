@@ -33,6 +33,8 @@ import Renderer
             case .paleBronze, .darkPaleBronze:
                 #expect(part.evidence != .survives)
                 if part.evidence == .reconstructed { paleReconstructed += 1 }
+            case .paleEngraving:
+                #expect(part.evidence == .hypothetical, "\(part.name)")
             default: break
             }
         }
@@ -80,8 +82,9 @@ import Renderer
                 #expect(item.material == expected, "\(part.name)")
                 continue
             }
-            // Engraving keeps its own color where it survives, else its class's dark shade (step 27e).
-            if part.item.material == .engraving {
+            // Engraving keeps its own color where it survives, else its class's dark shade (step 27e);
+            // the Callippic Scale's pale lines are engraving too.
+            if part.item.material == .engraving || part.item.material == .paleEngraving {
                 let expected: Material = switch part.evidence {
                 case .survives: .engraving
                 case .reconstructed: .darkBlueSteel
@@ -110,15 +113,16 @@ import Renderer
         #expect(zip(parts, tinted).contains { $0.name == "Back Plate Inscription" && $1.material == .engraving })
     }
 
-    /// The Bronze look: every pale metal takes bronze's shade, light or dark, and nothing else
-    /// changes: engraving, wood, stones and spheres keep their own, so it is the plain look with
-    /// nothing marked hypothetical (step 55).
+    /// The Bronze look: every pale metal takes bronze's shade, light or dark, the pale engraving
+    /// takes engraving's, and nothing else changes: engraving, wood, stones and spheres keep their
+    /// own, so it is the plain look with nothing marked hypothetical (step 55).
     @Test func bronzeTurnsEveryPaleMetalBronzeAndNothingElse() throws {
         let parts = try Self.parts()
         let bronzed = EvidenceView(colors: .bronze).items(parts)
         #expect(bronzed.count == parts.count)
         for (part, item) in zip(parts, bronzed) {
             let expected: Material = switch part.item.material {
+            case .paleEngraving: .engraving
             case .paleBronze: .bronze
             case .darkPaleBronze: .darkBronze
             case .paleIron: .iron
@@ -127,7 +131,37 @@ import Renderer
             #expect(item.material == expected, "\(part.name)")
         }
         #expect(parts.contains { $0.item.material == .paleBronze } && parts.contains { $0.item.material == .darkPaleBronze })
-        #expect(!bronzed.contains { $0.material == .paleBronze || $0.material == .darkPaleBronze || $0.material == .paleIron })
+        #expect(parts.contains { $0.item.material == .paleEngraving })
+        #expect(!bronzed.contains { [.paleBronze, .darkPaleBronze, .paleIron, .paleEngraving].contains($0.material) })
+    }
+
+    /// The hypothetical dials' markings (the Callippic Scale on the Back Plate; the planets'
+    /// synodic scales, the eclipse limits and the Age of the Moon scale on their rings) are cut
+    /// lines like every other marking: dark engraving in Bronze, the machine as it might have
+    /// looked new, and gray in By Evidence, as the other hypothetical engraving. In Mark
+    /// Hypothetical the Callippic Scale alone is pale, as it lies on the bronze Back Plate; those
+    /// on the pale rings stay dark there, or they would vanish into the ring.
+    @Test func hypotheticalMarkingsAreEngravedInEveryLook() throws {
+        let parts = try Self.parts()
+        let markings = parts.indices.filter {
+            parts[$0].evidence == .hypothetical
+                && ([.engraving, .paleEngraving].contains(parts[$0].item.material) || parts[$0].name == "Callippic Scale")
+        }
+        let names = Set(markings.map { parts[$0].name })
+        #expect(names.isSuperset(of: ["Callippic Scale", "eclipse limits", "Age of the Moon scale", "Venus synodic scale"]), "\(names)")
+        let marked = EvidenceView(colors: .marked).items(parts)
+        let bronze = EvidenceView(colors: .bronze).items(parts)
+        let evidence = EvidenceView(colors: .evidence).items(parts)
+        for i in markings {
+            let name = parts[i].name
+            #expect(bronze[i].material == .engraving, "\(name) in Bronze")
+            #expect(evidence[i].material == .darkPaleBronze, "\(name) in By Evidence")
+            if name == "Callippic Scale" {
+                #expect(marked[i].material.baseColor == Material.paleBronze.baseColor, "\(name) in Mark Hypothetical")
+            } else {
+                #expect(marked[i].material == .engraving, "\(name) in Mark Hypothetical")
+            }
+        }
     }
 
     /// Every pin is iron, pale only where it is hypothetical (step 61), and nothing else is: the

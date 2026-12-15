@@ -72,7 +72,7 @@ public struct EvidenceView: Equatable, Sendable {
     /// The metal parts take their class's color, dark pointers its dark shade, so a pointer still
     /// reads against its plate. Engraving takes its class's dark shade, so it reads on any plate,
     /// but keeps its own where it survives (step 27e): the restored letters show blue, the
-    /// hypothetical markings gray. Stones, the golden sphere with its rays and the phase sphere keep their own colors,
+    /// hypothetical markings gray, the Callippic Scale's pale lines among them. Stones, the golden sphere with its rays and the phase sphere keep their own colors,
     /// which say what they are. The case's wood keeps its color where it survives and takes the others'
     /// where not, so the reconstructed rails show apart from the surviving walls (step 23a); the knob's
     /// turned wood, hypothetical, takes the others' too (step 48).
@@ -81,7 +81,7 @@ public struct EvidenceView: Equatable, Sendable {
         switch material {
         case .wood where evidence == .survives: return .wood
         case .engraving where evidence == .survives: return .engraving
-        case .engraving: dark = true
+        case .engraving, .paleEngraving: dark = true
         case .bronze, .paleBronze, .iron, .paleIron, .wood, .turnedWood: dark = false
         case .darkBronze, .darkPaleBronze: dark = true
         default: return material
@@ -93,10 +93,12 @@ public struct EvidenceView: Equatable, Sendable {
         }
     }
 
-    /// In the Bronze look the pale metals take their metal's shades (pale iron, iron); everything else (engraving, wood,
-    /// stones, the spheres) keeps its own, as the plain look draws it.
+    /// In the Bronze look the pale metals take their metal's shades (pale iron, iron), and the
+    /// Callippic Scale's pale lines are engraved as every other marking; everything else
+    /// (engraving, wood, stones, the spheres) keeps its own, as the plain look draws it.
     public static func bronzed(_ material: Material) -> Material {
         switch material {
+        case .paleEngraving: .engraving
         case .paleBronze: .bronze
         case .darkPaleBronze: .darkBronze
         case .paleIron: .iron
