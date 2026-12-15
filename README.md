@@ -28,8 +28,9 @@ Apple, so macOS asks once, the first time, whether to open an app downloaded fro
 What each version adds: [CHANGELOG.md](CHANGELOG.md).
 
 **In a browser:** [dk-notice.github.io/antikythera](https://dk-notice.github.io/antikythera/), a
-web version in progress, in a browser with WebGPU (checked in Chrome): the same mechanism with the
-window's control bar, not yet its Settings ([the web viewer](docs/features/web-viewer.md)).
+web version in progress, in a browser with WebGPU (checked in Chrome): the same mechanism,
+opening live at today, with a time bar, a readings card and a phone layout, not yet its Settings
+or most views ([the web viewer](docs/features/web-viewer.md)).
 
 **Status:** an update of the first full release (v1.0.1). The whole mechanism works, front and back, and the
 inscriptions are drawn: the Front Cover, Back Cover, Parapegma and Back Plate inscriptions, the

@@ -23,9 +23,23 @@ export const RADIANS_PER_POINT = 0.01;
 // Where the camera is: { yaw, pitch, distance, target }, as `OrbitCamera`. Yaw turns about the
 // vertical (0 looks at the front, π at the back); positive pitch moves the camera down; the
 // target is the point looked at and turned round, b1's center until panned.
-export function orbit(view) {
+// `aspect`, a window's width over its height, given: a window narrower than 3:4 (a portrait
+// phone) steps back so the face's width fits it, as the Mac's wide window fits its height (step
+// 76e; the Mac's views are the default).
+export function orbit(view, aspect = Infinity) {
     if (!(view in VIEWS)) throw new Error(`no view ${view}: ${Object.keys(VIEWS).join(', ')}`);
-    return { yaw: VIEWS[view], pitch: TILT, distance: DEFAULT_DISTANCE, target: [0, 0, 0] };
+    const distance = DEFAULT_DISTANCE * Math.max(1, 0.75 / aspect);  // chosen: the face's width fits (step 76e)
+    return { yaw: VIEWS[view], pitch: TILT, distance: Math.min(distance, DISTANCE_RANGE[1]), target: [0, 0, 0] };
+}
+
+// The web viewer's first open (step 76e): the whole case at a gentle three-quarter angle, from
+// the front right and a little above, far enough back that the case fits a window of this
+// width over height (a portrait phone's narrow window needs more distance). Web-only: the Mac
+// opens at the front view until step 79 decides.
+const OPENING = { yaw: 0.6, pitch: -0.3, distance: 850 };  // chosen: fits the case (step 76e)
+export function opening(aspect) {
+    const distance = Math.min(OPENING.distance * Math.max(1, 1.25 / aspect), DISTANCE_RANGE[1]);
+    return limited({ yaw: OPENING.yaw, pitch: OPENING.pitch, distance, target: [0, 0, 0] });
 }
 
 // After a drag: yaw follows horizontal movement, pitch vertical.

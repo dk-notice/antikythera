@@ -196,8 +196,7 @@ public enum Readout {
 
     /// The next glyph the pointer will reach, in this cycle or, past cell 223, the next.
     public static func nextGlyph(after cell: Int, at moment: Moment, options: ReconstructionOptions = .standard) -> String {
-        let glyph = EclipseGlyphs.glyph(after: cell)
-        let cycle = EclipseGlyphs.cycle(at: moment, options: options) + (glyph.cell > cell ? 0 : 1)
+        let (glyph, cycle) = EclipseGlyphs.next(after: cell, at: moment, options: options)
         return glyphLine(glyph, cycle: cycle, options: options)
     }
 

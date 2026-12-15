@@ -2,126 +2,318 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Antikythera Mechanism</title>
 <style>
-    :root { color-scheme: dark; --text: #f5f5f7; --muted: #a1a1a6; --back: #1e1e20; --bar: rgba(44, 44, 48, .82);
-            --control: rgba(255, 255, 255, .12); --control-hover: rgba(255, 255, 255, .2); --line: rgba(255, 255, 255, .22);
-            --problem: #ff9f8a; }
+    :root { color-scheme: dark; --text: #f2efe9; --muted: #a8a49c; --back: #141416;
+            --glass: rgba(30, 30, 34, .62); --glass-solid: rgba(30, 30, 34, .96); --edge: rgba(255, 255, 255, .09);
+            --control: rgba(255, 255, 255, .1); --control-hover: rgba(255, 255, 255, .18);
+            --on: rgba(232, 190, 120, .3); --line: rgba(255, 255, 255, .16); --accent: #e8be78; --problem: #ff9f8a;
+            --gap: 16px; }
     html, body { height: 100%; margin: 0; overflow: hidden; }
-    body { background: var(--back); color: var(--text); font: 12px/1.35 -apple-system, system-ui, sans-serif; }
+    body { background: var(--back); color: var(--text); font: 13px/1.4 -apple-system, system-ui, sans-serif;
+           -webkit-user-select: none; user-select: none; }
     canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
     canvas.dragging { cursor: grabbing; }
-    /* The loading message, and what stops the page, in the middle of the window. */
+    [hidden] { display: none !important; }
     #message { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; padding: 16px;
                text-align: center; font-size: 14px; color: var(--muted); pointer-events: none; }
     #message.problem { color: var(--problem); }
-    #message[hidden] { display: none; }
-    /* The bar and the label above its left end, along the bottom, as the Mac window has them. */
-    #bottom { position: fixed; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center;
-              padding: 0 10px 10px; pointer-events: none; }
-    #bottom[hidden] { display: none; }
-    #stack { display: flex; flex-direction: column; align-items: flex-start; max-width: 100%; }
-    #label { padding: 10px; color: rgba(255, 255, 255, .85);
-             font-variant-numeric: tabular-nums; white-space: pre-line; }
-    #bar { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 10px; padding: 8px 12px;
-           background: var(--bar); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-radius: 10px;
-           pointer-events: auto; max-width: calc(100vw - 20px); box-sizing: border-box; }
-    .group { display: flex; align-items: center; gap: 4px; }
-    .divider { width: 1px; height: 18px; background: var(--line); }
-    button, select, input { font: inherit; color: var(--text); background: var(--control); border: 0; border-radius: 5px;
-                            padding: 3px 8px; }
-    button:hover:not(:disabled), select:hover { background: var(--control-hover); }
-    button:disabled { opacity: .4; }
-    button.icon { width: 26px; padding: 3px 0; }
-    #date { width: 170px; text-align: center; font-variant-numeric: tabular-nums; outline-offset: 0; }
-    #date.refused { outline: 1.5px solid #ff453a; }
-    /* The crank knob: a round knob dragged round, its grip and dot turning with a1. */
-    #crank { width: 26px; height: 26px; border-radius: 50%; touch-action: none; cursor: grab; flex: none; }
-    #crank:focus-visible { outline: 2px solid #0a84ff; }
+
+    /* Frosted glass: every floating panel (step 76d measured the blur as free). */
+    .glass { background: var(--glass); backdrop-filter: blur(20px) saturate(1.3); -webkit-backdrop-filter: blur(20px) saturate(1.3);
+             border: 1px solid var(--edge); border-radius: 12px; box-sizing: border-box; }
+    body.blur-none .glass { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--glass-solid); }
+    .row { display: flex; align-items: center; gap: 6px; }
+    .divider { width: 1px; align-self: stretch; margin: 2px 4px; background: var(--line); }
+
+    button, input, select { font: inherit; color: var(--text); background: var(--control); border: 0; border-radius: 7px;
+                            padding: 5px 10px; }
+    button { cursor: pointer; white-space: nowrap; }
+    button:hover:not(:disabled) { background: var(--control-hover); }
+    button:disabled { opacity: .4; cursor: default; }
+    button[aria-pressed="true"] { background: var(--on); color: #fff; }
+    button:focus-visible, input:focus-visible, #crank:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .bare { background: none; padding: 5px 7px; }
+    .symbol { min-width: 32px; padding: 5px 0; }
+    /* Two or three words of which one is chosen: Front | Back, Greek | English. */
+    .segmented { display: inline-flex; background: var(--control); border-radius: 8px; padding: 2px; gap: 2px; }
+    .segmented button { background: none; padding: 4px 10px; border-radius: 6px; }
+    .segmented button[aria-pressed="true"] { background: var(--on); }
+
+    /* Top left: the title, how the dials are set, and what the bronze hides. */
+    #title { position: fixed; top: var(--gap); left: var(--gap); max-width: min(440px, calc(100vw - 200px));
+             pointer-events: none; text-shadow: 0 1px 6px rgba(0, 0, 0, .8); }
+    #title h1 { margin: 0; font-size: 17px; font-weight: 600; letter-spacing: .02em; }
+    #title p { margin: 3px 0 0; color: var(--muted); font-size: 12px; }
+
+    /* Top right: Views and Settings, each opening its drawer. */
+    #top-right { position: fixed; top: var(--gap); right: var(--gap); display: flex; gap: 6px; padding: 4px; }
+
+    /* The drawers: on the right on a desktop, never blocking the mechanism: it still turns
+       beside them. One open at a time. */
+    .drawer { position: fixed; top: 64px; right: var(--gap); bottom: var(--gap); width: 320px; padding: 14px 16px;
+              overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
+    .drawer { z-index: 2; }
+    .drawer .segmented { align-self: flex-start; }
+    .drawer header { display: flex; align-items: center; justify-content: space-between; }
+    .drawer h2 { margin: 0; font-size: 15px; font-weight: 600; }
+    .drawer section { display: flex; flex-direction: column; gap: 6px; }
+    .drawer h3 { margin: 0; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+    .drawer p { margin: 0; color: var(--muted); font-size: 12px; }
+    .drawer label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+    .drawer .later { margin-top: auto; font-style: italic; }
+
+    /* Bottom left: the face, Explode, the dials' language. */
+    #view-controls { position: fixed; left: var(--gap); bottom: var(--gap); padding: 6px; }
+
+    /* Bottom center: the time bar, folding to a pill with the date. */
+    #timebar { position: fixed; left: 50%; bottom: var(--gap); transform: translateX(-50%); padding: 6px; gap: 4px; }
+    /* Every part of the bar keeps its width, so the bar, centered, never shifts as the date
+       or the speed changes and the crank knob stays under a dragging pointer. The date's
+       widest text: "AD 999999 Dec 31 23:59:59 UT". */
+    #date-button { font-variant-numeric: tabular-nums; width: 17em; overflow: hidden; text-overflow: ellipsis; }
+    #live-in-bar { width: 4.6em; }
+    #play { width: 32px; }
+    #speed-box { display: flex; align-items: center; gap: 6px; padding: 0 4px; }
+    #speed { width: 120px; accent-color: var(--accent); background: none; padding: 0; }
+    #speed-name { width: 6.5em; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+    [data-live][aria-pressed="true"]::before { content: "● "; color: #ff6b5b; }
+    #crank { width: 30px; height: 30px; border-radius: 50%; touch-action: none; cursor: grab; flex: none; }
+    #timebar.folded > :not(#time-pill):not(#fold) { display: none; }
+    #time-pill { font-variant-numeric: tabular-nums; }
+
+    /* The date popover, above the time bar; it closes on a click outside. */
+    #date-popover { position: fixed; bottom: 70px; left: 50%; transform: translateX(-50%); padding: 12px 14px;
+                    display: grid; grid-template-columns: auto auto; gap: 8px 12px; align-items: center; }
+    #date-popover .label { color: var(--muted); font-size: 12px; }
+    .stepper { display: inline-flex; align-items: center; gap: 4px; }
+    .stepper input { width: 64px; text-align: center; font-variant-numeric: tabular-nums; }
+    .stepper button { min-width: 30px; padding: 5px 0; }
+    #date-popover .actions { grid-column: 1 / -1; display: flex; gap: 6px; flex-wrap: wrap; }
+    #typed { grid-column: 1 / -1; font-variant-numeric: tabular-nums; }
+    input.refused { outline: 1.5px solid #ff453a; }
+
+    /* Bottom right: the readings card, folding to a pill. */
+    #readings { position: fixed; right: var(--gap); bottom: var(--gap); width: 290px; padding: 10px 12px; }
+    #readings header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+    #readings h2 { margin: 0; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+    #readings dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; }
+    #readings dt { color: var(--muted); }
+    #readings dd { margin: 0; font-variant-numeric: tabular-nums; }
+    #readings.folded { width: auto; padding: 4px; }
+    #readings.folded dl, #readings.folded h2 { display: none; }
+    #readings.folded header { margin: 0; }
+    /* An open drawer takes the right edge: the card steps aside, still in view. */
+    body.drawer-open #timebar { left: calc((100vw - 320px - 2 * var(--gap)) / 2); }
+    body.drawer-open #readings { right: calc(320px + 2 * var(--gap)); bottom: 76px; }
+    #readings-pill { display: none; }
+    #readings.folded #readings-pill { display: inline; }
+
+    /* Phone only: the readings strip with Live, and the dock. */
+    #strip, #dock, #face-toggle, #time-button, #views-dock { display: none; }
+
+    /* A desktop too narrow for the three bottom groups on one line: the side ones step up. */
+    @media (max-width: 1240px) and (min-width: 601px), (max-width: 1240px) and (orientation: landscape) {
+        #view-controls, #readings { bottom: 76px; }
+        #date-popover { bottom: 70px; }
+    }
+
+    /* A window too narrow for the whole bar at its fixed widths: a shorter slider. */
+    @media (max-width: 700px) { #speed { width: 60px; } }
+
+    /* A portrait phone: Settings top right, a two-line readings strip with Live, and a dock of
+       words; Time opens a low sheet, and the drawers become half-height sheets. */
+    @media (orientation: portrait) and (max-width: 600px) {
+        :root { --gap: 12px; }
+        #title { max-width: calc(100vw - 120px); }
+        #title h1 { font-size: 15px; }
+        #views-top, #view-controls, #readings, #crank, #timebar .divider, #live-in-bar { display: none !important; }
+        #dock { display: flex; position: fixed; left: var(--gap); right: var(--gap);
+                bottom: calc(var(--gap) + env(safe-area-inset-bottom)); padding: 4px; gap: 4px; }
+        #dock button { flex: 1; min-height: 44px; font-size: 15px; }
+        #face-toggle, #time-button, #views-dock { display: block; }
+        #strip { display: flex; position: fixed; left: var(--gap); right: var(--gap);
+                 bottom: calc(var(--gap) + env(safe-area-inset-bottom) + 64px); padding: 6px 6px 6px 12px; gap: 8px; align-items: center; }
+        #strip .lines { flex: 1; min-width: 0; font-size: 12px; }
+        #strip .lines div { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        #strip .lines div + div { color: var(--muted); }
+        #strip #live-in-strip { min-height: 44px; }
+        /* The time bar becomes the Time sheet, shown by the dock's Time. */
+        #timebar { left: var(--gap); right: var(--gap); transform: none; bottom: calc(var(--gap) + env(safe-area-inset-bottom) + 136px);
+                   flex-wrap: wrap; justify-content: center; padding: 10px; }
+        #timebar:not(.open) { display: none; }
+        #timebar #fold, #time-pill { display: none !important; }
+        #timebar.folded > :not(#time-pill):not(#fold) { display: revert; }
+        #date-button { flex: 1 1 100%; min-height: 40px; }
+        #speed-box { flex: 1 1 100%; justify-content: center; }
+        #speed { flex: 1; }
+        #play { min-height: 40px; min-width: 56px; }
+        #date-popover { left: var(--gap); right: var(--gap); transform: none; bottom: calc(var(--gap) + env(safe-area-inset-bottom) + 260px); }
+        .drawer { top: auto; left: 0; right: 0; bottom: 0; width: auto; height: 50vh; border-radius: 14px 14px 0 0;
+                  padding-bottom: calc(14px + env(safe-area-inset-bottom)); }
+    }
+
     /* Testing aids (bench.js, step 76d), shown only when the address asks for them. */
-    body.blur-none #bar { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(36, 36, 40, .96); }
-    #test-panel { position: fixed; top: 10px; right: 10px; bottom: 10px; width: 340px; padding: 16px; box-sizing: border-box;
-                  background: var(--bar); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-                  border-radius: 12px; color: var(--muted); pointer-events: none; }
+    #test-panel { position: fixed; top: 64px; right: var(--gap); bottom: var(--gap); width: 320px; padding: 16px;
+                  color: var(--muted); pointer-events: none; }
     @media (orientation: portrait) and (max-width: 600px) {
         #test-panel { top: auto; left: 0; right: 0; bottom: 0; width: auto; height: 50vh; border-radius: 12px 12px 0 0; }
     }
-    #test-panel[hidden], #bench[hidden] { display: none; }
     #bench { position: fixed; top: 10px; left: 10px; max-width: calc(100vw - 20px); box-sizing: border-box; margin: 0;
              padding: 10px 12px; background: rgba(0, 0, 0, .85); border-radius: 8px; color: var(--text);
-             font: 11px/1.4 ui-monospace, Menlo, monospace; white-space: pre-wrap; z-index: 1; }
+             font: 11px/1.4 ui-monospace, Menlo, monospace; white-space: pre-wrap; z-index: 1; user-select: text; }
 </style>
 </head>
 <body>
-<!-- The web viewer (step 76a): the mechanism drawn in WebGPU as the Mac app draws it (steps 75a
-     and 75b), with the Mac window's bar but Settings, and its mouse, trackpad and touch. The
-     date is held and moved by the core (WebCore's `ShownMoment`), as the Mac's commands move it. -->
+<!-- The web viewer (steps 76a, 76e): the mechanism drawn in WebGPU as the Mac app draws it, in
+     the web interface's shell (docs/features/web-viewer.md). Every control sends the Mac's
+     command words through `perform`; the date is held and moved by the core (WebCore's
+     `ShownMoment`). -->
 <canvas id="canvas"></canvas>
 <div id="message">Loading…</div>
-<div id="test-panel" hidden>A frosted panel the size of a drawer, for measuring what its blur costs.</div>
+<div id="test-panel" class="glass" hidden>A frosted panel the size of a drawer, for measuring what its blur costs.</div>
 <pre id="bench" hidden></pre>
-<div id="bottom" hidden>
-    <div id="stack">
-    <div id="label"></div>
-    <div id="bar">
-        <div class="group">
-            <button data-view="front">Front</button>
-            <button data-view="back">Back</button>
-            <button data-view="side" title="Look at the right side, where the crank comes out">Side</button>
+
+<div id="ui" hidden>
+<div id="title">
+    <h1>Antikythera Mechanism</h1>
+    <p id="setting"></p>
+    <p>Hypothetical parts shown in bronze</p>
+</div>
+
+<div id="top-right">
+    <button id="views-top" class="glass" data-drawer="views" aria-expanded="false">Views</button>
+    <button class="glass" data-drawer="settings" aria-expanded="false">Settings</button>
+</div>
+
+<aside id="views" class="drawer glass" aria-label="Views" hidden>
+    <header><h2>Views</h2><button class="bare symbol" data-close aria-label="Close">✕</button></header>
+    <section>
+        <h3>Explode</h3>
+        <div class="row"><button data-command="explode" aria-pressed="false">Explode</button></div>
+        <p>Pulls the layers apart along the main wheel's axis.</p>
+    </section>
+    <section>
+        <h3>Dial text</h3>
+        <div class="segmented" role="group" aria-label="Dial text">
+            <button data-lettering="greek" aria-pressed="true">Greek</button>
+            <button data-lettering="english" aria-pressed="false">English</button>
         </div>
-        <div class="divider"></div>
-        <div class="group">
-            <button data-step="-1 year" title="Back a year">− Year</button>
-            <button data-step="-1 month" title="Back a month">− Month</button>
-            <button data-step="-1 day" title="Back a day">− Day</button>
-            <input id="date" aria-label="Date" autocomplete="off" spellcheck="false">
-            <button data-step="1 day" title="Forward a day">Day +</button>
-            <button data-step="1 month" title="Forward a month">Month +</button>
-            <button data-step="1 year" title="Forward a year">Year +</button>
-            <button id="now">Now</button>
-            <button id="epoch">Epoch</button>
-        </div>
-        <div class="divider"></div>
-        <svg id="crank" viewBox="0 0 26 26" role="slider" tabindex="0" aria-label="Crank"
-             aria-valuemin="0" aria-valuemax="360">
-            <title>The crank: drag round it, clockwise to go forward; one turn is about 78.6 days</title>
-            <circle cx="13" cy="13" r="12.5" fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.55)"/>
-            <g id="crank-grip">
-                <rect x="11.5" y="4" width="3" height="18" rx="1.5" fill="rgba(255,255,255,.55)"/>
-                <circle cx="13" cy="6" r="2.5" fill="#f5f5f7"/>
-            </g>
-        </svg>
-        <div class="divider"></div>
-        <div class="group">
-            <button class="icon" id="backwards" title="Run backwards" aria-label="Run backwards">◀︎</button>
-            <button class="icon" id="stop" title="Stop (space plays and stops)" aria-label="Stop">❚❚</button>
-            <button class="icon" id="forwards" title="Run forwards" aria-label="Run forwards">▶︎</button>
-            <select id="speed" aria-label="Speed"></select>
-        </div>
+        <p>The dials' words and the four long inscriptions, as engraved or in their editions' English.</p>
+    </section>
+    <p class="later">Plates, evidence, the cutaway, one train and part stamps come here next.</p>
+</aside>
+
+<aside id="settings" class="drawer glass" aria-label="Settings" hidden>
+    <header><h2>Settings</h2><button class="bare symbol" data-close aria-label="Close">✕</button></header>
+    <section>
+        <h3>Readings</h3>
+        <label><input type="checkbox" id="show-b1"> Show b1's angle</label>
+        <p>The main drive wheel's angle, clockwise from the front.</p>
+    </section>
+    <p class="later">The alternative reconstructions, display and calibration come here next.</p>
+</aside>
+
+<div id="view-controls" class="glass row">
+    <div class="segmented" role="group" aria-label="Face">
+        <button data-face="front" aria-pressed="true">Front</button>
+        <button data-face="back" aria-pressed="false">Back</button>
     </div>
+    <button data-command="explode" aria-pressed="false">Explode</button>
+    <div class="segmented" role="group" aria-label="Dial text">
+        <button data-lettering="greek" aria-pressed="true">Greek</button>
+        <button data-lettering="english" aria-pressed="false">English</button>
     </div>
 </div>
+
+<div id="timebar" class="glass row">
+    <button id="live-in-bar" data-live aria-pressed="false" title="Follow the clock">Live</button>
+    <button id="date-button" aria-haspopup="dialog" aria-expanded="false" title="Change the date"></button>
+    <button id="play" class="symbol" aria-label="Play" title="Play (space)">▶︎</button>
+    <div class="divider"></div>
+    <svg id="crank" viewBox="0 0 30 30" role="slider" tabindex="0" aria-label="Crank" aria-valuemin="0" aria-valuemax="360">
+        <title>The crank: drag round it, clockwise to go forward; one turn is about 78.6 days</title>
+        <circle cx="15" cy="15" r="14.2" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.4)"/>
+        <g id="crank-grip">
+            <path d="M15 15 L15 4.5" stroke="rgba(232,190,120,.85)" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="15" cy="15" r="2.4" fill="rgba(255,255,255,.55)"/>
+            <circle cx="15" cy="5" r="3.2" fill="#e8be78"/>
+        </g>
+    </svg>
+    <div class="divider"></div>
+    <div id="speed-box">
+        <input id="speed" type="range" min="-4" max="4" step="1" value="0" aria-label="Speed">
+        <span id="speed-name">Paused</span>
+    </div>
+    <button id="time-pill" class="bare" hidden></button>
+    <button id="fold" class="bare symbol" aria-label="Fold the time bar" title="Fold">⌄</button>
+</div>
+
+<div id="date-popover" class="glass" role="dialog" aria-label="Date" hidden>
+    <span class="label">Year</span>
+    <span class="row">
+        <span class="stepper"><button data-step="-1 year" aria-label="Back a year">−</button><input id="year" inputmode="numeric" aria-label="Year"><button data-step="1 year" aria-label="Forward a year">+</button></span>
+        <span class="segmented" role="group" aria-label="Era"><button data-era="BC" aria-pressed="false">BC</button><button data-era="AD" aria-pressed="true">AD</button></span>
+    </span>
+    <span class="label">Month</span>
+    <span class="stepper"><button data-step="-1 month" aria-label="Back a month">−</button><input id="month" aria-label="Month"><button data-step="1 month" aria-label="Forward a month">+</button></span>
+    <span class="label">Day</span>
+    <span class="stepper"><button data-step="-1 day" aria-label="Back a day">−</button><input id="day" inputmode="numeric" aria-label="Day"><button data-step="1 day" aria-label="Forward a day">+</button></span>
+    <input id="typed" aria-label="Type a date" autocomplete="off" spellcheck="false" placeholder="Or type: 205 BC May 12 13:21, -204-05-12">
+    <div class="actions"><button data-command="now">Today</button><button data-command="epoch">205 BC</button></div>
+</div>
+
+<div id="readings" class="glass">
+    <header><h2>Readings</h2><button id="readings-pill" class="bare">Readings</button>
+        <button id="readings-fold" class="bare symbol" aria-label="Fold the readings" title="Fold">⌄</button></header>
+    <dl>
+        <dt>Moon</dt><dd id="r-moon"></dd>
+        <dt>Sun</dt><dd id="r-sun"></dd>
+        <dt>Metonic</dt><dd id="r-metonic"></dd>
+        <dt>Games</dt><dd id="r-games"></dd>
+        <dt>Saros</dt><dd id="r-saros"></dd>
+        <dt>Next eclipse</dt><dd id="r-eclipse"></dd>
+        <dt class="b1" hidden>b1</dt><dd class="b1" id="r-b1" hidden></dd>
+    </dl>
+</div>
+
+<div id="strip" class="glass">
+    <div class="lines"><div id="strip-1"></div><div id="strip-2"></div></div>
+    <button id="live-in-strip" data-live aria-pressed="false">Live</button>
+</div>
+<nav id="dock" class="glass">
+    <button id="face-toggle">Back</button>
+    <button id="time-button" aria-expanded="false">Time</button>
+    <button id="views-dock" data-drawer="views" aria-expanded="false">Views</button>
+</nav>
+</div>
+
 <script type="module">
 import { loadCore, CoreError } from './core/core.js';
 import { Renderer, NoWebGPU } from './renderer/renderer.js';
 import { checkMultisampling } from './renderer/multisampling-check.js';
-import { orbit, dragged, panned, zoomed, cameraOf } from './renderer/camera.js';
+import { orbit, opening, dragged, panned, zoomed, cameraOf } from './renderer/camera.js';
 import { testSettings, showBlur, runBench } from './bench.js';
 
 const $ = id => document.getElementById(id);
-const canvas = $('canvas'), message = $('message'), dateField = $('date');
+const all = selector => [...document.querySelectorAll(selector)];
+const canvas = $('canvas'), message = $('message');
 let core, renderer, context, format;
 // What is drawn: the parts at the moment shown, and where the camera is.
-let parts = [], camera = orbit('front'), shown;
+let parts = [], camera, shown;
 // Testing aids from the address (bench.js): shadows, occlusion, a pixel density cap, the blur.
 const test = testSettings(location.search);
 let look = { shadows: test.shadows, occlusion: test.occlusion, dpr: test.dpr };
 // Told of each frame drawn, while the benchmark measures one.
 const benchPage = { onFrame: null };
-// The speed Play starts at, signed by the last run's direction: 1 day a second at first, as
-// on the Mac (`Viewer.speed`). `running` is { startedAt } while the date runs on.
-let speed, running = null;
+// The view's choices the core draws with: the dials' language, and how far apart (eased
+// towards `explode.to` over a second a whole amount, as the Mac's `Viewer` eases).
+let english = false, face = 'front', showB1 = false;
+const explode = { to: 0, from: 0, startedAt: 0, now: 0 };
+// The speed in days a second ({ numerator, denominator }) while running, and when the run
+// started; `live` while following the clock (1 second a second from now).
+let running = null, live = false;
 
 function say(text, problem = false) {
     message.hidden = !text;
@@ -129,9 +321,86 @@ function say(text, problem = false) {
     message.className = problem ? 'problem' : '';
 }
 
-// --- Drawing: one frame when something changed, every frame while running.
+// --- Commands: every control sends the Mac's command words (`ControlCommand`), so what a
+// click does is what a typed command or a link does. Returns false when refused.
 
-let frameRequested = false;
+// The speeds the slider stops at, days a second (`Run.presets` but 1 hour, owner 2026-12-15).
+const SPEEDS = [null, { numerator: 1, denominator: 1, name: '1 day/s' }, { numerator: 7, denominator: 1, name: '1 week/s' },
+                { numerator: 30, denominator: 1, name: '30 days/s' }, { numerator: 1461, denominator: 4, name: '1 year/s' }];
+const LIVE = { numerator: 1, denominator: 86400 };
+// What Play runs at: the slider's last stop, signed by its direction, 1 week a second forward at
+// first.
+let playStop = 2;
+
+// "7", "-1/24": a whole number or a fraction of whole numbers, as `run` and `crank` take them.
+function fraction(text) {
+    const match = /^(-?\d+)(?:\/(\d+))?$/.exec(text ?? '');
+    if (!match) return null;
+    const numerator = Number(match[1]), denominator = Number(match[2] ?? 1);
+    return denominator > 0 ? { numerator, denominator } : null;
+}
+
+function perform(line) {
+    // Nothing to move until the mechanism is built and shown.
+    if (!shown) return false;
+    const [word, ...rest] = line.trim().split(/\s+/);
+    const argument = rest.join(' ');
+    switch (word) {
+    case 'date': return move(() => core.show(argument));
+    case 'step': {
+        const [count, unit] = rest;
+        return move(() => core.step(Number(count), unit));
+    }
+    case 'now': return move(() => core.now());
+    case 'epoch': return move(() => core.epoch());
+    case 'crank': {
+        const turns = fraction(argument);
+        return !!turns && move(() => core.crank(turns.numerator, turns.denominator));
+    }
+    case 'run': {
+        const speed = fraction(argument);
+        if (!speed || speed.numerator === 0) return false;
+        live = false;
+        startRun(speed);
+        return true;
+    }
+    case 'stop': live = false; stopRunning(); return true;
+    case 'view':
+        if (!['front', 'back', 'side'].includes(argument)) return false;
+        camera = orbit(argument, canvas.clientWidth / Math.max(canvas.clientHeight, 1));
+        if (argument !== 'side') face = argument;
+        updateControls();
+        requestFrame();
+        return true;
+    case 'explode': {
+        const amount = Number(argument);
+        if (argument === '' || !(amount >= 0 && amount <= 1)) return false;
+        Object.assign(explode, { from: explode.now, to: amount, startedAt: performance.now() });
+        updateControls();
+        requestFrame();
+        return true;
+    }
+    case 'lettering':
+        if (!['greek', 'english'].includes(argument)) return false;
+        english = argument === 'english';
+        updateControls();
+        refreshParts();
+        return true;
+    default: return false;
+    }
+}
+
+// Live: now, then running on at the clock's own pace. Any other move of the date ends it.
+function goLive() {
+    if (!move(() => core.now())) return;
+    startRun(LIVE);
+    live = true;
+    updateControls();
+}
+
+// --- Drawing: one frame when something changed, every frame while running or easing.
+
+let frameRequested = false, liveTick = null;
 function requestFrame() {
     if (frameRequested) return;
     frameRequested = true;
@@ -140,17 +409,31 @@ function requestFrame() {
 
 function frame() {
     frameRequested = false;
+    let again = false;
     if (running) {
         try {
-            const reached = core.runTo(performance.now() - running.startedAt, speed);
-            moved(reached);
-            if (reached.stopped) stopRunning();
+            const reached = core.runTo(performance.now() - running.startedAt, running.speed);
+            moved(reached, false);
+            if (reached.stopped) { live = false; stopRunning(); }
         } catch (error) {
             stopRunning();
             say(`Failed: ${error.message}`, true);
         }
-        if (running) requestFrame();
+        // Live moves a second a second: a frame a second is enough, not one every refresh.
+        // One timer at a time, however many frames other things ask for meanwhile.
+        if (running && live) liveTick ??= setTimeout(() => { liveTick = null; requestFrame(); },
+                                                     1000 - (performance.now() - running.startedAt) % 1000);
+        else again = !!running;
     }
+    if (explode.now !== explode.to) {
+        // Smoothstep over a second a whole amount (`Viewer.eased`).
+        const seconds = Math.abs(explode.to - explode.from) * 1;
+        const t = Math.min(1, (performance.now() - explode.startedAt) / 1000 / Math.max(seconds, 1e-9));
+        explode.now = t >= 1 ? explode.to : explode.from + (explode.to - explode.from) * t * t * (3 - 2 * t);
+        if (!running) refreshParts(false);
+        again = true;
+    }
+    if (again) requestFrame();
     draw();
 }
 
@@ -208,28 +491,29 @@ function inView() {
 
 // --- The date: every move goes through the core, which answers with what to show.
 
-// After the core moved the date: the parts there, the date field, the label and the knob.
-function moved(answer) {
-    shown = answer;
-    const result = core.shownParts();
+// The parts at the moment shown, as the view's choices draw them.
+function refreshParts(frame = true) {
+    const result = core.shownParts({ english, explode: explode.now });
     renderer.catchUp(core, result.meshCount);
     parts = result.parts;
     if (result.leftOff.length) say(`Left off: ${result.leftOff.join('; ')}`, true);
-    if (document.activeElement !== dateField) showDate();
-    // Cut, not rounded, so 359.999° never reads 360.00° (as the Mac's label).
-    const degrees = Math.floor(answer.b1 * 180 / Math.PI * 100) / 100;
-    // The key to the colors under them, as the Mac's label: the core draws the standard look, all
-    // bronze, so this says the hypothetical parts are among them (`EvidenceView.legend`'s words;
-    // step 78, adding the Colors choice, takes the legend from the core instead).
-    $('label').textContent = `${answer.label}\nb1 ${degrees.toFixed(2)}°\nHypothetical parts shown in bronze`;
-    $('crank-grip').setAttribute('transform', `rotate(${answer.a1 * 180 / Math.PI} 13 13)`);
-    $('crank').setAttribute('aria-valuenow', Math.round(answer.a1 * 180 / Math.PI));
-    $('crank').setAttribute('aria-valuetext', `${Math.round(answer.a1 * 180 / Math.PI)}° clockwise`);
-    requestFrame();
+    if (frame) requestFrame();
 }
 
-// A move from the bar, the keys or the knob. Refused (outside 4713 BC to AD 999,999), the date
-// stays as it was. A run carries on from the new date at the same speed, as on the Mac.
+// After the core moved the date: the parts there, the date, the readings and the knob.
+function moved(answer, frame = true) {
+    shown = answer;
+    refreshParts(frame);
+    showDate();
+    showReadings();
+    const degrees = answer.a1 * 180 / Math.PI;
+    $('crank-grip').setAttribute('transform', `rotate(${degrees} 15 15)`);
+    $('crank').setAttribute('aria-valuenow', Math.round(degrees));
+    $('crank').setAttribute('aria-valuetext', `${Math.round(degrees)}° clockwise`);
+}
+
+// A move of the date. Refused (outside 4713 BC to AD 999,999, or not a date), the date stays
+// as it was. A run carries on from the new date at the same speed, as on the Mac; Live ends.
 function move(change) {
     let answer;
     try { answer = change(); }
@@ -238,89 +522,224 @@ function move(change) {
         if (!(error instanceof CoreError)) say(`Failed: ${error.message}`, true);
         return false;
     }
+    if (live) { live = false; stopRunning(); }
     if (running) { core.runStart(); running.startedAt = performance.now(); }
     moved(answer);
+    updateControls();
     return true;
 }
 
+// "AD 2026 Dec 15 13:21:00" (the core's date field text) taken apart for the date popover.
+function dateParts(field) {
+    const match = /^(?:(\d+) BC|AD (\d+)) (\w+) (\d+) (\S+)$/.exec(field);
+    if (!match) return null;
+    return { year: match[1] ?? match[2], era: match[1] ? 'BC' : 'AD', month: match[3], day: match[4], time: match[5] };
+}
+
 function showDate() {
-    dateField.value = shown.field;
-    dateField.classList.remove('refused');
-}
-
-dateField.addEventListener('keydown', event => {
-    if (event.key === 'Enter') {
-        if (move(() => core.show(dateField.value))) dateField.blur();
-        else dateField.classList.add('refused');
-    } else if (event.key === 'Escape') {
-        dateField.blur();
+    $('date-button').textContent = `${shown.field} UT`;
+    $('time-pill').textContent = shown.field.replace(/ \S+$/, '');
+    const date = dateParts(shown.field);
+    if (!date) return;
+    for (const id of ['year', 'month', 'day']) {
+        if (document.activeElement !== $(id)) { $(id).value = date[id]; $(id).classList.remove('refused'); }
     }
-});
-dateField.addEventListener('input', () => dateField.classList.remove('refused'));
-// Leaving the field without Return drops what was typed.
-dateField.addEventListener('blur', showDate);
-dateField.title = 'Type a date in UT and press Return: -204-05-12, 205 BC May 12 13:21 or 2026-12-06T18:30 (UT)';
-
-// A button clicked while typing in the date field drops what was typed (the click's blur does).
-for (const button of document.querySelectorAll('[data-step]')) {
-    const [count, unit] = button.dataset.step.split(' ');
-    button.addEventListener('click', () => move(() => core.step(Number(count), unit)));
+    for (const button of all('[data-era]')) button.setAttribute('aria-pressed', String(button.dataset.era === date.era));
 }
-$('now').addEventListener('click', () => move(() => core.now()));
-$('epoch').addEventListener('click', () => move(() => core.epoch()));
-for (const button of document.querySelectorAll('[data-view]')) {
-    button.addEventListener('click', () => { camera = orbit(button.dataset.view); requestFrame(); });
+
+function showReadings() {
+    const r = core.shownReadings();
+    $('setting').textContent = r.setting;
+    $('r-moon').textContent = r.moon;
+    $('r-sun').textContent = r.sun;
+    $('r-metonic').textContent = r.metonic;
+    $('r-games').textContent = r.games;
+    $('r-saros').textContent = r.saros;
+    $('r-eclipse').textContent = r.nextEclipse;
+    $('r-b1').textContent = r.b1;
+    for (const element of all('#readings .b1')) element.hidden = !showB1;
+    $('strip-1').textContent = `${shown.field.replace(/ \S+$/, '')} · ${r.moon}`;
+    $('strip-2').textContent = `Sun ${r.sun} · Metonic ${r.metonic.replace(/^Year (\d+)/, 'yr $1')}`
+        + (showB1 ? ` · b1 ${r.b1}` : '');
+}
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+// The popover's year, month and day typed: the date they make, at the time shown.
+function typedParts(changed) {
+    const date = dateParts(shown.field);
+    const year = $('year').value.trim(), day = $('day').value.trim();
+    // A month typed as its number, 1 to 12, becomes its name, the form the date reads.
+    const typedMonth = $('month').value.trim();
+    const month = /^\d+$/.test(typedMonth) && MONTHS[Number(typedMonth) - 1] || typedMonth;
+    const era = all('[data-era]').find(b => b.getAttribute('aria-pressed') === 'true')?.dataset.era ?? date.era;
+    if (!perform(`date ${year} ${era} ${month} ${day} ${date.time}`)) changed.classList.add('refused');
 }
 
 // --- Running on.
 
-function run(direction) {
-    speed = { ...speed, numerator: direction * Math.abs(speed.numerator) };
+function startRun(speed) {
     core.runStart();
-    running = { startedAt: performance.now() };
-    updateRunButtons();
+    running = { speed, startedAt: performance.now() };
+    updateControls();
     requestFrame();
 }
 
 function stopRunning() {
     running = null;
-    updateRunButtons();
+    updateControls();
 }
 
-function updateRunButtons() {
-    $('backwards').disabled = !!running && speed.numerator < 0;
-    $('forwards').disabled = !!running && speed.numerator > 0;
-    $('stop').disabled = !running;
+function play() {
+    const speed = SPEEDS[Math.abs(playStop)];
+    perform(`run ${Math.sign(playStop) * speed.numerator}/${speed.denominator}`);
 }
 
-$('backwards').addEventListener('click', () => run(-1));
-$('forwards').addEventListener('click', () => run(1));
-$('stop').addEventListener('click', stopRunning);
-// Picking a speed runs at it, keeping the direction of the last run.
-$('speed').addEventListener('change', event => {
-    const preset = speeds[event.target.selectedIndex];
-    speed = { numerator: Math.sign(speed.numerator) * preset.numerator, denominator: preset.denominator };
-    run(Math.sign(speed.numerator));
-    event.target.blur();
-});
-let speeds = [];
+// The controls as the state stands: pressed buttons, Play or Pause, the slider.
+function updateControls() {
+    for (const button of all('[data-face]')) button.setAttribute('aria-pressed', String(button.dataset.face === face));
+    $('face-toggle').textContent = face === 'front' ? 'Back' : 'Front';
+    for (const button of all('[data-lettering]')) {
+        button.setAttribute('aria-pressed', String((button.dataset.lettering === 'english') === english));
+    }
+    for (const button of all('[data-command="explode"]')) button.setAttribute('aria-pressed', String(explode.to > 0));
+    for (const button of all('[data-live]')) button.setAttribute('aria-pressed', String(live));
+    const playing = !!running;
+    $('play').textContent = playing ? '❚❚' : '▶︎';
+    $('play').setAttribute('aria-label', playing ? 'Pause' : 'Play');
+    // The slider shows the stop being run at; Paused (and Live, which isn't a stop) in the middle.
+    let stop = 0;
+    if (running && !live) {
+        const i = SPEEDS.findIndex(s => s && s.numerator === Math.abs(running.speed.numerator)
+                                         && s.denominator === running.speed.denominator);
+        if (i > 0) stop = Math.sign(running.speed.numerator) * i;
+    }
+    $('speed').value = stop;
+    $('speed-name').textContent = live ? 'Live' : stop === 0 ? (running ? 'Running' : 'Paused')
+        : `${stop < 0 ? '−' : ''}${SPEEDS[Math.abs(stop)].name}`;
+}
 
-// A button clicked with the mouse lets go of the focus, so space then runs or stops, as on the
-// Mac, rather than pressing that button again; from the keyboard (detail 0) it keeps it.
-$('bar').addEventListener('click', event => {
-    if (event.detail > 0 && event.target.closest('button')) event.target.closest('button').blur();
+// --- The controls.
+
+for (const button of all('[data-face]')) button.addEventListener('click', () => perform(`view ${button.dataset.face}`));
+$('face-toggle').addEventListener('click', () => perform(`view ${face === 'front' ? 'back' : 'front'}`));
+for (const button of all('[data-command="explode"]')) {
+    button.addEventListener('click', () => perform(`explode ${explode.to > 0 ? 0 : 1}`));
+}
+for (const button of all('[data-lettering]')) button.addEventListener('click', () => perform(`lettering ${button.dataset.lettering}`));
+for (const button of all('[data-live]')) button.addEventListener('click', () => live ? perform('stop') : goLive());
+$('play').addEventListener('click', () => running ? perform('stop') : play());
+$('speed').addEventListener('input', event => {
+    const stop = Number(event.target.value);
+    if (stop === 0) { perform('stop'); return; }
+    playStop = stop;
+    const speed = SPEEDS[Math.abs(stop)];
+    perform(`run ${Math.sign(stop) * speed.numerator}/${speed.denominator}`);
+});
+for (const button of all('[data-step]')) button.addEventListener('click', () => perform(`step ${button.dataset.step}`));
+for (const button of all('#date-popover [data-command]')) button.addEventListener('click', () => perform(button.dataset.command));
+for (const button of all('[data-era]')) {
+    button.addEventListener('click', () => {
+        for (const b of all('[data-era]')) b.setAttribute('aria-pressed', String(b === button));
+        typedParts($('year'));
+    });
+}
+for (const id of ['year', 'month', 'day']) {
+    const field = $(id);
+    field.addEventListener('keydown', event => {
+        if (event.key === 'Enter') typedParts(field);
+        else if (event.key === 'Escape') { field.blur(); showDate(); }
+        event.stopPropagation();
+    });
+    field.addEventListener('change', () => typedParts(field));
+    field.addEventListener('input', () => field.classList.remove('refused'));
+    field.addEventListener('blur', () => setTimeout(showDate));
+}
+$('typed').addEventListener('keydown', event => {
+    event.stopPropagation();
+    if (event.key === 'Enter') {
+        if (perform(`date ${$('typed').value}`)) { $('typed').value = ''; $('typed').blur(); }
+        else $('typed').classList.add('refused');
+    } else if (event.key === 'Escape') {
+        $('typed').value = '';
+        $('typed').blur();
+    }
+});
+$('typed').addEventListener('input', () => $('typed').classList.remove('refused'));
+
+// The date popover: opened by the date, closed by a click outside it or Escape.
+function setPopover(open) {
+    $('date-popover').hidden = !open;
+    $('date-button').setAttribute('aria-expanded', String(open));
+}
+$('date-button').addEventListener('click', () => setPopover($('date-popover').hidden));
+document.addEventListener('pointerdown', event => {
+    if (!$('date-popover').hidden && !event.target.closest('#date-popover, #date-button')) setPopover(false);
+}, true);
+
+// The drawers: its word opens it, and pressed again, its ✕ or Escape close it. Only one is open.
+function setDrawer(name) {
+    for (const drawer of all('.drawer')) drawer.hidden = drawer.id !== name;
+    document.body.classList.toggle('drawer-open', !!name);
+    for (const button of all('[data-drawer]')) button.setAttribute('aria-expanded', String(button.dataset.drawer === name));
+    if (name) setTimeSheet(false);
+}
+const openDrawer = () => all('.drawer').find(d => !d.hidden)?.id ?? null;
+for (const button of all('[data-drawer]')) {
+    button.addEventListener('click', () => setDrawer(openDrawer() === button.dataset.drawer ? null : button.dataset.drawer));
+}
+for (const button of all('[data-close]')) button.addEventListener('click', () => setDrawer(null));
+
+// Folding: the time bar to a pill with the date, the readings card to a pill.
+$('fold').addEventListener('click', () => {
+    const folded = $('timebar').classList.toggle('folded');
+    $('time-pill').hidden = !folded;
+    $('fold').textContent = folded ? '⌃' : '⌄';
+    $('fold').setAttribute('aria-label', folded ? 'Open the time bar' : 'Fold the time bar');
+    if (folded) setPopover(false);
+});
+$('time-pill').addEventListener('click', () => $('fold').click());
+function foldReadings() {
+    const folded = $('readings').classList.toggle('folded');
+    $('readings-fold').textContent = folded ? '⌃' : '⌄';
+    $('readings-fold').setAttribute('aria-label', folded ? 'Open the readings' : 'Fold the readings');
+}
+$('readings-fold').addEventListener('click', foldReadings);
+$('readings-pill').addEventListener('click', foldReadings);
+
+// The phone's Time: the time bar as a low sheet above the dock.
+function setTimeSheet(open) {
+    $('timebar').classList.toggle('open', open);
+    $('time-button').setAttribute('aria-expanded', String(open));
+    $('time-button').setAttribute('aria-pressed', String(open));
+    if (!open) setPopover(false);
+    else setDrawer(null);
+}
+$('time-button').addEventListener('click', () => setTimeSheet(!$('timebar').classList.contains('open')));
+
+$('show-b1').addEventListener('change', event => { showB1 = event.target.checked; showReadings(); });
+
+// A button clicked with the mouse lets go of the focus, so space then plays or pauses rather
+// than pressing that button again; from the keyboard (detail 0) it keeps it.
+$('ui').addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (event.detail > 0 && button) button.blur();
 });
 
-// --- Keys: ←/→ a day, ⇧←/⇧→ a month, space runs or stops; not while typing in the date field.
+// --- Keys: ←/→ a day, ⇧←/⇧→ a month, space plays or pauses, Escape closes; not while typing.
 
 window.addEventListener('keydown', event => {
-    // A focused menu or button has its own use for these keys.
-    if (!shown || event.target === dateField || event.target.closest('select, button') || event.metaKey || event.ctrlKey
-        || event.altKey) return;
+    if (event.key === 'Escape') {
+        if (!$('date-popover').hidden) setPopover(false);
+        else if (openDrawer()) setDrawer(null);
+        else if ($('timebar').classList.contains('open')) setTimeSheet(false);
+        return;
+    }
+    if (!shown || event.target.closest('input, button, select') || event.metaKey || event.ctrlKey || event.altKey) return;
     const unit = event.shiftKey ? 'month' : 'day';
-    if (event.key === 'ArrowLeft') move(() => core.step(-1, unit));
-    else if (event.key === 'ArrowRight') move(() => core.step(1, unit));
-    else if (event.key === ' ' && !event.shiftKey) running ? stopRunning() : run(Math.sign(speed.numerator));
+    if (event.key === 'ArrowLeft') perform(`step -1 ${unit}`);
+    else if (event.key === 'ArrowRight') perform(`step 1 ${unit}`);
+    else if (event.key === ' ' && !event.shiftKey) running ? perform('stop') : play();
     else return;
     event.preventDefault();
 });
@@ -345,7 +764,6 @@ let knobPointer = null;
 knob.addEventListener('pointerdown', event => {
     capture(knob, event);
     knobPointer = event.pointerId;
-    dateField.blur();
     knobAngle = angleOnKnob(event);
     leftOver = 0;
     event.preventDefault();
@@ -362,7 +780,7 @@ knob.addEventListener('pointermove', event => {
         const total = leftOver + change / (2 * Math.PI) * STEPS;
         const whole = Math.trunc(total + (total < 0 ? -1e-6 : 1e-6));
         leftOver = total - whole;
-        if (whole !== 0) move(() => core.crank(whole, STEPS));
+        if (whole !== 0) perform(`crank ${whole}/${STEPS}`);
     }
     knobAngle = now;
 });
@@ -373,7 +791,7 @@ knob.addEventListener('pointercancel', knobUp);
 knob.addEventListener('keydown', event => {
     const turn = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[event.key];
     if (!turn) return;
-    move(() => core.crank(turn, 4));
+    perform(`crank ${turn}/4`);
     event.preventDefault();
     event.stopPropagation();
 });
@@ -402,7 +820,7 @@ canvas.addEventListener('pointerdown', event => {
     panning = event.shiftKey || event.button === 2;
     pinch = pointers.size === 2 ? twoFingers() : null;
     canvas.classList.add('dragging');
-    dateField.blur();
+    document.activeElement?.blur?.();
 });
 canvas.addEventListener('pointermove', event => {
     const last = pointers.get(event.pointerId);
@@ -445,6 +863,9 @@ canvas.addEventListener('wheel', event => {
 
 new ResizeObserver(requestFrame).observe(canvas);
 
+// For checking the page by hand or from a test: the same commands the controls send.
+window.viewer = { perform, goLive, get camera() { return camera; }, set camera(c) { camera = c; requestFrame(); } };
+
 // --- Loading: the core and the studio light download together, then the scene is built.
 
 try {
@@ -462,17 +883,12 @@ try {
     context = canvas.getContext('webgpu');
     format = navigator.gpu.getPreferredCanvasFormat();
     context.configure({ device: renderer.device, format, viewFormats: [format + '-srgb'], alphaMode: 'opaque' });
-    speeds = core.speeds();
-    for (const preset of speeds) $('speed').add(new Option(preset.name));
-    // 1 day a second, as the Mac's `Viewer.speed` starts.
-    const daily = speeds.findIndex(s => s.numerator === 1 && s.denominator === 1);
-    speed = { numerator: 1, denominator: 1 };
-    $('speed').selectedIndex = daily;
-    updateRunButtons();
-    // The Mac window opens at now (`LaunchOptions.moment`).
+    // The first open: the whole case at a gentle three-quarter angle, today, live.
+    camera = opening(canvas.clientWidth / Math.max(canvas.clientHeight, 1));
     say('');
+    $('ui').hidden = false;
     moved(core.now());
-    $('bottom').hidden = false;
+    if (!test.bench) goLive();
     showBlur(test.blur);
     // Safari shades every sample under multisampling: the scene's own frames decide (step 76f),
     // unless the address forces it.
@@ -493,15 +909,10 @@ try {
         requestFrame();
     }
     if (test.bench) {
-        const weekly = speeds.find(s => s.numerator === 7 && s.denominator === 1);
         Object.assign(benchPage, {
             apply(setup) { look = { shadows: setup.shadows, occlusion: setup.occlusion, dpr: setup.dpr }; showBlur(setup.blur); camera = orbit('front'); requestFrame(); },
-            run() {
-                speed = { numerator: weekly.numerator, denominator: weekly.denominator };
-                $('speed').selectedIndex = speeds.indexOf(weekly);
-                run(1);
-            },
-            stop: stopRunning,
+            run() { perform('run 7'); },
+            stop() { perform('stop'); },
             gpu: renderer.gpu,
             msaa: renderer.sampleCount,
             multisampling,
@@ -515,7 +926,7 @@ try {
                 // frame on the canvas inside the timing.
                 for (let i = 0; i < count; i++) {
                     shown = core.step(1, 'day');
-                    const result = core.shownParts();
+                    const result = core.shownParts({ english, explode: explode.now });
                     renderer.catchUp(core, result.meshCount);
                     parts = result.parts;
                     target.draw();
