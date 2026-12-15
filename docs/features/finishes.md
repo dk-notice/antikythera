@@ -12,7 +12,7 @@ Draws faint marks on each part's surface from how it was made, from the research
 | **Turned** | Arbors, tubes, pipes, rods, studs, pegs, hubs (the planets' on the Circular Plate, the followers', the bar's), the crank's axle, and the knob in pale bronze (`--knob bronze`) | Fine grooves round the axis and faint rings along it; circles round the center on the ends |
 | **Filed** | The iron pins | Grooves along the length |
 | **Wood** | The case, its ledge, battens and rails | Grain along each board: dark latewood bands and fine streaks; oiled, so a little glossy |
-| **Turned wood** | The crank's boxwood knob | Close grain, rings round its end |
+| **Turned wood** | The crank's cedar knob | Close grain, rings round its end |
 | **Lapis lazuli** | Venus's stone | Gold-colored flecks of pyrite in an uneven blue |
 | **Turquoise** | Mercury's stone | A dark web of its host rock (its matrix) |
 
@@ -64,7 +64,7 @@ names it.
   veins) fades out when it covers fewer than about 4 pixels and is gone below 2, so a far view
   stays calm and a turning part doesn't shimmer. The grooves' stretched reflections don't fade:
   they change smoothly from pixel to pixel.
-- **Who gets what** (`PartFinish`, Scene): by material first (wood, boxwood, lapis, turquoise,
+- **Who gets what** (`PartFinish`, Scene): by material first (wood, the knob's cedar, lapis, turquoise,
   iron), then for bronze a name ending " pin" filed, then the last word of the name ("arbor", "tube", "hub" … turned; "Plate",
   "Cover", "ring" and the Strap scraped; the rest sheet). A follower's hub, named for its
   follower, is marked turned where it is drawn (`ScenePart.turned`). A new part gets a finish
