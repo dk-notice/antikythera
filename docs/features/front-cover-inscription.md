@@ -132,21 +132,14 @@ line is fitted is shared with the other inscriptions ([english-lettering.md](eng
 
 ## Files
 
-- `Sources/Mechanism/FrontCoverInscription.swift`: the text, the sizes, the measured offsets,
-  where each line goes
-- `Sources/Geometry/LetteringShape.swift`: the letters drawn in Aegean
-- `Sources/Scene/MechanismScene.swift`: the engraved letters on the Front Cover
-- `Sources/Mechanism/Connections.swift`: the part's entry
-- `Sources/Mechanism/IAM2016Translations.swift`: the English (CC BY-NC 4.0, step 27j)
-- `scripts/relight-ptm.swift`: relights NYU's PTMs of the fragments ([ASSETS.md](../../ASSETS.md))
-
-- Tests: `FrontCoverInscriptionTests` (each line shows what IAM2016 prints outside its brackets,
-  taken from the edition apart from the typed lines; each letter in its place, read from the
-  front; on the cover 2 mm from its edges and not touching, in both languages; no numeral barred;
-  lines where measured; `longLinesAreNarrowedToFit`), `LongInscriptionEnglishTests` (the English
-  lines' starts and sizes, the bracketed words restored, the untranslated lines in Greek),
-  `CoverClearanceTests/everythingStaysClearOfTheCovers` (the letters 0.05 mm proud of the outside
-  face, behind the molding's lip).
+- The text, sizes, measured offsets and placing in `FrontCoverInscription`, the part's entry in
+  `Connections`, the English in `IAM2016Translations` (its own license, CC BY-NC 4.0:
+  [english-lettering.md](english-lettering.md)), all in Mechanism; the letters shaped by
+  `LetteringShape`, in Geometry, and engraved on the cover by `MechanismScene`, in Scene.
+- `scripts/relight-ptm.swift` relights NYU's PTMs of the fragments ([ASSETS.md](../../ASSETS.md)).
+- Tests: `FrontCoverInscriptionTests` (the text against the edition, each letter in its place on
+  the cover and clear of the others, in both languages), `LongInscriptionEnglishTests` (the
+  English lines), `CoverClearanceTests` (the letters proud of the face, behind the molding's lip).
 
 ## Known limits
 

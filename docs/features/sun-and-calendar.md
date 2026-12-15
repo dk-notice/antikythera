@@ -51,7 +51,8 @@ scripts/control.sh leap-step auto
 The replies: `leap-step manual, last set -0204-05-12 13:21:00 UT`, `calendar ring set right at
 -0194-09-01 00:00:00 UT`, `leap-step automatic`, and in automatic `leap step is automatic: the
 ring steps by itself`. Mechanism → Step Calendar Ring does what `step-ring` does, and an orange line
-under the date says how many days the ring is off.
+under the date says how many days the ring is off. The Settings panel's Leap step group switches
+it too ([window-and-commands.md](window-and-commands.md#the-settings-panel)).
 
 ## How it works
 
@@ -103,22 +104,15 @@ begins on the plate, in day marks clockwise from 12 o'clock (365 to the turn).
 
 ## Files
 
-- `Sources/Mechanism/Sun.swift`, `PinAndSlot.swift` (the shared eccentre geometry)
-- `Sources/Mechanism/EgyptianCalendar.swift`, `CalendarRing.swift`, `Epoch.swift`
-  (`metonicStart`), `ReconstructionOptions.swift` (`LeapStep`)
-- `Sources/AntikytheraApp/LaunchOptions.swift` (`--leap-step`, `--last-leap-step`),
-  `ControlCommand.swift` and `Viewer.swift` (`leap-step`, `step-ring`), `AntikytheraApp.swift`
-  (the menu item, the orange line), `SettingsPanel.swift` (the Leap step group), `Sources/Mechanism/Readout.swift` (the `true sun longitude`, `egyptian date` and
-  `calendar ring` lines)
-- `scripts/fetch-sky.py`, `Tests/MechanismTests/Data/jpl-sun-moon.csv`
-
-- Tests: `SunTests` (the pin gear still, the follower's swing, the epoch's 0.75°), `SkyTests`
-  against JPL's Sun for 205–150 BC, two-sided: `sunStartsAQuarterDegreeBehind`,
-  `sunDriftsBehindByTheYearsDifference`, `sunsYearlySwingIsHipparchos`, `sunsApogeeIsHipparchos`,
-  `sunIsNeverFartherThanItsKnownErrors`; `CalendarRingTests` (the eras, never more than half a
-  day off with the automatic step, a step one hole, 19 a Callippic cycle, manual falling behind),
-  `ReadoutTests`, `LaunchOptionsTests/leapStepAndMoonPhaseTakeTheirSettings`,
-  `ControlChannelTests/leapStepStepRingAndMoonPhaseCommands`.
+- In Mechanism: `Sun`, with the eccentre geometry it shares with the Moon in `PinAndSlot`;
+  `EgyptianCalendar`, `CalendarRing`, `Epoch` (the start of Metonic year 1), the setting in
+  `ReconstructionOptions`, the readout's lines in `Readout`. In App: the setting taken by
+  `LaunchOptions`, `ControlCommand`, `Viewer` and `SettingsPanel`; the menu item and the orange
+  line in `AntikytheraApp`.
+- JPL's Sun: `scripts/fetch-sky.py` writes `Tests/MechanismTests/Data/jpl-sun-moon.csv`.
+- Tests: `SunTests` (the pin gear still, the follower's swing), `SkyTests` (against JPL's Sun for
+  205–150 BC, two-sided), `CalendarRingTests` (the eras, the steps, never more than half a day off,
+  manual falling behind), `ReadoutTests`, `LaunchOptionsTests`, `ControlChannelTests`.
 
 ## Known limits
 
