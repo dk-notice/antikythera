@@ -54,8 +54,10 @@ the new one.
 
 **The WebAssembly build** is compared with the Mac by `Web/core/check.sh`, run by hand before
 merging a change to the portable modules: the readout on nine dates and option sets, the design
-manifest, and every part's box, triangles and volume recomputed in JavaScript from the exported
-arrays ([web-core.md](features/web-core.md)). `scripts/test.sh` doesn't run it (it needs the
+manifest, every part's box, triangles and volume recomputed in JavaScript from the exported
+arrays, and the web viewer's date moves ([web-core.md](features/web-core.md)). The web viewer's
+bar and gestures have no automated check: they were tried by hand in the browser
+([web-viewer.md](features/web-viewer.md)). `scripts/test.sh` doesn't run it (it needs the
 WebAssembly toolchain), so it is run by hand.
 
 **The WebGPU renderer** is compared with the Mac by `Web/renderer/check.py`, run by hand before
@@ -83,7 +85,8 @@ doesn't cover, so a change there is checked another way.
 
 - **Time and arithmetic:** `FractionTests` (exact fractions, no overflow at AD 999,999),
   `CalendarDateTests` (Meeus both ways, every day 600 BC–AD 2200, the 1582 reform, typed forms
-  and their refusals), `MainDriveTests`, `EpochTests`, `ReadoutDecimalsTests` (the readout's own
+  and their refusals), `DateEntryTests` (the date field's two forms, moved here from AppTests with
+  `DateEntry` in step 76a), `MainDriveTests`, `EpochTests`, `ReadoutDecimalsTests` (the readout's own
   decimal writing, which replaced `String(format:)`).
 - **The trains:** every ratio against its period relation (`BackGearingTests`,
   `FrontGearingTests`, `PlanetTests` with the pins and calibration), each output's train from the
@@ -145,14 +148,16 @@ doesn't cover, so a change there is checked another way.
 ### The web exports (WebCoreTests)
 
 - **Guards:** each option's number reaches its own option, and a number out of range, too many or
-  too few is refused (`OptionCodesTests`).
+  too few is refused (`OptionCodesTests`); the web viewer's date, typed, stepped, cranked, set to
+  now or run, lands where the Mac's command does, and a refused move leaves it (`ShownMomentTests`).
 - **Doesn't guard:** what crosses to JavaScript, which `Web/core/check.sh` checks by hand (above);
   `core.js`'s names for the ages are checked only by the renderer's pictures.
 
 ### The app as a user drives it (AppTests)
 
-- **Commands and options:** `LaunchOptionsTests`, `DateEntryTests`, `RunningTests`,
-  `ReadoutTests`, `SettingsPanelTests`, `SavedSettingsTests`, `OrbitCameraTests`,
+- **Commands and options:** `LaunchOptionsTests`, `RunningTests`,
+  `ReadoutTests`, `SettingsPanelTests`, `SavedSettingsTests`, `OrbitCameraTests` (with the views
+  and limits the web's `camera.js` copies),
   `CrankKnobTests`, `IdleWindowTests`, and `ControlChannelTests` (commands over a real socket,
   refusals, only whole lines in time run, the socket's folder and its `0600` mode).
 - **Pictures:** stored frames, all bronze since step 60, with a pixel's change and the whole

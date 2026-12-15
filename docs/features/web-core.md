@@ -9,7 +9,10 @@ part, run in a browser as one WebAssembly file, `core.wasm`. JavaScript calls it
 - every mesh, as arrays of points, normals and triangles;
 - every part drawn at a date, with its mesh, place, material (aged), finish, wear and evidence
   class, and its name;
-- the design manifest, as `--design-manifest` prints it.
+- the design manifest, as `--design-manifest` prints it;
+- the moment the web viewer shows, held as an exact fraction, and the moves that change it: a
+  typed date, a step, the crank, the epoch, now and a run, each as the Mac's command of that
+  name moves it ([web-viewer.md](web-viewer.md)).
 
 A check compares all of it with the Mac app. A small page shows the readout and the scene's size
 for a typed date. The WebGPU renderer draws what it gives ([web-renderer.md](web-renderer.md)).
@@ -35,6 +38,7 @@ design manifest, written in WebAssembly                  same
 lettering: nothing left off                              same
 arrays: 333 parts, 312 meshes, against the manifest      same  252 names
 refusals: 8 bad inputs                                   same
+the moment shown: typed, cranked, stepped, run, refused  same
 core.wasm: 11.9 MB, 3.24 MB gzipped, limit 10 MB         same
 ```
 
@@ -51,6 +55,10 @@ core.wasm: 11.9 MB, 3.24 MB gzipped, limit 10 MB         same
 - **Refusals:** eight bad inputs must each be refused as a `CoreError`, not run and not a
   trap: numbers JavaScript would wrap into valid ones (2^32 + 365 arrives as 365, NaN as 0), the
   wrong number of options, an age past the last, and lengths that would read past the memory.
+- **The moment shown:** a typed date, a crank turn, a year's step, the epoch and a run land
+  where the Mac's commands do (`crank 1` at the epoch: -0204-07-30 04:12:07), a refused crank
+  leaves the date, the speeds are the bar's, and the parts there are those `parts` gives for the
+  same date.
 - **Lettering:** none left off (below).
 - **Size:** fails above 10 MB gzipped.
 
@@ -89,7 +97,7 @@ readout, the number of parts and meshes, and how long the scene took to build.
     one bit each.
 - **`core.js`** is the only JavaScript that knows those layouts. The page, `check.mjs` and the
   renderer read plain objects from it (`readout`, `buildScene`, `mesh`, `parts`,
-  `designManifest`). It checks each answer's length against what it decodes, so a layout that
+  `designManifest`, and the moment's moves and `shownParts`). It checks each answer's length against what it decodes, so a layout that
   drifted from Swift's is refused rather than read. `parts` also returns the scene's mesh count
   after drawing (lettering is built the first time it is drawn) and every piece of lettering the
   scene couldn't build. The scene says that once, on standard error; `core.js` keeps it, so every
@@ -117,7 +125,8 @@ readout, the number of parts and meshes, and how long the scene took to build.
 ## Files
 
 - In WebCore: the exported functions (`Exports.swift`), `Handoff` (how answers cross),
-  `MeshWords` and `PartWords` (the layouts), `OptionCodes` (the options' numbers); the target and
+  `MeshWords` and `PartWords` (the layouts), `OptionCodes` (the options' numbers), `ShownMoment`
+  (the moment shown and its moves); the target and
   library product in the root `Package.swift`.
 - In `Web/core/`: the wrapper package (`Package.swift` and its `main.swift`); `build.sh` (the
   pinned toolchain, debug info stripped); `check.sh`, which builds both sides and runs
@@ -126,20 +135,20 @@ readout, the number of parts and meshes, and how long the scene took to build.
 - The readout's text and its decimal writing, `Readout`, in Mechanism; the system clock's date
   as a moment (`Moment(Date)`), in App, the one App-only part of the readout.
 - Tests: `OptionCodesTests` (the option codes and their refusals), `ArchitectureTests` (no
-  Foundation in the portable modules or WebCore), `ReadoutDecimalsTests`, `ReadoutTests`.
+  Foundation in the portable modules or WebCore), `ShownMomentTests`, `ReadoutDecimalsTests`,
+  `ReadoutTests`.
 
 ## Known limits
 
 - `check.sh` is run by hand: `scripts/test.sh` doesn't run it, as it needs the WebAssembly
-  toolchain and a release build of both sides. Step 76's CI runs it on every push.
+  toolchain and a release build of both sides. Step 76b's CI is to run it on every push.
 - The core is checked in Node. A browser runs it in the renderer's check
   ([web-renderer.md](web-renderer.md)), which compares pictures, not the readout.
 - No Re-anchor. Re-anchoring needs the App's `Anchoring` to turn ModernSky's sky into Mechanism's
   options; step 77 brings it over. Nothing in WebCore imports ModernSky yet: it is
   built with the core, but nothing calls it, so no check runs it in WebAssembly until then.
-- The exports cover what the check and the renderer need: a date as text (not yet a moment on the
-  crank's grid), the parts as `MechanismScene.parts` gives them (no labels, exploded view, one
-  train or parts filter: steps 76 to 78).
+- The parts as `MechanismScene.parts` gives them: no labels, exploded view, one train or parts
+  filter yet (step 78).
 - A trap, Swift stopping on a broken precondition, ends the core: JavaScript gets WebAssembly's
   `RuntimeError` and must load the file again.
 - Load times are from this Mac, not a measurement over a real network.
@@ -165,7 +174,7 @@ readout, the number of parts and meshes, and how long the scene took to build.
   Chrome matters once something is drawn: the renderer's `check.py` drives it ([web-renderer.md](web-renderer.md)).
 - **The check outside `scripts/test.sh`** (recommended, owner OK'd, 2026-12-14): it needs the
   separate toolchain and a slow release build. It is run before merging a change to the portable
-  modules, and by CI from step 76.
+  modules, and by CI from step 76b.
 - **The readout probe folded into the core** (recommended, owner OK'd, 2026-12-14): step 68's
   probe folder was deleted; one WebAssembly file, so two builds of the same modules can't
   drift apart.

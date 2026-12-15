@@ -6,7 +6,7 @@ Draws the mechanism in a web browser the way the Mac app draws it. The Mac's Met
 ported by hand to WebGPU and its shading language, WGSL, with no libraries. A page shows the
 front at a typed date, lit by the same photographed studio, with the same materials, finishes,
 bronze age, ambient occlusion and shadows as the Mac app ([lighting.md](lighting.md)). The
-viewer's controls come in step 76 (`docs/plan.md`, batch 11).
+viewer around it, its bar and camera, is [web-viewer.md](web-viewer.md).
 
 Mac app (left) and Chrome (right), the front at the epoch with occlusion and shadows, drawn at
 960 × 600 by `Web/renderer/check.py` (scaled to 1200 wide), which also measured how far apart
@@ -124,8 +124,8 @@ drawing without shadows or without occlusion on every front and back case, but n
 
 ## Known limits
 
-- No cut, so no cutaway (step 78). The page shows only the front at a typed date, with occlusion
-  and shadows always on (step 76 brings the viewer, step 77 the switches).
+- No cut, so no cutaway (step 78). Occlusion and shadows are always on (step 77 brings the
+  switches).
 - The three shadow maps take 192 MB of GPU memory, made at load and kept, where the Mac lets
   them go when Shadows is turned off. A device short of memory fails at load. Desktop first;
   phones untried.
@@ -138,9 +138,9 @@ drawing without shadows or without occlusion on every front and back case, but n
   are untested. A browser with no `navigator.gpu` at all shows the message but wasn't tried.
 - `check.py` needs Chrome at its usual place in `/Applications`, and runs only by hand: no test
   in `scripts/test.sh` drives a browser.
-- `UniformLayoutTests` lives in AppTests, which needs Metal, so step 76's Linux CI can't run it
+- `UniformLayoutTests` lives in AppTests, which needs Metal, so step 76b's Linux CI can't run it
   as it stands.
-- The site isn't published: step 76 publishes it, and must copy the studio image, since a
+- The site isn't published: step 76b publishes it, and must copy the studio image, since a
   symbolic link may not survive the copy.
 
 ## Decisions
