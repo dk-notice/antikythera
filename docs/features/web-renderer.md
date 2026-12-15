@@ -45,21 +45,23 @@ To compare with the Mac, run `Web/renderer/check.py` (below).
 
 - **One port, kept parallel.** `mesh.wgsl` is `Shaders.metal`'s studio-lit path with
   `MeshShading.h` and `Finishes.h`, function for function in the same order, so a change on one
-  side is easy to carry to the other. The other three WGSL files are `environment.wgsl` (the
+  side is easy to carry to the other. Among the other WGSL files are `environment.wgsl` (the
   studio's blur and DFG table, from `Environment.metal`), `tone.wgsl` (Khronos PBR Neutral) and
-  `mapping.wgsl` (the equirectangular mapping both need, put in front of each by `renderer.js`).
+  `mapping.wgsl` (the equirectangular mapping both need, put in front of each by `renderer.js`);
+  only `fxaa.wgsl` has no Metal twin (below).
   The comments explaining *why* stay in the Metal files.
 - **The passes**, as `FrameRenderer` draws one window frame: the shadow maps, if the parts
   moved; the occlusion's half-size distances, estimate and blur; the parts lit into a 4×
   multisampled half-float image, resolved, then tone-mapped over the background into an sRGB
-  view of the target. The canvas itself is plain 8-bit; its `-srgb` view converts on write, as the
+  view of the target (or, where 4× is slow, one sample a pixel, then FXAA: below). The canvas itself is plain 8-bit; its `-srgb` view converts on write, as the
   Mac's `bgra8Unorm_srgb` target does. One uniform buffer holds every part's uniforms, each picked
   by a dynamic offset.
 - **Without multisampling where it is slow** (step 76f). Safari shades every sample of a
   multisampled pass, four times a pixel (WebKit bug 326660), so its frames were 5 to 9 times
   slower than without ([web-viewer.md](web-viewer.md#measuring-its-speed)). Once the page has
-  opened, `multisampling-check.js` times the real scene, offscreen: one untimed frame, then the
-  quicker of two. At 4× under 25 ms (Chrome: 1 to 3 ms), it stops there. Slower, it times the
+  opened, `multisampling-check.js` times the real scene, offscreen at the screen's full size
+  (the largest the window can become), one untimed frame, then the quicker of two; a check
+  during which the page went out of view is run again. At 4× under 25 ms (Chrome: 1 to 3 ms), it stops there. Slower, it times the
   scene without multisampling too, and keeps that only if at least twice as fast; a slow GPU
   without the bug keeps 4×. Safari on this Mac: 46 ms at 4×, 7 ms without. The browser's name is
   never read, so a fixed Safari gets 4× back by itself.
@@ -116,7 +118,7 @@ drawing without shadows or without occlusion on every front and back case, but n
 
 Two cases are marked `fxaa` and drawn a second time without multisampling, with FXAA, as Safari
 draws them, and compared with the same Mac picture (`<name>-fxaa`). Their limits are looser,
-a mean of 3.0 and 5% of blocks: one sample a pixel at 960 × 600, where the dials' ticks are
+a mean of 3.0 and 5% of blocks off by more than 16: one sample a pixel at 960 × 600, where the dials' ticks are
 thinner than a pixel, against the Mac's 8-pass average (measured 1.27 and 2.16, 1.3% and 3.5%).
 They catch a broken pass, not a shade; how FXAA looks was judged in pictures at density 2. The
 page's multisampling check also runs on the first case and must keep Chrome at 4×.
@@ -156,10 +158,11 @@ page's multisampling check also runs on the first case and must keep Chrome at 4
   a pixel break up more, and at density 1 the dials' ticks are darker dots where the Mac shows
   faint lines. At the density of Apple's screens (2 or 3) they read as in Chrome. Safari's
   pictures were looked at on this Mac, not compared by `check.py`.
-- The multisampling check costs a Safari visitor about five slow frames at load (a quarter of a
-  second on this Mac), and it is repeated at every load. A frame slowed by something else at
+- The multisampling check costs a Safari visitor six frames at load, three of them slow (about
+  a sixth of a second on this Mac), and it is repeated at every load. A frame slowed by something else at
   that moment (another program on the GPU) could keep 4× in Safari, or, if the 4× frames alone
-  were slowed, drop it in Chrome; neither was seen.
+  were slowed, drop it in Chrome; neither was seen. The page's density is set when it opens, so
+  moving the window to a screen of another density isn't checked again.
 - `check.py` needs Chrome at its usual place in `/Applications`, and runs only by hand: no test
   in `scripts/test.sh` drives a browser.
 - `UniformLayoutTests` lives in AppTests, which needs Metal, so it runs only in the Mac's

@@ -7,11 +7,12 @@ Builds core.wasm and the Mac app (Web/core/build.sh, `swift build -c release`), 
 app render each case of check-cases.json with `--render`, serves Web/ on loopback for the
 check's length, and opens check.html in Chrome without a window, which draws the same cases
 in WebGPU and measures each against the Mac's picture. Both pictures of each case are left in
-Web/renderer/.check/ to look at. Prints one line a case and exits 1 if any is past the
-tolerance below. No npm, no packages: Python's standard library and Chrome.
+Web/renderer/.check/ to look at. Prints one line a case and exits 1 if any is past its
+tolerance below, or if the multisampling check dropped 4× in Chrome. No npm, no packages: Python's standard library and Chrome.
 
 A case marked "fxaa" is also drawn without multisampling, smoothed by FXAA as Safari draws it
-(step 76f), as `<name>-fxaa`, against the same Mac picture and tolerance; and the page's
+(step 76f), as `<name>-fxaa`, against the same Mac picture within the looser FXAA tolerance
+below; and the page's
 multisampling check must keep Chrome at 4×.
 
 Each case says whether ambient occlusion and shadows are on ("light"): the cases with both off

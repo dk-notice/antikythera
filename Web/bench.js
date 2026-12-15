@@ -23,7 +23,7 @@ export function testSettings(search) {
         occlusion: onOff('occlusion') ?? true,
         dpr: query.has('dpr') && dpr >= 0.5 && dpr <= 4 ? dpr : null,
         blur: ['bar', 'panel', 'none'].includes(query.get('blur')) ? query.get('blur') : 'bar',
-        msaa: ({ 1: 1, 4: 4 })[query.get('msaa')] ?? 'auto',
+        msaa: ['1', '4'].includes(query.get('msaa')) ? Number(query.get('msaa')) : 'auto',
         bench: query.has('bench'),
     };
 }

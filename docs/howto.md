@@ -458,7 +458,8 @@ hands it, run `Web/renderer/check.py` as a command of its own and read its resul
 `within` the tolerance, or the case's two pictures in `Web/renderer/.check/` looked at like a
 failed reference comparison ([web-renderer.md](features/web-renderer.md#checked-against-the-mac)).
 A change to a Metal shader is carried to its WGSL twin in the same step (the files are kept
-function for function), and `UniformLayoutTests` runs with `scripts/test.sh`.
+function for function; `fxaa.wgsl`, a web-only pass, has no twin), and `UniformLayoutTests`
+runs with `scripts/test.sh`.
 
 ### Docs for a step
 

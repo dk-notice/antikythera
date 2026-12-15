@@ -9,8 +9,9 @@
 // The approach is Gemini's suggestion (step 76f), after a counting probe and a position probe
 // both failed in Chrome.
 
-// chosen: Chrome takes 6.4 ms a frame on the Mac, Safari 65 to 77 ms at 4× (step 76d); a
-// slow GPU without the bug fails the second test and keeps 4×.
+// chosen: drawn back to back with the page's own work, a full-screen frame at 4× took Chrome
+// 6.4 ms on the Mac and Safari 65 to 77 ms (step 76d; this check alone timed Chrome at 1 to 3
+// ms); a slow GPU without the bug fails the second test and keeps 4×.
 const SLOW_MS = 25;
 const FASTER = 2;   // without multisampling at least this many times faster; Safari measured 5 to 9
 

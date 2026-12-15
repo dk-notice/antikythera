@@ -172,14 +172,21 @@ function canvasSize() {
              height: Math.max(1, Math.round(canvas.clientHeight * density)) };
 }
 
+// The largest the canvas can grow to: the whole screen at the density in use. The multisampling
+// check times frames at this size, as a small window's frames could pass at 4× and then crawl
+// once the window is made full screen.
+function screenSize() {
+    const density = Math.min(devicePixelRatio, look.dpr ?? Infinity);
+    return { width: Math.round(screen.width * density), height: Math.round(screen.height * density) };
+}
+
 function sceneShown() {
     return { parts, camera: cameraOf(camera), finishes: true, shadows: look.shadows, occlusion: look.occlusion };
 }
 
-// A texture the canvas's size and format, to draw frames into without showing them; `draw` puts
-// the scene shown into it. The caller destroys `texture`.
-function offscreen() {
-    const { width, height } = canvasSize();
+// A texture of the canvas's format, the canvas's size unless given, to draw frames into without
+// showing them; `draw` puts the scene shown into it. The caller destroys `texture`.
+function offscreen({ width, height } = canvasSize()) {
     const texture = renderer.device.createTexture({ size: [width, height], format: format + '-srgb',
                                                     usage: GPUTextureUsage.RENDER_ATTACHMENT });
     return { texture, draw: () => renderer.draw(sceneShown(), texture.createView(), format + '-srgb', width, height) };
@@ -469,12 +476,20 @@ try {
     showBlur(test.blur);
     // Safari shades every sample under multisampling: the scene's own frames decide (step 76f),
     // unless the address forces it.
+    // A check during which the page went out of view is run again: a hidden page's frames are slowed.
     let multisampling = null;
     if (test.msaa === 'auto') {
-        await inView();
-        const target = offscreen();
-        multisampling = await checkMultisampling(renderer, target.draw);
-        target.texture.destroy();
+        let hidden;
+        const noteHidden = () => { if (document.visibilityState !== 'visible') hidden = true; };
+        document.addEventListener('visibilitychange', noteHidden);
+        do {
+            await inView();
+            hidden = false;
+            const target = offscreen(screenSize());
+            multisampling = await checkMultisampling(renderer, target.draw);
+            target.texture.destroy();
+        } while (hidden);
+        document.removeEventListener('visibilitychange', noteHidden);
         requestFrame();
     }
     if (test.bench) {
