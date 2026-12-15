@@ -141,7 +141,7 @@ By Evidence gives a reconstructed or hypothetical engraving its class's dark sha
 dark pale bronze) and leaves a surviving one in its own color. No part keeps a color of its own
 against its class (`EvidenceView.tinted`): the stones, the golden sphere and its rays turn pale,
 the phase sphere blue steel, its dark half dark blue steel; wood or stone turned to a metal
-drops its grain or flecks.
+drops its grain or flecks, here and when Mark Hypothetical pales it.
 
 The restored letters: each inscription types a restored letter as a small letter
 (`InscriptionLetter.isRestored`), and its `lettering(drawing:)` lays out either its surviving

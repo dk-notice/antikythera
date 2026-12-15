@@ -113,8 +113,7 @@ public struct EvidenceView: Equatable, Sendable {
     /// crank's cedar knob) is drawn pale too, so pale marks every hypothetical part (owner,
     /// 2026-12-15). Engraving keeps its own: it is lines cut in a part, not the part.
     public static func marked(_ material: Material, _ evidence: Evidence) -> Material {
-        guard evidence == .hypothetical, material == .turnedWood || decorative.contains(material) else { return material }
-        return material == .phaseDark ? .darkPaleBronze : .paleBronze
+        evidence == .hypothetical && (material == .turnedWood || decorative.contains(material)) ? .paleBronze : material
     }
 
     /// In the Bronze look the pale metals take their metal's shades (pale iron, iron), and the
