@@ -50,7 +50,9 @@ export class Renderer {
     // Asks the browser for a GPU, compiles the shaders and prepares the studio light (decoded,
     // mipmapped, blurred for each roughness). `studioURL` is the `.hdr` file.
     static async create(studioURL = new URL('studio_small_09_2k.hdr', import.meta.url)) {
-        if (!navigator.gpu) throw new NoWebGPU('This browser has no WebGPU. The model needs Chrome or Edge 113 or later, Safari 26 or later, or Firefox 141 or later on Windows.');
+        if (!navigator.gpu) throw new NoWebGPU('This browser has no WebGPU, which the model needs to draw it. Recent versions of Chrome, Edge and Safari have it.');
+        // The studio image is kept in half floats (studio.js), as on the Mac.
+        if (typeof Float16Array === 'undefined') throw new NoWebGPU('This browser is too old to draw the model: please update it.');
         const adapter = await navigator.gpu.requestAdapter();
         if (!adapter) throw new NoWebGPU('WebGPU is turned off or this GPU isn\'t supported, so the model can\'t be drawn.');
         const device = await adapter.requestDevice();
