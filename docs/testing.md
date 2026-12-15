@@ -23,11 +23,14 @@ Tests took 31.5 s: WebCoreTests 0.0 s, SceneTests 2.2 s, ModernSkyTests 0.0 s, M
 - **Over budget, or at a batch end:** `docs/howto.md`, "Tests still lean"; a test is removed
   only with the owner's OK (below).
 
-## No CI
+## CI
 
-There is no CI on GitHub (owner, 2026-12-06): GitHub's Macs are slow, virtual and have no real GPU,
-so they could run only part of the tests. The check is a full `scripts/test.sh` pass on a Mac that
-covers each push to `main` (`docs/howto.md`, "Guards").
+A Linux CI on GitHub (step 76b, [ci-and-site.md](features/ci-and-site.md)) runs, on every push:
+the tests of Mechanism, ModernSky, Geometry, Scene, WebCore and `ArchitectureTests`;
+`check-docs.py` and `check-tests.py`; and the WebAssembly core's check (`Web/core/check.mjs`).
+AppTests needs Metal and AppKit, so it runs only on a Mac: GitHub's Macs are slow, virtual and
+have no real GPU (owner, 2026-12-06). The gate is still a full `scripts/test.sh` pass on a Mac
+that covers each push to `main` (`docs/howto.md`, "Guards"); the CI is an independent second check.
 
 ## Kinds of test
 

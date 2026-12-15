@@ -71,7 +71,7 @@ all passed. A second run in the same checkout is refused while one is going (`bu
 
 Traps it guards against (details in the script's header): running from the wrong folder, a filter
 that matches nothing being reported as success, mixed XCTest and Swift Testing summaries, and
-build output outside `build/`. There is no CI: [testing.md](testing.md#no-ci).
+build output outside `build/`. The Linux CI runs only the portable part: [testing.md](testing.md#ci).
 
 ## Writing a test
 
@@ -444,8 +444,11 @@ Nothing is removed without the owner's OK.
 
 Before merging a change to Mechanism, ModernSky, Geometry, Scene or WebCore, run
 `Web/core/check.sh` as a command of its own and read its result: the WebAssembly build's readout,
-design manifest and arrays against the Mac's ([web-core.md](features/web-core.md)). A `DIFFERS`
-is looked at like a failed reference comparison. Only Mac-only code changed (Renderer, App): not
+design manifest and arrays against the Mac's, stored in the repository
+([web-core.md](features/web-core.md)). A `DIFFERS` is looked at like a failed reference
+comparison. A change to the readout's text fails `StoredReadoutTests` in `scripts/test.sh` first:
+copy its fresh `build/readouts.txt` over `Web/core/readouts.txt` once the difference is the one
+intended. The Linux CI runs the same check on every push ([ci-and-site.md](features/ci-and-site.md)). Only Mac-only code changed (Renderer, App): not
 needed.
 
 ### Checking the web renderer

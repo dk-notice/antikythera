@@ -34,6 +34,27 @@ jobs:
       - name: Test the portable modules
         run: swift test -c release -Xswiftc -enable-testing -Xswiftc -assert-config -Xswiftc Debug --disable-xctest
 
+  # The docs' links and names (check-docs.py), and no test removed or skipped unagreed
+  # (check-tests.py): against the push's previous commit, or where the branch left main.
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Check the docs
+        run: scripts/check-docs.py
+      - name: Check no test was removed or skipped
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = push ] && [ -n "$BEFORE" ] && [ "${BEFORE//0/}" != "" ] \
+             && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            scripts/check-tests.py --base "$BEFORE"
+          else
+            scripts/check-tests.py
+          fi
+
   # The core built to WebAssembly and compared with the Mac's stored results (Web/core/check.mjs),
   # then the site assembled; on main it is handed to the deploy job.
   web:
@@ -61,9 +82,9 @@ jobs:
         with:
           path: _site
 
-  # Publishes the site only once both checks passed, from main only.
+  # Publishes the site only once every job above passed, from main only.
   deploy:
-    needs: [portable-tests, web]
+    needs: [portable-tests, checks, web]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     permissions:

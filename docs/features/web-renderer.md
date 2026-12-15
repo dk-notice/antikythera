@@ -130,10 +130,8 @@ drawing without shadows or without occlusion on every front and back case, but n
   are untested. A browser with no `navigator.gpu` at all shows the message but wasn't tried.
 - `check.py` needs Chrome at its usual place in `/Applications`, and runs only by hand: no test
   in `scripts/test.sh` drives a browser.
-- `UniformLayoutTests` lives in AppTests, which needs Metal, so step 76b's Linux CI can't run it
-  as it stands.
-- The site isn't published: step 76b publishes it, and must copy the studio image, since a
-  symbolic link may not survive the copy.
+- `UniformLayoutTests` lives in AppTests, which needs Metal, so it runs only in the Mac's
+  `scripts/test.sh`, not in the Linux CI ([ci-and-site.md](ci-and-site.md#decisions)).
 
 ## Decisions
 

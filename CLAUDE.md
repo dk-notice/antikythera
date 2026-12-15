@@ -241,6 +241,11 @@ packages, so there is nothing for a dependency audit.
 - **Studio light on the web** (step 75): our own RGBE decoder in JavaScript for the bundled
   `studio_small_09_2k.hdr`, accepted as the font reader is (recommended, owner OK'd,
   2026-12-14): the file ships with the site and never comes from a user.
+- **The Linux CI and GitHub Pages** (step 76b; `.github/workflows/ci.yml`): runs on GitHub's
+  machines only, with Apple's official Swift image, swift.org's WebAssembly SDK checked by its
+  checksum, Ubuntu's Node and GitHub's own actions pinned to a commit; no secret stored, and
+  only the deploy job may write to Pages (in the step-76b plan the owner approved, 2026-12-14).
+  The published site is `Web/`'s files as they run locally.
 - **URL parameters on the web** (step 77): a shared link's settings are input someone else
   wrote. Each value is range-checked as the control channel's are, unknown keys are ignored,
   and nothing from the URL is inserted into the page as HTML (recommended, owner OK'd,
@@ -290,8 +295,11 @@ packages, so there is nothing for a dependency audit.
 
 - Run `scripts/test.sh` with nothing after it (no `| tail`, `;` or `&&`): its summary is already
   short, and the guard blocks a chained run.
-- No CI (owner, 2026-12-06): GitHub's Macs are slow, virtual and have no real GPU, as found in
-  Lepine. `scripts/test.sh` on the Mac before each merge is the check.
+- CI on Linux only (owner, 2026-12-10; step 76b): every push runs the portable modules' tests,
+  `check-docs.py`, `check-tests.py` and the WebAssembly core's check, and a push to `main` that
+  passes publishes the web viewer to GitHub Pages ([ci-and-site.md](docs/features/ci-and-site.md)).
+  The Mac side has none (owner, 2026-12-06: GitHub's Macs are slow, virtual and have no real
+  GPU), so `scripts/test.sh` on the Mac before each merge stays the check.
 - Tests use Swift Testing (`import Testing`), not XCTest, one test target per module
   (`Tests/<Module>Tests/`) plus `ArchitectureTests`. A suite or a single test is named for
   `scripts/test.sh` as `<Suite>` or `<Suite>/<test>`.
