@@ -55,3 +55,27 @@ export function viewProjection(camera, aspectRatio) {
     }
     return product;
 }
+
+// The inverse of a 4 × 4 matrix stored column by column, for the occlusion's
+// `inverseViewProjection`, as the Mac's `simd_float4x4.inverse`: Gauss–Jordan elimination with
+// partial pivoting, in doubles, from the 32-bit matrix the frame draws with.
+export function invert(m) {
+    // Rows of [M | I], row r holding M's row r: element (r, c) of M is m[4c + r].
+    const rows = [0, 1, 2, 3].map(r => [0, 1, 2, 3].map(c => m[4 * c + r]).concat([0, 1, 2, 3].map(c => (c === r ? 1 : 0))));
+    for (let c = 0; c < 4; c++) {
+        let pivot = c;
+        for (let r = c + 1; r < 4; r++) if (Math.abs(rows[r][c]) > Math.abs(rows[pivot][c])) pivot = r;
+        if (rows[pivot][c] === 0) throw new Error('the camera\'s matrix has no inverse');
+        [rows[c], rows[pivot]] = [rows[pivot], rows[c]];
+        const lead = rows[c][c];
+        rows[c] = rows[c].map(v => v / lead);
+        for (let r = 0; r < 4; r++) {
+            if (r === c) continue;
+            const k = rows[r][c];
+            rows[r] = rows[r].map((v, j) => v - k * rows[c][j]);
+        }
+    }
+    const out = new Float32Array(16);
+    for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) out[4 * c + r] = rows[r][4 + c];
+    return out;
+}

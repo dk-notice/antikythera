@@ -1,6 +1,14 @@
 [
-    { "name": "front-epoch", "view": "front", "date": "-204-05-12", "age": "toned" },
-    { "name": "back-epoch", "view": "back", "date": "-204-05-12", "age": "toned" },
-    { "name": "side-today", "view": "side", "date": "2026-12-14", "age": "toned" },
-    { "name": "front-used", "view": "front", "date": "2026-12-14", "age": "used" }
+    { "name": "front-epoch", "view": "front", "date": "-204-05-12", "age": "toned", "light": "off" },
+    { "name": "back-epoch", "view": "back", "date": "-204-05-12", "age": "toned", "light": "off" },
+    { "name": "side-today", "view": "side", "date": "2026-12-14", "age": "toned", "light": "off" },
+    { "name": "front-used", "view": "front", "date": "2026-12-14", "age": "used", "light": "off" },
+    { "name": "front-epoch-lit", "view": "front", "date": "-204-05-12", "age": "toned", "light": "on" },
+    { "name": "back-epoch-lit", "view": "back", "date": "-204-05-12", "age": "toned", "light": "on" },
+    { "name": "side-today-lit", "view": "side", "date": "2026-12-14", "age": "toned", "light": "on" },
+    { "name": "front-used-lit", "view": "front", "date": "2026-12-14", "age": "used", "light": "on" },
+    { "name": "front-quarter-year", "view": "front", "date": "-204-08-12T13:21", "age": "toned", "light": "on", "dragonHand": false },
+    { "name": "back-quarter-year", "view": "back", "date": "-204-08-12T13:21", "age": "toned", "light": "on", "dragonHand": false },
+    { "name": "front-lunar-ring", "view": "front", "date": "-204-08-12T13:21", "age": "toned", "light": "on", "dragonHand": false, "ring": 354 },
+    { "name": "front-dragon-hand", "view": "front", "date": "-204-12-20T00:54", "age": "toned", "light": "on" }
 ]

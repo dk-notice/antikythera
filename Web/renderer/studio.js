@@ -123,6 +123,22 @@ export function irradianceTerms({ width, height, pixels }) {
             }
         }
     }
+    return termsFromSums(sums);
+}
+
+// The same terms from single directions and their light (light times solid angle): one shadow
+// light's share (shadow-lights.js), as `StudioEnvironment.irradianceTerms(of:)`. `samples` holds
+// { direction: [x, y, z], light: [r, g, b] }.
+export function irradianceTermsOf(samples) {
+    const sums = Array.from({ length: 9 }, () => [0, 0, 0]);
+    for (const { direction: [x, y, z], light } of samples) {
+        const basis = [1, y, z, x, x * y, y * z, 3 * z * z - 1, x * z, x * x - y * y];
+        for (let c = 0; c < 3; c++) for (let k = 0; k < 9; k++) sums[k][c] += light[c] * basis[k];
+    }
+    return termsFromSums(sums);
+}
+
+function termsFromSums(sums) {
     // Basis constants squared (one for projecting, one for evaluating) times the cosine lobe's
     // weight per band (π, 2π/3, π/4), over π.
     const c0 = 0.282095, c1 = 0.488603, c2 = 1.092548, c3 = 0.315392, c4 = 0.546274;

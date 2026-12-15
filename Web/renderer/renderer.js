@@ -2,13 +2,17 @@
 // ported by hand to WebGPU, so both draw the mechanism alike. It draws the parts the core places
 // (core.js) with their meshes, lit by the studio (studio.js, environment.wgsl), into a 4×
 // multisampled high-range image, then tone-maps it into an sRGB target (mesh.wgsl, tone.wgsl).
-// One pass, as the Mac's window draws; no supersampling, as the web version exports no stills.
-// Not yet: ambient occlusion and shadows (step 75b), the cut (step 78).
+// Since step 75b, the ambient occlusion (occlusion.js) and the shadows (shadows.js) as the Mac
+// draws them. One pass, as the Mac's window draws; no supersampling, as the web version exports
+// no stills. Not yet: the cut (step 78).
 //
 // No libraries. Shader files are fetched next to this one.
 
 import { decodeRadiance, mipLevels, irradianceTerms, IRRADIANCE_LEVEL } from './studio.js';
 import { viewProjection } from './camera.js';
+import { ScreenSpaceOcclusion } from './occlusion.js';
+import { shadowLights, LIGHT_COUNT } from './shadow-lights.js';
+import { ShadowMaps, SHADOWS } from './shadows.js';
 
 // The Mac's constants, copied (each checked against its Swift twin by `UniformLayoutTests`).
 export const EXPOSURE = 1.15;               // FrameRenderer.exposure
@@ -57,21 +61,30 @@ export class Renderer {
         if (!adapter) throw new NoWebGPU('WebGPU is turned off or this GPU isn\'t supported, so the model can\'t be drawn.');
         const device = await adapter.requestDevice();
         const here = name => new URL(name, import.meta.url);
-        const [mapping, mesh, environment, tone, studio] = await Promise.all([
-            text(here('mapping.wgsl')), text(here('mesh.wgsl')), text(here('environment.wgsl')), text(here('tone.wgsl')),
-            fetch(studioURL).then(r => { if (!r.ok) throw new Error(`${studioURL}: ${r.status}`); return r.arrayBuffer(); })]);
-        const renderer = new Renderer(device, { mesh: mapping + mesh, environment: mapping + environment, tone });
-        await renderer.#prepareStudio(decodeRadiance(studio));
+        const names = ['mapping', 'mesh', 'environment', 'tone', 'occlusion', 'occlusion-passes', 'shadows', 'shadow-maps'];
+        const [studio, ...sources] = await Promise.all([
+            fetch(studioURL).then(r => { if (!r.ok) throw new Error(`${studioURL}: ${r.status}`); return r.arrayBuffer(); }),
+            ...names.map(name => text(here(`${name}.wgsl`)))]);
+        const wgsl = Object.fromEntries(names.map((name, i) => [name, sources[i]]));
+        // Each module is its file with the shared files it needs put in front, as Metal includes headers.
+        const renderer = new Renderer(device, {
+            mesh: wgsl.mapping + wgsl.occlusion + wgsl.shadows + wgsl.mesh,
+            environment: wgsl.mapping + wgsl.environment, tone: wgsl.tone,
+            occlusionPasses: wgsl.occlusion + wgsl['occlusion-passes'], shadowMaps: wgsl.shadows + wgsl['shadow-maps'] });
+        const image = decodeRadiance(studio);
+        await renderer.#prepareStudio(image, shadowLights(image));
         return renderer;
     }
 
     constructor(device, shaders) {
         this.device = device;
         this.meshes = [];  // the GPU's copy of the core's meshes, in its order, so an index names both
+        this.boxes = [];   // each mesh's { min, max }, for the shadow maps' bounds
         this.drawStride = Math.ceil(DRAW.size / device.limits.minUniformBufferOffsetAlignment)
             * device.limits.minUniformBufferOffsetAlignment;
         const module = code => device.createShaderModule({ code });
-        this.modules = { mesh: module(shaders.mesh), environment: module(shaders.environment), tone: module(shaders.tone) };
+        this.modules = { mesh: module(shaders.mesh), environment: module(shaders.environment), tone: module(shaders.tone),
+                         occlusionPasses: module(shaders.occlusionPasses), shadowMaps: module(shaders.shadowMaps) };
         this.frameLayout = device.createBindGroupLayout({ entries: [
             { binding: 0, visibility: GPUShaderStage.VERTEX | GPUShaderStage.FRAGMENT, buffer: {} },
             { binding: 1, visibility: GPUShaderStage.FRAGMENT, buffer: {} },
@@ -79,24 +92,39 @@ export class Renderer {
             { binding: 3, visibility: GPUShaderStage.FRAGMENT, texture: {} },
             { binding: 4, visibility: GPUShaderStage.FRAGMENT, sampler: {} },
             { binding: 5, visibility: GPUShaderStage.FRAGMENT, sampler: {} },
+            { binding: 6, visibility: GPUShaderStage.FRAGMENT, buffer: {} },  // the target's size
+            { binding: 7, visibility: GPUShaderStage.FRAGMENT, texture: { sampleType: 'unfilterable-float' } },  // occlusion
+        ] });
+        // The shadow lights' inputs (mesh.wgsl, group 2), given to both studio-lit pipelines.
+        this.shadowLayout = device.createBindGroupLayout({ entries: [
+            { binding: 0, visibility: GPUShaderStage.FRAGMENT, buffer: {} },
+            { binding: 1, visibility: GPUShaderStage.FRAGMENT, buffer: {} },
+            { binding: 2, visibility: GPUShaderStage.FRAGMENT, texture: { viewDimension: '2d-array' } },
+            { binding: 3, visibility: GPUShaderStage.FRAGMENT, texture: { sampleType: 'depth', viewDimension: '2d-array' } },
+            { binding: 4, visibility: GPUShaderStage.FRAGMENT, sampler: { type: 'non-filtering' } },
+            { binding: 5, visibility: GPUShaderStage.FRAGMENT, sampler: { type: 'comparison' } },
         ] });
         this.drawLayout = device.createBindGroupLayout({ entries: [
             { binding: 0, visibility: GPUShaderStage.VERTEX | GPUShaderStage.FRAGMENT,
               buffer: { hasDynamicOffset: true, minBindingSize: DRAW.size } },
         ] });
-        this.meshPipeline = device.createRenderPipeline({
-            layout: device.createPipelineLayout({ bindGroupLayouts: [this.frameLayout, this.drawLayout] }),
-            vertex: { module: this.modules.mesh, entryPoint: 'meshVertex', buffers: [{
-                // Position and normal, three floats each, as `GPUMesh` interleaves them.
-                arrayStride: 24,
-                attributes: [{ shaderLocation: 0, offset: 0, format: 'float32x3' },
-                             { shaderLocation: 1, offset: 12, format: 'float32x3' }] }] },
-            fragment: { module: this.modules.mesh, entryPoint: 'meshFragment', targets: [{ format: SCENE_FORMAT }] },
+        // Position and normal, three floats each, as `GPUMesh` interleaves them.
+        const vertexBuffers = [{ arrayStride: 24, attributes: [{ shaderLocation: 0, offset: 0, format: 'float32x3' },
+                                                               { shaderLocation: 1, offset: 12, format: 'float32x3' }] }];
+        // The studio-lit pipelines, by whether they cast shadows (`castShadows`, as the Mac's
+        // function constant).
+        this.meshPipelines = [false, true].map(castShadows => device.createRenderPipeline({
+            layout: device.createPipelineLayout({ bindGroupLayouts: [this.frameLayout, this.drawLayout, this.shadowLayout] }),
+            vertex: { module: this.modules.mesh, entryPoint: 'meshVertex', buffers: vertexBuffers },
+            fragment: { module: this.modules.mesh, entryPoint: 'meshFragment', targets: [{ format: SCENE_FORMAT }],
+                        constants: { castShadows: castShadows ? 1 : 0 } },
             // Meshes are closed, so back faces are never seen (until the cut, step 78).
             primitive: { topology: 'triangle-list', frontFace: 'ccw', cullMode: 'back' },
             depthStencil: { format: DEPTH_FORMAT, depthWriteEnabled: true, depthCompare: 'less' },
             multisample: { count: SAMPLE_COUNT },
-        });
+        }));
+        this.occlusion = new ScreenSpaceOcclusion(device, this.modules.mesh, this.modules.occlusionPasses,
+                                                  this.frameLayout, this.drawLayout, vertexBuffers);
         this.frameBuffer = device.createBuffer({ size: FRAME.size, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
         this.toneBuffer = device.createBuffer({ size: TONE.size, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
         const tone = new DataView(new ArrayBuffer(TONE.size));
@@ -111,22 +139,32 @@ export class Renderer {
 
     // The studio, as `StudioEnvironment.init` prepares it: the image with its mip levels at half
     // floats, the diffuse light's terms from level 3, then on the GPU the blur for each
-    // roughness and the DFG table.
-    async #prepareStudio(image) {
+    // roughness and the DFG table. Then the shadow lights, as `ShadowMaps.init`: each light alone
+    // blurred the same way into its own layer, and the maps they draw into.
+    async #prepareStudio(image, lights) {
         const device = this.device;
+        const used = [];  // destroyed once the GPU is done with them
+        // An image and its mip levels, made on the CPU (WebGPU has no `generateMipmaps`).
+        const upload = levels => {
+            const texture = device.createTexture({ size: [levels[0].width, levels[0].height], format: 'rgba16float',
+                mipLevelCount: levels.length, usage: GPUTextureUsage.TEXTURE_BINDING | GPUTextureUsage.COPY_DST });
+            levels.forEach((level, mipLevel) => device.queue.writeTexture({ texture, mipLevel }, level.pixels,
+                { bytesPerRow: level.width * 8 }, [level.width, level.height]));
+            used.push(texture);
+            return texture;
+        };
         const levels = mipLevels(image);
-        const source = device.createTexture({ size: [image.width, image.height], format: 'rgba16float',
-            mipLevelCount: levels.length, usage: GPUTextureUsage.TEXTURE_BINDING | GPUTextureUsage.COPY_DST });
-        levels.forEach((level, mipLevel) => device.queue.writeTexture({ texture: source, mipLevel }, level.pixels,
-            { bytesPerRow: level.width * 8 }, [level.width, level.height]));
         this.irradiance = device.createBuffer({ size: 144, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
         device.queue.writeBuffer(this.irradiance, 0, irradianceTerms(levels[IRRADIANCE_LEVEL]));
 
         this.environmentSampler = device.createSampler({ magFilter: 'linear', minFilter: 'linear', mipmapFilter: 'linear',
                                                          addressModeU: 'repeat', addressModeV: 'clamp-to-edge' });
         this.tableSampler = device.createSampler({ magFilter: 'linear', minFilter: 'linear' });
-        this.prefiltered = device.createTexture({ size: [PREFILTERED_WIDTH, PREFILTERED_WIDTH / 2], format: 'rgba16float',
-            mipLevelCount: PREFILTERED_LEVELS, usage: GPUTextureUsage.TEXTURE_BINDING | GPUTextureUsage.STORAGE_BINDING });
+        const blurred = layers => device.createTexture({ size: [PREFILTERED_WIDTH, PREFILTERED_WIDTH / 2, layers],
+            format: 'rgba16float', mipLevelCount: PREFILTERED_LEVELS,
+            usage: GPUTextureUsage.TEXTURE_BINDING | GPUTextureUsage.STORAGE_BINDING });
+        this.prefiltered = blurred(1);
+        const lightPrefiltered = blurred(LIGHT_COUNT);
         this.dfg = device.createTexture({ size: [DFG_SIZE, DFG_SIZE], format: 'rgba16float',
             usage: GPUTextureUsage.TEXTURE_BINDING | GPUTextureUsage.STORAGE_BINDING });
 
@@ -136,25 +174,33 @@ export class Renderer {
             compute: { module: this.modules.environment, entryPoint: 'integrateDFG' } });
         const encoder = device.createCommandEncoder();
         const pass = encoder.beginComputePass();
-        const used = [source];  // destroyed once the GPU is done with them
         pass.setPipeline(prefilter);
-        for (let level = 0; level < PREFILTERED_LEVELS; level++) {
-            const parameters = new DataView(new ArrayBuffer(16));
-            parameters.setFloat32(PREFILTER.roughness, level / (PREFILTERED_LEVELS - 1), true);
-            parameters.setUint32(PREFILTER.sampleCount, PREFILTER_SAMPLES, true);
-            parameters.setFloat32(PREFILTER.sourceTexelSolidAngle, 4 * Math.PI / (image.width * image.height), true);
-            const buffer = device.createBuffer({ size: 16, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
-            device.queue.writeBuffer(buffer, 0, parameters.buffer);
-            used.push(buffer);
-            pass.setBindGroup(0, device.createBindGroup({ layout: prefilter.getBindGroupLayout(0), entries: [
-                { binding: 0, resource: source.createView() },
-                { binding: 1, resource: this.prefiltered.createView({ baseMipLevel: level, mipLevelCount: 1 }) },
-                { binding: 2, resource: { buffer } },
-                { binding: 3, resource: this.environmentSampler },
-            ] }));
-            const width = PREFILTERED_WIDTH >> level, height = (PREFILTERED_WIDTH / 2) >> level;
-            pass.dispatchWorkgroups(Math.ceil(width / 16), Math.ceil(height / 16));
-        }
+        // `source` blurred for every roughness into layer `layer` of `target`, as
+        // `StudioEnvironment.encodePrefilter`.
+        const encodePrefilter = (source, target, layer) => {
+            for (let level = 0; level < PREFILTERED_LEVELS; level++) {
+                const parameters = new DataView(new ArrayBuffer(16));
+                parameters.setFloat32(PREFILTER.roughness, level / (PREFILTERED_LEVELS - 1), true);
+                parameters.setUint32(PREFILTER.sampleCount, PREFILTER_SAMPLES, true);
+                parameters.setFloat32(PREFILTER.sourceTexelSolidAngle, 4 * Math.PI / (source.width * source.height), true);
+                const buffer = device.createBuffer({ size: 16, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
+                device.queue.writeBuffer(buffer, 0, parameters.buffer);
+                used.push(buffer);
+                pass.setBindGroup(0, device.createBindGroup({ layout: prefilter.getBindGroupLayout(0), entries: [
+                    { binding: 0, resource: source.createView() },
+                    { binding: 1, resource: target.createView({ dimension: '2d', baseMipLevel: level, mipLevelCount: 1,
+                                                                baseArrayLayer: layer, arrayLayerCount: 1 }) },
+                    { binding: 2, resource: { buffer } },
+                    { binding: 3, resource: this.environmentSampler },
+                ] }));
+                const width = PREFILTERED_WIDTH >> level, height = (PREFILTERED_WIDTH / 2) >> level;
+                pass.dispatchWorkgroups(Math.ceil(width / 16), Math.ceil(height / 16));
+            }
+        };
+        encodePrefilter(upload(levels), this.prefiltered, 0);
+        lights.forEach((light, k) =>
+            encodePrefilter(upload(mipLevels({ width: image.width, height: image.height, pixels: light.pixels })),
+                            lightPrefiltered, k));
         const samples = device.createBuffer({ size: 16, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
         device.queue.writeBuffer(samples, 0, new Uint32Array([DFG_SAMPLES, 0, 0, 0]));
         used.push(samples);
@@ -169,14 +215,25 @@ export class Renderer {
         await device.queue.onSubmittedWorkDone();
         used.forEach(resource => resource.destroy());
 
-        this.frameGroup = device.createBindGroup({ layout: this.frameLayout, entries: [
-            { binding: 0, resource: { buffer: this.frameBuffer } },
-            { binding: 1, resource: { buffer: this.irradiance } },
-            { binding: 2, resource: this.prefiltered.createView() },
-            { binding: 3, resource: this.dfg.createView() },
-            { binding: 4, resource: this.environmentSampler },
-            { binding: 5, resource: this.tableSampler },
-        ] });
+        this.shadowMaps = new ShadowMaps(device, lights, lightPrefiltered, this.modules.shadowMaps, this.drawLayout,
+                                         ENVIRONMENT_TURN);
+        const samplers = [device.createSampler({ magFilter: 'nearest', minFilter: 'nearest' }),
+                          device.createSampler({ magFilter: 'linear', minFilter: 'linear', compare: 'less-equal' })];
+        const shadowGroup = (uniforms, irradiance, prefiltered, maps) => device.createBindGroup({
+            layout: this.shadowLayout, entries: [
+                { binding: 0, resource: { buffer: uniforms } }, { binding: 1, resource: { buffer: irradiance } },
+                { binding: 2, resource: prefiltered.createView({ dimension: '2d-array' }) },
+                { binding: 3, resource: maps.createView({ dimension: '2d-array' }) },
+                { binding: 4, resource: samplers[0] }, { binding: 5, resource: samplers[1] }] });
+        this.shadowGroup = shadowGroup(this.shadowMaps.uniforms, this.shadowMaps.irradiance, lightPrefiltered,
+                                       this.shadowMaps.maps);
+        // Without shadows the pipeline still takes group 2 (mesh.wgsl says why): a stand-in of the
+        // smallest size, never read.
+        const tiny = (format, size) => device.createTexture({ size: [1, 1, LIGHT_COUNT], format,
+                                                              usage: GPUTextureUsage.TEXTURE_BINDING });
+        const zeros = size => device.createBuffer({ size, usage: GPUBufferUsage.UNIFORM });
+        this.noShadowGroup = shadowGroup(zeros(SHADOWS.size), zeros(LIGHT_COUNT * 144), tiny('rgba16float'),
+                                         tiny('depth32float'));
     }
 
     // Copies to the GPU the core's meshes added since the last call, up to `count` (what
@@ -200,18 +257,28 @@ export class Renderer {
             };
             this.meshes.push({ vertices: buffer(interleaved, GPUBufferUsage.VERTEX),
                                indices: buffer(indices, GPUBufferUsage.INDEX), indexCount: indices.length });
+            const box = { min: [Infinity, Infinity, Infinity], max: [-Infinity, -Infinity, -Infinity] };
+            for (let i = 0; i < positions.length; i++) {
+                box.min[i % 3] = Math.min(box.min[i % 3], positions[i]);
+                box.max[i % 3] = Math.max(box.max[i % 3], positions[i]);
+            }
+            this.boxes.push(box);
         }
     }
 
-    // Draws `scene` ({ parts, camera, finishes }) into `view`, a texture view of an sRGB format
-    // (`format`), `width` × `height`. Returns once the commands are submitted.
+    // Draws `scene` ({ parts, camera, finishes, occlusion, shadows }) into `view`, a texture view
+    // of an sRGB format (`format`), `width` × `height`; occlusion and shadows are on unless
+    // `false`, as in the Mac app. Returns once the commands are submitted. As
+    // `FrameRenderer.renderFrame` with one pass: the shadow maps if the parts moved, the
+    // occlusion, the studio-lit parts, then the tone mapping.
     draw(scene, view, format, width, height) {
         const device = this.device;
         const targets = this.#targets(width, height);
+        const occluded = scene.occlusion !== false, shadowed = scene.shadows !== false;
         // The frame: the camera, the studio's turn and blur levels; the cut's fields stay zero.
         const frame = new DataView(new ArrayBuffer(FRAME.size));
-        viewProjection(scene.camera, width / Math.max(height, 1))
-            .forEach((v, i) => frame.setFloat32(FRAME.viewProjection + 4 * i, v, true));
+        const matrix = viewProjection(scene.camera, width / Math.max(height, 1));
+        matrix.forEach((v, i) => frame.setFloat32(FRAME.viewProjection + 4 * i, v, true));
         scene.camera.position.forEach((v, i) => frame.setFloat32(FRAME.cameraPosition + 4 * i, v, true));
         frame.setFloat32(FRAME.environmentTurn, ENVIRONMENT_TURN, true);
         frame.setFloat32(FRAME.prefilteredLevels, PREFILTERED_LEVELS, true);
@@ -229,24 +296,34 @@ export class Renderer {
         const draws = new DataView(new ArrayBuffer(size));
         parts.forEach((part, i) => this.#writeDraw(draws, i * this.drawStride, part, scene.finishes));
         device.queue.writeBuffer(this.drawBuffer, 0, draws.buffer);
+        // Every part, its uniforms bound, into a pass whose pipeline and group 0 are set.
+        const drawParts = pass => parts.forEach((part, i) => {
+            const mesh = this.meshes[part.mesh];
+            if (!mesh) throw new Error(`part ${part.name} draws mesh ${part.mesh}, not copied yet: call catchUp first`);
+            pass.setBindGroup(1, this.drawGroup, [i * this.drawStride]);
+            pass.setVertexBuffer(0, mesh.vertices);
+            pass.setIndexBuffer(mesh.indices, 'uint32');
+            pass.drawIndexed(mesh.indexCount);
+        });
 
         const encoder = device.createCommandEncoder();
+        if (shadowed) this.shadowMaps.encode(encoder, parts, this.boxes, drawParts);
+        let frameGroup = targets.openGroup;
+        if (occluded) {
+            this.occlusion.encode(encoder, { camera: scene.camera, viewProjection: matrix, width, height,
+                drawParts: pass => { pass.setBindGroup(0, targets.openGroup); drawParts(pass); } });
+            frameGroup = targets.occludedGroup;
+        }
         const light = encoder.beginRenderPass({
             colorAttachments: [{ view: targets.samples, resolveTarget: targets.resolved, loadOp: 'clear',
                                  clearValue: [0, 0, 0, 0], storeOp: 'discard' }],
             depthStencilAttachment: { view: targets.depths, depthLoadOp: 'clear', depthClearValue: 1,
                                       depthStoreOp: 'discard' },
         });
-        light.setPipeline(this.meshPipeline);
-        light.setBindGroup(0, this.frameGroup);
-        parts.forEach((part, i) => {
-            const mesh = this.meshes[part.mesh];
-            if (!mesh) throw new Error(`part ${part.name} draws mesh ${part.mesh}, not copied yet: call catchUp first`);
-            light.setBindGroup(1, this.drawGroup, [i * this.drawStride]);
-            light.setVertexBuffer(0, mesh.vertices);
-            light.setIndexBuffer(mesh.indices, 'uint32');
-            light.drawIndexed(mesh.indexCount);
-        });
+        light.setPipeline(this.meshPipelines[shadowed ? 1 : 0]);
+        light.setBindGroup(0, frameGroup);
+        light.setBindGroup(2, shadowed ? this.shadowGroup : this.noShadowGroup);
+        drawParts(light);
         light.end();
 
         const tone = encoder.beginRenderPass({ colorAttachments: [{ view, loadOp: 'clear', clearValue: [0, 0, 0, 1],
@@ -306,18 +383,33 @@ export class Renderer {
     }
 
     // The multisampled light and depth images and the resolved light, for one target size, made
-    // again when the size changes.
+    // again when the size changes; and the frame's bind groups, which hold the target's size and
+    // the occlusion at that size (or the open stand-in, with occlusion off).
     #targets(width, height) {
         if (this.targets?.width === width && this.targets?.height === height) return this.targets;
-        if (this.targets) for (const t of ['samplesTexture', 'depthsTexture', 'resolvedTexture']) this.targets[t].destroy();
+        if (this.targets) for (const t of ['samplesTexture', 'depthsTexture', 'resolvedTexture', 'sizeBuffer']) this.targets[t].destroy();
         const make = (format, sampleCount, usage) =>
             this.device.createTexture({ size: [width, height], format, sampleCount, usage });
         const samplesTexture = make(SCENE_FORMAT, SAMPLE_COUNT, GPUTextureUsage.RENDER_ATTACHMENT);
         const depthsTexture = make(DEPTH_FORMAT, SAMPLE_COUNT, GPUTextureUsage.RENDER_ATTACHMENT);
         const resolvedTexture = make(SCENE_FORMAT, 1, GPUTextureUsage.RENDER_ATTACHMENT | GPUTextureUsage.TEXTURE_BINDING);
         const resolved = resolvedTexture.createView();
+        const sizeBuffer = this.device.createBuffer({ size: 16, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
+        this.device.queue.writeBuffer(sizeBuffer, 0, new Float32Array([width, height, 0, 0]));
+        const frameGroup = occlusion => this.device.createBindGroup({ layout: this.frameLayout, entries: [
+            { binding: 0, resource: { buffer: this.frameBuffer } },
+            { binding: 1, resource: { buffer: this.irradiance } },
+            { binding: 2, resource: this.prefiltered.createView({ dimension: '2d' }) },
+            { binding: 3, resource: this.dfg.createView() },
+            { binding: 4, resource: this.environmentSampler },
+            { binding: 5, resource: this.tableSampler },
+            { binding: 6, resource: { buffer: sizeBuffer } },
+            { binding: 7, resource: occlusion },
+        ] });
         this.targets = {
-            width, height, samplesTexture, depthsTexture, resolvedTexture,
+            width, height, samplesTexture, depthsTexture, resolvedTexture, sizeBuffer,
+            openGroup: frameGroup(this.occlusion.open.createView()),
+            occludedGroup: frameGroup(this.occlusion.view(width, height)),
             samples: samplesTexture.createView(), depths: depthsTexture.createView(), resolved,
             toneGroup: this.device.createBindGroup({ layout: this.#tonePipeline('rgba8unorm-srgb').getBindGroupLayout(0),
                 entries: [{ binding: 0, resource: resolved }, { binding: 1, resource: { buffer: this.toneBuffer } }] }),

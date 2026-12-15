@@ -1,11 +1,10 @@
 // Drawing meshes for the web (step 75a): a port of Sources/Renderer/Shaders.metal's studio-lit
 // path, MeshShading.h and Finishes.h, kept in the same order and with the same names, so a
 // change to one is easy to carry to the other. The comments that explain *why* are in the Metal
-// files; here only what differs is said, and which numbers were chosen, not published. mapping.wgsl is put in front of this file by renderer.js.
-//
-// Not yet ported: the ambient occlusion and the shadow maps (step 75b), and the cut (the cutaway
-// view, step 78). Without them the Mac draws exactly this: `occludedLight` with both shares 1
-// and no shadow lights (`offDrawsTheStudioLightAlone`).
+// files; here only what differs is said, and which numbers were chosen, not published.
+// renderer.js puts mapping.wgsl, occlusion.wgsl and shadows.wgsl in front of this file. The
+// ambient occlusion and the shadows came in step 75b; not yet ported: the cut (the cutaway view,
+// step 78).
 //
 // The structs below are laid out as Metal lays out MeshShading.h's, where a float3 takes 16
 // bytes: WGSL puts a scalar straight after a vec3f, at +12, so each such field carries
@@ -51,7 +50,20 @@ struct DrawUniforms {
 @group(0) @binding(3) var dfgTable: texture_2d<f32>;
 @group(0) @binding(4) var environment: sampler;  // linear, mip linear, repeating across, clamped down
 @group(0) @binding(5) var table: sampler;        // linear, clamped
+@group(0) @binding(6) var<uniform> targetSize: vec2f;      // pixels, as Metal's buffer(4)
+@group(0) @binding(7) var occlusion: texture_2d<f32>;      // half size, or 1 × 1 and open with occlusion off
 @group(1) @binding(0) var<uniform> draw: DrawUniforms;
+
+// The shadow lights' inputs (Shaders.metal's `ShadowInputs`), read only when `castShadows` is
+// set. WGSL counts a binding as used whether or not its branch runs, so a pipeline without
+// shadows is still given them: renderer.js binds a stand-in of the smallest size then.
+override castShadows: bool = false;  // Metal's function constant, set per pipeline
+@group(2) @binding(0) var<uniform> shadowUniforms: ShadowUniforms;
+@group(2) @binding(1) var<uniform> lightIrradiance: array<vec4f, 27>;  // nine a light
+@group(2) @binding(2) var lightPrefiltered: texture_2d_array<f32>;     // each light blurred as `prefiltered`
+@group(2) @binding(3) var shadowMaps: texture_depth_2d_array;
+@group(2) @binding(4) var nearest: sampler;              // non-filtering, clamped (Metal's `nearest`)
+@group(2) @binding(5) var compare: sampler_comparison;   // linear, less-equal, clamped
 
 struct Vertex {
     @location(0) position: vec3f,
@@ -87,8 +99,9 @@ fn inStudio(d: vec3f, turn: f32) -> vec3f {
     return vec3f(c * d.x - s * d.z, d.y, s * d.x + c * d.z);
 }
 
-fn irradiance(n: vec3f) -> vec3f {
-    let t = irradianceTerms;
+// Metal passes a pointer to nine terms; WGSL can't point into a uniform array, so they come
+// by value: the whole studio's (`irradianceTerms`) or one light's (`lightTerms`).
+fn irradiance(n: vec3f, t: array<vec4f, 9>) -> vec3f {
     return max(t[0].rgb + t[1].rgb * n.y + t[2].rgb * n.z + t[3].rgb * n.x
                + t[4].rgb * (n.x * n.y) + t[5].rgb * (n.y * n.z) + t[6].rgb * (3 * n.z * n.z - 1)
                + t[7].rgb * (n.x * n.z) + t[8].rgb * (n.x * n.x - n.y * n.y), vec3f(0));
@@ -383,9 +396,19 @@ fn specularDirection(n: vec3f, v: vec3f, s: Surface, roughness: f32) -> vec3f {
 
 // --- Shaders.metal --------------------------------------------------------------------------------
 
-// The studio's light reflected from a surface at `p`: `studioLight` without shadow lights, and
-// `occludedLight` with the occlusion open everywhere (step 75b brings both).
-fn studioLight(p: vec3f, surface: Surface, roughness: f32) -> vec3f {
+struct StudioLight {
+    diffuse: vec3f,
+    specular: vec3f,
+    direct: vec3f,
+}
+
+fn lightTerms(k: u32) -> array<vec4f, 9> {
+    var t: array<vec4f, 9>;
+    for (var i = 0u; i < 9; i++) { t[i] = lightIrradiance[9 * k + i]; }
+    return t;
+}
+
+fn studioLight(position: vec4f, p: vec3f, surface: Surface, roughness: f32) -> StudioLight {
     let n = surface.normal;
     let v = normalize(frame.cameraPosition - p);
     let NoV = max(dot(n, v), 1e-4);
@@ -401,8 +424,32 @@ fn studioLight(p: vec3f, surface: Surface, roughness: f32) -> vec3f {
     let specular = reflected * energyCompensation
         * textureSampleLevel(prefiltered, environment, equirectFromDirection(inStudio(r, frame.environmentTurn)), lod).rgb;
     let facing = inStudio(n, frame.environmentTurn);
-    let diffuse = albedo * (1 - reflected) * irradiance(facing);
-    return diffuse + specular;
+    let mirrored = equirectFromDirection(inStudio(r, frame.environmentTurn));
+    let diffuse = albedo * (1 - reflected) * irradiance(facing, irradianceTerms);
+    var light = StudioLight(diffuse, specular, vec3f(0));
+    if (castShadows) {
+        let turn = shadowTurn(position.xy, shadowUniforms.seed, shadowUniforms.turned);
+        var shareDiffuse = vec3f(0);
+        var shareSpecular = vec3f(0);
+        for (var k = 0u; k < SHADOW_LIGHT_COUNT; k++) {
+            let d = albedo * (1 - reflected) * irradiance(facing, lightTerms(k));
+            let s = reflected * energyCompensation * textureSampleLevel(lightPrefiltered, environment, mirrored, k, lod).rgb;
+            shareDiffuse += d;
+            shareSpecular += s;
+            let lit = lightVisibility(shadowUniforms.lights[k], shadowUniforms.bias, shadowMaps, nearest, compare, k,
+                                      p, n, r, roughness * roughness, turn);
+            light.direct += lit.x * d + lit.y * s;
+        }
+        light.diffuse = max(light.diffuse - shareDiffuse, vec3f(0));
+        light.specular = max(light.specular - shareSpecular, vec3f(0));
+    }
+    return light;
+}
+
+fn occludedLight(position: vec4f, p: vec3f, normal: vec3f, surface: Surface, roughness: f32) -> vec3f {
+    let light = studioLight(position, p, surface, roughness);
+    let o = occlusionAt(position.xy, p, normalize(normal), roughness, frame.cameraPosition, occlusion, targetSize);
+    return light.diffuse * pow(o.diffuse, surface.recess) + light.specular * pow(o.specular, surface.recess) + light.direct;
 }
 
 // Light in the scene's own units; alpha 1 marks a covered sample, so after the multisample
@@ -411,5 +458,14 @@ fn studioLight(p: vec3f, surface: Surface, roughness: f32) -> vec3f {
 fn meshFragment(f: Fragment) -> @location(0) vec4f {
     let surface = finishedSurface(f.normal, f.objectPosition, f.objectNormal);
     let roughness = clampedRoughness(filteredRoughness(surface.roughness, normalize(f.normal)));
-    return vec4f(studioLight(f.worldPosition, surface, roughness), 1);
+    return vec4f(occludedLight(f.position, f.worldPosition, f.normal, surface, roughness), 1);
+}
+
+// --- AmbientOcclusion.metal -----------------------------------------------------------------------
+
+// The occlusion's first pass, at half size: each pixel's distance from the camera (0 where nothing
+// is). Here rather than in occlusion-passes.wgsl, as it shares this file's vertex shader.
+@fragment
+fn meshDistanceFragment(f: Fragment) -> @location(0) f32 {
+    return length(f.worldPosition - frame.cameraPosition);
 }

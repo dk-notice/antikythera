@@ -11,7 +11,7 @@
      for a person opening the page in a browser. -->
 <pre id="result">running</pre>
 <script type="module">
-import { loadCore } from '../core/core.js';
+import { loadCore, STANDARD_OPTIONS } from '../core/core.js';
 import { Renderer } from './renderer.js';
 import { namedView } from './camera.js';
 
@@ -83,10 +83,15 @@ async function check() {
     core.buildScene();
     const answers = [];
     for (const c of cases) {
-        const { parts, meshCount, leftOff } = core.parts(c.date, { age: c.age });
+        // The ring (code 3) and the Dragon Hand (code 5) as the case says, the rest standard.
+        const options = STANDARD_OPTIONS.map((code, i) =>
+            i === 3 ? (c.ring ?? 365) : i === 5 ? ((c.dragonHand ?? true) ? 1 : 0) : code);
+        const { parts, meshCount, leftOff } = core.parts(c.date, { age: c.age, options });
         if (leftOff.length) throw new Error(`lettering left off: ${leftOff.join('; ')}`);
         renderer.catchUp(core, meshCount);
-        const web = await renderer.capture({ parts, camera: namedView(c.view), finishes: true }, WIDTH, HEIGHT);
+        const lit = c.light === 'on';
+        const web = await renderer.capture({ parts, camera: namedView(c.view), finishes: true, occlusion: lit, shadows: lit },
+                                           WIDTH, HEIGHT);
         const mac = await macPixels(`.check/mac-${c.name}.png`);
         answers.push({ name: c.name, ...compare(web, mac), png: png(web) });
     }
