@@ -57,15 +57,14 @@ record names it.
 
 ## Files
 
-- `Sources/Scene/Age.swift` (`Age`, `Material.polishedBronze`, `Material.usedBronze`)
-- `Sources/Renderer/Finishes.h` (`wearSurface`, `Surface.recess`), `Shaders.metal` (the recess in
-  `occludedLight`), `MeshShading.h` and `FrameRenderer.swift` (`DrawUniforms.worn`,
-  `rubbedColor`), `RenderScene.swift` (`RenderScene.age`)
-- The switch: `ControlCommand.swift`, `Viewer.swift`, `LaunchOptions.swift`,
-  `SavedSettings.swift`, `AntikytheraApp.swift` (View → Age), `SettingsPanel.swift`,
-  `ExportRecord.swift`, `Movie.swift`, `AntikytheraMain.swift`
-- Tests: `AgeTests`, and the switch in `ControlChannelTests`, `LaunchOptionsTests`,
-  `SavedSettingsTests`, `ExportCreditTests`
+- `Age` and its two bronzes (`Material.polishedBronze`, `Material.usedBronze`), in Scene;
+  `RenderScene.age`, and the swap and the worn flag in `FrameRenderer`, in the Renderer, whose
+  finishes shader works out the wear (`wearSurface`) and darkens the recesses.
+- The switch: `LaunchOptions`, `ControlCommand` and `Viewer`, `SavedSettings`, the View menu and
+  `SettingsPanel`, `ExportRecord`, `Movie`, in App.
+- Tests: `AgeTests` (each age's color, Used's wear), `AgeColorTests` (only plain bronze ages);
+  the switch in `ControlChannelTests`, `LaunchOptionsTests`, `SavedSettingsTests`,
+  `ExportCreditTests`.
 
 ## Known limits
 

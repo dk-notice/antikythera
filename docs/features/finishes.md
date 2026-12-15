@@ -64,7 +64,7 @@ names it.
   veins) fades out when it covers fewer than about 4 pixels and is gone below 2, so a far view
   stays calm and a turning part doesn't shimmer. The grooves' stretched reflections don't fade:
   they change smoothly from pixel to pixel.
-- **Who gets what** (`PartFinish`, App): by material first (wood, boxwood, lapis, turquoise,
+- **Who gets what** (`PartFinish`, Scene): by material first (wood, boxwood, lapis, turquoise,
   iron), then for bronze a name ending " pin" filed, then the last word of the name ("arbor", "tube", "hub" … turned; "Plate",
   "Cover", "ring" and the Strap scraped; the rest sheet). A follower's hub, named for its
   follower, is marked turned where it is drawn (`ScenePart.turned`). A new part gets a finish
@@ -75,16 +75,16 @@ names it.
 
 ## Files
 
-- `Sources/Scene/Finish.swift` (`Finish`, its kinds and seed), `DrawItem.swift` (`DrawItem.finish`)
-- `Sources/Renderer/Finishes.h` (the marks and `finishedSurface`), `Shaders.metal` (lighting
-  with the finished surface), `MeshShading.h` (`DrawUniforms.finish`, the part-frame position),
-  `RenderScene.swift` (`RenderScene.finishes`), `FrameRenderer.swift`
-- `Sources/Geometry/CaseShape.swift` (the boards), `Mesh.swift` (`Box`, `Mesh.bounds`)
-- `Sources/Scene/PartFinish.swift` (`boards`), `ScenePart.swift` (`turned()`)
-- The switch: `Sources/AntikytheraApp/ControlCommand.swift`, `Viewer.swift`, `LaunchOptions.swift`, `SavedSettings.swift`,
-  `AntikytheraApp.swift`, `SettingsPanel.swift`, `ExportRecord.swift`, `Movie.swift`
-- Tests: `FinishTests`, `ReferenceImageTests` (the stored pictures, finished), and the switch in
-  `ControlChannelTests`, `LaunchOptionsTests`, `SavedSettingsTests`, `ExportCreditTests`
+- `Finish` (its kinds and seed) and `DrawItem.finish`, in Scene; who gets what in `PartFinish`
+  and `ScenePart.turned()`, in Scene; the boards from `CaseShape`, as Geometry's `Box`.
+- The marks, in the Renderer's finishes shader (`finishedSurface`), lit by the main shader with
+  the part-frame position passed in `DrawUniforms`; `RenderScene.finishes` and `FrameRenderer`.
+- The switch: `LaunchOptions`, `ControlCommand` and `Viewer`, `SavedSettings`, the View menu and
+  `SettingsPanel`, `ExportRecord`, `Movie`, in App.
+- Tests: `FinishTests` (who gets what, one grain per board, flush plates scraped together, marks
+  moving with their parts and faint in a whole view), `ReferenceImageTests` (the stored pictures,
+  finished); the switch in `ControlChannelTests`, `LaunchOptionsTests`, `SavedSettingsTests`,
+  `ExportCreditTests`.
 
 ## Known limits
 

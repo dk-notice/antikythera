@@ -105,20 +105,17 @@ plain `swift build` has no `Info.plist`, so its record says "commit unknown".
 
 ## Files
 
-- `Sources/Mechanism/HypotheticalGroup.swift`: the groups and which parts fall in each.
-- `Sources/Mechanism/ReconstructionCredit.swift`: the first line and the departures with their
-  sources.
-- `Sources/Mechanism/Connections.swift`: each entry's group, `Connections.group(of:)`.
-- `Sources/AntikytheraApp/ExportCredit.swift`: the lines, fitted and uncut.
-- `Sources/AntikytheraApp/ExportRecord.swift`: the record, the settings as arguments, a still's
-  record and its PNG.
-- `Sources/AntikytheraApp/PictureCaption.swift`: the date and credit drawn in a picture's corner.
-- `Sources/AntikytheraApp/Movie.swift`, `MovieWriter.swift`, `LayoutDrawing.swift`,
-  `FrontLayoutDrawing.swift`, `TrainDrawing.swift`, `Viewer.swift` (`capture`),
-  `AntikytheraMain.swift` (`--render`): where each output adds it.
-- `scripts/make-app.sh`: the commit in `Info.plist`.
-- Tests: `Tests/MechanismTests/ReconstructionCreditTests.swift`,
-  `Tests/AppTests/ExportCreditTests.swift`.
+- In Mechanism: `HypotheticalGroup` (the groups and which parts fall in each), each entry's
+  group in `Connections` (`Connections.group(of:)`), and `ReconstructionCredit` (the first line,
+  the departures with their sources).
+- In App: `ExportCredit` (the lines, fitted and uncut), `ExportRecord` (the record, the settings
+  as arguments, a still's record and its PNG), `PictureCaption` (drawn in a picture's corner);
+  each output adds them in `Movie` and `MovieWriter`, `LayoutDrawing`, `FrontLayoutDrawing`,
+  `TrainDrawing`, `Viewer` (`capture`) and `AntikytheraMain` (`--render`).
+- `scripts/make-app.sh` writes the commit into `Info.plist`.
+- Tests: `ReconstructionCreditTests` (every hypothetical part in a group, the departures and
+  their sources), `ExportCreditTests` (the lines fitted, the record read back as the same
+  settings, kept in a still and a movie, every picture output carrying it unless turned off).
 
 ## Known limits
 
