@@ -2,15 +2,30 @@
 
 ## What it does
 
-The mechanism in a web browser, with the Mac window's control bar: Front, Back and Side; the
-date field with its year, month and day steps, Now and Epoch; the crank knob; running backwards
-or forwards at the bar's speeds. The date, b1's angle and "Hypothetical parts shown in bronze"
-sit above the bar's left end, as on the Mac. It draws the Mac's default look, all bronze, the
-inscriptions' restored letters drawn ([evidence-view.md](evidence-view.md)). Dragging, the wheel and a trackpad or touch screen move the camera. It draws what the Mac app
-draws, lit the same way ([web-renderer.md](web-renderer.md)). The Settings panel and the views
-(plates, evidence, labels, cutaway and the rest) come in steps 77 and 78.
+The mechanism in a web browser, full-window on a dark ground, with floating frosted-glass
+controls and no page chrome. It opens at today, Live (following the clock), at a gentle
+three-quarter angle that shows the whole case. Every gear, pointer and dial is where the Mac
+app puts it, drawn and lit the same way ([web-renderer.md](web-renderer.md)), in the Mac's
+default look: all bronze, the inscriptions' restored letters drawn
+([evidence-view.md](evidence-view.md)).
 
-The viewer in Chrome at 1200 × 750, as it opens, at today's date:
+- **Top left:** the title, a line saying how the dials are set (until step 77's Re-anchor, always
+  "as the 2021 model sets them: geared on from 205 BC, drifting from the sky"), and that the
+  hypothetical parts are shown in bronze.
+- **Top right:** Views and Settings, each opening a drawer on the right.
+- **Bottom left:** Front | Back, Explode, Greek | English. No Side button: orbit to it.
+- **Bottom center:** the time bar: Live, the date, Play/Pause, the crank knob, the speed slider.
+  ⌄ folds it to a pill with the date.
+- **Bottom right:** the readings card: the Moon's phase, the Sun's sign and degree, the Metonic
+  year and month, the Games year and festivals, the Saros cell and the next eclipse glyph's
+  date, and b1's angle when switched on in Settings. ⌄ folds it to a pill.
+
+On a portrait phone (under 600 px wide): Settings at top right; a two-line readings strip with
+Live; a dock of Front/Back, Time and Views, each at least 44 px tall. Time opens the time bar as
+a low sheet (no crank: dragging a small knob on a phone isn't usable); the drawers open as
+half-height sheets.
+
+The viewer in Chrome at 1200 × 750, as it opens:
 
 ![The web viewer](web-viewer.png)
 
@@ -28,16 +43,19 @@ python3 -m http.server 8765 --bind 127.0.0.1 --directory Web
 ```
 
 It says "Downloading the mechanism and the studio light…", then "Building the mechanism…", and
-opens at now, as the Mac window does.
-Stop the server when done.
+opens at now, Live. Stop the server when done.
 
 | To | Do |
 |---|---|
-| Type a date | Click the date field, type `-204-05-12`, `205 BC May 12 13:21` or `2026-12-06T18:30` (UT), press Return. Refused, it's outlined red; Escape or clicking away puts the shown date back |
-| Step | − Year, − Month, − Day, Day +, Month +, Year +; or ←/→ a day, ⇧←/⇧→ a month |
-| Turn the crank | Drag round the knob on the bar, clockwise to go forward: one turn is 78.6 days. With the knob focused (Tab), ←/→ or ↑/↓ turn it a quarter |
-| Run | ▶ and ◀ run forwards and backwards, ❚❚ stops, space runs or stops; picking a speed in the menu, from 1 hour to 1 year a second, runs at it, keeping the direction |
-| Look | Front, Back, Side; drag to orbit; shift-drag or right-drag to pan; scroll or pinch to zoom. On a touch screen one finger orbits, two pinch and pan |
+| Follow the clock | Live (on by default; the red dot shows it). Any other move of the date ends it |
+| Pick a date | Click the date: year, month and day each with − and + or typed (Return), BC or AD, Today, 205 BC, or type a whole date in the field below them (`-204-05-12`, `205 BC May 12 13:21`, `2026-12-06T18:30`, UT). Refused, the field is outlined red. A click outside or Escape closes it |
+| Step | ←/→ a day, ⇧←/⇧→ a month; or the popover's − and + |
+| Run | Play/Pause or space; the slider picks the speed, 1 day, 1 week, 30 days or 1 year a second either way, Paused in the middle. Play starts at 1 week a second, or the last speed picked |
+| Turn the crank | Drag round the knob, clockwise to go forward: one turn is 78.6 days. Focused (Tab), ←/→ or ↑/↓ turn it a quarter |
+| Look | Front or Back (a portrait window steps back so the face's width fits); drag to orbit; shift-drag or right-drag to pan; scroll or pinch to zoom. On a touch screen one finger orbits, two pinch and pan |
+| Pull it apart | Explode, here or in Views: the layers ease apart along b1's axis over a second, and back |
+| Read the dials in English | Greek | English, here or in Views: the dials' words and the four long inscriptions |
+| Close a drawer | Its ✕, its word again, or Escape. The mechanism still turns beside it |
 
 A step, crank or date past 4713 BC or AD 999,999 is refused and the date stays; a run stops at
 either end.
@@ -52,7 +70,7 @@ Testing aids, read from the page's address (`Web/bench.js`); nothing changes wit
 | `?occlusion=off` | Draws without the ambient occlusion |
 | `?dpr=1.5` | Caps the pixel density (0.5 to 4) |
 | `?msaa=1`, `?msaa=4` | Draws without multisampling, or with 4×, instead of letting the page decide from its first frames ([web-renderer.md](web-renderer.md#how-it-works)) |
-| `?blur=panel` / `?blur=none` | Adds a drawer-sized frosted-glass panel over the canvas / removes all blur: the bar becomes plain dark glass |
+| `?blur=panel` / `?blur=none` | Adds a drawer-sized frosted-glass panel over the canvas / removes all blur: every panel becomes plain dark glass |
 | `?bench` | Runs the date at 1 week a second through each setup in turn (one per switch, the densities below the screen's own, then the cheapest combined: eight on this Mac), each warmed up 1 s and measured 6 s, then shows a table |
 
 The table gives, for each setup, the canvas's pixels, frames a second, the slowest 5% of frames,
@@ -102,60 +120,93 @@ window (4080 × 2316). The iPhone: an iPhone 18 Pro on battery, Low Power Mode o
 
 ## How it works
 
+- **Every control sends a command.** Each button, key and drag calls the page's `perform` with
+  the Mac's command words (`ControlCommand`): `date`, `step 1 day`, `now`, `epoch`,
+  `run 7`, `run 1461/4`, `stop`, `crank 5/720`, `view back`, `explode 1`, `lettering english`.
+  Live is `now`, then a run at 1/86400 days a second. So what a click does is what a typed
+  command or step 77's links will do. `window.viewer.perform` runs one from the browser's console.
 - **The date lives in the core.** WebCore's `ShownMoment` holds the moment shown as an exact
   fraction, and every move goes through it, using the same Mechanism calls as the Mac's
-  commands: `DateEntry` for the date field, `CalendarDate.adding(months:)` for the steps,
+  commands: `DateEntry` for typed dates, `CalendarDate.adding(months:)` for the steps,
   `Crank.moment` for the crank, `Run.moment` for a run, `ShownDates` for the range. JavaScript's
   numbers would round the moment; this way the web can't drift from the gearing any more than the
-  Mac can. Each move answers with what the page shows: the date field's text, the label, b1's
-  and a1's angles, and whether a run stopped. Then the page asks for the parts there
-  ([web-core.md](web-core.md)).
+  Mac can. Each move answers with the date's text, b1's and a1's angles, and whether a run
+  stopped. Then the page asks for the parts there and the readings ([web-core.md](web-core.md)).
+- **The readings card's words come from Mechanism** (`Readings`), worded once for both apps,
+  not picked out of the readout's text: the same numbers as the readout (`ReadingsTests`).
+- **Explode is the Mac's**: the core places the parts at the amount (`ExplodedView`, laid out
+  once at the epoch so nothing jumps as the date runs), and the page eases the amount with the
+  Mac's smoothstep over a second a whole amount.
 - **A run is timed by the page.** It reads its own clock (`performance.now()`) and passes the
   milliseconds since the run started; the core works the moment out from the run's start each
   frame, never adding steps up. Any other move during a run starts it again from the new date,
   as on the Mac.
 - **The crank knob** turns the crank by whole 720ths of a turn, keeping what is left over for the
   next bit of the drag, as the Mac's `CrankKnob` does; its grip and dot are drawn at a1's angle,
-  so it turns whatever moves the date.
+  so it turns whatever moves the date. Every part of the time bar has a fixed width: the bar is
+  centered, and a date whose text changed width would slide the knob out from under the pointer.
 - **The camera** (`camera.js`) is `OrbitCamera`'s orbit, pan and zoom, with its limits: 40 to
   1200 mm away, pitch to straight above or below, the point looked at within 200 mm of b1's
   center. Pointer Events give mouse, pen and touch through one interface; CSS pixels stand for
   the Mac's points.
-- **Drawing on demand:** a frame is drawn when something changed, and every frame while running.
+- **Drawing on demand:** a frame is drawn when something changed, every frame while running or
+  easing, and once a second while Live.
 - **No Web Worker.** Building the scene took 0.17 s and each later date about 4 ms (Node, this
   Mac), so there was nothing slow to move off the page's thread.
 
 ## Files
 
-- The page, `Web/index.html`; the benchmark and test settings, `Web/bench.js`; the camera, `Web/renderer/camera.js`; the core's moves in
-  `core.js` (`show`, `step`, `crank`, `epoch`, `now`, `shown`, `runStart`, `runTo`,
-  `speeds`, `shownParts`).
-- `ShownMoment` and its exports, in WebCore; `DateEntry`, `ShownDates` and `Run`, in Mechanism,
-  shared with the Mac's window.
+- The page, `Web/index.html` (its commands in `perform`); the benchmark and test settings,
+  `Web/bench.js`; the camera, `Web/renderer/camera.js` (the opening view in `opening`); the
+  core's calls in `core.js`.
+- `ShownMoment` and its exports, in WebCore; `Readings`, `DateEntry`, `ShownDates` and `Run`, in
+  Mechanism, shared with the Mac.
 - Tests: `ShownMomentTests` (each move lands where the Mac's command does; refusals leave the
-  date), `DateEntryTests`, `OrbitCameraTests` (the views and limits `camera.js` copies). The
-  core check (`Web/core/check.sh`) runs the moves in WebAssembly.
+  date), `ReadingsTests`, `DateEntryTests`, `OrbitCameraTests` (the views and limits `camera.js`
+  copies). The core check (`Web/core/check.sh`) runs the moves, the exploded parts and the
+  readings in WebAssembly.
 
 ## Known limits
 
-- No Settings (step 77) and no views beyond Front, Back and Side (step 78); no switch for occlusion
-  or shadows on the page (only the test settings in the address, above), and the look always Bronze.
-- Checked in Chrome on this Mac, with a mouse, keys and simulated touches; in Safari on this Mac
-  and on an iPhone 18 Pro only by the benchmark above, so never with touch on a real touch
-  screen. Reported working well in Firefox with WebGPU turned on, on
-  CachyOS Linux with an Intel i9-12900K and an NVIDIA RTX 4090 (the owner, 2026-12-15; not
-  benchmarked). Laid out for the desktop: at 1200 px wide the bar takes two
-  lines, at 840 three.
-- No page test runs in `scripts/test.sh`: the bar's buttons, keys and gestures were checked by
-  hand in the browser.
+- Settings holds only b1's angle (the rest comes in step 77) and Views only Explode and the dial
+  text (step 78); no switch for occlusion or shadows on the page (only the test settings in the
+  address, above), and the look always Bronze. The dials are always set as the 2021 model sets
+  them: the re-anchored first open comes with step 77.
+- Checked in Chrome on this Mac, with a mouse, keys and simulated touches and pointer drags, at
+  1400 × 860, 1200 × 750, 1100 × 720 and a 375 × 812 phone; in Safari on this Mac and on an
+  iPhone 18 Pro only by the benchmark above (before step 76e's interface), so never with touch
+  on a real touch screen. Reported working well in Firefox with WebGPU turned on, on CachyOS
+  Linux with an Intel i9-12900K and an NVIDIA RTX 4090 (the owner, 2026-12-15; not benchmarked).
+- A landscape phone gets the desktop layout, cramped.
+- No page test runs in `scripts/test.sh`: the controls, keys and gestures were checked by hand
+  in the browser.
 - A mouse wheel's notch is held to the Mac's one-line zoom step; a browser that reports wheels
   in other units may zoom a little faster or slower than the Mac.
-- The moment is set from the page's clock to the second, as the Mac's Now.
+- The moment is set from the page's clock to the second, as the Mac's Now; Live shows the
+  seconds but redraws only once a second.
 
 ## Decisions
 
-- **The whole Mac bar but Settings** (recommended, owner OK'd, 2026-12-14): steps, Now, Epoch and
-  running joined the plan's date field, crank and views, so the bar matches the Mac's.
+- **The web interface** (agreed 2026-12-15, step 76e; recommended, owner OK'd, but the speed
+  slider's stops, owner): a museum instrument, full-window, floating frosted panels; words, not
+  icons; no modal dialogs, drawers that never block the mechanism; the layout under "What it
+  does". Its later steps fill it: Settings (77), Views (78), Moments (78b), Guide (80), with no
+  button before its step.
+- **Explode and the dial text in the Views drawer from 76e** (recommended, owner OK'd,
+  2026-12-15): on a phone they have no other place, and step 78 puts them there anyway, so no
+  drawer opens empty.
+- **"Hypothetical parts shown in bronze" stays under the title** (recommended, owner OK'd,
+  2026-12-15): the plan shows the evidence legend only while in use, but the bronze look hides
+  which parts are guesses, and the Mac always says so.
+- **The drawers' words** (recommended, owner OK'd, 2026-12-15): words that describe the
+  reconstruction (an option's name, its plain line, its source) come from Mechanism, shared
+  with the Mac, as the readings do; the interface's own words (Close, Views) stay in each app.
+- **The first open's camera and Live are web-only** (step 76e): the Mac opens at the front view,
+  not live, until step 79 decides; the command line and `--render` keep the Mac's.
+- **A portrait window's face views step back** (step 76e): Front and Back from 400 mm fill a
+  phone with half a face; narrower than 3:4, the distance grows until the face's width fits.
+- **No crank on a phone** (step 76e): a 30 px knob is too small to drag round with a finger; the
+  date popover and the speeds move the date there.
 - **No Web Worker** (recommended, owner OK'd, 2026-12-14): measured above; a worker would make
   every date change wait on a message between threads for nothing.
 - **The date's arithmetic in the core, not JavaScript** (step 76a): exact fractions on the

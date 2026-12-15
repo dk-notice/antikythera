@@ -60,8 +60,9 @@ the new one.
 merging a change to the portable modules and by the Linux CI on every push (the Mac's readouts
 stored in `Web/core/readouts.txt`, kept true by `StoredReadoutTests`): the readout on nine dates and option sets, the design
 manifest, every part's box, triangles and volume recomputed in JavaScript from the exported
-arrays, and the web viewer's date moves ([web-core.md](features/web-core.md)). The web viewer's
-bar and gestures have no automated check: they were tried by hand in the browser
+arrays, the web viewer's date moves, its exploded parts and its readings
+([web-core.md](features/web-core.md)). The web viewer's controls and gestures have no
+automated check: they were tried by hand in the browser
 ([web-viewer.md](features/web-viewer.md)). `scripts/test.sh` doesn't run it (it needs the
 WebAssembly toolchain), so it is run by hand.
 
@@ -97,7 +98,8 @@ doesn't cover, so a change there is checked another way.
   and their refusals), `DateEntryTests` (the date field's two forms, moved here from AppTests with
   `DateEntry` in step 76a), `MainDriveTests`, `EpochTests`, `ReadoutDecimalsTests` (the readout's own
   decimal writing, which replaced `String(format:)`), `ReadoutTests` (what `--readout` prints,
-  moved here from AppTests in step 76b so the Linux CI runs it).
+  moved here from AppTests in step 76b so the Linux CI runs it), `ReadingsTests` (the web's
+  readings card: the readout's numbers in its words, a stopped pointer, the setting line).
 - **The trains:** every ratio against its period relation (`BackGearingTests`,
   `FrontGearingTests`, `PlanetTests` with the pins and calibration), each output's train from the
   crank link by link (`TrainsTests`), a1's turns and clearances (`CrankTests`), k1/k2's pin and

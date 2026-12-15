@@ -6,7 +6,7 @@ is on its page in `docs/features/`; what a step did and how it was checked is in
 (`git log --grep "Step 7c"`).
 
 **Status:** batches 1 to 10 done, `v1.0.1` released. Batch 11, the web version: steps 75a, 75b,
-76a, 76b, 76c, 76d and 76f done, the viewer published; next, 76e (the web interface's shell). The
+76a to 76f done, the viewer published in the web interface's shell; next, 77 (Settings). The
 design is locked from step 53 on (owner, 2026-12-12): no later step changes a part's shape,
 size or place ([design-lock.md](features/design-lock.md)).
 
@@ -95,7 +95,7 @@ lines and the stale comments: recommended, owner OK'd, 2026-12-14):
 ### Batch 11 (v1.1) — The web version
 
 The web interface (agreed 2026-12-15; recommended, owner OK'd, except where marked "owner"),
-which 76e builds and 77, 78 and 78b fill, so no step writes throwaway HTML or CSS:
+which 76e built and 77, 78 and 78b fill, so no step writes throwaway HTML or CSS:
 
 - A museum instrument, not a web page: the mechanism full-window on a dark ground, with quiet
   floating controls and no page chrome. Plain HTML, CSS and JavaScript, no libraries.
@@ -134,13 +134,6 @@ which 76e builds and 77, 78 and 78b fill, so no step writes throwaway HTML or CS
   are frosted glass, the blur costing nothing measurable on the Mac or an iPhone (owner,
   2026-12-15); phones start at full quality, shadows and full density, since 76f draws Safari
   without multisampling.
-- **76e — The web interface's shell:** the layout above, with Front/Back, Greek/English,
-  Explode, the time bar, the date popover, Live, the crank and the readings card, every
-  control sending the Mac's command strings. The readings card reads fields from WebCore
-  (Moon phase, Sun and sign, Metonic year and Games, Saros), worded once in Mechanism so the
-  Mac can share them, not parsed from the readout's text; b1's angle only when switched on in
-  Settings. The drawers open empty of settings until 77 and 78 fill them.
-  To settle: whether the drawers' wording comes from WebCore too, so both apps share it.
 - **77 — Settings caught up:** the Settings panel and every reconstruction option, Re-anchor and
   the rest of the commands. Re-anchor needs the App's `Anchoring` (ModernSky's sky turned into
   Mechanism's options) where WebCore can call it: WebCore may import ModernSky since step 73;
@@ -159,9 +152,9 @@ which 76e builds and 77, 78 and 78b fill, so no step writes throwaway HTML or CS
   re-anchored first open above lands here.
 - **78 — Views caught up:** plates, evidence, one train, exploded, cutaway and labels (the
   cutaway with the cut's shader, `meshCutFragment`, which step 75a left unported). Video
-  stays Mac-only (`docs/ideas.md`). In the Views drawer: Explode, going all the way apart and
-  turning the camera about 35° off a straight-on face so the layers read, its slider shown only
-  while exploded; Dial text; Layers (the presets, then the plates, the Moon phase cylinder
+  stays Mac-only (`docs/ideas.md`). In the Views drawer (which has Explode and Dial text since
+  76e): Explode also turning the camera about 35° off a straight-on face so the layers read,
+  its slider shown only while exploded; Dial text; Layers (the presets, then the plates, the Moon phase cylinder
   among them); Evidence (Bronze, Mark Hypothetical, By Evidence, Hide hypothetical parts, and the
   legend: Survives, Reconstructed, Hypothetical); Cutaway (its Facing slider only while cut);
   One train; Part stamps, with a line saying they are engraved on the metal. The renames above
@@ -442,6 +435,7 @@ One line each; the feature page has the detail, the merge commit the record.
 | 76b | Published: the Linux CI (the portable modules' tests, `check-docs`, `check-tests`, the core built and checked against the Mac's stored readouts) and the web viewer on GitHub Pages from `main`; the readout tests that need no App moved to MechanismTests; `UniformLayoutTests` left to the Mac ([ci-and-site.md](features/ci-and-site.md)) |
 | 76c | Scene tests on Linux: the App tests that only read the scene's parts moved to SceneTests, so the Linux CI covers where every part goes; `core.js`'s hand-copied constants and word offsets held to Swift (`CoreLayoutTests`); `check.mjs`'s manifest within the slack; the Linux test folders' imports checked ([testing.md](testing.md)) |
 | 76d | Safari and iPhone measured: a benchmark and test settings from the address (`?bench`, `?shadows=off`, which never makes the shadow maps, `?occlusion`, `?dpr`, `?blur`, `?msaa=1`); the blur free, and Safari's slowness all from shading every sample under multisampling ([web-viewer.md](features/web-viewer.md#measuring-its-speed)) |
+| 76e | The web interface's shell: full-window with floating frosted panels, Views and Settings drawers, the time bar (Live, the date popover, Play, the crank, the speed slider), the readings card worded in Mechanism (`Readings`), Explode through the core, a phone layout with a dock; opening live at today at a three-quarter angle; every control sends the Mac's command words ([web-viewer.md](features/web-viewer.md)) |
 | 76f | Safari without multisampling: the page times its first frames at 4× and, only if slow, without, and keeps the faster by a clear margin; FXAA smooths the edges then; Safari on the Mac at 60 fps, 7 ms a frame; `check.py` draws two cases with FXAA and holds Chrome at 4× ([web-renderer.md](features/web-renderer.md#how-it-works)) |
 
 ## Batch-end checks

@@ -12,7 +12,9 @@ part, run in a browser as one WebAssembly file, `core.wasm`. JavaScript calls it
 - the design manifest, as `--design-manifest` prints it;
 - the moment the web viewer shows, held as an exact fraction, and the moves that change it: a
   typed date, a step, the crank, the epoch, now and a run, each as the Mac's command of that
-  name moves it ([web-viewer.md](web-viewer.md)).
+  name moves it ([web-viewer.md](web-viewer.md)); the parts there, pulled apart by any amount of
+  the exploded view; and what the dials read there in a visitor's words, for the readings card
+  (`Readings`).
 
 A check compares all of it with the Mac app. A small page shows the readout and the scene's size
 for a typed date. The WebGPU renderer draws what it gives ([web-renderer.md](web-renderer.md)).
@@ -106,7 +108,7 @@ readout, the number of parts and meshes, and how long the scene took to build.
     one bit each.
 - **`core.js`** is the only JavaScript that knows those layouts. The page, `check.mjs` and the
   renderer read plain objects from it (`readout`, `buildScene`, `mesh`, `parts`,
-  `designManifest`, and the moment's moves and `shownParts`). It checks each answer's length against what it decodes, so a layout that
+  `designManifest`, and the moment's moves, `shownParts` and `shownReadings`). It checks each answer's length against what it decodes, so a layout that
   drifted from Swift's is refused rather than read. Its constants (the plates' order, the
   default plates, the evidence classes, the ages, the standard options, the part stride) are
   copied from Swift by hand, and `CoreLayoutTests` reads `core.js` as text to hold them to it. `parts` also returns the scene's mesh count
