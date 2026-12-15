@@ -242,12 +242,11 @@ fn wearSurface(s: ptr<function, Surface>, objectPosition: vec3f, objectNormal: v
     let blotch = ((valueNoise(q / 5.0, seed) - 0.5) * shown(5.0, pixel)
                   + 0.5 * (valueNoise(q / 1.5, seed ^ 0x1b873593u) - 0.5) * shown(1.5, pixel)) / 1.5;
     (*s).baseColor = saturate((*s).baseColor * (1 + 0.24 * blotch));
-    let on = normalize(objectNormal);
-    if (abs(on.z) < 0.5) {
-        let rub = 0.55 + 0.4 * (valueNoise(objectPosition / 2.0, seed ^ 0x85ebca6bu) - 0.5) * shown(2.0, pixel);
-        (*s).baseColor = mix((*s).baseColor, draw.rubbedColor, vec3f(rub));
-        (*s).roughness -= 0.1 * rub;
-    }
+    // A side faded in, not switched at |z| 0.5, as Finishes.h's wearSurface.
+    let side = 1 - smoothstep(0.35, 0.65, abs(normalize(objectNormal).z));
+    let rub = side * (0.55 + 0.4 * (valueNoise(objectPosition / 2.0, seed ^ 0x85ebca6bu) - 0.5) * shown(2.0, pixel));
+    (*s).baseColor = mix((*s).baseColor, draw.rubbedColor, vec3f(rub));
+    (*s).roughness -= 0.1 * rub;
     (*s).recess = 2;
 }
 
