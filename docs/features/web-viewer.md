@@ -175,9 +175,9 @@ window (4080 × 2316). The iPhone: an iPhone 18 Pro on battery, Low Power Mode o
   address, above), and the look always Bronze. The dials are always set as the 2021 model sets
   them: the re-anchored first open comes with step 77.
 - Checked in Chrome on this Mac, with a mouse, keys and simulated touches and pointer drags, at
-  1400 × 860, 1200 × 750, 1100 × 720 and a 375 × 812 phone; in Safari on this Mac and on an
-  iPhone 18 Pro only by the benchmark above (before step 76e's interface), so never with touch
-  on a real touch screen. Reported working well in Firefox with WebGPU turned on, on CachyOS
+  1400 × 860, 1200 × 750, 1100 × 720 and a 375 × 812 phone. Step 76e's interface reported
+  working in Chrome and Safari on a MacBook and on an iPhone (the owner, 2026-12-15), by hand,
+  not measured. Reported working well in Firefox with WebGPU turned on, on CachyOS
   Linux with an Intel i9-12900K and an NVIDIA RTX 4090 (the owner, 2026-12-15; not benchmarked).
 - A landscape phone gets the desktop layout, cramped.
 - No page test runs in `scripts/test.sh`: the controls, keys and gestures were checked by hand

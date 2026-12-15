@@ -28,8 +28,8 @@ Keeping it short without losing anything:
 ## Now
 
 - Batch 11, the web version: 75a to 76f done; next 77 (Settings), then 78, 78b
-  (`docs/plan.md`). 76e's interface is checked only in Chrome on this Mac (desktop sizes and a
-  simulated phone); Safari, a real touch screen and the iPhone not yet.
+  (`docs/plan.md`). 76e's interface reported working in Chrome and Safari on the owner's
+  MacBook and on their iPhone (owner, 2026-12-15).
 
 ## Decisions that steer future work
 
