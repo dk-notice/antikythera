@@ -6,7 +6,9 @@ It shows how much of the machine is evidence and how much is reconstruction. Two
 colors, one of three looks, and whether the hypothetical parts are shown.
 
 - **Mark Hypothetical** is the plain look: what is hypothetical or inferred pale,
-  the rest bronze, the inscriptions as they survive. The window's corner reads "Pale and gray
+  the rest bronze, the inscriptions as they survive. Every hypothetical part is pale, those with
+  colors of their own too: the planets' stones, the golden Sun and its rays, and the crank's
+  cedar knob (owner, 2026-12-15). The phase sphere, reconstructed, keeps its silver and black. The window's corner reads "Pale and gray
   parts: hypothetical or inferred (View → Colors → By Evidence tells them apart)". With the hypothetical parts hidden, the
   window's corner says the pale parts left are inferred, not hypothetical.
 - **Bronze**, the default, draws every metal part in bronze (the pins iron), the machine as it might have looked new, and adds the
@@ -26,12 +28,12 @@ colors, one of three looks, and whether the hypothetical parts are shown.
     whose hub survives);
   - **blue steel**: it is lost, but the evidence requires it (m3, n1 and n3, the Strap and the
     Circular Plate, the arbors behind b1, the piece that closed k2's slot, the crank's axle, the upper Parapegma Plate's rivet, the Saros and Games pointers, the Saros pointer's head cap,
-    bracket and arbor's end and both brackets' pins, the pillars' retaining pins, the cross pin of Fragment D's arbor and the pin through Spoke D's block, the calendar ring's peg, the Date tube, the Date and Moon pointers, the Moon phase cylinder's spacer, the rails behind the Parapegma
+    bracket and arbor's end and both brackets' pins, the pillars' retaining pins, the cross pin of Fragment D's arbor and the pin through Spoke D's block, the calendar ring's peg, the Date tube, the Date and Moon pointers, the Moon phase sphere (two shades, light and dark, so the phase still reads), the Moon phase cylinder's spacer, the rails behind the Parapegma
     Plates, the top of the bridge over d1, the Front Cover's molding, the other catches and bearings, the inscriptions'
     restored letters, the dials' lost markings and the sink's floor round the lost holes);
   - **pale**: it is hypothetical, with no physical evidence (the planets' and the true Sun's
     gearing and rings with their arbors and tubes, the Dragon Hand, the Callippic gearing with its two arbors, the
-    lunar-day pointer, the crank's knob, the front's fixings added in step 8e, the rings' markings, the
+    lunar-day pointer, the crank's knob, the planets' stones, the golden Sun and its rays, the front's fixings added in step 8e, the rings' markings, the
     Earth's dome, and Carman & Di Cocco's phase gears with their pin, stud and bridge).
 
   The engraving takes its part's class too: surviving markings keep their dark engraving color,
@@ -136,8 +138,10 @@ own:
     ([case.md](case.md#how-it-works), "The rails").
 
 By Evidence gives a reconstructed or hypothetical engraving its class's dark shade (dark blue steel,
-dark pale bronze) and leaves a surviving one, the stones, the golden sphere with its rays and the phase sphere in
-their own colors.
+dark pale bronze) and leaves a surviving one in its own color. No part keeps a color of its own
+against its class (`EvidenceView.tinted`): the stones, the golden sphere and its rays turn pale,
+the phase sphere blue steel, its dark half dark blue steel; wood or stone turned to a metal
+drops its grain or flecks, here and when Mark Hypothetical pales it.
 
 The restored letters: each inscription types a restored letter as a small letter
 (`InscriptionLetter.isRestored`), and its `lettering(drawing:)` lays out either its surviving
@@ -227,6 +231,11 @@ are "Saros fiducial marks, reconstructed" [J2020 §2] (step 37).
 
 ## Decisions
 
+- **One rule through the whole mechanism** (owner, 2026-12-15): in By Evidence every part takes
+  its class's colors, and in Mark Hypothetical every hypothetical part is pale, with no exception
+  for parts whose color says what they are (the stones, the golden Sun, the phase sphere, the
+  cedar knob); a two-toned part keeps two shades of its class. Bronze keeps their own colors
+  (`EvidenceViewTests/everyPartTakesItsClassColor`).
 - **A view setting, not a reconstruction option** (owner, 2026-12-07): it moves no gear and
   changes no reading, so it sits beside the plates setting, not in `ReconstructionOptions`.
 - **The classes live in Mechanism** (owner, 2026-12-07), with sources, so the App decides no class

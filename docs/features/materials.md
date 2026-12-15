@@ -23,7 +23,8 @@ noted in `research.md`, not drawn (owner, 2026-12-13). Solder isn't drawn (Known
 
 ## How to use it
 
-Nothing to set: the materials are the plain look's. The evidence view recolors them by class
+Nothing to set: the materials are the plain look's. The evidence view recolors them by class, and
+Mark Hypothetical pales the hypothetical stones, golden Sun and cedar knob
 ([evidence-view.md](evidence-view.md)); pins follow it like the bronze parts.
 
 ## How it works

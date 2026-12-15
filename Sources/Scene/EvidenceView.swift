@@ -58,15 +58,15 @@ public struct EvidenceView: Equatable, Sendable {
             guard shows(part) else { return nil }
             var part = part
             switch colors {
-            case .marked: break
+            case .marked: part.item.material = Self.marked(part.item.material, part.evidence)
             case .bronze: part.item.material = Self.bronzed(part.item.material)
-            case .evidence:
-                part.item.material = Self.tinted(part.item.material, part.evidence)
-                // Wood tinted to a class's metal (the reconstructed rails, the knob) loses its
-                // grain: grain on blue steel reads as neither (step 62).
-                if part.item.material.metallic > 0.5, [.wood, .turnedWood].contains(part.item.finish.kind) {
-                    part.item.finish.kind = .plain
-                }
+            case .evidence: part.item.material = Self.tinted(part.item.material, part.evidence)
+            }
+            // Wood or stone recolored to a class's metal (the reconstructed rails, the knob, the
+            // planets' stones) loses its grain or flecks: grain on blue steel reads as neither
+            // (step 62).
+            if part.item.material.metallic > 0.5, [.wood, .turnedWood, .lapis, .turquoise].contains(part.item.finish.kind) {
+                part.item.finish.kind = .plain
             }
             return part
         }
@@ -80,10 +80,12 @@ public struct EvidenceView: Equatable, Sendable {
     /// The metal parts take their class's color, dark pointers its dark shade, so a pointer still
     /// reads against its plate. Engraving takes its class's dark shade, so it reads on any plate,
     /// but keeps its own where it survives (step 27e): the restored letters show blue, the
-    /// hypothetical markings gray, the Callippic Scale's pale lines among them. Stones, the golden sphere with its rays and the phase sphere keep their own colors,
-    /// which say what they are. The case's wood keeps its color where it survives and takes the others'
-    /// where not, so the reconstructed rails show apart from the surviving walls (step 23a); the knob's
-    /// turned wood, hypothetical, takes the others' too (step 48).
+    /// hypothetical markings gray, the Callippic Scale's pale lines among them. The case's wood keeps
+    /// its color where it survives and takes the others' where not, so the reconstructed rails show
+    /// apart from the surviving walls (step 23a); the knob's turned wood, hypothetical, takes the
+    /// others' too (step 48). No part keeps a color of its own against its class (owner, 2026-12-15):
+    /// the stones and the golden sphere with its rays, hypothetical, are pale, and the phase sphere,
+    /// reconstructed, blue steel, its dark half the dark shade so the phase still reads.
     public static func tinted(_ material: Material, _ evidence: Evidence) -> Material {
         let dark: Bool
         switch material {
@@ -91,7 +93,8 @@ public struct EvidenceView: Equatable, Sendable {
         case .engraving where evidence == .survives: return .engraving
         case .engraving, .paleEngraving: dark = true
         case .bronze, .paleBronze, .iron, .paleIron, .wood, .turnedWood: dark = false
-        case .darkBronze, .darkPaleBronze: dark = true
+        case .darkBronze, .darkPaleBronze, .phaseDark: dark = true
+        case _ where decorative.contains(material): dark = false
         default: return material
         }
         switch evidence {
@@ -99,6 +102,18 @@ public struct EvidenceView: Equatable, Sendable {
         case .reconstructed: return dark ? .darkBlueSteel : .blueSteel
         case .hypothetical: return dark ? .darkPaleBronze : .paleBronze
         }
+    }
+
+    /// The materials whose color says what a part is rather than what it is made of, kept in the
+    /// Bronze look: the golden sphere and its rays, the phase sphere's halves, the planets' stones.
+    static let decorative: [Material] = [.gold, .silver, .phaseDark, .turquoise, .lapisLazuli, .redOnyx, .whiteCrystal, .obsidian]
+
+    /// Mark Hypothetical draws the plain look, where every hypothetical metal part is already pale;
+    /// a hypothetical part in a color of its own (the stones, the golden sphere and its rays, the
+    /// crank's cedar knob) is drawn pale too, so pale marks every hypothetical part (owner,
+    /// 2026-12-15). Engraving keeps its own: it is lines cut in a part, not the part.
+    public static func marked(_ material: Material, _ evidence: Evidence) -> Material {
+        evidence == .hypothetical && (material == .turnedWood || decorative.contains(material)) ? .paleBronze : material
     }
 
     /// In the Bronze look the pale metals take their metal's shades (pale iron, iron), and the
