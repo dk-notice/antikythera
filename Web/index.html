@@ -63,6 +63,18 @@
     .drawer p { margin: 0; color: var(--muted); font-size: 12px; }
     .drawer label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
     .drawer .later { margin-top: auto; font-style: italic; }
+    .drawer input[type="radio"], .drawer input[type="checkbox"] { accent-color: var(--accent); margin: 0; flex: none; }
+    .drawer .settings { display: flex; flex-direction: column; gap: 14px; }
+    .drawer .choice { align-items: flex-start; }
+    .drawer .choice input { margin-top: 2px; }
+    .drawer .note-date { color: var(--text); font-variant-numeric: tabular-nums; }
+    .drawer #sun-distance { width: 64px; text-align: center; font-variant-numeric: tabular-nums; }
+    .drawer details > * + * { margin-top: 14px; }
+    .drawer summary { cursor: pointer; font-weight: 600; }
+    .drawer .in-use { font-weight: normal; color: var(--accent); }
+    .drawer #credits p + p { margin-top: 8px; }
+    .drawer #copyright { margin-top: 8px; }
+    .drawer a { color: var(--accent); }
 
     /* Bottom left: the face, Explode, the dials' language. */
     #view-controls { position: fixed; left: var(--gap); bottom: var(--gap); padding: 6px; }
@@ -207,12 +219,30 @@
 
 <aside id="settings" class="drawer glass" aria-label="Settings" hidden>
     <header><h2>Settings</h2><button class="bare symbol" data-close aria-label="Close">✕</button></header>
+    <!-- Each setting's section is built from the core's words (Mechanism's `Setting`, shared
+         with the Mac's Settings panel): the reconstruction first, then Display, then folded,
+         the calibration and resets; at the foot, About and credits. -->
+    <div id="machine-settings" class="settings"></div>
     <section>
-        <h3>Readings</h3>
-        <label><input type="checkbox" id="show-b1"> Show b1's angle</label>
-        <p>The main drive wheel's angle, clockwise from the front.</p>
+        <h3>Display</h3>
+        <label><input type="checkbox" id="shadows" checked> Shadows</label>
+        <label><input type="checkbox" id="occlusion" checked> Ambient occlusion</label>
+        <p>Soft shadows from the studio's lights, and the darkening where parts close a point in. Turn them off if the mechanism turns slowly on this device.</p>
     </section>
-    <p class="later">The alternative reconstructions, display and calibration come here next.</p>
+    <details id="calibration">
+        <summary>Calibration and resets <span id="calibration-in-use" class="in-use"></span></summary>
+        <div id="calibration-settings" class="settings"></div>
+        <section>
+            <h3>Readings</h3>
+            <label><input type="checkbox" id="show-b1"> Show b1's angle</label>
+            <p>The main drive wheel's angle, clockwise from the front.</p>
+        </section>
+    </details>
+    <details id="about">
+        <summary>About and credits</summary>
+        <div id="credits"></div>
+        <p id="copyright"></p>
+    </details>
 </aside>
 
 <div id="view-controls" class="glass row">
@@ -310,6 +340,8 @@ const benchPage = { onFrame: null };
 // The view's choices the core draws with: the dials' language, and how far apart (eased
 // towards `explode.to` over a second a whole amount, as the Mac's `Viewer` eases).
 let english = false, face = 'front', showB1 = false;
+// The reconstruction settings as the core holds them (`core.settings()`), shown in the drawer.
+let settings = null;
 const explode = { to: 0, from: 0, startedAt: 0, now: 0 };
 // The speed in days a second ({ numerator, denominator }) while running, and when the run
 // started; `live` while following the clock (1 second a second from now).
@@ -386,9 +418,33 @@ function perform(line) {
         updateControls();
         refreshParts();
         return true;
-    default: return false;
+    case 'shadows': case 'occlusion': {
+        if (!['on', 'off'].includes(argument)) return false;
+        look[word] = argument === 'on';
+        // Off, the shadow maps' 192 MB are let go until shadows are drawn again, as on the Mac.
+        if (word === 'shadows' && !look.shadows) renderer.letGoOfShadowMaps();
+        showSettings();
+        requestFrame();
+        return true;
+    }
+    default:
+        // The reconstruction settings, held by the core, which checks the words as the Mac does.
+        if (!SETTING_WORDS.includes(word)) return false;
+        try { settings = core.setting(line.trim()); }
+        catch (error) {
+            if (!(error instanceof CoreError)) say(`Failed: ${error.message}`, true);
+            return false;
+        }
+        refreshParts();
+        showReadings();
+        showSettings();
+        return true;
     }
 }
+
+// The Mac's setting commands the core takes (`ShownSettings`).
+const SETTING_WORDS = ['pointer-reset', 'reset', 'leap-step', 'step-ring', 'moon-phase', 'calendar-ring',
+                       'planet-calibration', 'dragon-hand', 'moon-cylinder', 'knob', 'anchor'];
 
 // Live: now, then running on at the clock's own pace. Any other move of the date ends it.
 function goLive() {
@@ -506,6 +562,7 @@ function moved(answer, frame = true) {
     refreshParts(frame);
     showDate();
     showReadings();
+    showSettings();
     const degrees = answer.a1 * 180 / Math.PI;
     $('crank-grip').setAttribute('transform', `rotate(${degrees} 15 15)`);
     $('crank').setAttribute('aria-valuenow', Math.round(degrees));
@@ -683,12 +740,139 @@ function setDrawer(name) {
     document.body.classList.toggle('drawer-open', !!name);
     for (const button of all('[data-drawer]')) button.setAttribute('aria-expanded', String(button.dataset.drawer === name));
     if (name) setTimeSheet(false);
+    if (name === 'settings') showSettings();
 }
 const openDrawer = () => all('.drawer').find(d => !d.hidden)?.id ?? null;
 for (const button of all('[data-drawer]')) {
     button.addEventListener('click', () => setDrawer(openDrawer() === button.dataset.drawer ? null : button.dataset.drawer));
 }
 for (const button of all('[data-close]')) button.addEventListener('click', () => setDrawer(null));
+
+// --- The Settings drawer, built once from the core's words (`Setting`). Each choice sends the
+// Mac's command for it; the drawer then shows what the core holds.
+
+// The command for each setting's choices, in `Setting.choices`' order (the Dragon Hand's switch:
+// off, on). Re-anchored anchors to the date shown, as on the Mac.
+const SETTING_COMMANDS = {
+    leapStep: ['leap-step auto', 'leap-step manual'], pointerReset: ['pointer-reset auto', 'pointer-reset manual'],
+    dragonHand: ['dragon-hand off', 'dragon-hand on'], knob: ['knob wood', 'knob bronze'],
+    calendarRing: ['calendar-ring 365', 'calendar-ring 354'], moonPhase: ['moon-phase differential', 'moon-phase carman-di-cocco'],
+    moonCylinder: ['moon-cylinder 2021', 'moon-cylinder wright'],
+    planetCalibration: ['planet-calibration whole-tooth', 'planet-calibration exact'],
+    time: ['anchor faithful', () => `anchor ${shown.field}`],
+};
+// The button under a setting while by hand or re-anchored (`Setting.action`).
+const SETTING_ACTIONS = { leapStep: () => 'step-ring', pointerReset: () => 'reset', time: () => `anchor ${shown.field}` };
+// The drawer's order (docs/plan.md, step 77a): what the machine is first; folded, how it was set.
+const MACHINE = ['calendarRing', 'moonPhase', 'moonCylinder', 'dragonHand', 'knob'];
+const CALIBRATION = ['time', 'planetCalibration', 'pointerReset', 'leapStep'];
+
+function element(tag, properties = {}, ...children) {
+    const made = Object.assign(document.createElement(tag), properties);
+    made.append(...children);
+    return made;
+}
+
+function buildSettings() {
+    const words = core.settingWords();
+    for (const [group, names] of [['machine-settings', MACHINE], ['calibration-settings', CALIBRATION]]) {
+        for (const name of names) {
+            const setting = words.settings.find(s => s.name === name);
+            const section = element('section', { id: `setting-${name}` }, element('h3', { textContent: setting.title }));
+            const send = choice => {
+                const command = SETTING_COMMANDS[name][choice];
+                perform(typeof command === 'function' ? command() : command);
+            };
+            if (name === 'dragonHand') {
+                const box = element('input', { type: 'checkbox' });
+                box.addEventListener('change', () => send(box.checked ? 1 : 0));
+                section.append(element('label', {}, box, ` ${setting.choices[0]}`));
+            } else {
+                setting.choices.forEach((label, choice) => {
+                    const radio = element('input', { type: 'radio', name, value: String(choice) });
+                    radio.addEventListener('change', () => { if (radio.checked) send(choice); });
+                    section.append(element('label', { className: 'choice' }, radio, ` ${label}`));
+                });
+            }
+            if (name === 'moonPhase') {
+                const field = element('input', { id: 'sun-distance', inputMode: 'numeric', autocomplete: 'off',
+                                                 title: 'How many times farther the Sun is than the Moon; press Return' });
+                field.addEventListener('keydown', event => {
+                    event.stopPropagation();
+                    if (event.key === 'Enter') {
+                        if (perform(`moon-phase carman-di-cocco ${field.value.trim()}`)) field.blur();
+                        else field.classList.add('refused');
+                    } else if (event.key === 'Escape') field.blur();
+                });
+                field.addEventListener('input', () => field.classList.remove('refused'));
+                field.addEventListener('blur', () => setTimeout(showSettings));
+                section.append(element('label', { className: 'sun-distance' }, 'Sun', field, 'Moon distances away'));
+            }
+            if (name === 'time') section.append(element('p', { className: 'anchor-date note-date' }));
+            if (setting.action) {
+                const button = element('button', { className: 'action', textContent: setting.action });
+                button.addEventListener('click', () => perform(SETTING_ACTIONS[name]()));
+                const row = element('div', { className: 'row action-row' }, button);
+                if (name !== 'time') row.append(element('span', { className: 'since note-date' }));
+                section.append(row);
+            }
+            if (name === 'time') section.append(element('p', { className: 'anchor-range', textContent: words.anchorRangeNote }));
+            section.append(element('p', { textContent: setting.note }));
+            $(group).append(section);
+        }
+    }
+    // The credits: paragraphs, and Markdown's links made into links, never as HTML.
+    const { markdown, copyright } = core.credits();
+    for (const paragraph of markdown.split('\n\n')) {
+        const p = element('p');
+        let at = 0;
+        for (const link of paragraph.matchAll(/\[([^\]]+)\]\(([^)]+)\)/g)) {
+            p.append(paragraph.slice(at, link.index),
+                     element('a', { href: link[2], textContent: link[1], target: '_blank', rel: 'noopener' }));
+            at = link.index + link[0].length;
+        }
+        p.append(paragraph.slice(at));
+        $('credits').append(p);
+    }
+    $('copyright').textContent = copyright;
+}
+
+// The drawer as the settings stand, and whether the date shown can be an anchor (so after
+// every move of the date). Only while it is open: a run would otherwise ask every frame.
+function showSettings() {
+    if (!settings || $('settings').hidden) return;
+    settings = core.settings();
+    for (const name of [...MACHINE, ...CALIBRATION]) {
+        const section = $(`setting-${name}`), choice = settings.choices[name];
+        for (const input of section.querySelectorAll('input[type="radio"]')) input.checked = Number(input.value) === choice;
+        const box = section.querySelector('input[type="checkbox"]');
+        if (box) box.checked = choice === 1;
+        const row = section.querySelector('.action-row');
+        if (row) row.hidden = choice !== 1;
+    }
+    const field = $('sun-distance');
+    field.closest('label').hidden = settings.choices.moonPhase !== 1;
+    if (document.activeElement !== field) { field.value = settings.sunDistance ?? ''; field.classList.remove('refused'); }
+    $('setting-pointerReset').querySelector('.since').textContent = settings.lastReset ? `Last reset ${settings.lastReset}` : '';
+    $('setting-leapStep').querySelector('.since').textContent = settings.lastStep ? `Last set ${settings.lastStep}` : '';
+    const time = $('setting-time');
+    time.querySelector('.anchor-date').hidden = !settings.anchor;
+    time.querySelector('.anchor-date').textContent = settings.anchor ? `Set to the sky on ${settings.anchor}` : '';
+    // Outside 3000 BC to AD 3000 the modern sky's formulas don't hold: Re-anchored and
+    // Re-anchor to Date Shown are grayed out and the note says why, as on the Mac.
+    time.querySelector('input[value="1"]').disabled = !settings.anchorAllowed && !settings.anchor;
+    time.querySelector('.action').disabled = !settings.anchorAllowed;
+    time.querySelector('.anchor-range').hidden = settings.anchorAllowed;
+    // What the folded section has away from its default, so nothing is changed unseen.
+    const away = [settings.inUse.includes('re-anchored') && 're-anchored', settings.inUse.includes('exact calibration') && 'exact calibration',
+                  settings.choices.pointerReset === 1 && 'pointers by hand', settings.choices.leapStep === 1 && 'ring by hand'].filter(Boolean);
+    $('calibration-in-use').textContent = away.length ? `· ${away.join(', ')}` : '';
+    $('shadows').checked = look.shadows !== false;
+    $('occlusion').checked = look.occlusion !== false;
+}
+
+$('shadows').addEventListener('change', event => perform(`shadows ${event.target.checked ? 'on' : 'off'}`));
+$('occlusion').addEventListener('change', event => perform(`occlusion ${event.target.checked ? 'on' : 'off'}`));
 
 // Folding: the time bar to a pill with the date, the readings card to a pill.
 $('fold').addEventListener('click', () => {
@@ -863,8 +1047,10 @@ canvas.addEventListener('wheel', event => {
 
 new ResizeObserver(requestFrame).observe(canvas);
 
-// For checking the page by hand or from a test: the same commands the controls send.
-window.viewer = { perform, goLive, get camera() { return camera; }, set camera(c) { camera = c; requestFrame(); } };
+// For checking the page by hand or from a test: the same commands the controls send, and
+// whether the shadow maps are held (the Mac's `FrameRenderer.holdsShadowMaps`).
+window.viewer = { perform, goLive, get camera() { return camera; }, set camera(c) { camera = c; requestFrame(); },
+                  get holdsShadowMaps() { return !!renderer?.shadowMaps.maps; } };
 
 // --- Loading: the core and the studio light download together, then the scene is built.
 
@@ -887,7 +1073,12 @@ try {
     camera = opening(canvas.clientWidth / Math.max(canvas.clientHeight, 1));
     say('');
     $('ui').hidden = false;
+    buildSettings();
+    settings = core.settings();
     moved(core.now());
+    // The web's first open is re-anchored to today's sky (docs/plan.md, batch 11); the Mac, the
+    // command line and the tests stay faithful (Pure 2021).
+    perform(`anchor ${shown.field}`);
     if (!test.bench) goLive();
     showBlur(test.blur);
     // Safari shades every sample under multisampling: the scene's own frames decide (step 76f),
