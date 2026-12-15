@@ -87,28 +87,23 @@ date.
 
 ## Files
 
-- `Sources/Mechanism/Reanchor.swift`: the sky's numbers in, the shifts and holes out
-- `Sources/Mechanism/ReconstructionOptions.swift`: `time`, faithful or re-anchored
-- `Sources/Mechanism/BackDials.swift`, `EclipseGlyphs.swift`, `Moon.swift`, `Sun.swift`, `DragonHand.swift`,
-  `CalendarRing.swift`, `LunarRing.swift`, `FrontDials.swift`, `LunarTable.swift`, `Planet.swift`:
-  each applies its correction
-- `Sources/ModernSky/`: `DeltaT`, `SunAndMoon`, `PlanetOrbits`, `SkyMotion`
-- `Sources/AntikytheraApp/Anchoring.swift`: ModernSky's numbers handed to Mechanism
-- `Sources/AntikytheraApp/SettingsPanel.swift` (the Time group), `ControlCommand.swift`
-  (`anchor`), `LaunchOptions.swift` (`--anchor`); `Sources/Mechanism/Readout.swift` (`time:`)
+- In Mechanism: `Reanchor` (the sky's numbers in, the shifts and holes out), carried in
+  `ReconstructionOptions.time`; each output applies its own correction (`BackDials`,
+  `EclipseGlyphs`, `Moon`, `Sun`, `DragonHand`, `CalendarRing`, `LunarRing`, `FrontDials`,
+  `LunarTable`, `Planet`); the readout's `time:` line in `Readout`.
+- In ModernSky: `DeltaT`, `SunAndMoon`, `PlanetOrbits`, `SkyMotion`.
+- In App: `Anchoring` (ModernSky's numbers handed to Mechanism), the Time group in
+  `SettingsPanel`, `ControlCommand` (`anchor`), `LaunchOptions` (`--anchor`).
 - `Tests/MechanismTests/Data/jpl-sun-moon-modern.csv`: JPL's Sun and Moon for AD 1950–2004,
-  fetched by `scripts/fetch-sky.py`
-
+  fetched by `scripts/fetch-sky.py`.
 - Tests: `ModernSkyTests` (ΔT against NASA's table, Meeus's worked examples, Standish against
   JPL in both windows), `ReanchorTests` (nothing moves when anchored at the epoch; on a 2026
-  anchor each correction as above; `ReanchorTests.fixedAnchor` gives other suites fixed numbers),
-  `ReanchorSkyTests` (anchored on 1977 May 19 against JPL, two-sided),
-  `EclipseGlyphsTests/reanchoredAGlyphsFullAndNewMoonAreWhereThePointerSaysTheyAre`,
-  `FrontGearingTests/followerPointsWhereTheRingDoes` and `superiorOutputPointsWhereTheRingDoes`
-  (run re-anchored too), `PlanetRingSkyTests/reanchoredRingErrsAsAtTheEpoch`,
-  `ReadoutTests/anchoringCarriesEachOfModernSkysNumbersToItsField`,
-  `ReadoutTests/reanchoredGlyphDatesFallOnRealFullAndNewMoons`, `ControlChannelTests`,
-  `LaunchOptionsTests`, `SettingsPanelTests` (the commands, options and Time group).
+  anchor each correction as above; fixed numbers for other suites), `ReanchorSkyTests` (anchored
+  on 1977 May 19 against JPL, two-sided), re-anchored runs in `EclipseGlyphsTests`,
+  `FrontGearingTests` and `PlanetRingSkyTests`, `ReadoutTests` (each of ModernSky's numbers
+  reaching its field, the re-anchored glyph dates on real full and new moons),
+  `ControlChannelTests`, `LaunchOptionsTests`, `SettingsPanelTests` (the commands, options and
+  Time group).
 
 ## Known limits
 

@@ -104,21 +104,20 @@ second movie while one is being written.
 
 ## Files
 
-- `Sources/AntikytheraApp/Movie.swift`: a movie's dates, length, size, format, camera and
-  caption; each frame's moment and camera; what can't be made; the frame loop.
-- `Sources/AntikytheraApp/MovieWriter.swift`: AVFoundation or PNG output, the read-back check.
-- `Sources/AntikytheraApp/DateCaption.swift`: the date's text; `PictureCaption.swift` draws it
-  with the credit ([export-credit.md](export-credit.md)).
-- `Sources/AntikytheraApp/VideoExport.swift`: a window's movie in progress, for `video status`
-  and the sheet.
-- `Sources/AntikytheraApp/VideoExportSheet.swift`: File → Export Video.
-- `LaunchOptions.swift` (`--video`), `ControlCommand.swift` and `Viewer.swift` (`video`),
-  `AntikytheraMain.swift`, `AntikytheraApp.swift` (the menu item, quitting mid-way).
+All in App:
 
-- Tests: `MovieTests` (frames exact from the start to the end date, the frame count, the orbit,
-  each format's frames, size and codec, a frame against `--render`'s, the caption, a canceled or
-  unfinished movie, one canceled with its last frame, PNG frames needing an empty folder, the `video` command and a path with spaces, the window's movie,
-  the explode, cut, occlusion and options reaching its frames),
+- `Movie`: a movie's dates, length, size, format, camera and caption; each frame's moment and
+  camera; what can't be made; the frame loop. `MovieWriter`: AVFoundation or PNG output, the
+  read-back check.
+- `DateCaption`: the date's text, drawn with the credit by `PictureCaption`
+  ([export-credit.md](export-credit.md)).
+- `VideoExport`: a window's movie in progress, for `video status` and the sheet;
+  `VideoExportSheet`: File → Export Video.
+- `LaunchOptions` (`--video`), `ControlCommand` and `Viewer` (`video`), `AntikytheraMain`,
+  `AntikytheraApp` (the menu item, quitting mid-way).
+- Tests: `MovieTests` (frames exact from start to end, the frame count and orbit, each format,
+  a frame against `--render`'s, the caption, canceled and unfinished movies, PNG frames' folder,
+  the `video` command, the window's movie, the settings reaching its frames),
   `LaunchOptionsTests` (`--video`'s options, defaults and refusals).
 
 ## Known limits

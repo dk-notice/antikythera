@@ -205,7 +205,7 @@ scripts/control.sh defaults                  # every setting back to its default
 The commands are the ones in the tables above, plus `now`, `epoch`, `crank <turns>`,
 `view front|back|side`, `capture`, `readout`, `video` ([video.md](video.md)), `parts`
 ([single-parts.md](single-parts.md)) and `about`; the
-full list is `ControlCommand.swift`. Each prints the window's reply, one line such as
+full list is in `ControlCommand`. Each prints the window's reply, one line such as
 `date -0204-08-11 20:51:00` (one line per reading for `readout`; `run 30` answers `running 30 days a second from <date>`,
 `stop` `stopped at <date>` or `not running; date <date>`), or a line starting `error:`
 and exits 1; it exits 1 too when no reply comes (a dropped connection). For `capture` and `video` it makes a relative file name absolute: the channel
@@ -215,7 +215,7 @@ a socket nobody is listening on, and leaves it alone. A socket left by a window 
 `kill` is replaced by the next `--control`.
 
 An option the command doesn't use, two actions at once (`--render` with `--readout`) and unknown
-commands are refused rather than ignored (the rules are in `LaunchOptions.swift`): a bad option
+commands are refused rather than ignored (the rules are in `LaunchOptions`): a bad option
 prints the usage and exits 2, a failed `--render`, `--video` or `--layout` exits 1. `--render`
 draws 1280 × 800 pixels unless `--size` says otherwise (1 to 16384 a side; `--video`: 1920 ×
 1080, at most 8192). Without `--date` the window opens at the moment it was started and stays
@@ -258,16 +258,12 @@ and orbits about the point panned to.
   ([finishes.md](finishes.md)), darkened by ambient occlusion and shadowed
   from the studio's three brightest lights ([lighting.md](lighting.md)), into a high-range image with 4 samples a pixel; the samples are
   averaged, tone-mapped (Khronos PBR Neutral) and blended over a dark gray background by how much
-  of the pixel the parts cover. `--render` averages 8 such pictures, each shifted within the
-  pixel; the window and `capture` draw one. No part reflects another. Lepine's ray
+  of the pixel the parts cover. Stills and movies average several such pictures, the window and
+  `capture` draw one, and no part reflects another ([lighting.md](lighting.md)). Lepine's ray
   tracing and depth of field were left out.
-- **Bronze** (`Material.bronze`): a metal of sRGB base color (0.94, 0.75, 0.54), roughness 0.3,
-  lightly toned bronze matched to photographs of uncirculated 95/5 bronze cents; the pins are
-  `Material.iron`, sRGB (0.42, 0.42, 0.43), roughness 0.45, pale iron if hypothetical
-  ([materials.md](materials.md)). Hypothetical parts are `Material.paleBronze`, sRGB (0.70, 0.66, 0.60), roughness
-  0.45, also chosen by eye; hypothetical front pointers over the pale rings are
-  `Material.darkPaleBronze`, a gray of sRGB (0.36, 0.34, 0.31), roughness 0.4; the date label's
-  last line says what the pale and gray parts are.
+- **Materials:** a lightly toned bronze, pins of iron, hypothetical parts in pale bronze, each
+  material's color and roughness on [materials.md](materials.md); the date label's last line says
+  what the pale and gray parts are.
 - **Control channel** (`ControlChannel`): a Unix-domain socket, `antikythera.sock` in macOS's
   temporary folder for the user (`getconf DARWIN_USER_TEMP_DIR`, under `/var/folders/`, which
   no other user can open; not the shared `/tmp`), or the path after `--control`. One connection per command: a line in, a reply out. A
@@ -281,30 +277,26 @@ and orbits about the point panned to.
 
 ## Files
 
-- `Sources/AntikytheraApp/`: `AntikytheraMain.swift` (entry), `LaunchOptions.swift`,
-  `AntikytheraApp.swift` (window, date label), `MechanismView.swift`, `Viewer.swift`,
-  `ControlCommand.swift`, `ControlChannel.swift`, `OrbitCamera.swift`, `MechanismFrame.swift` (the scene as a frame;
-  the scene itself is `Sources/Scene/MechanismScene.swift`), `ControlBar.swift` (the bar), the menus in `AntikytheraApp.swift` (`ViewMenu`, `MechanismMenu`), `CrankKnob.swift` (its crank knob), `SettingsPanel.swift` (the panel), `SavedSettings.swift` (settings kept between launches), `DateKeys.swift` (the keys), `DateEntry.swift` (typed dates),
-  `Running.swift`,
-  `MomentFromClock.swift` (the clock's date as a moment), `LayoutDrawing.swift`, `FrontLayoutDrawing.swift` and `TrainDrawing.swift` (`--layout`),
-  `AboutPanel.swift` (the version, the About panel, `--version`), `ConnectionAudit.swift`
-  (`--connections`: [connections.md](connections.md))
-- `Sources/Scene/`: what is drawn, with no platform of its own: `Material.swift`, `Camera.swift`,
-  `DrawItem.swift`, `Transform.swift`, `Cut.swift` (the cutaway's cut), `Finish.swift`,
-  `Age.swift`, and the views' choices (`Plate.swift`, `EvidenceView.swift`, `Cutaway.swift`,
-  `PartFinish.swift`, `ScenePart.swift`)
-- `Sources/Renderer/`: `FrameRenderer.swift`, `Shaders.metal`, `MeshShading.h`,
-  `CameraMatrices.swift`, `Transform+simd.swift`, `OffscreenImage.swift`, `RenderScene.swift`,
-  `GPUMesh.swift`, the ambient occlusion, shadows and supersampling ([lighting.md](lighting.md)), the finishes
-  (`Finishes.h`: [finishes.md](finishes.md)), the age ([age.md](age.md)), and the studio
-  light (`StudioEnvironment.swift`, `Environment.metal`, `EnvironmentMapping.h`, the `.hdr` file
-  in `Resources/`)
-- `scripts/control.sh`, `scripts/make-app.sh` (with `scripts/make-icon.swift`: [releases.md](releases.md))
-
+- In App: `AntikytheraMain` (the entry and the command-line outputs), `LaunchOptions`,
+  `AntikytheraApp` (the window, the date label and the menus), `MechanismView`, `Viewer`,
+  `ControlCommand`, `ControlChannel`, `OrbitCamera`, `ControlBar`, `CrankKnob`, `SettingsPanel`,
+  `SavedSettings`, `DateKeys`, `DateEntry`, `Running`, `AboutPanel` (the version, the About
+  panel, `--version`); the scene as one frame for the renderer (an extension of
+  `MechanismScene`); the clock's date as a moment (`Moment(Date)`); `--layout` in
+  `LayoutDrawing`, `FrontLayoutDrawing` and `TrainDrawing`; `--connections` in `ConnectionAudit`
+  ([connections.md](connections.md)).
+- In Scene, what is drawn, with no platform of its own: `MechanismScene`, `Material`, `Camera`,
+  `DrawItem`, `Transform`, `Cut`, `Finish`, `Age`, and the views' choices (`Plate`,
+  `EvidenceView`, `Cutaway`, `PartFinish`, `ScenePart`).
+- In the Renderer: `FrameRenderer` and its shaders, the camera's matrices, Scene's transforms as
+  Apple's `simd`, `OffscreenImage`, `RenderScene`, `GPUMesh`; the light ([lighting.md](lighting.md)), the finishes
+  ([finishes.md](finishes.md)), the age ([age.md](age.md)), and the studio light
+  (`StudioEnvironment`, with the `.hdr` file in `Resources/`).
+- `scripts/control.sh`, `scripts/make-app.sh` (the icon: [releases.md](releases.md)).
 - Tests (what each covers: [docs/testing.md](../testing.md)): `ControlChannelTests`,
   `LaunchOptionsTests`, `SavedSettingsTests`, `SettingsPanelTests`, `OrbitCameraTests`,
-  `RunningTests`, `DateEntryTests`, `ReadoutTests`, `ReferenceImageTests`, and
-  `ReconstructionOptionsTests/defaultsArePure2021`.
+  `RunningTests`, `DateEntryTests`, `IdleWindowTests`, `ReadoutTests`, `ReferenceImageTests`,
+  and `ReconstructionOptionsTests` (the defaults pure 2021).
 
 ## Known limits
 
@@ -394,10 +386,3 @@ and orbits about the point panned to.
   reflect one patch of the studio and read as a flat disc (step 1).
 - The control channel ignores SIGPIPE for the whole process: setting `SO_NOSIGPIPE` on each
   connection didn't stop a hung-up client killing the app (step 1).
-- Lepine's studio turn (1.0 rad) and exposure (1.15) are kept as they were chosen there (step 1).
-- The studio light is decoded as half floats, which every Apple GPU filters, on every Mac alike, so
-  every Mac lights the parts from the same image the reference pictures were made with (step 57). Lepine's 32-bit floats only M3 and later
-  filter. The image itself loses nothing: the `.hdr` file's 8-bit mantissas fit half floats exactly
-  and its brightest lamp is 548, against half floats' 65,504 (`StudioLightTests`, which fails if a
-  new studio image doesn't fit). Its blurred levels are averaged in half floats, so pictures
-  differed from the 32-bit ones by at most 1 in 255 on under 2% of channels.

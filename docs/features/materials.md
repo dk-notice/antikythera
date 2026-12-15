@@ -46,16 +46,22 @@ inscription draws (246, 198, 148) and of the Back Plate (230, 182, 130), either 
 | **Lightly toned (drawn)** | 246, 198, 148 front; 230, 182, 130 back |
 | Step 1's color | 222, 152, 79 |
 
+**The other values**, sRGB and roughness: the bronze's roughness is 0.3; iron (0.42, 0.42, 0.43),
+0.45; pale bronze (0.70, 0.66, 0.60), 0.45; the pointers' dark bronze (0.40, 0.25, 0.12), 0.35;
+and the hypothetical front pointers over the pale rings (the true Sun, the Dragon Hand, the
+lunar-day pointer) dark pale bronze, a gray of (0.36, 0.34, 0.31), 0.4, that reads against pale
+bronze as dark bronze does against bronze.
+
 **Pins.** `ScenePart` makes any part whose name ends in " pin" iron as it is built, pale iron if
 hypothetical, so a new pin can't be left bronze.
 
 ## Files
 
-- `Sources/Scene/Material.swift`: every material, with its source or "chosen"
-- `Sources/Scene/ScenePart.swift` (`isPin`), `EvidenceView.swift` (iron in the looks)
-- Tests: `EvidenceViewTests` (with `pinsAndOnlyPinsAreIron`), `PhaseDeviceTests`,
+- `Material`, in Scene: every material, each with its source or "chosen"; pins made iron by
+  `ScenePart.isPin`, and recolored in the looks by `EvidenceView`, in Scene.
+- Tests: `EvidenceViewTests` (pins, and only pins, iron), `PhaseDeviceTests`,
   `ReferenceImageTests` (the stored pictures, in the Bronze look), `AmbientOcclusionTests` (drawn
-  in step 59's bronze)
+  in step 59's bronze).
 
 ## Known limits
 

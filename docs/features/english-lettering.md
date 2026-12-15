@@ -65,7 +65,8 @@ scripts/control.sh lettering english
 - **Corners kept clear in the Metonic cells.** A straight line's ends reach farther out than its
   middle, toward the next turn's slot. Greek lines are short and never touch it, but wider English
   ones would. In English, `cellLettering(cornersInside:)` narrows each cell line until its top
-  corners keep `engravingClearance` from the slot.
+  corners keep `engravingClearance` from the slot. No English cell line is squeezed below 70% of its width; the
+  Greek's worst is 77%.
 - **Each language built when first drawn.** `FrontDial` builds the front dials' words in both
   languages at launch; `MechanismScene` builds the back dials' words in a language the first time
   it is drawn, so the first switch to English pauses briefly and later ones are instant. Plate
@@ -115,38 +116,30 @@ measured 2026-12-13).
 
 ## Files
 
-- `Sources/Mechanism/LetteringLanguage.swift`: `LetteringLanguage`, `EnglishLettering`,
-  `Lettering.saying`, `Lettering.written(in:)`.
-- `Sources/Mechanism/FrontDialLayout.swift`, `AgeOfTheMoonScale.swift`,
-  `BackDialInscriptions.swift`, `GlyphMarks.swift`: each dial's words in either language.
-- `Sources/Geometry/LetteringShape.swift`: the engraver's forms on Greek lines only;
-  `FrontScalesShape.swift`: the front scales in either language.
-- `Sources/Mechanism/BackPlateInscription.swift`: the Back Plate Inscription's English (step 27i).
-- `Sources/Mechanism/IAM2016Translations.swift`: IAM2016's English for the other three (CC BY-NC
-  4.0); `BackCoverInscription.swift`, `FrontCoverInscription.swift`,
-  `ParapegmaInscription.swift`: each one's `englishLettering` (step 27j).
-- `Sources/Mechanism/LetteringLanguage.swift`: `EnglishLettering.typed` and `fitted`, shared by
-  all four.
-- `Sources/Scene/`: `FrontDial.swift`, `MechanismScene.swift`, `FrontGearTrains.swift` (both languages' meshes).
-- `Sources/AntikytheraApp/`: `Viewer.swift`, `ControlCommand.swift`, `LaunchOptions.swift`, `SavedSettings.swift`,
-  `SettingsPanel.swift`, `AntikytheraApp.swift` (the View menu), `Movie.swift`.
-
+- In Mechanism: `LetteringLanguage`, `EnglishLettering` (the words and their sources, the
+  spelling, `typed` and `fitted` for the long inscriptions), `Lettering.saying` and
+  `Lettering.written(in:)`; each dial's words in either language in `FrontDialLayout`,
+  `AgeOfTheMoonScale`, `BackDialLayout` (the eclipse glyphs' marks too) and `FragmentD`; the
+  long inscriptions' English in `BackPlateInscription.english` (step 27i),
+  `IAM2016Translations` (CC BY-NC 4.0) and each inscription's `englishLettering` (step 27j).
+- In Geometry: `LetteringShape` (the engraver's forms on Greek lines only) and
+  `FrontScalesShape` (the front scales in either language).
+- In Scene: `FrontDial`, `MechanismScene` and `FrontGearTrains`, which build both languages'
+  meshes.
+- The switch: `Viewer`, `ControlCommand`, `LaunchOptions`, `SavedSettings`, `SettingsPanel`, the
+  View menu, `Movie`, in App.
 - Tests: `EnglishLetteringTests` (month names spelled across their lines, lost letters carried
-  letter for letter, YR, each dial against the edition's translation, each English line where its
-  Greek is, the glyphs' MOON and SUN; `iam2016TranslationsAsCorrected`, `aLeadingGapIsKeptAsRoom`),
-  `LongInscriptionEnglishTests` (the three IAM2016 inscriptions' English: starts, sizes, restored
-  words, untranslated lines and index letters left Greek), `FrontDialWordsTests` (each sign's and
-  month's name within its sector, either language), `BackInscriptionTests/englishCellLinesStayReadable`
-  (no English cell line squeezed below 70%; the Greek's worst is 77%),
-  `LetteringFontTests/englishLettersComeFromTheFontAsTheyAre` (an English 2 is the font's digit);
-  run in both languages: `BackInscriptionTests`, `GlyphMarkTests/everyMarkStaysInsideItsCell`,
-  `RingMarkingsTests/eachAgeOfTheMoonNumberIsInItsDay`, `MarkingSplitTests`,
-  `BackCoverInscriptionTests`, `FrontCoverInscriptionTests`, `ParapegmaInscriptionTests`,
-  `CutawayTests/everyDrawnMeshIsClosed`; the setting: `ControlChannelTests`,
-  `LaunchOptionsTests/letteringIsGreekUnlessAskedFor`,
-  `SavedSettingsTests/everySettingComesBackAtTheNextLaunch`; `ReferenceImageTests` (the Greek
-  default unchanged). The Back Plate Inscription's English is tested on its own page
-  ([back-plate-inscription.md](back-plate-inscription.md)).
+  letter for letter, each dial against the edition's translation, the corrected misprints, a
+  leading gap kept as room), `LongInscriptionEnglishTests` (the three IAM2016 inscriptions'
+  English: starts, sizes, restored words, untranslated lines and index letters left Greek),
+  `FrontDialWordsTests` (each sign's and month's name within its sector, either language),
+  `BackInscriptionTests` (English cell lines readable), `LetteringFontTests` (an English 2 is the
+  font's digit); run in both languages: `BackInscriptionTests`, `GlyphMarkTests`,
+  `RingMarkingsTests`, `MarkingSplitTests`, `BackCoverInscriptionTests`,
+  `FrontCoverInscriptionTests`, `ParapegmaInscriptionTests`, `CutawayTests`; the setting in
+  `ControlChannelTests`, `LaunchOptionsTests` (Greek unless asked for), `SavedSettingsTests`;
+  `ReferenceImageTests` (the Greek default unchanged). The Back Plate Inscription's English is
+  tested on its own page ([back-plate-inscription.md](back-plate-inscription.md)).
 
 ## Known limits
 

@@ -100,20 +100,17 @@ readout, the number of parts and meshes, and how long the scene took to build.
 
 ## Files
 
-- `Sources/WebCore/Exports.swift`: the exported functions. `Handoff.swift`: how answers cross.
-  `MeshWords.swift`, `PartWords.swift`: the layouts. `OptionCodes.swift`: the options' numbers.
-- `Web/core/Package.swift`, `Web/core/Sources/AntikytheraCore/main.swift`: the wrapper package.
-- `Web/core/build.sh`: builds with the pinned toolchain and strips debug info. `check.sh`: builds
-  both sides and runs `check.mjs`, the comparison.
-- `Web/core/core.js`: the exports as JavaScript functions. `wasi.js`: the WASI layer.
-  `index.html`: the page.
-- `Sources/Mechanism/Readout.swift`: the readout's text and its decimal writing.
-  `Sources/AntikytheraApp/MomentFromClock.swift`: the system clock's date as a moment, the one
-  App-only part of the readout.
-- `Package.swift`: the `WebCore` target and library product.
-- `Tests/WebCoreTests/OptionCodesTests.swift`, `Tests/ArchitectureTests/ArchitectureTests.swift`
-  (no Foundation in the portable modules or WebCore), `Tests/MechanismTests/ReadoutDecimalsTests.swift`,
-  `Tests/AppTests/ReadoutTests.swift`.
+- In WebCore: the exported functions (`Exports.swift`), `Handoff` (how answers cross),
+  `MeshWords` and `PartWords` (the layouts), `OptionCodes` (the options' numbers); the target and
+  library product in the root `Package.swift`.
+- In `Web/core/`: the wrapper package (`Package.swift` and its `main.swift`); `build.sh` (the
+  pinned toolchain, debug info stripped); `check.sh`, which builds both sides and runs
+  `check.mjs`, the comparison; `core.js` (the exports as JavaScript functions), `wasi.js` (the
+  WASI layer) and `index.html` (the page).
+- The readout's text and its decimal writing, `Readout`, in Mechanism; the system clock's date
+  as a moment (`Moment(Date)`), in App, the one App-only part of the readout.
+- Tests: `OptionCodesTests` (the option codes and their refusals), `ArchitectureTests` (no
+  Foundation in the portable modules or WebCore), `ReadoutDecimalsTests`, `ReadoutTests`.
 
 ## Known limits
 
@@ -163,7 +160,7 @@ readout, the number of parts and meshes, and how long the scene took to build.
 - **Scene, a sixth module** (step 71; split in two, recommended, owner OK'd, 2026-12-14): what
   is drawn, between Geometry and the Renderer. Its own `Transform` stores the sixteen Floats of
   a part's place and is copied to and from Apple's `simd_float4x4` exactly. The camera's
-  matrices stay in the Renderer (`CameraMatrices.swift`), as their depth range is Metal's.
+  matrices stay in the Renderer, as their depth range is Metal's.
 - **The cut's normals through Geometry's `normalize`** (step 71), not Apple's: in a quarter
   cutaway seen from the side, 313 of 480,000 pixels along edges lying on the cut plane changed,
   by up to 34 of 255, and no test's tolerance noticed. Matching Apple's last bit would mean
