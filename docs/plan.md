@@ -95,23 +95,29 @@ lines and the stale comments: recommended, owner OK'd, 2026-12-14):
 ### Batch 11 (v1.1) — The web version
 
 - **75 — The renderer in WebGPU:** our Metal renderer ported by hand to WGSL (not Three.js), so
-  both look the same. Our own mipmap pass, the studio image at 16-bit float, 4× multisampling; a
-  clear message where the browser has no WebGPU (no WebGL fallback). It ports batch 8's
-  lighting, materials and age setting too.
-  - The studio light from the raw `studio_small_09_2k.hdr`: our own RGBE decoder in JavaScript
-    (`CLAUDE.md`, "Exposure") and the GPU prefiltering the Mac does.
-  - Shadow maps sized from WebGPU's `device.limits`: 4096 where it fits, as on the Mac, else
-    2048.
-  - A test of the uniform structs' field offsets and sizes across Swift, Metal and WGSL
+  both look the same. Split in two (recommended, owner OK'd, 2026-12-14): **75a** the
+  studio-lit mechanism, compared with the Mac's `--render` with shadows and occlusion off;
+  **75b** shadows and ambient occlusion, compared with the stored reference pictures. Not
+  ported: supersampling (the web version exports no pictures, and the window draws one pass);
+  the cut's shader comes with the cutaway view, step 78.
+  - 75a: our own mipmap pass, the studio image at 16-bit float, 4× multisampling; a clear
+    message where the browser has no WebGPU (no WebGL fallback); batch 8's materials, finishes
+    and age setting (the aged materials exported by WebCore, not worked out again in
+    JavaScript).
+  - 75a: the studio light from the raw `studio_small_09_2k.hdr`: our own RGBE decoder in
+    JavaScript (`CLAUDE.md`, "Exposure") and the GPU prefiltering the Mac does.
+  - 75b: shadow maps sized from WebGPU's `device.limits`: 4096 where it fits, as on the Mac,
+    else 2048; the occlusion passes.
+  - 75a: a test of the uniform structs' field offsets and sizes across Swift, Metal and WGSL
     (`FrameRenderer.swift`, `MeshShading.h`, `Shaders.metal`, `Environment.metal`,
     `AmbientOcclusion.h`, `ScreenSpaceOcclusion.swift`). Five fields
     follow a `float3` (in `FrameUniforms`, `DrawUniforms`, `OcclusionUniforms`): Metal puts them
-    at +16, WGSL at +12 (Gemini review, 2026-12-13).
-  - A local Chrome check on the Mac, with no npm (no `package.json`, no `node_modules`),
+    at +16, WGSL at +12 (Gemini review, 2026-12-13). 75b adds the occlusion's and shadows'.
+  - 75a: a local Chrome check on the Mac, with no npm (no `package.json`, no `node_modules`),
     comparing WebGPU renders with the Mac reference pictures within a stated tolerance (two GPUs
-    never match pixel for pixel), at 4096 shadows; run before merging any WebGPU change and
+    never match pixel for pixel), at 4096 shadows from 75b; run before merging any WebGPU change and
     written into `docs/howto.md`.
-  - The web core's loose ends a renderer meets (step 74's fresh-eyes review, read in the code,
+  - 75a: the web core's loose ends a renderer meets (step 74's fresh-eyes review, read in the code,
     not run; recommended, owner OK'd, 2026-12-14): `core.js` checks each answer's length
     (`wc_answer_length()`) against what it decodes in `parts()` and `mesh()`, so a drifted layout
     can't read neighbouring memory silently; `parts()` says when it names meshes past the count
