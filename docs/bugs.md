@@ -24,11 +24,6 @@ bugs: they are under "Known limits" on the feature's page in
   `PartFilterTests`, `ExplodedViewTests`, `OneTrainTests` and `EvidenceViewTests`. Fix: the same
   allowance there; the single-pass comparisons (`ShadowTests`, `FinishTests`, `CutawayTests`,
   `AmbientOcclusionTests`) showed no noise in 2,000 renders.
-- **A movie from the window ignores the single-parts filter** (2026-12-14, fresh-eyes review,
-  step 67; read in the code, not run): after `parts hide Strap`, `capture` leaves the Strap out
-  but `video` draws it, and its record says `parts: .all` (`Viewer.startVideo`, `Movie.write`
-  takes no filter). Fix: pass the filter through, with the record; it fits "One value for the
-  look" in `docs/ideas.md`.
 - **A record's manual reset and leap step are rounded to the second** (2026-12-14, fresh-eyes
   review, step 67; read in the code, not run): `ExportRecord` writes `--last-reset` and
   `--last-leap-step` as `CalendarDate(...).description`, while the window's moments sit on a

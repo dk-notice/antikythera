@@ -95,7 +95,7 @@ import simd
         #expect(viewer.parts == .all)
     }
 
-    /// `--render --parts` draws what the command does; `--parts` is refused without `--render`
+    /// `--render --parts` draws what the command does; `--parts` is refused without `--render` or `--video`
     /// and with a name no part has.
     @Test func renderDrawsThePartsAskedFor() throws {
         let (renderer, scene) = try SharedScene.get()
@@ -116,10 +116,12 @@ import simd
             guard case .failure = parse(refused) else { Issue.record("accepted: \(refused)"); continue }
         }
         #expect(parse(["--parts", "Strap"]) == .failure(CommandError(PartFilter.optionNeeds)))
-        for other in [["--parts", "hide Strap"], ["--readout", "--parts", "hide Strap"],
-                      ["--video", "a.mp4", "--from", "-204-05-12", "--to", "-204-06-12", "--parts", "hide Strap"]] {
+        for other in [["--parts", "hide Strap"], ["--readout", "--parts", "hide Strap"]] {
             guard case .failure = LaunchOptions.parse(other) else { Issue.record("accepted: \(other)"); continue }
         }
+        // A movie takes it too, so a window movie's record reads back (`MovieTests/windowMovieKeepsThePartsFilter`).
+        let video = LaunchOptions.parse(["--video", "a.mp4", "--from", "-204-05-12", "--to", "-204-06-12", "--parts", "hide Strap"])
+        #expect(try video.get().parts == .hidden(["Strap"]))
     }
 
     /// The parts shown or hidden aren't kept: the next window opens on every part.

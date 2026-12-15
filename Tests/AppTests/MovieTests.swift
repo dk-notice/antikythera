@@ -268,6 +268,39 @@ import Renderer
                                        try Self.rendered(asShown, frame: 1).bgraBytes))
     }
 
+    /// A movie from the window draws only the single parts shown there (`parts hide Strap`), as a
+    /// picture does, and its record says so; `Movie.write` once drew every part and recorded none
+    /// hidden. Seen from the side with no plates, where the Strap shows.
+    @Test func windowMovieKeepsThePartsFilter() async throws {
+        try FileManager.default.createDirectory(at: Self.folder, withIntermediateDirectories: true)
+        let (renderer, scene) = try SharedScene.get()
+        let viewer = Viewer(renderer: renderer, scene: scene, moment: Self.epoch, view: .side, plates: [])
+        _ = try viewer.perform(.parts(.hidden(["Strap"])))
+        func written(_ name: String, credit: Bool) async throws -> Movie {
+            var movie = Self.movie(name, format: .png, frames: 2)
+            movie.credit = credit
+            _ = try viewer.perform(.video(movie, view: nil))
+            await viewer.video?.task?.value
+            #expect(try viewer.perform(.videoStatus) == "finished \(movie.path)")
+            return movie
+        }
+        let movie = try await written("filtered", credit: false)
+        func drawn(_ filter: PartFilter) throws -> [UInt8] {
+            var drawn = scene.scene(at: movie.moment(ofFrame: 1), camera: viewer.camera.camera, plates: [], only: filter)
+            drawn.age = .used
+            return try renderer.renderOffscreen(drawn, width: movie.width, height: movie.height, passes: Supersampling.stillPasses).bgraBytes
+        }
+        let frame = ReferenceImageTests.readBGRA(URL(fileURLWithPath: movie.path).appendingPathComponent(MovieWriter.pngName(1)),
+                                                 width: movie.width, height: movie.height)
+        #expect(GPUNoise.sameUpToNoise(frame, try drawn(.hidden(["Strap"]))))
+        #expect(!GPUNoise.sameUpToNoise(frame, try drawn(.all)), "the Strap hidden changes nothing seen")
+
+        let credited = try await written("credited", credit: true)
+        let text = ExportCreditTests.pngText(URL(fileURLWithPath: credited.path).appendingPathComponent(MovieWriter.pngName(0)))
+        let record = try #require(text[kCGImagePropertyPNGDescription as String])
+        #expect(record.contains("--parts \"hide Strap\""), "\(record)")
+    }
+
     /// A movie that doesn't finish leaves the file it would have replaced as it was, and a path
     /// that is a folder is refused rather than emptied.
     @Test func unfinishedMovieKeepsTheOldFile() async throws {

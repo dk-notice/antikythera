@@ -33,7 +33,7 @@ Options: `--from` and `--to` (both needed, the command-line date form), `--durat
 `1/2`, `-1` too), `--caption on|off` (on), `--credit on|off` (on: the credit under the date
 and the record in the file, [export-credit.md](export-credit.md)), and every setting `--render` takes (`--plates`,
 `--pointer-reset` with `--last-reset`, `--leap-step` with `--last-leap-step`, `--moon-phase` with `--sun-distance`, `--calendar-ring`, `--planet-calibration`,
-`--dragon-hand`, `--moon-cylinder`, `--knob`, `--anchor`, `--train`, `--colors`, `--hypothetical`, `--labels`, `--lettering greek|english`, `--occlusion on|off`, `--shadows on|off`, `--finishes on|off`, `--age polished|toned|used`), and `--explode <amount>` or
+`--dragon-hand`, `--moon-cylinder`, `--knob`, `--anchor`, `--train`, `--parts`, `--colors`, `--hypothetical`, `--labels`, `--lettering greek|english`, `--occlusion on|off`, `--shadows on|off`, `--finishes on|off`, `--age polished|toned|used`), and `--explode <amount>` or
 `--explode <from>:<to>`: the parts pulled apart, or coming apart over the movie from its first frame to
 exactly its last (`0:1`; `1:0` goes back together) ([exploded-view.md](exploded-view.md)), and `--cutaway half|quarter` with
 `--cut-angle <degrees>` and `--cut-open <amount>` or `--cut-open <from>:<to>`: a wedge cut away, or
@@ -72,7 +72,7 @@ takes) and, in any order, `seconds`, `fps`, `format`, `size`, `view`, `orbit`, `
 90 if left out, not the window's) and `cut-open` (with `cutaway`: an amount, 1 if left out, or `0:1`
 to open over the movie). Without `view` the movie starts from the window's camera;
 without `explode` its parts are as far apart as the window is set to, and without `cutaway` cut as
-the window is. It replies at once
+the window is; it draws the single parts the window shows (`parts`, [single-parts.md](single-parts.md)). It replies at once
 (`writing 600 frames (20 s at 30 a second), 1920x1080 H.264 to /tmp/year.mp4`) and refuses a
 second movie while one is being written.
 

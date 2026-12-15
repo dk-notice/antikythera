@@ -126,7 +126,7 @@ permission; computer use is the last resort.
    draws the window's current scene at its size, so the window's state and look are checked
    without screen access (it leaves out the date label). `camera <yaw> <pitch> <distance> [<x> <y> <z>]` does
    what dragging, zooming and panning do. A part that others cover is looked at with `parts only <names>` or `parts hide <names>`
-   (`--parts` for `--render`; [single-parts.md](features/single-parts.md)); `parts all` draws everything again. Start the window as the app (`open build/Antikythera.app --args
+   (`--parts` for `--render` and `--video`; [single-parts.md](features/single-parts.md)); `parts all` draws everything again. Start the window as the app (`open build/Antikythera.app --args
    --control`) or as `.build/release/Antikythera --control &` (from Claude's shell use `open`: a
    program started with `&` is stopped when the command ends, and the window takes a few seconds
    to start listening, so send the first command in a later call), and quit it when done (`osascript -e

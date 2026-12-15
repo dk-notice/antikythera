@@ -129,7 +129,8 @@ enum AntikytheraMain {
             try await movie.write(scene: scene, renderer: renderer, plates: options.plates,
                                   options: options.reconstruction(at: movie.from), evidence: options.evidence,
                                   train: options.train, labels: options.labels, lettering: options.lettering,
-                                  occlusion: options.occlusion, shadows: options.shadows, finishes: options.finishes, age: options.age) { done in
+                                  occlusion: options.occlusion, shadows: options.shadows, finishes: options.finishes, age: options.age,
+                                  parts: options.parts) { done in
                 if done % step == 0 || done == movie.frameCount { print("  \(done)/\(movie.frameCount) frames") }
             }
             print("Wrote \(movie.path)")

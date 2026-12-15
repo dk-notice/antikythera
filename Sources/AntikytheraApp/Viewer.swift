@@ -400,18 +400,18 @@ final class Viewer {
         }
     }
 
-    /// Writes `movie` with the plates, settings and evidence view shown now, as a task the window serves between
+    /// Writes `movie` with the plates, settings, evidence view and single parts shown now, as a task the window serves between
     /// frames. Settings changed while it runs don't reach it: a movie is drawn as it was asked for.
     private func startVideo(_ movie: Movie) {
         let export = VideoExport(movie: movie)
-        let (plates, options, evidence, train, labels, lettering) = (plates, options, evidence, train, labels, lettering)
+        let (plates, options, evidence, train, labels, lettering, parts) = (plates, options, evidence, train, labels, lettering, parts)
         let (occlusion, shadows, finishes, age) = (occlusion, shadows, finishes, age)
         video = export
         export.task = Task { [scene, renderer] in
             do {
                 try await movie.write(scene: scene, renderer: renderer, plates: plates, options: options, evidence: evidence,
                                      train: train, labels: labels, lettering: lettering, occlusion: occlusion, shadows: shadows,
-                                     finishes: finishes, age: age) { done in
+                                     finishes: finishes, age: age, parts: parts) { done in
                     export.framesDone = done
                 }
                 export.outcome = .finished
