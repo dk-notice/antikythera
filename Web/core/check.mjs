@@ -1,14 +1,15 @@
-// Checks the portable core in WebAssembly against the Mac app (step 73), in Node with no packages:
+// Checks the portable core in WebAssembly against the Mac app (step 73), in Node with no packages,
+// from the repository's root:
 //
-//   node Web/core/check.mjs [<core.wasm>] [<Antikythera binary>]
+//   node Web/core/check.mjs [<core.wasm>]
 //
-// Defaults: Web/core/.build/core.wasm and .build/release/Antikythera, both built first
-// (Web/core/check.sh does all three). Prints `same` or `DIFFERS` for each comparison and exits 1
-// if any differs:
+// Default: Web/core/.build/core.wasm, built first (Web/core/check.sh does both). The Mac app's
+// side is stored, so this runs where it can't (the Linux CI, step 76b). Prints `same` or
+// `DIFFERS` for each comparison and exits 1 if any differs:
 //
 //   0. nothing: the size is reported last, and fails over 10 MB gzipped;
-//   1. the readout, for six dates with the default options and three dates with other options,
-//      against `--readout` with the same options, character for character;
+//   1. the readout, for each date and options in readouts.txt, against the Mac's `--readout`
+//      stored there, character for character;
 //   2. the design manifest the core writes, against Tests/SceneTests/References/design-manifest.txt,
 //      character for character;
 //   3. the arrays a renderer reads: every part's triangle count, box and volume worked out here
@@ -21,10 +22,10 @@
 //      docs/features/crank.md), a refused move leaves it, and the parts there are `parts`' at
 //      the same date.
 import { readFile } from 'node:fs/promises';
-import { execFileSync } from 'node:child_process';
 import { loadCore, ALL_PLATES, STANDARD_OPTIONS, CoreError } from './core.js';
 
-const [wasmPath = 'Web/core/.build/core.wasm', appPath = '.build/release/Antikythera'] = process.argv.slice(2);
+const [wasmPath = 'Web/core/.build/core.wasm'] = process.argv.slice(2);
+const readoutsPath = 'Web/core/readouts.txt';
 const manifestPath = 'Tests/SceneTests/References/design-manifest.txt';
 const EPOCH = '-204-05-12T13:21'; // `Epoch.date` in Sources/Mechanism/Epoch.swift
 
@@ -37,26 +38,25 @@ function report(what, same, detail = '') {
 const bytes = await readFile(wasmPath);
 const core = await loadCore(await WebAssembly.compile(bytes));
 
-// 1. The readout. The epoch, an eclipse in the Saros dial's first cycle, J2000, a recent date,
-// and both ends of the range (state.md, "Dates run from 4713 BC to the end of AD 999,999"); then
-// every readout option away from its default, each with the matching command-line flags.
-const defaults = ['-204-05-12', '-207-02-16T19:14', '2000-01-01T12:00', '2026-12-14', '-4712-01-01', '999999-12-31T23:59'];
-const optionSets = [
-    { codes: [0, 0, 19, 354, 1, 0, 0, 0], date: '-150-03-01',
-      flags: ['--moon-phase', 'carman-di-cocco', '--sun-distance', '19', '--calendar-ring', '354',
-              '--planet-calibration', 'exact', '--dragon-hand', 'off'] },
-    { codes: [1, 1, 0, 365, 0, 1, 0, 0], date: '2026-12-14', flags: ['--pointer-reset', 'manual', '--leap-step', 'manual'] },
-    { codes: [0, 0, 1000, 365, 0, 1, 0, 0], date: '999999-12-31T23:59', flags: ['--moon-phase', 'carman-di-cocco', '--sun-distance', '1000'] },
-];
-const readouts = [...defaults.map(date => ({ date, codes: STANDARD_OPTIONS, flags: [] })), ...optionSets];
-for (const { date, codes, flags } of readouts) {
-    const mac = execFileSync(appPath, ['--readout', '--date', date, ...flags], { encoding: 'utf8' });
-    // `--readout` prints the text with a newline after it.
-    const web = core.readout(date, codes) + '\n';
-    report(`readout ${date}${flags.length ? ' ' + flags.filter(f => f.startsWith('--')).join(' ') : ''}`, web === mac);
+// 1. The readout, against the Mac app's `--readout` stored in readouts.txt (kept true by AppTests'
+// StoredReadoutTests): each case's date and option codes, then the readout it must give.
+const readouts = [];
+for (const line of (await readFile(readoutsPath, 'utf8')).split('\n')) {
+    if (line.startsWith('## ')) {
+        const [date, codes, flags] = line.slice(3).split('|').map(f => f.trim());
+        readouts.push({ date, codes: codes.split(' ').map(Number), flags, lines: [] });
+    } else if (!line.startsWith('#') && readouts.length) {
+        readouts.at(-1).lines.push(line);
+    }
+}
+readouts.at(-1)?.lines.pop(); // the file's last newline
+report(`readouts stored: ${readouts.length} cases`, readouts.length > 0);
+for (const { date, codes, flags, lines } of readouts) {
+    const mac = lines.join('\n');
+    const web = core.readout(date, codes);
+    report(`readout ${date}${flags ? ' ' + flags.split(' ').filter(f => f.startsWith('--')).join(' ') : ''}`, web === mac);
     if (web !== mac) {
-        const macLines = mac.split('\n');
-        web.split('\n').forEach((line, i) => { if (line !== macLines[i]) console.log(`  mac: ${macLines[i]}\n  web: ${line}`); });
+        web.split('\n').forEach((line, i) => { if (line !== lines[i]) console.log(`  mac: ${lines[i]}\n  web: ${line}`); });
     }
 }
 

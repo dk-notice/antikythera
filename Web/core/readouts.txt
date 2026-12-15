@@ -1,0 +1,305 @@
+# The Mac app's `--readout` for each case below, which Web/core/check.mjs compares the core's
+# readout with, character for character, where the Mac app can't run (the Linux CI, step 76b).
+# AppTests' StoredReadoutTests keeps it true: it runs each case through the App's own
+# `--readout` path and fails, writing the fresh file to build/readouts.txt, when any differs.
+# Each case: "## <date> | <the core's 8 option codes> | <the matching --readout flags>", then
+# the readout. The epoch, an eclipse in the Saros dial's first cycle, J2000, a recent date and
+# both ends of the range; then every readout option away from its default.
+## -204-05-12 | 0 0 0 365 0 1 0 0 |
+date: -0204-05-12 00:00:00 UT (Julian calendar, 205 BC)
+julian day: 1646678.50000
+b1 turns since epoch: -0.001523
+b1 angle: 15.9817° clockwise from the front
+time: faithful
+crank turns since epoch: -0.007075 (a1 at 72.3735° clockwise from the right)
+mean sun longitude: 45.9817°
+true sun longitude: 46.7491° (mean 45.9817°, eccentre +0.7674°; hypothetical)
+egyptian date: Pharmouthi 2 (the Date pointer 0.3221 through its day mark)
+calendar ring kind: 365 days, Egyptian civil (2021 model)
+calendar ring: Thoth 1 at 200.2981 day marks clockwise from 12; leap step automatic
+moon longitude: 219.9464° (mean 219.2007°, pin-and-slot +0.7457°)
+moon phase: 173.9646° (full)
+moon phase gearing: 2021 differential
+lunar anomaly: 0.979812 of a turn since apogee
+moon train: k1 148.9519°, k2 156.2187°, e6 338.4624°, e1 6.5835°, b3 105.9021° clockwise from the front
+mercury: 57.3843° (synodic angle 232.2718°; hypothetical)
+venus: 91.1362° (synodic angle 305.3713°; hypothetical)
+mars: 86.5042° (synodic angle 241.1018°; hypothetical)
+jupiter: 84.6488° (synodic angle 222.3625°; hypothetical)
+saturn: 88.8128° (synodic angle 228.1767°; hypothetical)
+planet calibration: at the epoch, pin gears to the nearest whole tooth
+dragon hand: ascending node 266.1110°, descending 86.1110° (hypothetical)
+pointer reset: automatic
+metonic: year 19, month IX Gameilios; cell 232 of 235, 0.4285 through
+metonic day: 13 of Gameilios (a 30-day month)
+saros: cell 1 of 223, 0.4285 through
+saros glyph: none
+next saros glyph: Σ Α1 in cell 2: full moon -0204-06-11 02:05:26 UT
+callippic: period 4 of 4 (19 years each); 0.996200 of a turn from straight down (hypothetical)
+games: year 4, Nemea and Halieia; 0.927810 of a turn from straight down
+exeligmos: sector 1 of 3, add 0 hours; 0.000640 of a turn from zero
+## -207-02-16T19:14 | 0 0 0 365 0 1 0 0 |
+date: -0207-02-16 19:14:00 UT (Julian calendar, 208 BC)
+julian day: 1645498.30139
+b1 turns since epoch: -3.232731
+b1 angle: 292.7469° clockwise from the front
+time: faithful
+crank turns since epoch: -15.018728 (a1 at 68.1786° clockwise from the right)
+mean sun longitude: 322.7469°
+true sun longitude: 325.0957° (mean 322.7469°, eccentre +2.3487°; hypothetical)
+egyptian date: Tybi 6 (the Date pointer 0.9313 through its day mark)
+calendar ring kind: 365 days, Egyptian civil (2021 model)
+calendar ring: Thoth 1 at 201.2981 day marks clockwise from 12; leap step automatic
+moon longitude: 143.6900° (mean 148.5885°, pin-and-slot -4.8984°)
+moon phase: 180.9430° (full)
+moon phase gearing: 2021 differential
+lunar anomaly: 0.147435 of a turn since apogee
+moon train: k1 340.2528°, k2 341.8755°, e6 54.7188°, e1 82.8399°, b3 29.6457° clockwise from the front
+mercury: 316.1552° (synodic angle 165.6589°; hypothetical)
+venus: 6.4935° (synodic angle 297.7201°; hypothetical)
+mars: 251.0379° (synodic angle 65.8561°; hypothetical)
+jupiter: 348.7143° (synodic angle 207.5338°; hypothetical)
+saturn: 47.5193° (synodic angle 271.9351°; hypothetical)
+planet calibration: at the epoch, pin gears to the nearest whole tooth
+dragon hand: ascending node 328.6505°, descending 148.6505° (hypothetical)
+pointer reset: automatic
+metonic: year 16, month VI Eukleios; cell 192 of 235, 0.4635 through
+metonic day: 14 of Eukleios (a 30-day month)
+saros: cell 184 of 223, 0.4635 through
+saros glyph: Σ Η Σ2 in cell 184: full moon -0207-02-16 07:43:59 UT, new moon -0207-03-03 02:06:11 UT
+next saros glyph: Σ Τ2 in cell 190: full moon -0207-08-12 12:10:32 UT
+callippic: period 4 of 4 (19 years each); 0.953684 of a turn from straight down (hypothetical)
+games: year 1, Isthmia and Olympia; 0.120008 of a turn from straight down
+exeligmos: sector 3 of 3, add 16 hours; 0.940902 of a turn from zero
+## 2000-01-01T12:00 | 0 0 0 365 0 1 0 0 |
+date: 2000-01-01 12:00:00 UT (Gregorian calendar, AD 2000)
+julian day: 2451545.00000
+b1 turns since epoch: 2203.602858
+b1 angle: 233.5587° clockwise from the front
+time: faithful
+crank turns since epoch: 10237.571609 (a1 at 280.7000° clockwise from the right)
+mean sun longitude: 263.5587°
+true sun longitude: 264.3292° (mean 263.5587°, eccentre +0.7705°; hypothetical)
+egyptian date: Pachon 13 (the Date pointer 0.9210 through its day mark)
+calendar ring kind: 365 days, Egyptian civil (2021 model)
+calendar ring: Thoth 1 at 14.2981 day marks clockwise from 12; leap step automatic
+moon longitude: 119.8097° (mean 115.2300°, pin-and-slot +4.5796°)
+moon phase: 216.2510° (waning gibbous)
+moon phase gearing: 2021 differential
+lunar anomaly: 0.609983 of a turn since apogee
+moon train: k1 346.6456°, k2 357.7464°, e6 78.5991°, e1 106.7202°, b3 5.7654° clockwise from the front
+mercury: 269.8963° (synodic angle 212.3426°; hypothetical)
+venus: 233.3992° (synodic angle 105.6305°; hypothetical)
+mars: 311.1284° (synodic angle 252.0252°; hypothetical)
+jupiter: 356.8681° (synodic angle 281.6161°; hypothetical)
+saturn: 9.0985° (synodic angle 292.4631°; hypothetical)
+planet calibration: at the epoch, pin gears to the nearest whole tooth
+dragon hand: ascending node 95.7036°, descending 275.7036° (hypothetical)
+pointer reset: automatic
+metonic: year 19, month IV Machaneus; cell 227 of 235, 0.5353 through
+metonic day: 17 of Machaneus (a 29-day month, day 15 skipped)
+saros: cell 50 of 223, 0.5353 through
+saros glyph: none
+next saros glyph: Σ Η Ν1 in cell 55: full moon 2000-05-25 13:21:00 UT, new moon 2000-06-09 07:43:13 UT
+callippic: period 4 of 4 (19 years each); 0.990995 of a turn from straight down (hypothetical)
+games: year 4, Nemea and Halieia; 0.828905 of a turn from straight down
+exeligmos: sector 3 of 3, add 16 hours; 0.740710 of a turn from zero
+## 2026-12-14 | 0 0 0 365 0 1 0 0 |
+date: 2026-12-14 00:00:00 UT (Gregorian calendar, AD 2026)
+julian day: 2461388.50000
+b1 turns since epoch: 2230.552892
+b1 angle: 215.5710° clockwise from the front
+time: faithful
+crank turns since epoch: 10362.776977 (a1 at 354.6322° clockwise from the right)
+mean sun longitude: 245.5710°
+true sun longitude: 245.5741° (mean 245.5710°, eccentre +0.0030°; hypothetical)
+egyptian date: Pachon 1 (the Date pointer 0.6835 through its day mark)
+calendar ring kind: 365 days, Egyptian civil (2021 model)
+calendar ring: Thoth 1 at 8.2981 day marks clockwise from 12; leap step automatic
+moon longitude: 220.6419° (mean 215.8158°, pin-and-slot +4.8261°)
+moon phase: 335.0709° (waning crescent)
+moon phase gearing: 2021 differential
+lunar anomaly: 0.855362 of a turn since apogee
+moon train: k1 62.7329°, k2 74.0801°, e6 337.7669°, e1 5.8880°, b3 106.5976° clockwise from the front
+mercury: 246.8759° (synodic angle 193.8940°; hypothetical)
+venus: 200.3756° (synodic angle 54.6382°; hypothetical)
+mars: 133.7327° (synodic angle 28.4772°; hypothetical)
+jupiter: 113.7138° (synodic angle 37.5059°; hypothetical)
+saturn: 338.1107° (synodic angle 279.7046°; hypothetical)
+planet calibration: at the epoch, pin gears to the nearest whole tooth
+dragon hand: ascending node 294.0901°, descending 114.0901° (hypothetical)
+pointer reset: automatic
+metonic: year 8, month III Lanotropios; cell 90 of 235, 0.8647 through
+metonic day: 27 of Lanotropios (a 29-day month, day 23 skipped)
+saros: cell 160 of 223, 0.8647 through
+saros glyph: none
+next saros glyph: Σ Ν2 in cell 161: full moon 2026-12-31 04:57:00 UT
+callippic: period 2 of 4 (19 years each); 0.345600 of a turn from straight down (hypothetical)
+games: year 3, Isthmia and Pythia; 0.566414 of a turn from straight down
+exeligmos: sector 1 of 3, add 0 hours; 0.238960 of a turn from zero
+## -4712-01-01 | 0 0 0 365 0 1 0 0 |
+date: -4712-01-01 00:00:00 UT (Julian calendar, 4713 BC)
+julian day: -0.50000
+b1 turns since epoch: -4508.362919
+b1 angle: 245.8790° clockwise from the front
+time: faithful
+crank turns since epoch: -20945.102729 (a1 at 37.9382° clockwise from the right)
+mean sun longitude: 275.8790°
+true sun longitude: 277.1312° (mean 275.8790°, eccentre +1.2521°; hypothetical)
+egyptian date: Phaophi 18 (the Date pointer 0.4125 through its day mark)
+calendar ring kind: 365 days, Egyptian civil (2021 model)
+calendar ring: Thoth 1 at 232.2981 day marks clockwise from 12; leap step automatic
+moon longitude: 341.5802° (mean 336.7755°, pin-and-slot +4.8047°)
+moon phase: 65.7011° (waxing crescent)
+moon phase gearing: 2021 differential
+lunar anomaly: 0.856181 of a turn since apogee
+moon train: k1 302.3629°, k2 313.6888°, e6 216.8286°, e1 244.9497°, b3 227.5359° clockwise from the front
+mercury: 290.0209° (synodic angle 329.1773°; hypothetical)
+venus: 302.7425° (synodic angle 245.8049°; hypothetical)
+mars: 78.1682° (synodic angle 352.7344°; hypothetical)
+jupiter: 60.8224° (synodic angle 328.9390°; hypothetical)
+saturn: 93.2984° (synodic angle 358.7510°; hypothetical)
+planet calibration: at the epoch, pin gears to the nearest whole tooth
+dragon hand: ascending node 44.7187°, descending 224.7187° (hypothetical)
+pointer reset: automatic
+metonic: year 14, month IV Machaneus (repeated); cell 166 of 235, 0.1165 through
+metonic day: 4 of Machaneus (a 30-day month)
+saros: cell 213 of 223, 0.1165 through
+saros glyph: Η 2 in cell 213: new moon -4712-01-25 12:51:08 UT
+next saros glyph: Σ 3 in cell 214: full moon -4712-02-09 07:13:20 UT
+callippic: period 3 of 4 (19 years each); 0.675655 of a turn from straight down (hypothetical)
+games: year 4, Nemea and Halieia; 0.837461 of a turn from straight down
+exeligmos: sector 2 of 3, add 8 hours; 0.650398 of a turn from zero
+## 999999-12-31T23:59 | 0 0 0 365 0 1 0 0 |
+date: 999999-12-31 23:59:00 UT (Gregorian calendar, AD 999999)
+julian day: 366963559.49931
+b1 turns since epoch: 1000183.108674
+b1 angle: 55.6525° clockwise from the front
+time: faithful
+crank turns since epoch: 4646684.025713 (a1 at 84.1773° clockwise from the right)
+mean sun longitude: 85.6525°
+true sun longitude: 84.8610° (mean 85.6525°, eccentre -0.7914°; hypothetical)
+egyptian date: Payni 2 (the Date pointer 0.5439 through its day mark)
+calendar ring kind: 365 days, Egyptian civil (2021 model)
+calendar ring: Thoth 1 at 180.2981 day marks clockwise from 12; leap step automatic
+moon longitude: 205.8827° (mean 200.0626°, pin-and-slot +5.8201°)
+moon phase: 120.2302° (waxing gibbous)
+moon phase gearing: 2021 differential
+lunar anomaly: 0.656751 of a turn since apogee
+moon train: k1 295.4862°, k2 307.8275°, e6 352.5261°, e1 20.6472°, b3 91.8384° clockwise from the front
+mercury: 60.5551° (synodic angle 56.5674°; hypothetical)
+venus: 88.1551° (synodic angle 186.0311°; hypothetical)
+mars: 321.0741° (synodic angle 20.9743°; hypothetical)
+jupiter: 16.0648° (synodic angle 97.0825°; hypothetical)
+saturn: 48.1774° (synodic angle 140.1689°; hypothetical)
+planet calibration: at the epoch, pin gears to the nearest whole tooth
+dragon hand: ascending node 163.3330°, descending 343.3330° (hypothetical)
+pointer reset: automatic
+metonic: year 4, month X Agrianios; cell 48 of 235, 0.2651 through
+metonic day: 9 of Agrianios (a 29-day month, day 1 skipped)
+saros: cell 208 of 223, 0.2651 through
+saros glyph: Σ Ω2 in cell 208: full moon 1000000-01-06 09:06:42 UT
+next saros glyph: Η 2 in cell 213: new moon 1000000-06-16 19:11:03 UT
+callippic: period 2 of 4 (19 years each); 0.300282 of a turn from straight down (hypothetical)
+games: year 3, Isthmia and Pythia; 0.705359 of a turn from straight down
+exeligmos: sector 1 of 3, add 0 hours; 0.309813 of a turn from zero
+## -150-03-01 | 0 0 19 354 1 0 0 0 | --moon-phase carman-di-cocco --sun-distance 19 --calendar-ring 354 --planet-calibration exact --dragon-hand off
+date: -0150-03-01 00:00:00 UT (Julian calendar, 151 BC)
+julian day: 1666329.50000
+b1 turns since epoch: 53.799983
+b1 angle: 304.5238° clockwise from the front
+time: faithful
+crank turns since epoch: 249.945754 (a1 at 55.3920° clockwise from the right)
+mean sun longitude: 334.5238°
+true sun longitude: 336.9111° (mean 334.5238°, eccentre +2.3872°; hypothetical)
+egyptian date: Mecheir 3 (civil calendar; not on the lunar ring)
+calendar ring kind: 354 days, lunar (Budiselic et al. 2020, supported by Woan & Bayley 2024: a correction to the 2021 model)
+lunar ring: Tybi 28 (the lunar-day pointer 0.6648 through its day mark; hypothetical)
+calendar ring: Thoth at hole 29 clockwise from 12; intercalation automatic
+moon longitude: 300.7244° (mean 306.0265°, pin-and-slot -5.3021°)
+moon phase: 324.4469° (waning crescent); elongation 326.2006°
+moon phase gearing: Carman & Di Cocco pin-and-slot, Sun 19 Moon distances away (hypothetical)
+lunar anomaly: 0.164040 of a turn since apogee
+moon train: k1 194.7702°, k2 195.9892°, e6 257.6844°, e1 285.8055°, b3 186.6801° clockwise from the front
+mercury: 310.9457° (synodic angle 76.8090°; hypothetical)
+venus: 334.7636° (synodic angle 180.3094°; hypothetical)
+mars: 331.8422° (synodic angle 172.1966°; hypothetical)
+jupiter: 291.8398° (synodic angle 128.8622°; hypothetical)
+saturn: 25.5251° (synodic angle 235.0246°; hypothetical)
+planet calibration: at the epoch, pin gears exactly
+dragon hand: off
+pointer reset: automatic
+metonic: year 16, month VI Eukleios; cell 192 of 235, 0.8682 through
+metonic day: 27 of Eukleios (a 30-day month)
+saros: cell 220 of 223, 0.8682 through
+saros glyph: none
+next saros glyph: Σ Α1 in cell 2: full moon -0150-07-14 05:26:06 UT
+callippic: period 3 of 4 (19 years each); 0.704115 of a turn from straight down (hypothetical)
+games: year 2, Nemea and Naa; 0.378187 of a turn from straight down
+exeligmos: sector 3 of 3, add 16 hours; 0.995318 of a turn from zero
+## 2026-12-14 | 1 1 0 365 0 1 0 0 | --pointer-reset manual --leap-step manual
+date: 2026-12-14 00:00:00 UT (Gregorian calendar, AD 2026)
+julian day: 2461388.50000
+b1 turns since epoch: 2230.552892
+b1 angle: 215.5710° clockwise from the front
+time: faithful
+crank turns since epoch: 10362.776977 (a1 at 354.6322° clockwise from the right)
+mean sun longitude: 245.5710°
+true sun longitude: 245.5741° (mean 245.5710°, eccentre +0.0030°; hypothetical)
+egyptian date: Pachon 1 (the Date pointer 0.6835 through its day mark)
+calendar ring kind: 365 days, Egyptian civil (2021 model)
+calendar ring: Thoth 1 at 8.2981 day marks clockwise from 12; leap step manual, last set 2026-12-14 00:00:00 UT
+moon longitude: 220.6419° (mean 215.8158°, pin-and-slot +4.8261°)
+moon phase: 335.0709° (waning crescent)
+moon phase gearing: 2021 differential
+lunar anomaly: 0.855362 of a turn since apogee
+moon train: k1 62.7329°, k2 74.0801°, e6 337.7669°, e1 5.8880°, b3 106.5976° clockwise from the front
+mercury: 246.8759° (synodic angle 193.8940°; hypothetical)
+venus: 200.3756° (synodic angle 54.6382°; hypothetical)
+mars: 133.7327° (synodic angle 28.4772°; hypothetical)
+jupiter: 113.7138° (synodic angle 37.5059°; hypothetical)
+saturn: 338.1107° (synodic angle 279.7046°; hypothetical)
+planet calibration: at the epoch, pin gears to the nearest whole tooth
+dragon hand: ascending node 294.0901°, descending 114.0901° (hypothetical)
+pointer reset: manual, last reset 2026-12-14 00:00:00 UT
+metonic: year 8, month III Lanotropios; cell 90 of 235, 0.8647 through
+metonic day: 27 of Lanotropios (a 29-day month, day 23 skipped)
+saros: cell 160 of 223, 0.8647 through
+saros glyph: none
+next saros glyph: Σ Ν2 in cell 161: full moon 2026-12-31 04:57:00 UT
+callippic: period 2 of 4 (19 years each); 0.345600 of a turn from straight down (hypothetical)
+games: year 3, Isthmia and Pythia; 0.566414 of a turn from straight down
+exeligmos: sector 1 of 3, add 0 hours; 0.238960 of a turn from zero
+## 999999-12-31T23:59 | 0 0 1000 365 0 1 0 0 | --moon-phase carman-di-cocco --sun-distance 1000
+date: 999999-12-31 23:59:00 UT (Gregorian calendar, AD 999999)
+julian day: 366963559.49931
+b1 turns since epoch: 1000183.108674
+b1 angle: 55.6525° clockwise from the front
+time: faithful
+crank turns since epoch: 4646684.025713 (a1 at 84.1773° clockwise from the right)
+mean sun longitude: 85.6525°
+true sun longitude: 84.8610° (mean 85.6525°, eccentre -0.7914°; hypothetical)
+egyptian date: Payni 2 (the Date pointer 0.5439 through its day mark)
+calendar ring kind: 365 days, Egyptian civil (2021 model)
+calendar ring: Thoth 1 at 180.2981 day marks clockwise from 12; leap step automatic
+moon longitude: 205.8827° (mean 200.0626°, pin-and-slot +5.8201°)
+moon phase: 120.2796° (waxing gibbous); elongation 120.2302°
+moon phase gearing: Carman & Di Cocco pin-and-slot, Sun 1000 Moon distances away (hypothetical)
+lunar anomaly: 0.656751 of a turn since apogee
+moon train: k1 295.4862°, k2 307.8275°, e6 352.5261°, e1 20.6472°, b3 91.8384° clockwise from the front
+mercury: 60.5551° (synodic angle 56.5674°; hypothetical)
+venus: 88.1551° (synodic angle 186.0311°; hypothetical)
+mars: 321.0741° (synodic angle 20.9743°; hypothetical)
+jupiter: 16.0648° (synodic angle 97.0825°; hypothetical)
+saturn: 48.1774° (synodic angle 140.1689°; hypothetical)
+planet calibration: at the epoch, pin gears to the nearest whole tooth
+dragon hand: ascending node 163.3330°, descending 343.3330° (hypothetical)
+pointer reset: automatic
+metonic: year 4, month X Agrianios; cell 48 of 235, 0.2651 through
+metonic day: 9 of Agrianios (a 29-day month, day 1 skipped)
+saros: cell 208 of 223, 0.2651 through
+saros glyph: Σ Ω2 in cell 208: full moon 1000000-01-06 09:06:42 UT
+next saros glyph: Η 2 in cell 213: new moon 1000000-06-16 19:11:03 UT
+callippic: period 2 of 4 (19 years each); 0.300282 of a turn from straight down (hypothetical)
+games: year 3, Isthmia and Pythia; 0.705359 of a turn from straight down
+exeligmos: sector 1 of 3, add 0 hours; 0.309813 of a turn from zero
