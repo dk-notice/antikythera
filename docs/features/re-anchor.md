@@ -41,6 +41,12 @@ anchor date for the next launch and works the re-anchoring out again from it
 `205 BC May 12 13:21`. `--readout` prints a `time:` line, faithful or re-anchored, with the anchor
 date.
 
+On the web, the viewer opens re-anchored to the moment it opens, so the dials match today's sky;
+the line under the title says "Set to the sky of" that day. Settings → **Calibration and resets**
+→ **Time** holds the same two choices and the same button as the Mac
+([web-viewer.md](web-viewer.md)). The Mac, the command line and the tests stay faithful by
+default (Pure 2021).
+
 ## How it works
 
 - **The rule** (owner, 2026-12-07): on the anchor date, each output is set the way it was at the
@@ -93,7 +99,9 @@ date.
   `LunarTable`, `Planet`); the readout's `time:` line in `Readout`.
 - In ModernSky: `DeltaT`, `SunAndMoon`, `PlanetOrbits`, `SkyMotion`.
 - In App: `Anchoring` (ModernSky's numbers handed to Mechanism), the Time group in
-  `SettingsPanel`, `ControlCommand` (`anchor`), `LaunchOptions` (`--anchor`).
+  `SettingsPanel` (its words, Mechanism's `Setting`), `ControlCommand` (`anchor`), `LaunchOptions` (`--anchor`).
+- In WebCore: a copy of `Anchoring`, and the `anchor` command in `ShownSettings`, held to the
+  App's by `Web/core/readouts.txt`'s re-anchored cases ([web-core.md](web-core.md)).
 - `Tests/MechanismTests/Data/jpl-sun-moon-modern.csv`: JPL's Sun and Moon for AD 1950–2004,
   fetched by `scripts/fetch-sky.py`.
 - Tests: `ModernSkyTests` (ΔT against NASA's table, Meeus's worked examples, Standish against
@@ -116,8 +124,8 @@ date.
   places rather than JPL's; nothing else moves.
 - **Anchor dates.** Only 3000 BC to AD 3000 (`Anchoring.years`), where Standish's elements hold;
   anything else is refused by `--anchor` and the `anchor` command. While the date shown is
-  outside, the Settings panel grays out the Time choice (when faithful) or Re-anchor to Date
-  Shown (when re-anchored), with a note.
+  outside, the Settings panel (and the web's drawer) grays out the Time choice (when faithful)
+  or Re-anchor to Date Shown (when re-anchored), with a note.
   Before 500 BC ΔT falls back to a long-term parabola.
 - **Glyphs.** The eclipse glyphs are engraved for the Saros cycles after 205 BC. Re-anchored, the
   Saros pointer stands on the right month, but a glyph doesn't say whether that month really has
@@ -158,5 +166,5 @@ date.
   places (`Planet.Calibration`), handed over by the App's `Anchoring`
   (`AppReadoutTests/anchoringCarriesEachOfModernSkysNumbersToItsField`); an anchor only from 3000 BC
   to AD 3000 (`Anchoring.years`, refused by the option and the command); `ModernSky` holds the
-  modern formulas and only the App imports it (`ArchitectureTests`). A change to a train or a
+  modern formulas and only the App and WebCore import it (`ArchitectureTests`). A change to a train or a
   starting reading must keep `ReanchorTests` and the two-sided `ReanchorSkyTests` passing.

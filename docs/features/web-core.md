@@ -35,21 +35,24 @@ the Linux CI runs the same check ([ci-and-site.md](ci-and-site.md)). Node has to
 no npm packages are used. It prints `same` or `DIFFERS` for each comparison and exits 1 if any differs:
 
 ```
-readouts stored: 9 cases                                 same
+readouts stored: 11 cases                                same
 readout -204-05-12                                       same
+readout -204-05-12, by settings                          same
 ...
 design manifest, written in WebAssembly                  same  to the character
 lettering: nothing left off                              same
 arrays: 333 parts, 312 meshes, against the manifest      same  252 names
-refusals: 8 bad inputs                                   same
-the moment shown: typed, cranked, stepped, run, refused  same
-core.wasm: 11.9 MB, 3.24 MB gzipped, limit 10 MB         same
+refusals: 9 bad inputs                                   same
+the moment shown: typed, cranked, stepped, run, refused, exploded, read, settings same
+core.wasm: 12.0 MB, 3.28 MB gzipped, limit 10 MB         same
 ```
 
 - **Readout:** six dates with the default options (the epoch, an eclipse in the Saros dial's
   first cycle, J2000, a recent date, both ends of the date range), then three dates with every
-  readout option changed from its default, each against the Mac's `--readout` with the matching
-  flags, stored in `Web/core/readouts.txt`, character for character. `StoredReadoutTests` keeps
+  readout option changed from its default, then two re-anchored dates, each against the Mac's `--readout` with the matching
+  flags, stored in `Web/core/readouts.txt`, character for character. Each is compared twice: by
+  its option codes, and through the settings (its flags sent as setting commands, `…, by
+  settings`); the re-anchored ones, which no code expresses (`-`), only through the settings. `StoredReadoutTests` keeps
   that file true; when it fails, it writes the fresh file to `build/readouts.txt`, to look at and
   copy over.
 - **Design manifest:** the text the core writes, against
@@ -60,13 +63,16 @@ core.wasm: 11.9 MB, 3.24 MB gzipped, limit 10 MB         same
   are worked out in JavaScript from the exported parts and meshes. They must match the stored
   manifest's first section within the manifest's own slack (0.011 mm, and a millionth of a large
   volume).
-- **Refusals:** eight bad inputs must each be refused as a `CoreError`, not run and not a
+- **Refusals:** nine bad inputs must each be refused as a `CoreError`, not run and not a
   trap: numbers JavaScript would wrap into valid ones (2^32 + 365 arrives as 365, NaN as 0), the
-  wrong number of options, an age past the last, and lengths that would read past the memory.
+  wrong number of options, an age past the last, and lengths that would read past the memory
+  (a date's and a setting's).
 - **The moment shown:** a typed date, a crank turn, a year's step, the epoch and a run land
   where the Mac's commands do (`crank 1` at the epoch: -0204-07-30 04:12:07), a refused crank
   leaves the date, the speeds are `Run.presets`, and the parts there are those `parts` gives for the
-  same date.
+  same date, and come apart when exploded. Re-anchored there, the readings say so; a refused
+  setting leaves the anchor; every setting has its words and choices, and the credits carry the
+  CC BY-NC 4.0 line.
 - **Lettering:** none left off (below).
 - **Size:** fails above 10 MB gzipped.
 
@@ -81,7 +87,7 @@ readout, the number of parts and meshes, and how long the scene took to build.
   calls. Each is marked `@_expose(wasm)` and `@_cdecl`, which name it in the WebAssembly file's
   exports. On the Mac those marks do nothing, so the module builds there with the rest and
   `WebCoreTests` run in `scripts/test.sh`. It imports Mechanism, Geometry and Scene, and no
-  Foundation; it may import ModernSky (step 77's Re-anchor), and depends on it already.
+  Foundation, and ModernSky for Re-anchor (step 77a).
 - **The wrapper package** (`Web/core/Package.swift`) links WebCore into `core.wasm` as a
   "reactor": a library JavaScript calls into, rather than a program that runs and exits. It is a
   package of its own, so the Mac app's package gains no WebAssembly-only linker flags.
@@ -102,13 +108,30 @@ readout, the number of parts and meshes, and how long the scene took to build.
     letters drawn), recolored in the core as the Mac's window recolors them; choosing another
     is step 78's.
   - The options (`OptionCodes`) are eight whole numbers in a fixed order, each range-checked, so
-    a value out of range is refused rather than read as the nearest setting. `core.js` first
+    a value out of range is refused rather than read as the nearest setting. Only the exports
+    given a date take them (`wc_readout`, `wc_parts`); the moment shown is drawn with the
+    settings the core holds (below). `core.js` first
     refuses anything but a whole 32-bit number, since WebAssembly would wrap it into one, and
     WebCore refuses a wrong count of options or a date over 64 bytes before reading them. The plates shown are
     one bit each.
+- **The settings are held by the core** (`ShownSettings`, step 77a), as the Mac's `Viewer`
+  holds its options, beside the moment shown: a by-hand pointer reset or leap step keeps the
+  moment it was made, and a re-anchoring its anchor, while the date moves on. Codes couldn't:
+  they counted a by-hand reset as made at whatever date was drawn. They change only by the
+  Mac's own command words (`wc_setting`: `dragon-hand off`, `moon-phase carman-di-cocco 40`,
+  `anchor 2026-12-07T12:00`, `reset`, `step-ring`, `defaults`), checked and refused with the
+  Mac's wording; each answers with the settings as `name<tab>value` lines. `wc_setting_words`
+  gives the drawer's words (Mechanism's `Setting`: each setting's title, choices, action and
+  plain line) and `wc_credits` the credits (`Credits`), both shared with the Mac's Settings
+  panel and About panel.
+- **Re-anchor** needs ModernSky's sky turned into Mechanism's options, which the App's
+  `Anchoring` does. The architecture allows no shared copy (Mechanism never imports ModernSky,
+  ModernSky imports no module, the App can't import WebCore), so WebCore has its own copy of
+  those few lines; `readouts.txt`'s re-anchored cases, written by the App, hold the two equal.
 - **`core.js`** is the only JavaScript that knows those layouts. The page, `check.mjs` and the
   renderer read plain objects from it (`readout`, `buildScene`, `mesh`, `parts`,
-  `designManifest`, and the moment's moves, `shownParts` and `shownReadings`). It checks each answer's length against what it decodes, so a layout that
+  `designManifest`, the moment's moves, `shownParts`, `shownReadings` and `shownReadout`, and
+  the settings, `setting`, `settings`, `settingWords` and `credits`). It checks each answer's length against what it decodes, so a layout that
   drifted from Swift's is refused rather than read. Its constants (the plates' order, the
   default plates, the evidence classes, the ages, the standard options, the part stride) are
   copied from Swift by hand, and `CoreLayoutTests` reads `core.js` as text to hold them to it. `parts` also returns the scene's mesh count
@@ -124,7 +147,7 @@ readout, the number of parts and meshes, and how long the scene took to build.
 
   | Build | Raw | gzip -9 |
   |---|---|---|
-  | `core.wasm`: Mechanism, Geometry, Scene, WebCore | 11.9 MB | 3.24 MB |
+  | `core.wasm`: Mechanism, ModernSky, Geometry, Scene, WebCore (step 77a) | 12.0 MB | 3.28 MB |
   | Step 68's probe, Mechanism and ModernSky only | 10.2 MB | 2.75 MB |
   | Step 68's probe with full Foundation | 61.1 MB | 20.3 MB |
   | An empty Swift program, for scale | 7.2 MB | 1.9 MB |
@@ -132,24 +155,27 @@ readout, the number of parts and meshes, and how long the scene took to build.
   The 18 MB Foundation cost is its international-text data, pulled in by `String(format:)` alone.
   In Node, building the scene takes about 0.16 s and writing the manifest about 1.5 s. In the
   in-app browser, fetching and compiling the file from this Mac took 0.03 s and building the scene
-  0.17 s. 3.24 MB is about 1 s to download at 25 Mbit/s. The studio light
+  0.17 s. 3.28 MB is about 1 s to download at 25 Mbit/s. The studio light
   (`studio_small_09_2k.hdr`, 4.6 MB gzipped) adds about 1.5 s at that speed when the renderer's page loads it ([web-renderer.md](web-renderer.md)).
 
 ## Files
 
 - In WebCore: the exported functions (`Exports.swift`), `Handoff` (how answers cross),
   `MeshWords` and `PartWords` (the layouts), `OptionCodes` (the options' numbers), `ShownMoment`
-  (the moment shown and its moves); the target and
+  (the moment shown and its moves), `ShownSettings` (the settings held) and `Anchoring` (the
+  App's, copied); the target and
   library product in the root `Package.swift`.
 - In `Web/core/`: the wrapper package (`Package.swift` and its `main.swift`); `build.sh` (the
   pinned toolchain, debug info stripped); `check.sh`, which builds the core and runs
-  `check.mjs`, the comparison, with `readouts.txt`, the Mac's stored readouts; `core.js` (the exports as JavaScript functions), `wasi.js` (the
+  `check.mjs`, the comparison, with `readouts.txt`, the Mac's stored readouts, each compared
+  twice: by its option codes where it has them, and through the settings, its flags sent as
+  setting commands; `core.js` (the exports as JavaScript functions), `wasi.js` (the
   WASI layer) and `index.html` (the page).
 - The readout's text and its decimal writing, `Readout`, in Mechanism; the system clock's date
   as a moment (`Moment(Date)`), in App, the one App-only part of the readout.
 - Tests: `OptionCodesTests` (the option codes and their refusals), `CoreLayoutTests` (what
   `core.js` copies, and the words read back), `ArchitectureTests` (no
-  Foundation in the portable modules or WebCore), `ShownMomentTests`, `ReadoutDecimalsTests`,
+  Foundation in the portable modules or WebCore), `ShownMomentTests`, `ShownSettingsTests`, `ReadoutDecimalsTests`,
   `ReadoutTests`, `StoredReadoutTests`.
 
 ## Known limits
@@ -158,9 +184,8 @@ readout, the number of parts and meshes, and how long the scene took to build.
   hand before merging a change to the portable modules, and by the Linux CI on every push.
 - The core is checked in Node. A browser runs it in the renderer's check
   ([web-renderer.md](web-renderer.md)), which compares pictures, not the readout.
-- No Re-anchor. Re-anchoring needs the App's `Anchoring` to turn ModernSky's sky into Mechanism's
-  options; step 77 brings it over. Nothing in WebCore imports ModernSky yet: it is
-  built with the core, but nothing calls it, so no check runs it in WebAssembly until then.
+- `Anchoring` is in two copies, the App's and WebCore's: a change to one that skips the other
+  shows only in `check.sh`, which `scripts/test.sh` doesn't run.
 - The parts as `MechanismScene.parts` gives them: no labels, exploded view, one train or parts
   filter yet (step 78).
 - A trap, Swift stopping on a broken precondition, ends the core: JavaScript gets WebAssembly's
@@ -227,3 +252,10 @@ readout, the number of parts and meshes, and how long the scene took to build.
 - **`core.js`'s constants checked from Swift** (step 76c, from step 74's fresh-eyes review): a
   WebCoreTests test reads the file as text, so the Linux CI runs it too and no export was added
   for it. The part stride is written in `core.js` as a plain number for that reason.
+- **The settings held in the core, set by the Mac's words** (step 77a): the page sends
+  `dragon-hand off` as a typed command would, never codes for the moment shown, so a by-hand
+  reset and an anchor keep the moment they were made. The parsing is WebCore's own few lines
+  (the App's `LaunchOptions` can't be imported); the readouts check sends every stored case's
+  flags through it, so a word read wrongly shows there.
+- **`Anchoring` copied, not shared** (step 77a, as the plan allowed): a shared copy would need an
+  eighth module or a change to the fixed architecture for about twenty lines.

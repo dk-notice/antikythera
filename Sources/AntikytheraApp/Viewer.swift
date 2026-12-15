@@ -300,32 +300,20 @@ final class Viewer {
         case .readout:
             return Readout.text(at: moment, options: options)
         case .pointerReset(let manual):
-            // Switching to manual counts as a reset now; asking for manual again keeps the last one.
-            switch (manual, options.pointerReset) {
-            case (false, _): options.pointerReset = .automatic
-            case (true, .automatic): options.pointerReset = .manual(lastReset: moment)
-            case (true, .manual): break
-            }
+            options.setPointerReset(manual: manual, at: moment)
             return "pointer-reset \(Readout.pointerReset(options.pointerReset))"
         case .reset:
-            guard case .manual = options.pointerReset else {
+            guard options.resetPointers(at: moment) else {
                 return "pointer reset is automatic: nothing to reset"
             }
-            options.pointerReset = .manual(lastReset: moment)
             return "reset spiral pointers at \(CalendarDate(moment)) UT"
         case .leapStep(let manual):
-            // As the pointer reset: switching to manual counts as setting the ring right now.
-            switch (manual, options.leapStep) {
-            case (false, _): options.leapStep = .automatic
-            case (true, .automatic): options.leapStep = .manual(lastStep: moment)
-            case (true, .manual): break
-            }
+            options.setLeapStep(manual: manual, at: moment)
             return "leap-step \(Readout.leapStep(options.leapStep))"
         case .stepRing:
-            guard case .manual = options.leapStep else {
+            guard options.stepRing(at: moment) else {
                 return "leap step is automatic: the ring steps by itself"
             }
-            options.leapStep = .manual(lastStep: moment)
             return "calendar ring set right at \(CalendarDate(moment)) UT"
         case .moonPhase(let phase):
             options.moonPhase = phase

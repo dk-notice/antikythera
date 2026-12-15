@@ -282,7 +282,8 @@ and orbits about the point panned to.
   `AntikytheraApp` (the window, the date label and the menus), `MechanismView`, `Viewer`,
   `ControlCommand`, `ControlChannel`, `OrbitCamera`, `ControlBar`, `CrankKnob`, `SettingsPanel`,
   `SavedSettings`, `DateKeys`, `Running`, `AboutPanel` (the version, the About
-  panel, `--version`); the scene as one frame for the renderer (an extension of
+  panel, `--version`; the credits are Mechanism's `Credits`); the Settings panel's words and the
+  rules for switching to by hand are Mechanism's (`Setting`), shared with the web's drawer; the scene as one frame for the renderer (an extension of
   `MechanismScene`); the clock's date as a moment (`Moment(Date)`); `--layout` in
   `LayoutDrawing`, `FrontLayoutDrawing` and `TrainDrawing`; `--connections` in `ConnectionAudit`
   ([connections.md](connections.md)).

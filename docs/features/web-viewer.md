@@ -3,16 +3,23 @@
 ## What it does
 
 The mechanism in a web browser, full-window on a dark ground, with floating frosted-glass
-controls and no page chrome. It opens at today, Live (following the clock), at a gentle
-three-quarter angle that shows the whole case. Every gear, pointer and dial is where the Mac
+controls and no page chrome. It opens at today, Live (following the clock), re-anchored to
+today's sky ([re-anchor.md](re-anchor.md)), at a gentle three-quarter angle that shows the whole
+case. Every gear, pointer and dial is where the Mac
 app puts it, drawn and lit the same way ([web-renderer.md](web-renderer.md)), in the Mac's
 default look: all bronze, the inscriptions' restored letters drawn
 ([evidence-view.md](evidence-view.md)).
 
-- **Top left:** the title, a line saying how the dials are set (until step 77's Re-anchor, always
-  "as the 2021 model sets them: geared on from 205 BC, drifting from the sky"), and that the
-  hypothetical parts are shown in bronze.
+- **Top left:** the title, a line saying how the dials are set ("Set to the sky of AD 2026 Dec
+  15", or "As the 2021 model sets them: geared on from 205 BC, drifting from the sky" when
+  Faithful), and that the hypothetical parts are shown in bronze.
 - **Top right:** Views and Settings, each opening a drawer on the right.
+- **The Settings drawer:** the reconstruction (calendar ring, Moon phase gearing with the Sun's
+  distance while Carman & Di Cocco is picked, Moon phase cylinder, Dragon Hand, crank knob),
+  each with its plain line; Display (Shadows, Ambient occlusion); then folded, Calibration and
+  resets (Time, planet calibration, the spiral pointers' reset and the leap step, b1's angle),
+  its summary naming what is away from the default; at the foot, About and credits. The
+  words are the Mac's Settings panel's, from Mechanism (`Setting`, `Credits`).
 - **Bottom left:** Front | Back, Explode, Greek | English. No Side button: orbit to it.
 - **Bottom center:** the time bar: Live, the date, Play/Pause, the crank knob, the speed slider.
   ⌄ folds it to a pill with the date.
@@ -57,6 +64,10 @@ opens at now, Live. Stop the server when done.
 | Pull it apart | Explode, here or in Views: the layers ease apart along b1's axis over a second, and back |
 | Read the dials in English | Greek | English, here or in Views: the dials' words and the four long inscriptions |
 | Close a drawer | Its ✕, its word again, or Escape. The mechanism still turns beside it |
+| Change the reconstruction | Settings: pick a choice; the mechanism redraws at once. Carman & Di Cocco shows a field for the Sun's distance, 2 to 1000 Moon distances (Return; refused, it is outlined red) |
+| Set the dials to the sky | Settings → Calibration and resets → Time: Re-anchored sets them to the date shown, Re-anchor to Date Shown again on a later date, Faithful runs on from 205 BC. Outside 3000 BC to AD 3000 they are grayed out, with a note |
+| Run the machine by hand | Calibration and resets: the spiral pointers' reset and the leap step By hand, then Reset Spiral Pointers Now or Set Ring Right Now when the date has moved on; the line beside says when it was last done |
+| Draw faster | Settings → Display: Shadows off (its 192 MB of shadow maps let go until it is on again) or Ambient occlusion off |
 
 A step, crank or date past 4713 BC or AD 999,999 is refused and the date stays; a run stops at
 either end.
@@ -67,7 +78,7 @@ Testing aids, read from the page's address (`Web/bench.js`); nothing changes wit
 
 | Address | Effect |
 |---|---|
-| `?shadows=off` | Starts without shadows; the shadow maps (192 MB) are never made |
+| `?shadows=off` | Starts without shadows; the shadow maps (192 MB) aren't made unless Shadows is turned on in Settings |
 | `?occlusion=off` | Draws without the ambient occlusion |
 | `?dpr=1.5` | Caps the pixel density (0.5 to 4) |
 | `?msaa=1`, `?msaa=4` | Draws without multisampling, or with 4×, instead of letting the page decide from its first frames ([web-renderer.md](web-renderer.md#how-it-works)) |
@@ -126,8 +137,10 @@ window (4080 × 2316). The iPhone: an iPhone 18 Pro on battery, Low Power Mode o
   explodes or changes the lettering calls the page's `perform` with the Mac's command words (`ControlCommand`): `date`, `step 1 day`, `now`, `epoch`,
   `run 7`, `run 1461/4`, `stop`, `crank 5/720`, `view back`, `explode 1`, `lettering english`.
   Live is the core's now, then a run at 1/86400 days a second (no Mac command: step 79 decides).
+  The settings send theirs too: `dragon-hand off`, `moon-phase carman-di-cocco 40`,
+  `anchor AD 2026 Dec 15 13:21:00`, `reset`, `step-ring`, `shadows off`, `occlusion off`.
   The drawers, the folds and Settings' b1 switch only change the page. So what a click does is what a typed
-  command or step 77's links will do. `window.viewer.perform` runs one from the browser's console.
+  command or step 77b's links will do. `window.viewer.perform` runs one from the browser's console.
 - **The date lives in the core.** WebCore's `ShownMoment` holds the moment shown as an exact
   fraction, and every move goes through it, using the same Mechanism calls as the Mac's
   commands: `DateEntry` for typed dates, `CalendarDate.adding(months:)` for the steps,
@@ -135,6 +148,11 @@ window (4080 × 2316). The iPhone: an iPhone 18 Pro on battery, Low Power Mode o
   numbers would round the moment; this way the web can't drift from the gearing any more than the
   Mac can. Each move answers with the date's text, b1's and a1's angles, and whether a run
   stopped. Then the page asks for the parts there and the readings ([web-core.md](web-core.md)).
+- **The settings live in the core** (`ShownSettings`, [web-core.md](web-core.md)), as the date
+  does: a by-hand reset keeps the moment it was made and a re-anchoring its anchor as the date
+  moves. The page builds the drawer once from the core's words and, while it is open, shows the
+  settings again after each change or move of the date (whether the date shown can be an anchor
+  changes with it). The first open sends `anchor` with the moment it opens.
 - **The readings card's words come from Mechanism** (`Readings`), worded once for both apps,
   not picked out of the readout's text: the same numbers as the readout (`ReadingsTests`).
 - **Explode is the Mac's**: the core places the parts at the amount (`ExplodedView`, laid out
@@ -159,22 +177,27 @@ window (4080 × 2316). The iPhone: an iPhone 18 Pro on battery, Low Power Mode o
 
 ## Files
 
-- The page, `Web/index.html` (its commands in `perform`); the benchmark and test settings,
+- The page, `Web/index.html` (its commands in `perform`, the drawer in `buildSettings` and
+  `showSettings`); the benchmark and test settings,
   `Web/bench.js`; the camera, `Web/renderer/camera.js` (the opening view in `opening`); the
   core's calls in `core.js`.
-- `ShownMoment` and its exports, in WebCore; `Readings`, `DateEntry`, `ShownDates` and `Run`, in
+- `ShownMoment`, `ShownSettings` and their exports, in WebCore; `Setting` and `Credits`, in
+  Mechanism, shared with the Mac's panels; `Readings`, `DateEntry`, `ShownDates` and `Run`, in
   Mechanism, shared with the Mac.
 - Tests: `ShownMomentTests` (each move lands where the Mac's command does; refusals leave the
-  date), `ReadingsTests`, `DateEntryTests`, `OrbitCameraTests` (the views and limits `camera.js`
+  date), `ShownSettingsTests` (a by-hand reset and an anchor stay as the date moves; refusals
+  change nothing), `ReadingsTests`, `DateEntryTests`, `OrbitCameraTests` (the views and limits `camera.js`
   copies). The core check (`Web/core/check.sh`) runs the moves, the exploded parts and the
   readings in WebAssembly.
 
 ## Known limits
 
-- Settings holds only b1's angle (the rest comes in step 77) and Views only Explode and the dial
-  text (step 78); no switch for occlusion or shadows on the page (only the test settings in the
-  address, above), and the look always Bronze. The dials are always set as the 2021 model sets
-  them: the re-anchored first open comes with step 77.
+- Views holds only Explode and the dial text (step 78), and the look is always Bronze.
+- The settings last only until the page is reloaded; kept between visits, Restore Defaults and
+  links that carry them are step 77b. A visit is re-anchored to the moment it opens, so a page
+  left open overnight stays anchored to the day before.
+- Settings checked in the in-app browser (Chrome) at desktop and phone sizes, each control
+  driven and read back; not in Safari or on a phone.
 - Checked in Chrome on this Mac, with a mouse, keys and simulated touches and pointer drags, at
   1400 × 860, 1200 × 750, 1100 × 720 and a 375 × 812 phone. Step 76e's interface reported
   working in Chrome and Safari on a MacBook and on an iPhone (the owner, 2026-12-15), by hand,
@@ -193,7 +216,7 @@ window (4080 × 2316). The iPhone: an iPhone 18 Pro on battery, Low Power Mode o
 - **The web interface** (agreed 2026-12-15, step 76e; recommended, owner OK'd, but the speed
   slider's stops, owner): a museum instrument, full-window, floating frosted panels; words, not
   icons; no modal dialogs, drawers that never block the mechanism; the layout under "What it
-  does". Its later steps fill it: Settings (77), Views (78), Moments (78b), Guide (80), with no
+  does". Its later steps fill it: Settings (77a, 77b), Views (78), Moments (78b), Guide (80), with no
   button before its step.
 - **Explode and the dial text in the Views drawer from 76e** (recommended, owner OK'd,
   2026-12-15): on a phone they have no other place, and step 78 puts them there anyway, so no
@@ -217,8 +240,24 @@ window (4080 × 2316). The iPhone: an iPhone 18 Pro on battery, Low Power Mode o
   moved from the App into Mechanism so both sides share them.
 - **Test settings only from the address** (step 76d): the benchmark and its switches have no
   control on the page, so a visitor never meets them; each value is checked and anything else
-  ignored, as `CLAUDE.md`'s "Exposure" asks of URL parameters. Step 77's Settings drawer takes
-  over shadows and occlusion for visitors.
+  ignored, as `CLAUDE.md`'s "Exposure" asks of URL parameters. The Settings drawer (step 77a)
+  switches shadows and occlusion for visitors.
 - **A wheel notch capped at the Mac's one line** (step 76a): browsers send a notch as about 100
   pixels, and five notches at 0.01 a pixel zoomed from the default all the way in; a trackpad's
   small deltas pass unchanged.
+- **The Settings drawer's order** (planned, recommended, owner OK'd, 2026-12-15; built step 77a):
+  what the machine is first (the alternatives with the Dragon Hand and the knob), Display, then
+  folded how it was set (Time, planet calibration, the two by-hand choices, b1's angle), so a
+  visitor meets the reconstruction's choices before its calibration. The Mac's panel groups them
+  by 2021 or not; the words are the same.
+- **The first open re-anchored to the moment it opens** (planned, 2026-12-15; built step 77a), on
+  the web only: the Mac, the command line and the tests stay Faithful (Pure 2021) until step 79
+  decides.
+- **The drawer refreshed on each move of the date only while open** (step 77a): whether the date
+  shown can be an anchor changes as it moves, but a run would otherwise ask the core for the
+  settings every frame with no one looking.
+- **A new reconstruction setting reaches the web in three places** (step 77a): its words in
+  Mechanism's `Setting`, its command words in WebCore's `ShownSettings`, and its commands and
+  place in `Web/index.html`'s `SETTING_COMMANDS` and `MACHINE` or `CALIBRATION`. Missing from
+  the page, it shows "Settings not shown: …" on load; no test fails.
+

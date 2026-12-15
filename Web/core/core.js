@@ -108,23 +108,63 @@ class Core {
         return this.#readParts();
     }
 
-    // The parts at the moment shown (`show` and the moves below), as `parts` gives them,
-    // `explode` apart: 0 assembled to 1 fully apart.
-    shownParts({ options = STANDARD_OPTIONS, plates = DEFAULT_PLATES, english = false,
-                 age = 'used', explode = 0 } = {}) {
+    // The parts at the moment shown (`show` and the moves below) with the settings held
+    // (`setting`), as `parts` gives them, `explode` apart: 0 assembled to 1 fully apart.
+    shownParts({ plates = DEFAULT_PLATES, english = false, age = 'used', explode = 0 } = {}) {
         const ageCode = AGES.indexOf(age);
         if (ageCode < 0) throw new CoreError(`no age ${age}: ${AGES.join(', ')}`);
         if (typeof explode !== 'number') throw new CoreError(`explode must be a number, not ${explode}`);
-        this.#withOptions(options, (o, ol) =>
-            this.#check(this.x.wc_shown_parts(o, ol, whole32(plates, 'the plates'), english ? 1 : 0, ageCode,
-                                              explode)));
+        this.#check(this.x.wc_shown_parts(whole32(plates, 'the plates'), english ? 1 : 0, ageCode, explode));
         return this.#readParts();
     }
     // What the dials show at the moment shown, in a visitor's words (`Readings`): { setting,
     // moon, sun, metonic, games, saros, nextEclipse, b1 }, each a short text.
-    shownReadings(options = STANDARD_OPTIONS) {
-        const text = this.#withOptions(options, (o, ol) => this.#text(this.x.wc_shown_readings(o, ol)));
-        return Object.fromEntries(text.split('\n').map(line => line.split('\t')));
+    shownReadings() {
+        return Object.fromEntries(this.#text(this.x.wc_shown_readings()).split('\n').map(line => line.split('\t')));
+    }
+    // The readout `--readout` prints at the moment shown with the settings held.
+    shownReadout() { return this.#text(this.x.wc_shown_readout()); }
+
+    // The reconstruction settings, held by the core (`ShownSettings`): `setting` takes one of the
+    // Mac's setting commands (`dragon-hand off`, `anchor 2026-12-15`, `reset`, `defaults`) and
+    // throws a CoreError, changing nothing, if refused. Both return { choices: { <setting>: n },
+    // sunDistance, lastReset, lastStep, anchor, anchorAllowed, inUse }: each `Setting`'s choice
+    // (0 its first), the Sun distance and the dates only while they apply.
+    setting(line) { return this.#settings(this.#withText(line, (l, ll) => this.x.wc_setting(l, ll))); }
+    settings() { return this.#settings(this.x.wc_settings()); }
+    #settings(code) {
+        const fields = Object.fromEntries(this.#text(code).split('\n').map(line => line.split('\t')));
+        const choices = {};
+        for (const { name } of this.settingWords().settings) choices[name] = Number(fields[name]);
+        return { choices, sunDistance: fields.sunDistance, lastReset: fields.lastReset, lastStep: fields.lastStep,
+                 anchor: fields.anchor, anchorAllowed: fields.anchorAllowed === '1',
+                 inUse: fields.inUse ? fields.inUse.split(', ') : [] };
+    }
+    // The Settings drawer's words, Mechanism's (`Setting`): { settings: [{ name, title,
+    // alternative, action, note, choices }], alternativesNote, anchorRangeNote }, in the Mac
+    // panel's order. Read once and kept: they never change.
+    settingWords() {
+        if (this.#settingWords) return this.#settingWords;
+        const words = { settings: [] };
+        for (const line of this.#text(this.x.wc_setting_words()).split('\n')) {
+            const [kind, ...rest] = line.split('\t');
+            if (kind === 'setting') {
+                const [name, title, alternative, action, note] = rest;
+                words.settings.push({ name, title, alternative: alternative === '1', action: action || null, note, choices: [] });
+            } else if (kind === 'choice') {
+                words.settings.find(s => s.name === rest[0]).choices.push(rest[1]);
+            } else {
+                words[kind] = rest[0];
+            }
+        }
+        return (this.#settingWords = words);
+    }
+    #settingWords = null;
+    // The credits (Markdown) and the license line (`Credits`): { markdown, copyright }.
+    credits() {
+        const text = this.#text(this.x.wc_credits());
+        const at = text.lastIndexOf('\n\n');
+        return { markdown: text.slice(0, at), copyright: text.slice(at + 2) };
     }
 
     // The moment shown, held by the core as an exact fraction (`ShownMoment`), and its moves.

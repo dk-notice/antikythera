@@ -29,8 +29,9 @@ export class ShadowMaps {
         this.lights = lights.map(({ direction, axes, halfWidths }) => ({ direction, axes, halfWidths }));
         this.prefiltered = prefiltered;
         this.environmentTurn = environmentTurn;
-        this.maps = device.createTexture({ size: [SHADOW_MAP_SIZE, SHADOW_MAP_SIZE, LIGHT_COUNT], format: 'depth32float',
-                                           usage: GPUTextureUsage.RENDER_ATTACHMENT | GPUTextureUsage.TEXTURE_BINDING });
+        // The maps themselves (192 MB) are made when first drawn with shadows (`make`), and let go
+        // while Shadows is off (`letGo`), as the Mac's `FrameRenderer` holds its `ShadowMaps`.
+        this.maps = null;
         this.uniforms = device.createBuffer({ size: SHADOWS.size, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
         this.irradiance = device.createBuffer({ size: LIGHT_COUNT * 144, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
         lights.forEach((light, k) => device.queue.writeBuffer(this.irradiance, 144 * k, light.irradiance));
@@ -56,6 +57,22 @@ export class ShadowMaps {
                 { binding: 0, resource: { buffer: this.uniforms } }, { binding: 1, resource: { buffer: index } }] });
         });
         this.drawnFor = null;  // the parts' meshes and transforms the maps were last drawn for
+    }
+
+    // Makes the maps if they aren't held; true if it made them (their bind group is then new).
+    make() {
+        if (this.maps) return false;
+        this.maps = this.device.createTexture({ size: [SHADOW_MAP_SIZE, SHADOW_MAP_SIZE, LIGHT_COUNT], format: 'depth32float',
+                                                usage: GPUTextureUsage.RENDER_ATTACHMENT | GPUTextureUsage.TEXTURE_BINDING });
+        this.drawnFor = null;
+        return true;
+    }
+
+    // Lets the maps go; work already submitted keeps them until it is done (WebGPU's `destroy`).
+    letGo() {
+        this.maps?.destroy();
+        this.maps = null;
+        this.drawnFor = null;
     }
 
     // Draws the maps for `parts` unless they were last drawn for the same meshes in the same

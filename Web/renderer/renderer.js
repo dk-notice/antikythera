@@ -60,8 +60,8 @@ async function text(url) {
 export class Renderer {
     // Asks the browser for a GPU, compiles the shaders and prepares the studio light (decoded,
     // mipmapped, blurred for each roughness). `studioURL` is the `.hdr` file. With `shadows`
-    // false the shadow maps (192 MB) are never made and every frame is drawn without them: a
-    // phone short of memory can still draw (step 76d's `?shadows=off`). `samples` is the lit
+    // false the shadow maps (192 MB) aren't made at load, only when a frame is first drawn with
+    // shadows: a phone short of memory can still draw (step 76d's `?shadows=off`). `samples` is the lit
     // pass's multisampling, 4 as on the Mac or 1; `useSamples` changes it later (step 76f).
     static async create(studioURL = new URL('studio_small_09_2k.hdr', import.meta.url),
                         { shadows = true, samples = SAMPLE_COUNT } = {}) {
@@ -221,8 +221,8 @@ export class Renderer {
         await device.queue.onSubmittedWorkDone();
         used.forEach(resource => resource.destroy());
 
-        this.shadowMaps = withShadowMaps ? new ShadowMaps(device, lights, lightPrefiltered, this.modules.shadowMaps,
-                                                          this.drawLayout, ENVIRONMENT_TURN) : null;
+        this.shadowMaps = new ShadowMaps(device, lights, lightPrefiltered, this.modules.shadowMaps,
+                                         this.drawLayout, ENVIRONMENT_TURN);
         const samplers = [device.createSampler({ magFilter: 'nearest', minFilter: 'nearest' }),
                           device.createSampler({ magFilter: 'linear', minFilter: 'linear', compare: 'less-equal' })];
         const shadowGroup = (uniforms, irradiance, prefiltered, maps) => device.createBindGroup({
@@ -231,8 +231,11 @@ export class Renderer {
                 { binding: 2, resource: prefiltered.createView({ dimension: '2d-array' }) },
                 { binding: 3, resource: maps.createView({ dimension: '2d-array' }) },
                 { binding: 4, resource: samplers[0] }, { binding: 5, resource: samplers[1] }] });
-        this.shadowGroup = this.shadowMaps && shadowGroup(this.shadowMaps.uniforms, this.shadowMaps.irradiance,
-                                                          lightPrefiltered, this.shadowMaps.maps);
+        // The maps' bind group, made again whenever the maps are (`draw`).
+        this.makeShadowGroup = () => shadowGroup(this.shadowMaps.uniforms, this.shadowMaps.irradiance,
+                                                 lightPrefiltered, this.shadowMaps.maps);
+        this.shadowGroup = null;
+        if (withShadowMaps) { this.shadowMaps.make(); this.shadowGroup = this.makeShadowGroup(); }
         // Without shadows the pipeline still takes group 2 (mesh.wgsl says why): a stand-in of the
         // smallest size, never read.
         const tiny = (format, size) => device.createTexture({ size: [1, 1, LIGHT_COUNT], format,
@@ -297,6 +300,14 @@ export class Renderer {
         this.#dropTargets();
     }
 
+    // Lets the shadow maps (192 MB) go until a frame is next drawn with shadows: called when the
+    // Shadows setting goes off, not on every frame without them, as the Mac's
+    // `FrameRenderer.letGoOfShadowMaps` (the benchmark switches shadows setup by setup).
+    letGoOfShadowMaps() {
+        this.shadowMaps.letGo();
+        this.shadowGroup = null;
+    }
+
     // Draws `scene` ({ parts, camera, finishes, occlusion, shadows }) into `view`, a texture view
     // of an sRGB format (`format`), `width` × `height`; occlusion and shadows are on unless
     // `false`, as in the Mac app. Returns once the commands are submitted. As
@@ -305,7 +316,8 @@ export class Renderer {
     draw(scene, view, format, width, height) {
         const device = this.device;
         const targets = this.#targets(width, height);
-        const occluded = scene.occlusion !== false, shadowed = scene.shadows !== false && !!this.shadowMaps;
+        const occluded = scene.occlusion !== false, shadowed = scene.shadows !== false;
+        if (shadowed && this.shadowMaps.make()) this.shadowGroup = this.makeShadowGroup();
         // The frame: the camera, the studio's turn and blur levels; the cut's fields stay zero.
         const frame = new DataView(new ArrayBuffer(FRAME.size));
         const matrix = viewProjection(scene.camera, width / Math.max(height, 1));

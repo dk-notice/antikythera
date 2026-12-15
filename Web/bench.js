@@ -3,7 +3,7 @@
 // Nothing here is shown unless the address asks for it. The measured results and what they
 // decided are in docs/features/web-viewer.md.
 //
-//   ?shadows=off      start without shadows: the shadow maps (192 MB) are never made
+//   ?shadows=off      start without shadows: the shadow maps (192 MB) aren't made unless Shadows is turned on in Settings
 //   ?occlusion=off    draw without the ambient occlusion
 //   ?dpr=1.5          cap the pixel density (0.5 to 4; the screen's own when absent)
 //   ?msaa=1, ?msaa=4  draw without multisampling, or with 4×; absent, the renderer picks (step 76f)

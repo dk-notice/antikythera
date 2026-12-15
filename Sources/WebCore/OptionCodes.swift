@@ -3,8 +3,9 @@ import Scene
 
 /// The reconstruction options and the plates shown, as JavaScript passes them: eight whole numbers
 /// in a fixed order, each range-checked as the control channel checks its commands, so a value
-/// out of range is refused, never guessed at. Re-anchoring is not here: it needs ModernSky's
-/// sky turned into Mechanism's options, which step 77 brings over (`docs/plan.md`).
+/// out of range is refused, never guessed at. Only the exports given a date take them
+/// (`wc_readout`, `wc_parts`); the moment shown is drawn with the settings the core holds
+/// (`ShownSettings`, step 77a), which also keep a re-anchoring and when a by-hand reset was made.
 ///
 ///     0 pointer reset    0 automatic, 1 manual (counted as reset at the date, as `--pointer-reset manual` without `--last-reset`)
 ///     1 leap step        0 automatic, 1 manual (likewise)

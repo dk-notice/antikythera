@@ -3,39 +3,6 @@ import Scene
 import Renderer
 import SwiftUI
 
-/// One group of the Settings panel: one for each field of `ReconstructionOptions`, named as the
-/// field is, so `SettingsPanelTests` can check that no option is left without a control. In the
-/// panel's order: the 2021 model's own settings first, then the alternatives.
-enum Setting: String, CaseIterable {
-    case leapStep, pointerReset, dragonHand, knob, calendarRing, moonPhase, moonCylinder, planetCalibration, time
-
-    /// A group whose only 2021 choice is its default, every other choice departing from the 2021
-    /// model: these go under "Alternative reconstructions", closed by default (owner, 2026-12-08).
-    /// The others are ways of running the 2021 machine (by hand or not), or the Dragon Hand, which
-    /// the 2021 model offers as an option [F2021-SI §6.2.5], or the crank's knob, which no
-    /// reconstruction describes, so neither material departs from one (step 48).
-    var isAlternative: Bool {
-        switch self {
-        case .calendarRing, .moonPhase, .moonCylinder, .planetCalibration, .time: true
-        case .leapStep, .pointerReset, .dragonHand, .knob: false
-        }
-    }
-
-    /// A few words naming the alternative this group has in use, or nil at its 2021 choice; shown
-    /// on the closed section, so an alternative is never in use unseen.
-    func alternativeInUse(_ options: ReconstructionOptions) -> String? {
-        let standard = ReconstructionOptions.standard
-        switch self {
-        case .calendarRing: return options.calendarRing == standard.calendarRing ? nil : "354 ring"
-        case .moonPhase: return options.moonPhase == standard.moonPhase ? nil : "Carman & Di Cocco"
-        case .moonCylinder: return options.moonCylinder == standard.moonCylinder ? nil : "Fragment C's cylinder"
-        case .planetCalibration: return options.planetCalibration == standard.planetCalibration ? nil : "exact calibration"
-        case .time: return options.reanchor == nil ? nil : "re-anchored"
-        case .leapStep, .pointerReset, .dragonHand, .knob: return nil
-        }
-    }
-}
-
 /// The panel down the window's right side (an inspector, step 8b), in two tabs since step 55. View:
 /// the colors, the plates, the one train shown, the labels, the lettering, the light, the exploded view and
 /// the cutaway. Mechanism: every reconstruction option, each labeled hypothetical or a correction
@@ -200,134 +167,98 @@ struct SettingsPanel: View {
     }
 
     @ViewBuilder private func section(_ setting: Setting) -> some View {
+        // The words are Mechanism's (`Setting`), shared with the web's Settings drawer.
+        Section {
+            controls(setting)
+        } header: {
+            Text(setting.title)
+        } footer: {
+            note(setting.note)
+        }
+    }
+
+    @ViewBuilder private func controls(_ setting: Setting) -> some View {
+        let labels = setting.choices
         switch setting {
         case .calendarRing:
-            Section {
-                Picker("Ring", selection: Binding(
-                    get: { viewer.options.calendarRing },
-                    set: { run(.calendarRing($0)) })) {
-                    Text("365 days, Egyptian (2021 model)").tag(ReconstructionOptions.CalendarRingKind.egyptian365)
-                    Text("354 days, lunar (correction)").tag(ReconstructionOptions.CalendarRingKind.lunar354)
-                }
-                .pickerStyle(.radioGroup)
-                .labelsHidden()
-            } header: {
-                Text("Calendar ring")
-            } footer: {
-                note("365: the Egyptian civil year of the 2021 model. 354: a lunar year, from the ring's hole count (Budiselic et al. 2020, Woan & Bayley 2024), a correction to the 2021 model, read by a hypothetical lunar-day pointer.")
+            Picker("Ring", selection: Binding(
+                get: { viewer.options.calendarRing },
+                set: { run(.calendarRing($0)) })) {
+                Text(labels[0]).tag(ReconstructionOptions.CalendarRingKind.egyptian365)
+                Text(labels[1]).tag(ReconstructionOptions.CalendarRingKind.lunar354)
             }
+            .pickerStyle(.radioGroup)
+            .labelsHidden()
         case .leapStep:
-            Section {
-                manualPicker(manual: { if case .manual = $0.leapStep { true } else { false } },
-                             command: { .leapStep(manual: $0) })
-                if case .manual = viewer.options.leapStep {
-                    Button("Set Ring Right Now") { run(.stepRing) }
-                }
-            } header: {
-                Text("Leap step")
-            } footer: {
-                note("The 365 ring is moved back a hole every fourth year; the 354 ring is turned a month at each intercalation. By hand, as on the original, the ring falls behind until someone moves it.")
+            manualPicker(setting, command: { .leapStep(manual: $0) })
+            if case .manual = viewer.options.leapStep, let action = setting.action {
+                Button(action) { run(.stepRing) }
             }
         case .pointerReset:
-            Section {
-                manualPicker(manual: { if case .manual = $0.pointerReset { true } else { false } },
-                             command: { .pointerReset(manual: $0) })
-                if case .manual = viewer.options.pointerReset {
-                    Button("Reset Spiral Pointers Now") { run(.reset) }
-                }
-            } header: {
-                Text("Spiral pointers' reset")
-            } footer: {
-                note("At the end of the Metonic and Saros spirals the follower must go back to the inner end. By hand, as on the original, the pointer stops there until someone lifts it back.")
+            manualPicker(setting, command: { .pointerReset(manual: $0) })
+            if case .manual = viewer.options.pointerReset, let action = setting.action {
+                Button(action) { run(.reset) }
             }
         case .moonPhase:
-            moonPhaseSection
+            moonPhaseControls
         case .moonCylinder:
-            Section {
-                Picker("Cylinder", selection: Binding(
-                    get: { viewer.options.moonCylinder },
-                    set: { run(.moonCylinder($0)) })) {
-                    Text("Rod across the front (2021 model)").tag(ReconstructionOptions.MoonCylinder.rodOnFront)
-                    Text("Arbor behind the disc (Fragment C, Wright 2006)").tag(ReconstructionOptions.MoonCylinder.arborBehind)
-                }
-                .pickerStyle(.radioGroup)
-                .labelsHidden()
-            } header: {
-                Text("Moon phase cylinder")
-            } footer: {
-                note("How the drum at the dial's center carries the Moon's phase sphere. The 2021 model's pictures lay a rod across its front to a sphere on its face; the rod is hypothetical. The piece itself, in Fragment C, has the sphere in a hole at its edge and the arbor in a groove behind the disc, as Wright described it in 2006.")
+            Picker("Cylinder", selection: Binding(
+                get: { viewer.options.moonCylinder },
+                set: { run(.moonCylinder($0)) })) {
+                Text(labels[0]).tag(ReconstructionOptions.MoonCylinder.rodOnFront)
+                Text(labels[1]).tag(ReconstructionOptions.MoonCylinder.arborBehind)
             }
+            .pickerStyle(.radioGroup)
+            .labelsHidden()
         case .planetCalibration:
-            Section {
-                Picker("Calibration", selection: Binding(
-                    get: { viewer.options.planetCalibration },
-                    set: { run(.planetCalibration($0)) })) {
-                    Text("Pin gears to a whole tooth (2021 model)").tag(ReconstructionOptions.PlanetCalibration.wholeTooth)
-                    Text("Pin gears exactly (idealized)").tag(ReconstructionOptions.PlanetCalibration.exact)
-                }
-                .pickerStyle(.radioGroup)
-                .labelsHidden()
-            } header: {
-                Text("Planet calibration")
-            } footer: {
-                note("How the planets' pin gears were set at the epoch, 205 BC: to the nearest whole tooth, as gears that mesh must be, or exactly to each planet, which no gearing allows. The planets' gearing is hypothetical.")
+            Picker("Calibration", selection: Binding(
+                get: { viewer.options.planetCalibration },
+                set: { run(.planetCalibration($0)) })) {
+                Text(labels[0]).tag(ReconstructionOptions.PlanetCalibration.wholeTooth)
+                Text(labels[1]).tag(ReconstructionOptions.PlanetCalibration.exact)
             }
+            .pickerStyle(.radioGroup)
+            .labelsHidden()
         case .dragonHand:
-            Section {
-                Toggle("Fitted (hypothetical)", isOn: Binding(
-                    get: { viewer.options.dragonHand },
-                    set: { run(.dragonHand($0)) }))
-            } header: {
-                Text("Dragon Hand")
-            } footer: {
-                note("The 2021 model's pointer for the Moon's nodes, with the eclipse-limit marks on the Sun's ring; its authors offer it as an option. Hypothetical: no physical evidence.")
-            }
+            Toggle(labels[0], isOn: Binding(
+                get: { viewer.options.dragonHand },
+                set: { run(.dragonHand($0)) }))
         case .knob:
-            Section {
-                Picker("Knob", selection: Binding(
-                    get: { viewer.options.knob },
-                    set: { run(.knob($0)) })) {
-                    Text("Turned wood").tag(ReconstructionOptions.KnobMaterial.wood)
-                    Text("Turned bronze").tag(ReconstructionOptions.KnobMaterial.bronze)
-                }
-                .pickerStyle(.radioGroup)
-                .labelsHidden()
-            } header: {
-                Text("Crank knob")
-            } footer: {
-                note("What the knob on the crank's axle is made of. Only the axle's socket in a1 survives, and no paper describes the knob; this one is designed for the app, the same shape in either material: fixed to the axle, big enough to grasp with the whole hand. Hypothetical.")
+            Picker("Knob", selection: Binding(
+                get: { viewer.options.knob },
+                set: { run(.knob($0)) })) {
+                Text(labels[0]).tag(ReconstructionOptions.KnobMaterial.wood)
+                Text(labels[1]).tag(ReconstructionOptions.KnobMaterial.bronze)
             }
+            .pickerStyle(.radioGroup)
+            .labelsHidden()
         case .time:
             // Only a date shown from 3000 BC to AD 3000 can be an anchor (`Anchoring.years`): outside
             // it, Re-anchored and Re-anchor to Date Shown are grayed out and a note says why.
             let refusal = Anchoring.refusal(for: CalendarDate(viewer.moment))
-            Section {
-                // Picking Re-anchored anchors to the date shown; picking it again keeps the anchor.
-                Picker("Time", selection: Binding(
-                    get: { viewer.options.reanchor != nil },
-                    set: { reanchored in
-                        guard reanchored != (viewer.options.reanchor != nil) else { return }
-                        run(.anchor(reanchored ? CalendarDate(viewer.moment) : nil))
-                    })) {
-                    Text("Faithful (2021 model)").tag(false)
-                    Text("Re-anchored (modern sky)").tag(true)
-                }
-                .pickerStyle(.radioGroup)
-                .labelsHidden()
-                .disabled(refusal != nil && viewer.options.reanchor == nil)
-                if let anchor = viewer.options.reanchor {
-                    Text("Set to the sky on \(DateEntry.text(CalendarDate(anchor.moment)))")
-                        .monospacedDigit()
-                    Button("Re-anchor to Date Shown") { run(.anchor(CalendarDate(viewer.moment))) }
+            // Picking Re-anchored anchors to the date shown; picking it again keeps the anchor.
+            Picker("Time", selection: Binding(
+                get: { viewer.options.reanchor != nil },
+                set: { reanchored in
+                    guard reanchored != (viewer.options.reanchor != nil) else { return }
+                    run(.anchor(reanchored ? CalendarDate(viewer.moment) : nil))
+                })) {
+                Text(labels[0]).tag(false)
+                Text(labels[1]).tag(true)
+            }
+            .pickerStyle(.radioGroup)
+            .labelsHidden()
+            .disabled(refusal != nil && viewer.options.reanchor == nil)
+            if let anchor = viewer.options.reanchor {
+                Text("Set to the sky on \(DateEntry.text(CalendarDate(anchor.moment)))")
+                    .monospacedDigit()
+                if let action = setting.action {
+                    Button(action) { run(.anchor(CalendarDate(viewer.moment))) }
                         .disabled(refusal != nil)
                 }
-                if refusal != nil {
-                    note("Re-anchoring needs a date shown from 3000 BC to AD 3000, where the modern sky's formulas hold.")
-                }
-            } header: {
-                Text("Time")
-            } footer: {
-                note("Faithful: the gears run on from 205 BC, drifting from the sky as the real machine would. Re-anchored: every pointer set again to the sky on one date, the way the machine was first set up, so it looks right then; the drift builds up again either side.")
+            }
+            if refusal != nil {
+                note(Setting.anchorRangeNote)
             }
         }
     }
@@ -351,13 +282,14 @@ struct SettingsPanel: View {
                     .foregroundStyle(.orange)
             }
         } footer: {
-            note("The settings above are the 2021 model (Freeth et al. 2021). These are other reconstructions, corrections and idealizations, each departing from it.")
+            note(Setting.alternativesNote)
         }
     }
 
-    private var moonPhaseSection: some View {
+    private var moonPhaseControls: some View {
         let carman: Fraction? = if case .carmanDiCocco(let distance) = viewer.options.moonPhase { distance } else { nil }
-        return Section {
+        let labels = Setting.moonPhase.choices
+        return Group {
             Picker("Gearing", selection: Binding(
                 get: { carman != nil },
                 set: { pinAndSlot in
@@ -367,8 +299,8 @@ struct SettingsPanel: View {
                         ? .carmanDiCocco(sunDistanceInMoonDistances: ReconstructionOptions.aristarchusDistanceRatio)
                         : .differential))
                 })) {
-                Text("2021 differential").tag(false)
-                Text("Carman & Di Cocco (hypothetical)").tag(true)
+                Text(labels[0]).tag(false)
+                Text(labels[1]).tag(true)
             }
             .pickerStyle(.radioGroup)
             .labelsHidden()
@@ -394,10 +326,6 @@ struct SettingsPanel: View {
                     }
                     .onExitCommand { editingDistance = false }
             }
-        } header: {
-            Text("Moon phase gearing")
-        } footer: {
-            note("2021: a two-gear differential turns the phase sphere with the Moon's angle from the Sun. Carman & Di Cocco 2016: a pin-and-slot shows the half moon where Aristarchus put it, set by the Sun's distance in Moon distances (his was 19).")
         }
     }
 
@@ -409,11 +337,10 @@ struct SettingsPanel: View {
     }
 
     /// Automatic or by hand, for the two settings that are one or the other.
-    private func manualPicker(manual: @escaping (ReconstructionOptions) -> Bool,
-                              command: @escaping (Bool) -> ControlCommand) -> some View {
-        Picker("Mode", selection: Binding(get: { manual(viewer.options) }, set: { run(command($0)) })) {
-            Text("Automatic").tag(false)
-            Text("By hand").tag(true)
+    private func manualPicker(_ setting: Setting, command: @escaping (Bool) -> ControlCommand) -> some View {
+        Picker("Mode", selection: Binding(get: { setting.choice(in: viewer.options) == 1 }, set: { run(command($0)) })) {
+            Text(setting.choices[0]).tag(false)
+            Text(setting.choices[1]).tag(true)
         }
         .pickerStyle(.radioGroup)
         .labelsHidden()
