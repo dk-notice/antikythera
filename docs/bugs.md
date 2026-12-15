@@ -16,13 +16,13 @@ bugs: they are under "Known limits" on the feature's page in
   The next run passed all 202 tests; not reproduced. First guess: another process's GPU work faulted
   and macOS reset the GPU, discarding our command buffer. If it recurs, consider having
   `scripts/test.sh` say so plainly, or retrying a frame discarded as an "innocent victim".
-- **`MovieTests/windowWritesAMovieFromItsCamera` failed once in a full run** (2026-12-14, step
-  67, a quiet checkout on the step branch): the movie's frame 1 didn't match the same frame
-  rendered afresh (`MovieTests.swift`, the last `#expect`). It passed alone and in the next full
-  run; not reproduced. First guess: the movie is drawn on a background task from the shared
-  scene (`SharedScene.get()`) while another `@MainActor` App test changes that scene's state.
-  Seen again (2026-12-14, step 72's branch, a full run): `MovieTests/pngFrameIsExactlyTheRenderedFrame`,
-  the PNG frame 2 unlike the same frame rendered afresh; it passed alone and in the next full run.
+- **Other tests compare two supersampled renders to the byte** (2026-12-14, found with the
+  movie flake; not seen failing): the GPU's rounding noise ([lighting.md](features/lighting.md),
+  "Known limits": 1 to 5 pixels one level out, about one render in 200 to 700) can fail an `==`
+  between two 8-pass renders in `ShadowTests`, `FinishTests`, `CutawayTests`,
+  `AmbientOcclusionTests` and `PartFilterTests`, as it failed `MovieTests` (fixed with
+  `GPUNoise`). Fix: the same allowance wherever both sides are 8-pass renders; a single-pass
+  comparison showed no noise in 2,000 renders.
 - **A movie from the window ignores the single-parts filter** (2026-12-14, fresh-eyes review,
   step 67; read in the code, not run): after `parts hide Strap`, `capture` leaves the Strap out
   but `video` draws it, and its record says `parts: .all` (`Viewer.startVideo`, `Movie.write`

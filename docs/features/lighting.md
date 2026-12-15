@@ -143,6 +143,12 @@ one slice a pass, and comparison samplers.
   (`darkeningFallsAtTheFootOfAWall`, step 66).
 - At the whole machine's view a half-size pixel is about 1 mm, so gaps much under a millimeter
   show only when zoomed in.
+- A supersampled picture is not always the same to the byte: drawn again with nothing changed,
+  about one render in 200 to 700 had 1 to 5 pixels one level out of 255 (2,000 renders a
+  variant on an M4 Max, 2026-12-14; shadows and occlusion on or off alike; none in 2,000
+  single-pass renders). The eight passes are summed in 16-bit floats, and the GPU's last bit
+  sometimes tips a pixel's rounding to 8 bits. Tests that two renders match allow that much
+  (`GPUNoise`).
 - Not seen on an M1: the 6 mm reach and the cost were judged on an M4 Max. The M1 estimate
   (occlusion roughly 3 to 6 ms a frame at 2560 × 1600, shadows about 5 to 6 ms more, from its GPU being
   6 to 8 times slower) is a guess; the maps' 192 MB, while shadows are on, come out of an M1's shared memory.

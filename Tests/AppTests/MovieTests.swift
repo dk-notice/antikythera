@@ -116,14 +116,15 @@ import Renderer
         try await MovieWriter.check(URL(fileURLWithPath: movie.path), frames: 6)
     }
 
-    /// A PNG frame is exactly `--render`'s picture at that frame's moment and camera.
-    @Test func pngFrameIsExactlyTheRenderedFrame() async throws {
+    /// A PNG frame is `--render`'s picture at that frame's moment and camera, up to the GPU's
+    /// rounding noise (`GPUNoise`).
+    @Test func pngFrameIsTheRenderedFrame() async throws {
         var movie = Self.movie("frames", format: .png, frames: 4)
         movie.orbit = Fraction(1, 2)
         try await Self.write(movie)
         let url = URL(fileURLWithPath: movie.path).appendingPathComponent(MovieWriter.pngName(2))
         let png = try #require(ReferenceImageTests.readBGRA(url, width: 320, height: 200))
-        #expect(png == (try Self.rendered(movie, frame: 2)).bgraBytes)
+        #expect(GPUNoise.sameUpToNoise(png, try Self.rendered(movie, frame: 2).bgraBytes))
         let names = try FileManager.default.contentsOfDirectory(atPath: movie.path).sorted()
         #expect(names == (0..<4).map(MovieWriter.pngName))
     }
@@ -172,11 +173,25 @@ import Renderer
         }
         let expected = try drawn()
         let url = URL(fileURLWithPath: movie.path).appendingPathComponent(MovieWriter.pngName(1))
-        #expect(ReferenceImageTests.readBGRA(url, width: movie.width, height: movie.height) == expected)
+        #expect(GPUNoise.sameUpToNoise(ReferenceImageTests.readBGRA(url, width: movie.width, height: movie.height), expected))
         #expect(try drawn(options: .standard) != expected, "the 354-day ring changes nothing seen")
         #expect(try drawn(exploded: 0) != expected, "the exploded view changes nothing seen")
         #expect(try drawn(cut: 0) != expected, "the cut changes nothing seen")
         #expect(try drawn(occlusion: true) != expected, "occlusion changes nothing seen")
+    }
+
+    /// The noise allowance (`GPUNoise`) passes a few pixels one level out and fails the next
+    /// frame, or a pixel two levels out.
+    @Test func noiseAllowanceStillTellsFramesApart() throws {
+        let movie = Self.movie("noise.mp4")
+        let frame = try Self.rendered(movie, frame: 2).bgraBytes
+        var noisy = frame
+        for pixel in 0..<5 { noisy[pixel * 4 * 997] ^= 1 }
+        #expect(GPUNoise.sameUpToNoise(noisy, frame))
+        var twoLevels = frame
+        twoLevels[0] = twoLevels[0] > 127 ? twoLevels[0] - 2 : twoLevels[0] + 2
+        #expect(!GPUNoise.sameUpToNoise(twoLevels, frame))
+        #expect(!GPUNoise.sameUpToNoise(try Self.rendered(movie, frame: 3).bgraBytes, frame))
     }
 
     /// The mean difference per color channel, out of 255.
@@ -249,7 +264,8 @@ import Renderer
         var asShown = movie
         asShown.camera = viewer.camera
         let url = URL(fileURLWithPath: movie.path).appendingPathComponent(MovieWriter.pngName(1))
-        #expect(ReferenceImageTests.readBGRA(url, width: 320, height: 200) == (try Self.rendered(asShown, frame: 1)).bgraBytes)
+        #expect(GPUNoise.sameUpToNoise(ReferenceImageTests.readBGRA(url, width: 320, height: 200),
+                                       try Self.rendered(asShown, frame: 1).bgraBytes))
     }
 
     /// A movie that doesn't finish leaves the file it would have replaced as it was, and a path
