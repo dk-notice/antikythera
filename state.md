@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-14 (step 74: batch 10's end, v1.0.1; step 75 next)
+Updated: 2026-12-14 (step 75a: the renderer in WebGPU, studio-lit; step 75b next)
 
 Last workflow retro: 2026-12-14.
 
@@ -27,10 +27,11 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Batch 10, the portable core, done: `v1.0.1` released (step 74; `docs/plan.md`, finished
-  batches).
-- Next: batch 11, the web version, from step 75 (`docs/plan.md`). Offer the owner an outside
-  review of Scene, WebCore and `Web/core/` at its start (owner, 2026-12-14).
+- Batch 11, the web version: step 75a done, the studio-lit mechanism in WebGPU
+  ([web-renderer.md](docs/features/web-renderer.md)). Next: 75b, shadows and ambient occlusion
+  (`docs/plan.md`).
+- The outside review of Scene, WebCore and `Web/` was offered at 75a and put off (owner,
+  2026-12-14): offer it again at 75b or the batch's end.
 - Fragment A's CT readings and pictures: `reference/PAK2018-CT/`, outside git ([ASSETS.md](ASSETS.md)).
 
 ## Decisions that steer future work
@@ -133,6 +134,10 @@ its page's Decisions (`docs/features/`); read the page before changing that feat
   merging (`docs/howto.md`, "Checking the portable core"): `scripts/test.sh` doesn't build the
   WebAssembly side, so a Foundation call or a layout change in WebCore passes it unseen until
   step 76's CI. A change to `PartWords`' or `MeshWords`' layout changes `core.js` with it.
+- The web renderer copies the Metal shaders function for function (`Web/renderer/*.wgsl`): a
+  change to a shader, a uniform struct or a look the Mac draws is carried to its WGSL twin in the
+  same step, and `Web/renderer/check.py` run before merging (`docs/howto.md`, "Checking the web
+  renderer"); `UniformLayoutTests` holds the structs' layouts and the copied settings.
 - Every mesh goes into the scene's `MeshList` (`MeshList.add`); the renderer copies the list
   as it grows, so nothing uploads a mesh any other way.
 - Every drawn part carries a name from Mechanism's `Connections`, with what drives it and what
@@ -292,7 +297,7 @@ Changes to how we work that aren't specific to this project, to copy back into
 - Xcode 27.2 (Swift 6.4.2) at `/Applications/Xcode.app`, with its Metal toolchain.
 - The open-source Swift 6.4.2 (swiftly, not on the shell's path) and its WebAssembly SDK, for
   the web side ([howto.md](docs/howto.md#webassembly-toolchain)). Node 26 (Homebrew) runs
-  `Web/core/check.mjs`.
+  `Web/core/check.mjs`; Google Chrome runs `Web/renderer/check.py`.
 - `gh` signed in to GitHub as `dk-notice`.
 - `reference/papers/` holds the PDFs listed in `ASSETS.md`; a fresh clone needs them downloaded
   again by hand.
