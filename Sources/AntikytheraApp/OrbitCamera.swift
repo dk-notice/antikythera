@@ -60,12 +60,14 @@ struct OrbitCamera: Equatable {
     /// Vertical field of view, 30°.
     static let fieldOfView = 30 * Double.pi / 180
 
+    /// How far a drag turns the camera. Chosen: not published (from Lepine).
+    static let radiansPerPoint = 0.01
+
     /// After a drag: yaw follows horizontal movement, pitch vertical.
     func dragged(dx: Double, dy: Double) -> OrbitCamera {
-        let radiansPerPoint = 0.01
         var camera = self
-        camera.yaw += dx * radiansPerPoint
-        camera.pitch += dy * radiansPerPoint
+        camera.yaw += dx * Self.radiansPerPoint
+        camera.pitch += dy * Self.radiansPerPoint
         return camera.limited
     }
 

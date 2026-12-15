@@ -61,4 +61,26 @@ import simd
             #expect(OrbitCamera(view).target == .zero)
         }
     }
+
+    /// The web viewer's camera (`Web/renderer/camera.js`, step 76a) copies the named views and
+    /// the limits by hand: each must stay the Mac's.
+    @Test func theWebCopiesTheViewsAndLimits() throws {
+        let file = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+            .deletingLastPathComponent().appending(path: "Web/renderer/camera.js")
+        let js = try String(contentsOf: file, encoding: .utf8)
+        func constant(_ name: String) throws -> String {
+            let pattern = try Regex<(Substring, Substring)>("const \(name) = ([^;]+);")
+            return String(try #require(js.firstMatch(of: pattern), "camera.js has no \(name)").1)
+        }
+        #expect(try constant("TILT") == "20 * Math.PI / 180" && OrbitCamera.tilt == 20 * Double.pi / 180)
+        #expect(try constant("FIELD_OF_VIEW") == "30 * Math.PI / 180" && OrbitCamera.fieldOfView == 30 * Double.pi / 180)
+        #expect(try Double(constant("DEFAULT_DISTANCE")) == OrbitCamera.defaultDistance)
+        #expect(try constant("VIEWS") == "{ front: 0, back: Math.PI, side: Math.PI / 2 }")
+        #expect(OrbitCamera(.back).yaw == .pi && OrbitCamera(.side).yaw == .pi / 2 && OrbitCamera(.front).yaw == 0)
+        let range = OrbitCamera.distanceRange
+        #expect(try constant("DISTANCE_RANGE") == "[\(Int(range.lowerBound)), \(Int(range.upperBound))]")
+        #expect(try constant("PITCH_RANGE") == "[-Math.PI / 2, Math.PI / 2]" && OrbitCamera.pitchRange == -Double.pi / 2...Double.pi / 2)
+        #expect(try Double(constant("PAN_LIMIT")) == OrbitCamera.panLimit)
+        #expect(try Double(constant("RADIANS_PER_POINT")) == OrbitCamera.radiansPerPoint)
+    }
 }
