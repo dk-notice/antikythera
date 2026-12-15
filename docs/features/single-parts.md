@@ -53,7 +53,7 @@ Hiding a part doesn't change the date, the gearing or any reading: the part is o
 
 - The filter in `PartFilter`, applied by `MechanismScene`, in Scene; its text and how a list of
   names is read in `PartFilter.text` and the rest of that extension, in App, where `Viewer`,
-  `ControlCommand`, `LaunchOptions` and `AntikytheraMain` take it, and `SavedSettings` keeps
+  `ControlCommand`, `LaunchOptions`, `AntikytheraMain` and `Movie` take it, and `SavedSettings` keeps
   none of it.
 
 - Tests: `PartFilterTests` (only and hide splitting the scene, every drawn part nameable, the

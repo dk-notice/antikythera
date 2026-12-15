@@ -25,5 +25,5 @@ bugs: they are under "Known limits" on the feature's page in
   reads carries a fraction of a second (`CalendarDate`, in Mechanism), so the fix teaches that
   format milliseconds (an optional `.sss`), in both directions, and writes every moment in a
   record with them; it changes the date format the command line, the control channel and the web
-  version's links share. Left for a step of its own (2026-12-14: only a reset within half a
-  second of a spiral's end shows it).
+  version's links share. Left for a step of its own (recommended, owner OK'd, 2026-12-14: only a
+  reset within half a second of a spiral's end shows it).
