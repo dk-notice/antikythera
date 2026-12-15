@@ -6,7 +6,7 @@ is on its page in `docs/features/`; what a step did and how it was checked is in
 (`git log --grep "Step 7c"`).
 
 **Status:** batches 1 to 10 done, `v1.0.1` released. Batch 11, the web version: steps 75a, 75b,
-76a to 76f and 77a done, the viewer published in the web interface's shell with its Settings; next, 77b (settings kept and shared). The
+76a to 76f, 77a and 77b done, the viewer published in the web interface's shell with its Settings, kept and shared by link; next, 78 (views caught up). The
 design is locked from step 53 on (owner, 2026-12-12): no later step changes a part's shape,
 size or place ([design-lock.md](features/design-lock.md)).
 
@@ -134,11 +134,6 @@ which 76e built and 77a, 77b, 78 and 78b fill, so no step writes throwaway HTML 
   are frosted glass, the blur costing nothing measurable on the Mac or an iPhone (owner,
   2026-12-15); phones start at full quality, shadows and full density, since 76f draws Safari
   without multisampling.
-- **77b — Settings kept and shared:** settings kept in localStorage as `SavedSettings` keeps them
-  on the Mac, with Restore Defaults; shareable URL parameters override them for that visit, as
-  command-line options do on the Mac (`CLAUDE.md`, "Exposure"), and `bench.js`'s `shadows` and
-  `occlusion` become two of them. Copy Link and Restore Defaults at the Settings drawer's foot.
-  To settle: whether a link carries the date and the face in view.
 - **78 — Views caught up:** plates, evidence, one train, exploded, cutaway and labels (the
   cutaway with the cut's shader, `meshCutFragment`, which step 75a left unported). Video
   stays Mac-only (`docs/ideas.md`). In the Views drawer (which has Explode and Dial text since
@@ -427,6 +422,7 @@ One line each; the feature page has the detail, the merge commit the record.
 | 76e | The web interface's shell: full-window with floating frosted panels, Views and Settings drawers, the time bar (Live, the date popover, Play, the crank, the speed slider), the readings card worded in Mechanism (`Readings`), Explode through the core, a phone layout with a dock; opening live at today at a three-quarter angle; every control sends the Mac's command words ([web-viewer.md](features/web-viewer.md)) |
 | 76f | Safari without multisampling: the page times its first frames at 4× and, only if slow, without, and keeps the faster by a clear margin; FXAA smooths the edges then; Safari on the Mac at 60 fps, 7 ms a frame; `check.py` draws two cases with FXAA and holds Chrome at 4× ([web-renderer.md](features/web-renderer.md#how-it-works)) |
 | 77a | The web's Settings drawer: every reconstruction option, Re-anchor, the by-hand resets, Shadows (its maps let go while off) and Occlusion, About and credits; the core holds the settings set by the Mac's command words (`ShownSettings`), with a copy of `Anchoring`; the words and credits moved into Mechanism for both apps; the web opens re-anchored to today ([web-viewer.md](features/web-viewer.md)) |
+| 77b | The web's settings kept in the browser between visits (the time only as Faithful) and shared by link, named as the Mac's command-line options; a link also carries the date unless Live and Front or Back if picked, and overrides for that visit only; Copy Link and Restore Defaults at the Settings drawer's foot; `?shadows` and `?occlusion` became two of them; `Web/check-kept-settings.mjs` in the CI ([web-viewer.md](features/web-viewer.md#links)) |
 
 ## Batch-end checks
 

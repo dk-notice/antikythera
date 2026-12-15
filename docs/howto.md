@@ -451,6 +451,13 @@ copy its fresh `build/readouts.txt` over `Web/core/readouts.txt` once the differ
 intended. The Linux CI runs the same check on every push ([ci-and-site.md](features/ci-and-site.md)). Only Mac-only code changed (Renderer, App): not
 needed.
 
+### Checking the web viewer's settings
+
+After changing `Web/kept-settings.js`, run `node Web/check-kept-settings.mjs` and read its
+result (`same` for each check); the Linux CI runs it on every push. A new setting in the
+Settings drawer also gets its link name in that file's `SETTINGS`
+([web-viewer.md](features/web-viewer.md#decisions)).
+
 ### Checking the web renderer
 
 Before merging a change to the web renderer, to the Metal shaders it copies, or to what WebCore
