@@ -185,7 +185,7 @@ scripts/make-app.sh && open build/Antikythera.app            # as an ordinary Ma
 
 Antikythera → About Antikythera shows the version, what the app is, the credits with links (the
 2021 reconstruction, the two editions whose English translations the Lettering setting shows,
-the Aegean font, the studio light, Lepine), and the license, with the app's icon when it runs as `build/Antikythera.app` (the bare program has
+the Aegean font, the labels' font from Routed Gothic Narrow, the studio light, Lepine), and the license, with the app's icon when it runs as `build/Antikythera.app` (the bare program has
 none). The version is written once, in `AboutPanel.version`: copied into the app's Info.plist,
 and a release's tag is checked against it ([releases.md](releases.md)).
 

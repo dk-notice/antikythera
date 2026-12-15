@@ -32,6 +32,7 @@ readout -204-05-12                                       same
 ...
 design manifest, written in WebAssembly                  same
 arrays: 333 parts, 312 meshes, against the manifest      same  252 names
+refusals: 7 bad inputs                                   same
 core.wasm: 11.9 MB, 3.24 MB gzipped, limit 10 MB         same
 ```
 
@@ -45,6 +46,9 @@ core.wasm: 11.9 MB, 3.24 MB gzipped, limit 10 MB         same
   are worked out in JavaScript from the exported parts and meshes. They must match the stored
   manifest's first section within the manifest's own slack (0.011 mm, and a millionth of a large
   volume).
+- **Refusals:** seven bad inputs must each be refused as a `CoreError`, not run and not a
+  trap: numbers JavaScript would wrap into valid ones (2^32 + 365 arrives as 365, NaN as 0), the
+  wrong number of options, and lengths that would read past the memory.
 - **Size:** fails above 10 MB gzipped.
 
 Run it before merging any change to Mechanism, ModernSky, Geometry, Scene or WebCore
@@ -73,7 +77,9 @@ readout, the number of parts and meshes, and how long the scene took to build.
     transform, material, finish and up to four wood boards. The parts' names come in a second call,
     one a line.
   - The options (`OptionCodes`) are eight whole numbers in a fixed order, each range-checked, so
-    a value out of range is refused rather than read as the nearest setting. The plates shown are
+    a value out of range is refused rather than read as the nearest setting. `core.js` first
+    refuses anything but a whole 32-bit number, since WebAssembly would wrap it into one, and
+    WebCore refuses a wrong count of options or a date over 64 bytes before reading them. The plates shown are
     one bit each.
 - **`core.js`** is the only JavaScript that knows those layouts. The page, `check.mjs` and the
   renderer to come read plain objects from it (`readout`, `buildScene`, `mesh`, `parts`,

@@ -56,7 +56,7 @@ the new one.
 merging a change to the portable modules: the readout on nine dates and option sets, the design
 manifest, and every part's box, triangles and volume recomputed in JavaScript from the exported
 arrays ([web-core.md](features/web-core.md)). `scripts/test.sh` doesn't run it (it needs the
-WebAssembly toolchain); CI does from step 76.
+WebAssembly toolchain), so it is run by hand.
 
 ## What each group of tests guards
 

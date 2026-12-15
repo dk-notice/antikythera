@@ -5,7 +5,7 @@
 Draws the Main Plate, the bronze plate the gearing is planted on, and what holds b1 against
 it: four brackets whose lips hold down b1's teeth, and five bronze strips under b1's rim that b1
 slides on. Behind the plate, a horseshoe-shaped spacer keeps d2 off it. Every arbor behind b1
-now runs into a bearing, and the fixed tube that carries the front's fixed gears stands on the
+runs into a bearing, and the fixed tube that carries the front's fixed gears stands on the
 Main Plate. The plate, the brackets and the spacers survive in Fragment A [F2021-SI §5.5.2,
 Fig. S16; FJ2012 §2.4.1; W2006 p.324–325]; the arbors are reconstructed (p's and the Callippic
 dial's hypothetical), and the fixed tube survives [FJ2012 §3.5; F2021-SI §6.2.6] (step 45). Each position was measured on Fragment A's CT; the sizes are chosen where
@@ -58,7 +58,7 @@ arbors stay.
   the exception (`BackLayout.heldByBackPlate`): it runs back into the back plate instead, where
   the 2008 diagram draws a bearing for each arbor on the Saros side.
   The back plate has holes for the five arbors that carry a dial's pointer out through it.
-- **The fixed tube** (`FrontGearLayout.tubeStart(.fixed)`) now starts at the Main Plate's front
+- **The fixed tube** (`FrontGearLayout.tubeStart(.fixed)`) starts at the Main Plate's front
   face and runs through b2 and b1: "fixed to the Main Plate" [F2021-SI p.49]. It is hollow, 8.7 mm across
   where round and square, 6.0 mm a side, from 0.5 mm behind b1's middle plane
   ([front-gearing.md](front-gearing.md)); the central arbor passes through it from the plate's hole.

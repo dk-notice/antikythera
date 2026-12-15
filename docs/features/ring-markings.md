@@ -16,7 +16,7 @@ Adds the 2021 model's engravings to the ring display, and the Earth's dome at it
   line of the Front Cover Inscription that describes the event
   ([front-cover-inscription.md](front-cover-inscription.md)). The 2021 authors call this indexing
   "not provable, as the beginning of the lines are lost" [F2021 p.10].
-- **The Earth's dome**: a bronze half sphere on the Moon phase cylinder's face, over the phase
+- **The Earth's dome**: a pale bronze half sphere on the Moon phase cylinder's face, over the phase
   gearing.
 
 ![The ring markings close up](ring-markings.png)

@@ -28,6 +28,14 @@ export function plateBits(names) {
 
 export class CoreError extends Error {}
 
+// A number for the core must be a whole 32-bit one: WebAssembly and DataView would otherwise
+// wrap it (NaN to 0, 2^32 + 365 to 365) before Swift's range checks see it (fresh-eyes review,
+// step 74).
+function whole32(n, what) {
+    if (!Number.isInteger(n) || n < -(2 ** 31) || n >= 2 ** 31) throw new CoreError(`${what} must be a whole number, not ${n}`);
+    return n;
+}
+
 // Loads the core from its compiled module (WebAssembly.compile of core.wasm's bytes).
 export async function loadCore(module) {
     const output = { 1: '', 2: '' };
@@ -60,7 +68,7 @@ class Core {
 
     // One mesh: { positions, normals } as Float32Arrays (x y z per vertex), indices a Uint32Array.
     mesh(index) {
-        this.#check(this.x.wc_mesh(index));
+        this.#check(this.x.wc_mesh(whole32(index, 'a mesh index')));
         const words = this.#words();
         const vertices = words.getUint32(0, true), indices = words.getUint32(4, true);
         const floats = (start, count) => new Float32Array(this.#copy(start, count * 4));
@@ -76,7 +84,7 @@ class Core {
     // boards } }.
     parts(date, { options = STANDARD_OPTIONS, plates = DEFAULT_PLATES, restored = false, english = false } = {}) {
         this.#withInputs(date, options, (d, dl, o, ol) =>
-            this.#check(this.x.wc_parts(d, dl, o, ol, plates, restored ? 1 : 0, english ? 1 : 0)));
+            this.#check(this.x.wc_parts(d, dl, o, ol, whole32(plates, 'the plates'), restored ? 1 : 0, english ? 1 : 0)));
         const words = this.#words();
         const count = words.getUint32(0, true);
         const all = new Float32Array(this.#copy(4, count * PART_STRIDE * 4));
@@ -117,7 +125,7 @@ class Core {
         try {
             new Uint8Array(this.memory.buffer, d, text.length).set(text);
             const view = new DataView(this.memory.buffer);
-            options.forEach((n, i) => view.setInt32(o + 4 * i, n, true));
+            options.forEach((n, i) => view.setInt32(o + 4 * i, whole32(n, 'an option'), true));
             return call(d, text.length, o, options.length);
         } finally {
             this.x.wc_free(d);

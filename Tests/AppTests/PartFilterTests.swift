@@ -111,7 +111,7 @@ import simd
         // Two 8-pass renders may differ by the GPU's rounding noise (`GPUNoise`).
         #expect(GPUNoise.sameUpToNoise(hidden, try renderer.renderOffscreen(viewer.currentScene(), width: 160, height: 100,
                                                                             passes: Supersampling.stillPasses).bgraBytes))
-        #expect(hidden != (try frame([])))
+        #expect(!GPUNoise.sameUpToNoise(hidden, try frame([])))
         #expect(GPUNoise.sameUpToNoise(try frame(["--parts", "all"]), try frame([])))
         for refused in [["--parts"], ["--parts", "hide Strapp"], ["--parts", "Strap"]] {
             guard case .failure = parse(refused) else { Issue.record("accepted: \(refused)"); continue }
