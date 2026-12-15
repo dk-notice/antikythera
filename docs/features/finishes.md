@@ -81,7 +81,8 @@ names it.
   the part-frame position passed in `DrawUniforms`; `RenderScene.finishes` and `FrameRenderer`.
 - The switch: `LaunchOptions`, `ControlCommand` and `Viewer`, `SavedSettings`, the View menu and
   `SettingsPanel`, `ExportRecord`, `Movie`, in App.
-- Tests: `FinishTests` (who gets what, one grain per board, flush plates scraped together, marks
+- Tests: `FinishTests` (who gets what, one grain per board, the boards covering
+  every face of their part without overlapping, flush plates scraped together, marks
   moving with their parts and faint in a whole view), `ReferenceImageTests` (the stored pictures,
   finished); the switch in `ControlChannelTests`, `LaunchOptionsTests`, `SavedSettingsTests`,
   `ExportCreditTests`.

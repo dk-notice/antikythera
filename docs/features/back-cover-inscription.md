@@ -125,7 +125,8 @@ from the front), shaped by `LetteringShape`, in Geometry, and engraved on the Ba
 `MechanismScene`, in Scene.
 
 Tests: `BackCoverInscriptionTests` (the surviving letters against IAM2016, typed again in the
-test; each letter's place, the spacing and the height; clear of the catches and not touching,
+test; each letter's place, the measured spacing, Part II's lines level with the Exeligmos
+dial; clear of the catches and not touching,
 in both languages), `LongInscriptionEnglishTests` (the English lines), `CoverClearanceTests`
 (the letters clear of the deepest back part).
 

@@ -167,7 +167,8 @@ are "Saros fiducial marks, reconstructed" [J2020 §2] (step 37).
 - In Scene: each part a `ScenePart`, named where it is drawn (`MechanismScene`, `FrontDial`,
   `FrontGearTrains`, `CircularPlate`, `CrankParts`, `BackDialPointers`); the looks, hiding,
   recoloring and legend in `EvidenceView`; `Material.blueSteel` and `darkBlueSteel`.
-- In App: the View menu's items in `ColorsChoice`, the panel's group in `SettingsPanel`.
+- In App: View → Colors in `ColorsChoice`, View → Hypothetical Parts in the View menu
+  (`AntikytheraApp`), the panel's group in `SettingsPanel`.
 
 - Tests: `EvidenceTests` (the surviving and reconstructed gears, the named parts' classes,
   nothing surviving held by a hypothetical part but q1 on the 2021 rod), `EvidenceViewTests`

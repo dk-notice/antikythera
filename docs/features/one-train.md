@@ -118,7 +118,7 @@ Plate and its ring, so from either face the plate or the ring covers them: hide 
 The outputs, each train's parts in order, their turns and which trains are hypothetical are
 `Trains`, in Mechanism (`Trains.drawn` for what is drawn with a train). `MechanismScene`, in
 Scene, keeps only those parts. In App, `TrainListing` writes the `--train` text, its rows (which
-the flat drawing reuses) and the labels; `TrainPicker` is the Settings panel's group; `Viewer`,
+the flat drawing reuses) and the labels; `TrainPicker` is the Settings panel's group and the View → Show Train menu; `Viewer`,
 `ControlCommand`, `LaunchOptions`, `Movie` and `AntikytheraApp` carry the train to the window,
 the commands, the pictures and movies and View → Show Train.
 

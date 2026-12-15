@@ -200,9 +200,9 @@ in Scene, by `BackDialPointers` (the pointers for a moment, and their depths) an
 `MechanismScene`; the plates shown by default are `Plate`'s, and the colors `Material`'s.
 
 Tests: `BackScaleTests` (the follower in the slot and back at a cycle's end, the cell lines, the
-spiral pointer through its bracket, the fiducial marks), `SpiralPointerFixingTests` and
-`SpiralPointerFixingShapeTests` (cap, bracket and pin stacked as the section draws them, clear of the
-small pointers),
+spiral pointer through its bracket, the fiducial marks), `SpiralPointerFixingTests` (cap, bracket and pin
+stacked as the section draws them, clear of the small pointers), `SpiralPointerFixingShapeTests`
+(the pieces closed and facing out, the cap's holes),
 `CoverClearanceTests` (each spiral pointer on its cap and bracket), `GlyphMarkTests` (what each
 mark says, inside its cell), `BackInscriptionTests` (the months, the cells read on Fragment B
 [IAM2016 §4.4 i], the skipped days, the small dials' words, the shared strip),
