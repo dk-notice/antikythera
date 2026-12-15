@@ -119,18 +119,15 @@ options (the lunar-day pointer by default).
 
 ## Files
 
-- `Sources/Mechanism/Connections.swift`: the table, the gaps, the names shared with the App.
-- `Sources/Scene/ScenePart.swift`: a draw item with its name and class.
-- `Sources/AntikytheraApp/ConnectionAudit.swift`: the `--connections` text.
+- The table, the gaps and the names in `Connections`, in Mechanism; each drawn part a
+  `ScenePart` with its name and class, in Scene; the `--connections` text from
+  `ConnectionAudit`, in App.
 
-- Tests: `ConnectionAuditTests`, with every set of options that changes what is drawn
-  (`ConnectionAuditTests.optionSets`): the table and the scene agreeing both ways
-  (`everyDrawnPartHasAnEntry`, `everyEntryIsDrawnWithSomeOptions`), every drawn part given a class
-  (`everyDrawnPartHasAClass`), each driver and holder drawn
-  or a known gap (`everyDrawnPartIsDrivenAndHeldOrAKnownGap`), no loops
-  (`everyChainOfDrivesEndsAtTheCrankOrSomethingFixed`, `everyChainOfHoldersEndsAtTheCase`),
-  `hidingHypotheticalPartsLeavesOnlyMarkedPartsUnheld`, `spokeFixingsHoldWhatThe2021ModelSays`,
-  `printsEveryDrawnPartAndItsGaps`; `EvidenceTests/eachSurvivingGearIsInItsFragment`.
+- Tests: `ConnectionAuditTests`, with every set of options that changes what is drawn (the table
+  and the scene agreeing both ways, every drawn part given a class, driven and held or a known
+  gap, every chain of drives and holders ending at the crank, something fixed or the case,
+  hiding the hypothetical parts leaving only marked parts unheld, the spokes' fixings as the 2021
+  model has them, the printout); `EvidenceTests` (each surviving gear in its fragment).
 
 ## Known limits
 
