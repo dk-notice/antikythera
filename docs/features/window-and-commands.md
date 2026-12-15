@@ -85,7 +85,7 @@ becoming its last (31 January + 1 month is 28 or 29 February, `CalendarDate.addi
 The date field shows the moment in historians' form, `205 BC May 12 13:21:00`, and reads that or
 the command-line form; it also takes `May 12 205 BC`, `BCE`/`CE`, and month names cut to three
 letters (`DateEntry`). Dates run from 4713 BC January 1 to AD 999,999 December 31 23:59:59
-(`Viewer.earliest`, `Viewer.latest`): a step or crank past either end is refused, and a run stops
+(`ShownDates`): a step or crank past either end is refused, and a run stops
 there. Far past the latest year the gear trains' 128-bit arithmetic would overflow.
 
 ### The Settings panel
@@ -246,8 +246,9 @@ and orbits about the point panned to.
 
 - **Running** (`Running`): a run keeps where it started, when (on the app's monotonic clock) and
   its speed. Before each frame and each command the window works the moment out afresh as start
-  plus speed × time elapsed, timed to the millisecond and rounded to the nearest millisecond of
-  the mechanism's time; nothing is added up frame by frame. A date change or step while running
+  plus speed × time elapsed (`Run.moment`, in Mechanism, which the web viewer shares), timed to
+  the millisecond and rounded to the nearest millisecond of the mechanism's time; nothing is
+  added up frame by frame. A date change or step while running
   starts the run again from there at the same speed.
 
 - **One path for every action.** Each thing the window does is a `ControlCommand` run by
@@ -280,7 +281,7 @@ and orbits about the point panned to.
 - In App: `AntikytheraMain` (the entry and the command-line outputs), `LaunchOptions`,
   `AntikytheraApp` (the window, the date label and the menus), `MechanismView`, `Viewer`,
   `ControlCommand`, `ControlChannel`, `OrbitCamera`, `ControlBar`, `CrankKnob`, `SettingsPanel`,
-  `SavedSettings`, `DateKeys`, `DateEntry`, `Running`, `AboutPanel` (the version, the About
+  `SavedSettings`, `DateKeys`, `Running`, `AboutPanel` (the version, the About
   panel, `--version`); the scene as one frame for the renderer (an extension of
   `MechanismScene`); the clock's date as a moment (`Moment(Date)`); `--layout` in
   `LayoutDrawing`, `FrontLayoutDrawing` and `TrainDrawing`; `--connections` in `ConnectionAudit`
@@ -295,7 +296,7 @@ and orbits about the point panned to.
 - `scripts/control.sh`, `scripts/make-app.sh` (the icon: [releases.md](releases.md)).
 - Tests (what each covers: [docs/testing.md](../testing.md)): `ControlChannelTests`,
   `LaunchOptionsTests`, `SavedSettingsTests`, `SettingsPanelTests`, `OrbitCameraTests`,
-  `RunningTests`, `DateEntryTests`, `IdleWindowTests`, `ReadoutTests`, `ReferenceImageTests`,
+  `RunningTests`, `DateEntryTests` (in MechanismTests), `IdleWindowTests`, `ReadoutTests`, `ReferenceImageTests`,
   and `ReconstructionOptionsTests` (the defaults pure 2021).
 
 ## Known limits

@@ -16,6 +16,10 @@
 //      manifest's own slack (`DesignManifest.slack`, `volumeSlack`); and no lettering left off.
 //   4. refusals: numbers JavaScript would wrap, an age past the last, and wild lengths that would read past the memory,
 //      are refused as a CoreError, not run and not a trap.
+//   5. the moment shown (step 76a): a typed date, a crank turn, steps and a run land where the
+//      Mac's commands land (`crank 1` at the epoch answers -0204-07-30 04:12:07,
+//      docs/features/crank.md), a refused move leaves it, and the parts there are `parts`' at
+//      the same date.
 import { readFile } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import { loadCore, ALL_PLATES, STANDARD_OPTIONS, CoreError } from './core.js';
@@ -164,6 +168,28 @@ for (const [what, call] of refusals) {
 report(`refusals: ${refusals.length} bad inputs`, accepted.length === 0);
 accepted.forEach(w => console.log(`  ${w}`));
 core.readout('2026-12-14'); // still alive after them
+
+// 5. The moment shown, in WebAssembly as ShownMomentTests check it in Swift.
+{
+    const wrong = [];
+    const expect = (what, got, wanted) => { if (got !== wanted) wrong.push(`${what}: ${got}, expected ${wanted}`); };
+    expect('typed', core.show('205 BC May 12 13:21').label, '-0204-05-12 13:21:00 UT · 205 BC');
+    expect('crank 1', core.crank(1).label, '-0204-07-30 04:12:07 UT · 205 BC');
+    expect('crank -1', core.crank(-1).field, '205 BC May 12 13:21:00');
+    expect('step a year', core.step(1, 'year').field, '204 BC May 12 13:21:00');
+    expect('epoch', core.epoch().field, '205 BC May 12 13:21:00');
+    core.runStart();
+    expect('a run', core.runTo(2000, { numerator: 1, denominator: 1 }).label, '-0204-05-14 13:21:00 UT · 205 BC');
+    try { core.crank(0); wrong.push('crank 0: accepted'); } catch (error) { if (!(error instanceof CoreError)) wrong.push(`crank 0: ${error}`); }
+    expect('after a refusal', core.shown().label, '-0204-05-14 13:21:00 UT · 205 BC');
+    const speeds = core.speeds();
+    expect('speeds', speeds.map(s => `${s.numerator}/${s.denominator}`).join(' '), '1/24 1/1 7/1 30/1 1461/4');
+    const there = core.shownParts().parts, typed = core.parts('-204-05-14T13:21').parts;
+    expect('parts there', there.length === typed.length && there.every((p, i) => p.name === typed[i].name
+        && p.transform.every((v, k) => v === typed[i].transform[k])), true);
+    report('the moment shown: typed, cranked, stepped, run, refused', wrong.length === 0);
+    wrong.forEach(w => console.log(`  ${w}`));
+}
 
 const gzipped = (await import('node:zlib')).gzipSync(bytes, { level: 9 }).length;
 // The limit on the file's download (owner, 2026-12-14: docs/plan.md, batch 10).

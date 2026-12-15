@@ -169,6 +169,10 @@ Or `scripts/make-app.sh`, then `open build/Antikythera.app`, for an ordinary Mac
 Tests: `scripts/test.sh` ([docs/testing.md](docs/testing.md)). Making a signed release:
 [releases](docs/features/releases.md).
 
+A web version is in progress: the same mechanism in a browser with WebGPU, with the window's
+control bar but not yet its Settings. It isn't published yet; to try it, build its core and serve
+`Web/` on your own machine ([the web viewer](docs/features/web-viewer.md)).
+
 ## Documentation
 
 - [Features](docs/features/README.md): one page per feature

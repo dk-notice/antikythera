@@ -5,80 +5,409 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Antikythera Mechanism</title>
 <style>
-    :root { color-scheme: dark; --text: #f5f5f7; --muted: #a1a1a6; --back: #1e1e20; --panel: #2a2a2d; }
-    html, body { height: 100%; }
-    body { margin: 0; display: flex; flex-direction: column; background: var(--back); color: var(--text);
-           font: 14px/1.4 -apple-system, system-ui, sans-serif; }
-    form { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; padding: .6rem 16px; background: var(--panel); }
-    input { font: inherit; padding: .25rem .5rem; width: 12rem; }
-    button { font: inherit; padding: .25rem .8rem; }
-    #status { color: var(--muted); }
-    #status.problem { color: #ff9f8a; }
-    canvas { flex: 1; min-height: 0; width: 100%; display: block; }
+    :root { color-scheme: dark; --text: #f5f5f7; --muted: #a1a1a6; --back: #1e1e20; --bar: rgba(44, 44, 48, .82);
+            --control: rgba(255, 255, 255, .12); --control-hover: rgba(255, 255, 255, .2); --line: rgba(255, 255, 255, .22);
+            --problem: #ff9f8a; }
+    html, body { height: 100%; margin: 0; overflow: hidden; }
+    body { background: var(--back); color: var(--text); font: 12px/1.35 -apple-system, system-ui, sans-serif; }
+    canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+    canvas.dragging { cursor: grabbing; }
+    /* The loading message, and what stops the page, in the middle of the window. */
+    #message { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; padding: 16px;
+               text-align: center; font-size: 14px; color: var(--muted); pointer-events: none; }
+    #message.problem { color: var(--problem); }
+    #message[hidden] { display: none; }
+    /* The bar and the label above its left end, along the bottom, as the Mac window has them. */
+    #bottom { position: fixed; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center;
+              padding: 0 10px 10px; pointer-events: none; }
+    #bottom[hidden] { display: none; }
+    #stack { display: flex; flex-direction: column; align-items: flex-start; max-width: 100%; }
+    #label { padding: 10px; color: rgba(255, 255, 255, .85);
+             font-variant-numeric: tabular-nums; white-space: pre-line; }
+    #bar { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 10px; padding: 8px 12px;
+           background: var(--bar); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-radius: 10px;
+           pointer-events: auto; max-width: calc(100vw - 20px); box-sizing: border-box; }
+    .group { display: flex; align-items: center; gap: 4px; }
+    .divider { width: 1px; height: 18px; background: var(--line); }
+    button, select, input { font: inherit; color: var(--text); background: var(--control); border: 0; border-radius: 5px;
+                            padding: 3px 8px; }
+    button:hover:not(:disabled), select:hover { background: var(--control-hover); }
+    button:disabled { opacity: .4; }
+    button.icon { width: 26px; padding: 3px 0; }
+    #date { width: 170px; text-align: center; font-variant-numeric: tabular-nums; outline-offset: 0; }
+    #date.refused { outline: 1.5px solid #ff453a; }
+    /* The crank knob: a round knob dragged round, its grip and dot turning with a1. */
+    #crank { width: 26px; height: 26px; border-radius: 50%; touch-action: none; cursor: grab; flex: none; }
+    #crank:focus-visible { outline: 2px solid #0a84ff; }
 </style>
 </head>
 <body>
-<!-- The mechanism drawn in WebGPU (steps 75a and 75b): the front at a typed date, lit by the
-     studio with ambient occlusion and shadows, as the Mac app is. The viewer's controls come in
-     step 76. -->
-<form id="form">
-    <input id="date" value="-204-05-12" aria-label="Date" autocomplete="off" spellcheck="false">
-    <button>Show</button>
-    <span id="status">Loading…</span>
-</form>
+<!-- The web viewer (step 76a): the mechanism drawn in WebGPU as the Mac app draws it (steps 75a
+     and 75b), with the Mac window's bar but Settings, and its mouse, trackpad and touch. The
+     date is held and moved by the core (WebCore's `ShownMoment`), as the Mac's commands move it. -->
 <canvas id="canvas"></canvas>
+<div id="message">Loading…</div>
+<div id="bottom" hidden>
+    <div id="stack">
+    <div id="label"></div>
+    <div id="bar">
+        <div class="group">
+            <button data-view="front">Front</button>
+            <button data-view="back">Back</button>
+            <button data-view="side" title="Look at the right side, where the crank comes out">Side</button>
+        </div>
+        <div class="divider"></div>
+        <div class="group">
+            <button data-step="-1 year" title="Back a year">− Year</button>
+            <button data-step="-1 month" title="Back a month">− Month</button>
+            <button data-step="-1 day" title="Back a day">− Day</button>
+            <input id="date" aria-label="Date" autocomplete="off" spellcheck="false">
+            <button data-step="1 day" title="Forward a day">Day +</button>
+            <button data-step="1 month" title="Forward a month">Month +</button>
+            <button data-step="1 year" title="Forward a year">Year +</button>
+            <button id="now">Now</button>
+            <button id="epoch">Epoch</button>
+        </div>
+        <div class="divider"></div>
+        <svg id="crank" viewBox="0 0 26 26" role="slider" tabindex="0" aria-label="Crank"
+             aria-valuemin="0" aria-valuemax="360">
+            <title>The crank: drag round it, clockwise to go forward; one turn is about 78.6 days</title>
+            <circle cx="13" cy="13" r="12.5" fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.55)"/>
+            <g id="crank-grip">
+                <rect x="11.5" y="4" width="3" height="18" rx="1.5" fill="rgba(255,255,255,.55)"/>
+                <circle cx="13" cy="6" r="2.5" fill="#f5f5f7"/>
+            </g>
+        </svg>
+        <div class="divider"></div>
+        <div class="group">
+            <button class="icon" id="backwards" title="Run backwards" aria-label="Run backwards">◀︎</button>
+            <button class="icon" id="stop" title="Stop (space plays and stops)" aria-label="Stop">❚❚</button>
+            <button class="icon" id="forwards" title="Run forwards" aria-label="Run forwards">▶︎</button>
+            <select id="speed" aria-label="Speed"></select>
+        </div>
+    </div>
+    </div>
+</div>
 <script type="module">
-import { loadCore } from './core/core.js';
+import { loadCore, CoreError } from './core/core.js';
 import { Renderer, NoWebGPU } from './renderer/renderer.js';
-import { namedView } from './renderer/camera.js';
+import { orbit, dragged, panned, zoomed, cameraOf } from './renderer/camera.js';
 
-const canvas = document.getElementById('canvas');
-const status = document.getElementById('status');
-let core, renderer, context, format, shown;
+const $ = id => document.getElementById(id);
+const canvas = $('canvas'), message = $('message'), dateField = $('date');
+let core, renderer, context, format;
+// What is drawn: the parts at the moment shown, and where the camera is.
+let parts = [], camera = orbit('front'), shown;
+// The speed Play starts at, signed by the last run's direction: 1 day a second at first, as
+// on the Mac (`Viewer.speed`). `running` is { startedAt } while the date runs on.
+let speed, running = null;
 
 function say(text, problem = false) {
-    status.textContent = text;
-    status.className = problem ? 'problem' : '';
+    message.hidden = !text;
+    message.textContent = text;
+    message.className = problem ? 'problem' : '';
 }
 
-function show(date) {
-    const { parts, meshCount, leftOff } = core.parts(date);
-    renderer.catchUp(core, meshCount);
-    shown = { parts, camera: namedView('front'), finishes: true };
+// --- Drawing: one frame when something changed, every frame while running.
+
+let frameRequested = false;
+function requestFrame() {
+    if (frameRequested) return;
+    frameRequested = true;
+    requestAnimationFrame(frame);
+}
+
+function frame() {
+    frameRequested = false;
+    if (running) {
+        try {
+            const reached = core.runTo(performance.now() - running.startedAt, speed);
+            moved(reached);
+            if (reached.stopped) stopRunning();
+        } catch (error) {
+            stopRunning();
+            say(`Failed: ${error.message}`, true);
+        }
+        if (running) requestFrame();
+    }
     draw();
-    say(`${date}: ${parts.length} parts.` + (leftOff.length ? ` Left off: ${leftOff.join('; ')}` : ''), leftOff.length > 0);
 }
 
 function draw() {
-    if (!shown) return;
+    if (!renderer || !shown) return;
     const width = Math.max(1, Math.round(canvas.clientWidth * devicePixelRatio));
     const height = Math.max(1, Math.round(canvas.clientHeight * devicePixelRatio));
     if (canvas.width !== width || canvas.height !== height) { canvas.width = width; canvas.height = height; }
     // The canvas is plain 8-bit; its sRGB view converts the linear light on write, as the Mac's
     // bgra8Unorm_srgb target does.
-    renderer.draw(shown, context.getCurrentTexture().createView({ format: format + '-srgb' }), format + '-srgb', width, height);
+    renderer.draw({ parts, camera: cameraOf(camera), finishes: true },
+                  context.getCurrentTexture().createView({ format: format + '-srgb' }), format + '-srgb', width, height);
 }
 
-document.getElementById('form').addEventListener('submit', event => {
-    event.preventDefault();
-    if (!core || !context) return say('Still loading…');
-    try { show(document.getElementById('date').value.trim()); }
-    catch (error) { say(`Refused: ${error.message}`, true); }
+// --- The date: every move goes through the core, which answers with what to show.
+
+// After the core moved the date: the parts there, the date field, the label and the knob.
+function moved(answer) {
+    shown = answer;
+    const result = core.shownParts();
+    renderer.catchUp(core, result.meshCount);
+    parts = result.parts;
+    if (result.leftOff.length) say(`Left off: ${result.leftOff.join('; ')}`, true);
+    if (document.activeElement !== dateField) showDate();
+    // Cut, not rounded, so 359.999° never reads 360.00° (as the Mac's label).
+    const degrees = Math.floor(answer.b1 * 180 / Math.PI * 100) / 100;
+    $('label').textContent = `${answer.label}\nb1 ${degrees.toFixed(2)}°`;
+    $('crank-grip').setAttribute('transform', `rotate(${answer.a1 * 180 / Math.PI} 13 13)`);
+    $('crank').setAttribute('aria-valuenow', Math.round(answer.a1 * 180 / Math.PI));
+    $('crank').setAttribute('aria-valuetext', `${Math.round(answer.a1 * 180 / Math.PI)}° clockwise`);
+    requestFrame();
+}
+
+// A move from the bar, the keys or the knob. Refused (outside 4713 BC to AD 999,999), the date
+// stays as it was. A run carries on from the new date at the same speed, as on the Mac.
+function move(change) {
+    let answer;
+    try { answer = change(); }
+    catch (error) {
+        // A refusal leaves the date; anything else (a trap ends the core) is said on the page.
+        if (!(error instanceof CoreError)) say(`Failed: ${error.message}`, true);
+        return false;
+    }
+    if (running) { core.runStart(); running.startedAt = performance.now(); }
+    moved(answer);
+    return true;
+}
+
+function showDate() {
+    dateField.value = shown.field;
+    dateField.classList.remove('refused');
+}
+
+dateField.addEventListener('keydown', event => {
+    if (event.key === 'Enter') {
+        if (move(() => core.show(dateField.value))) dateField.blur();
+        else dateField.classList.add('refused');
+    } else if (event.key === 'Escape') {
+        dateField.blur();
+    }
 });
-new ResizeObserver(draw).observe(canvas);
+dateField.addEventListener('input', () => dateField.classList.remove('refused'));
+// Leaving the field without Return drops what was typed.
+dateField.addEventListener('blur', showDate);
+dateField.title = 'Type a date in UT and press Return: -204-05-12, 205 BC May 12 13:21 or 2026-12-06T18:30 (UT)';
+
+// A button clicked while typing in the date field drops what was typed (the click's blur does).
+for (const button of document.querySelectorAll('[data-step]')) {
+    const [count, unit] = button.dataset.step.split(' ');
+    button.addEventListener('click', () => move(() => core.step(Number(count), unit)));
+}
+$('now').addEventListener('click', () => move(() => core.now()));
+$('epoch').addEventListener('click', () => move(() => core.epoch()));
+for (const button of document.querySelectorAll('[data-view]')) {
+    button.addEventListener('click', () => { camera = orbit(button.dataset.view); requestFrame(); });
+}
+
+// --- Running on.
+
+function run(direction) {
+    speed = { ...speed, numerator: direction * Math.abs(speed.numerator) };
+    core.runStart();
+    running = { startedAt: performance.now() };
+    updateRunButtons();
+    requestFrame();
+}
+
+function stopRunning() {
+    running = null;
+    updateRunButtons();
+}
+
+function updateRunButtons() {
+    $('backwards').disabled = !!running && speed.numerator < 0;
+    $('forwards').disabled = !!running && speed.numerator > 0;
+    $('stop').disabled = !running;
+}
+
+$('backwards').addEventListener('click', () => run(-1));
+$('forwards').addEventListener('click', () => run(1));
+$('stop').addEventListener('click', stopRunning);
+// Picking a speed runs at it, keeping the direction of the last run.
+$('speed').addEventListener('change', event => {
+    const preset = speeds[event.target.selectedIndex];
+    speed = { numerator: Math.sign(speed.numerator) * preset.numerator, denominator: preset.denominator };
+    run(Math.sign(speed.numerator));
+    event.target.blur();
+});
+let speeds = [];
+
+// A button clicked with the mouse lets go of the focus, so space then runs or stops, as on the
+// Mac, rather than pressing that button again; from the keyboard (detail 0) it keeps it.
+$('bar').addEventListener('click', event => {
+    if (event.detail > 0 && event.target.closest('button')) event.target.closest('button').blur();
+});
+
+// --- Keys: ←/→ a day, ⇧←/⇧→ a month, space runs or stops; not while typing in the date field.
+
+window.addEventListener('keydown', event => {
+    // A focused menu or button has its own use for these keys.
+    if (!shown || event.target === dateField || event.target.closest('select, button') || event.metaKey || event.ctrlKey
+        || event.altKey) return;
+    const unit = event.shiftKey ? 'month' : 'day';
+    if (event.key === 'ArrowLeft') move(() => core.step(-1, unit));
+    else if (event.key === 'ArrowRight') move(() => core.step(1, unit));
+    else if (event.key === ' ' && !event.shiftKey) running ? stopRunning() : run(Math.sign(speed.numerator));
+    else return;
+    event.preventDefault();
+});
+
+// --- The crank knob: one turn of it is one turn of a1. Each bit of a drag turns the crank by
+// whole 720ths of a turn, keeping what is left over for the next bit, so a drag adds up exactly
+// to the turns made (`CrankKnob`).
+
+const STEPS = 720;
+const knob = $('crank');
+let knobAngle = null, leftOver = 0;
+
+// Clockwise from 12 o'clock, radians, of a pointer over the knob; null near the middle, where
+// the angle swings wildly between nearby points.
+function angleOnKnob(event) {
+    const box = knob.getBoundingClientRect();
+    const x = event.clientX - (box.left + box.width / 2), y = (box.top + box.height / 2) - event.clientY;
+    return Math.hypot(x, y) > box.width / 6 ? Math.atan2(x, y) : null;
+}
+
+let knobPointer = null;
+knob.addEventListener('pointerdown', event => {
+    capture(knob, event);
+    knobPointer = event.pointerId;
+    dateField.blur();
+    knobAngle = angleOnKnob(event);
+    leftOver = 0;
+    event.preventDefault();
+});
+knob.addEventListener('pointermove', event => {
+    if (event.pointerId !== knobPointer) return;
+    const now = angleOnKnob(event);
+    if (now === null) return;
+    if (knobAngle !== null) {
+        // The shortest way round counts, so a drag across 12 o'clock isn't taken for nearly a
+        // whole turn back. A total a hair short of a whole step counts as reaching it.
+        let change = now - knobAngle;
+        change -= 2 * Math.PI * Math.round(change / (2 * Math.PI));
+        const total = leftOver + change / (2 * Math.PI) * STEPS;
+        const whole = Math.trunc(total + (total < 0 ? -1e-6 : 1e-6));
+        leftOver = total - whole;
+        if (whole !== 0) move(() => core.crank(whole, STEPS));
+    }
+    knobAngle = now;
+});
+const knobUp = () => { knobPointer = null; knobAngle = null; leftOver = 0; };
+knob.addEventListener('pointerup', knobUp);
+knob.addEventListener('pointercancel', knobUp);
+// From the keyboard, as the Mac's accessibility action: a quarter turn a press.
+knob.addEventListener('keydown', event => {
+    const turn = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[event.key];
+    if (!turn) return;
+    move(() => core.crank(turn, 4));
+    event.preventDefault();
+    event.stopPropagation();
+});
+
+// --- The camera: drag to orbit, shift- or right-drag to pan, scroll or pinch to zoom; on a
+// touch screen one finger orbits and two pinch and pan. In CSS pixels, which are the Mac's points.
+
+const pointers = new Map();
+let panning = false, pinch = null;
+
+function twoFingers() {
+    const [a, b] = [...pointers.values()];
+    return { distance: Math.hypot(a.x - b.x, a.y - b.y), x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+}
+
+// Keeps a drag's moves coming when the pointer leaves the element. Refused for a pointer the
+// browser doesn't know as active (a synthetic one, in a test), which then drags only while over it.
+function capture(element, event) {
+    try { element.setPointerCapture(event.pointerId); } catch { /* not an active pointer */ }
+}
+
+canvas.addEventListener('pointerdown', event => {
+    capture(canvas, event);
+    pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    // Whether a drag pans is decided when the button goes down, as on the Mac.
+    panning = event.shiftKey || event.button === 2;
+    pinch = pointers.size === 2 ? twoFingers() : null;
+    canvas.classList.add('dragging');
+    dateField.blur();
+});
+canvas.addEventListener('pointermove', event => {
+    const last = pointers.get(event.pointerId);
+    if (!last) return;
+    const dx = event.clientX - last.x, dy = event.clientY - last.y;
+    last.x = event.clientX;
+    last.y = event.clientY;
+    if (pointers.size === 2 && pinch) {
+        const now = twoFingers();
+        camera = panned(zoomed(camera, now.distance / Math.max(pinch.distance, 1)), now.x - pinch.x, -(now.y - pinch.y),
+                        canvas.clientHeight);
+        pinch = now;
+    } else if (pointers.size === 1) {
+        // The mechanism follows the pointer: down the screen is up's negative.
+        camera = panning ? panned(camera, dx, -dy, canvas.clientHeight) : dragged(camera, -dx, -dy);
+    } else {
+        return;
+    }
+    requestFrame();
+});
+const pointerUp = event => {
+    pointers.delete(event.pointerId);
+    pinch = pointers.size === 2 ? twoFingers() : null;
+    if (pointers.size === 0) canvas.classList.remove('dragging');
+};
+canvas.addEventListener('pointerup', pointerUp);
+canvas.addEventListener('pointercancel', pointerUp);
+canvas.addEventListener('contextmenu', event => event.preventDefault());
+canvas.addEventListener('wheel', event => {
+    event.preventDefault();
+    // A trackpad (and its pinch, sent as a wheel with ctrlKey) gives many small deltas in
+    // pixels, zoomed 0.01 a point as on the Mac. A mouse wheel's notch arrives as a line or as
+    // about 100 pixels, depending on the browser: each event is held to the Mac's 0.1 for one
+    // line, or five notches would zoom from the default all the way in. A browser's deltaY counts
+    // the other way from the Mac's scrollingDeltaY.
+    const points = event.deltaMode === 0 ? event.deltaY : event.deltaY * 10;
+    camera = zoomed(camera, Math.exp(-Math.max(-10, Math.min(10, points)) * 0.01));
+    requestFrame();
+}, { passive: false });
+
+new ResizeObserver(requestFrame).observe(canvas);
+
+// --- Loading: the core and the studio light download together, then the scene is built.
 
 try {
+    say('Downloading the mechanism and the studio light…');
     const [module, made] = await Promise.all([
         fetch('core/.build/core.wasm').then(r => { if (!r.ok) throw new Error(`core.wasm: ${r.status}`); return r.arrayBuffer(); })
             .then(bytes => WebAssembly.compile(bytes)),
         Renderer.create()]);
     renderer = made;
     core = await loadCore(module);
+    say('Building the mechanism…');
+    // Let the message paint before the build holds the page.
+    await new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve)));
     core.buildScene();
     context = canvas.getContext('webgpu');
     format = navigator.gpu.getPreferredCanvasFormat();
     context.configure({ device: renderer.device, format, viewFormats: [format + '-srgb'], alphaMode: 'opaque' });
-    show(document.getElementById('date').value);
+    speeds = core.speeds();
+    for (const preset of speeds) $('speed').add(new Option(preset.name));
+    // 1 day a second, as the Mac's `Viewer.speed` starts.
+    const daily = speeds.findIndex(s => s.numerator === 1 && s.denominator === 1);
+    speed = { numerator: 1, denominator: 1 };
+    $('speed').selectedIndex = daily;
+    updateRunButtons();
+    // The Mac window opens at now (`LaunchOptions.moment`).
+    say('');
+    moved(core.now());
+    $('bottom').hidden = false;
 } catch (error) {
     say(error instanceof NoWebGPU ? error.message : `Failed: ${error.message}`, true);
 }

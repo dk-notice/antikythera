@@ -1,7 +1,7 @@
 // The camera for the web renderer (step 75a): the Mac app's named views and the matrices it
 // draws with, copied from `OrbitCamera` (Sources/AntikytheraApp/OrbitCamera.swift) and
 // `CameraMatrices.swift`. WebGPU's depth range is Metal's, 0 (near) to 1 (far), so the matrices
-// are the same. Orbiting, panning and zooming come with the viewer (step 76).
+// are the same. Orbiting, panning and zooming (step 76a) are `OrbitCamera`'s, with its limits.
 
 // The named views look up at the face from 20° below, from 400 mm, in a 30° field of view
 // (`OrbitCamera.tilt`, `defaultDistance`, `fieldOfView`).
@@ -10,22 +10,77 @@ const DEFAULT_DISTANCE = 400;
 const FIELD_OF_VIEW = 30 * Math.PI / 180;
 export const VIEWS = { front: 0, back: Math.PI, side: Math.PI / 2 };
 
-// The camera at `yaw` about the vertical and `pitch` (positive moves the camera down), at
-// `distance` from b1's center: +Z turned by pitch about X, then yaw about Y, as
-// `OrbitCamera.camera` turns it. { position, target, up, fieldOfView, near, far }.
-export function orbitCamera(yaw, pitch = TILT, distance = DEFAULT_DISTANCE) {
-    const cp = Math.cos(pitch), sp = Math.sin(pitch), cy = Math.cos(yaw), sy = Math.sin(yaw);
+// How far the camera may go (`OrbitCamera.distanceRange`, `pitchRange`, `panLimit`): close
+// enough for single teeth, far enough to see the whole mechanism small; pitch stops at straight
+// above and below, so dragging never flips the picture; the point looked at stays within 200 mm
+// of b1's center, so the mechanism can't be lost off screen.
+export const DISTANCE_RANGE = [40, 1200];
+export const PITCH_RANGE = [-Math.PI / 2, Math.PI / 2];
+export const PAN_LIMIT = 200;
+// A drag turns the camera 0.01 radians a point (`OrbitCamera.dragged`).
+export const RADIANS_PER_POINT = 0.01;
+
+// Where the camera is: { yaw, pitch, distance, target }, as `OrbitCamera`. Yaw turns about the
+// vertical (0 looks at the front, π at the back); positive pitch moves the camera down; the
+// target is the point looked at and turned round, b1's center until panned.
+export function orbit(view) {
+    if (!(view in VIEWS)) throw new Error(`no view ${view}: ${Object.keys(VIEWS).join(', ')}`);
+    return { yaw: VIEWS[view], pitch: TILT, distance: DEFAULT_DISTANCE, target: [0, 0, 0] };
+}
+
+// After a drag: yaw follows horizontal movement, pitch vertical.
+export function dragged(o, dx, dy) {
+    return limited({ ...o, yaw: o.yaw + dx * RADIANS_PER_POINT, pitch: o.pitch + dy * RADIANS_PER_POINT });
+}
+
+// After a pan: the picture moves `right` and `up` points in a view `viewHeight` points tall,
+// scaled by the field's height at the target, so the point under the pointer stays under it.
+export function panned(o, right, up, viewHeight) {
+    if (!(viewHeight > 0)) return o;
+    const perPoint = 2 * o.distance * Math.tan(FIELD_OF_VIEW / 2) / viewHeight;
+    const r = turned(o, [1, 0, 0]), u = turned(o, [0, 1, 0]);
+    return limited({ ...o, target: o.target.map((t, i) => t - (r[i] * right + u[i] * up) * perPoint) });
+}
+
+// Zoomed by a factor: above 1 moves closer.
+export function zoomed(o, factor) {
+    return limited({ ...o, distance: o.distance / factor });
+}
+
+// Pitch and distance held in their ranges, yaw brought into −180° … 180° (as Swift's
+// `remainder`) and the target within `PAN_LIMIT` of b1's center, moved straight back towards it.
+export function limited(o) {
+    const length = Math.hypot(...o.target);
     return {
-        position: [distance * cp * sy, -distance * sp, distance * cp * cy],
-        target: [0, 0, 0],
-        up: [sp * sy, cp, sp * cy],
+        yaw: o.yaw - 2 * Math.PI * Math.round(o.yaw / (2 * Math.PI)),
+        pitch: Math.min(Math.max(o.pitch, PITCH_RANGE[0]), PITCH_RANGE[1]),
+        distance: Math.min(Math.max(o.distance, DISTANCE_RANGE[0]), DISTANCE_RANGE[1]),
+        target: length > PAN_LIMIT ? o.target.map(t => t * PAN_LIMIT / length) : [...o.target],
+    };
+}
+
+// A vector in the camera's own axes (+X right, +Y up, +Z back towards the viewer) turned into the
+// mechanism's: by pitch about X, then yaw about Y, as `OrbitCamera.orientation`.
+function turned(o, [x, y, z]) {
+    const cp = Math.cos(o.pitch), sp = Math.sin(o.pitch), cy = Math.cos(o.yaw), sy = Math.sin(o.yaw);
+    const y1 = y * cp - z * sp, z1 = y * sp + z * cp;
+    return [x * cy + z1 * sy, y1, -x * sy + z1 * cy];
+}
+
+// The renderer's camera for an orbit: { position, target, up, fieldOfView, near, far }, as
+// `OrbitCamera.camera`. "Up" is +Y turned the same way, so it is never along the view.
+export function cameraOf(o) {
+    const offset = turned(o, [0, 0, o.distance]);
+    return {
+        position: o.target.map((t, i) => t + offset[i]),
+        target: [...o.target],
+        up: turned(o, [0, 1, 0]),
         fieldOfView: FIELD_OF_VIEW, near: 1, far: 5000,
     };
 }
 
 export function namedView(view) {
-    if (!(view in VIEWS)) throw new Error(`no view ${view}: ${Object.keys(VIEWS).join(', ')}`);
-    return orbitCamera(VIEWS[view]);
+    return cameraOf(orbit(view));
 }
 
 const sub = (a, b) => a.map((v, i) => v - b[i]);

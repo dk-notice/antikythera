@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-14 (step 75b: ambient occlusion and shadows in WebGPU; step 76 next)
+Updated: 2026-12-14 (step 76a: the web viewer; step 76b next)
 
 Last workflow retro: 2026-12-14.
 
@@ -27,11 +27,11 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Batch 11, the web version: steps 75a and 75b done, the mechanism in WebGPU lit as on the Mac,
-  occlusion and shadows included ([web-renderer.md](docs/features/web-renderer.md)). Next: 76,
-  the viewer (`docs/plan.md`).
-- The outside review of Scene, WebCore and `Web/` was offered at 75a and put off (owner,
-  2026-12-14): offer it again at the batch's end.
+- Batch 11, the web version: 75a, 75b and 76a done; the viewer runs from a local server
+  ([web-viewer.md](docs/features/web-viewer.md)). Next: 76b, the Linux CI and GitHub Pages
+  (`docs/plan.md`, its open question on `UniformLayoutTests`).
+- The outside review of Scene, WebCore and `Web/` was put off at 75a (owner, 2026-12-14):
+  offer it again at the batch's end.
 - Fragment A's CT readings and pictures: `reference/PAK2018-CT/`, outside git ([ASSETS.md](ASSETS.md)).
 
 ## Decisions that steer future work
@@ -112,8 +112,8 @@ its page's Decisions (`docs/features/`); read the page before changing that feat
   shift by a pixel unnoticed. Mechanism's numbers are written out
   by its `Readout`, not `String(format:)`; a Scene type's text for commands stays in the App
   (`Cutaway.text`).
-- Dates run from 4713 BC to the end of AD 999,999 (`CalendarDate.latestYear`, `Viewer.earliest`,
-  `Viewer.latest`); a run's moments are on the millisecond and a crank's on `Crank.momentGrid`.
+- Dates run from 4713 BC to the end of AD 999,999 (`CalendarDate.latestYear`, `ShownDates`, held by the Mac's
+  window and the web viewer alike); a run's moments are on the millisecond and a crank's on `Crank.momentGrid`.
   A new way of moving the date keeps its moments in range and on a fixed grid: Mechanism's
   128-bit fractions trap on overflow, and a moment ~10⁵ times finer than the crank's grid is the
   finest tested (`FractionTests/fineMomentsAtTheEndOfTheRangeDontOverflow`,
@@ -132,8 +132,8 @@ its page's Decisions (`docs/features/`); read the page before changing that feat
   rename runs through every module and test.
 - A change to Mechanism, ModernSky, Geometry, Scene or WebCore runs `Web/core/check.sh` before
   merging (`docs/howto.md`, "Checking the portable core"): `scripts/test.sh` doesn't build the
-  WebAssembly side, so a Foundation call or a layout change in WebCore passes it unseen until
-  step 76's CI. A change to `PartWords`' or `MeshWords`' layout changes `core.js` with it.
+  WebAssembly side, so a Foundation call or a WebCore layout change passes it unseen until
+  76b's CI. A change to `PartWords`' or `MeshWords`' layout changes `core.js` with it.
 - The web renderer copies the Metal shaders function for function (`Web/renderer/*.wgsl`): a
   change to a shader, a uniform struct or a look the Mac draws is carried to its WGSL twin in the
   same step, and `Web/renderer/check.py` run before merging (`docs/howto.md`, "Checking the web

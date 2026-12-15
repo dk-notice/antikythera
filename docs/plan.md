@@ -5,8 +5,8 @@ result), committed. How a finished feature works, which tests guard it and why i
 is on its page in `docs/features/`; what a step did and how it was checked is in its merge commit
 (`git log --grep "Step 7c"`).
 
-**Status:** batches 1 to 10 done, `v1.0.1` released. Batch 11, the web version: steps 75a and
-75b done; next, 76 (re-read with the owner on 2026-12-14). The
+**Status:** batches 1 to 10 done, `v1.0.1` released. Batch 11, the web version: steps 75a, 75b
+and 76a done; next, 76b (re-read with the owner on 2026-12-14). The
 design is locked from step 53 on (owner, 2026-12-12): no later step changes a part's shape,
 size or place ([design-lock.md](features/design-lock.md)).
 
@@ -94,10 +94,7 @@ lines and the stale comments: recommended, owner OK'd, 2026-12-14):
 
 ### Batch 11 (v1.1) — The web version
 
-- **76 — The viewer, published:** the mechanism with the date field, the crank, Front, Back and
-  Side, orbit, zoom and pan, in HTML matching the Mac app's bar; mouse and touch through
-  PointerEvent, laid out for the desktop first. The meshes built in a Web Worker, with a loading
-  indicator. The Linux CI: the WASM built, `swift test` on Mechanism, ModernSky, Geometry,
+- **76b — Published:** the Linux CI: the WASM built, `swift test` on Mechanism, ModernSky, Geometry,
   Scene and WebCore, `Web/core/check.mjs` run (its readout half needs the Mac app's `--readout`:
   compare with stored output instead), the uniform offsets checked (`UniformLayoutTests` is in
   AppTests, which needs Metal: the CI runs its readers some other way, settled in the proposal),
@@ -107,7 +104,9 @@ lines and the stale comments: recommended, owner OK'd, 2026-12-14):
   Mechanism's `Readout` (step 68's review: two of them use the App's `Anchoring`).
   Likewise the App tests that only read the scene's meshes and parts (no GPU since step 72:
   closed meshes, the exploded view, labels, clearances) move to `SceneTests`, so the Linux CI
-  covers the parts' placing (recommended, owner OK'd, 2026-12-14).
+  covers the parts' placing (recommended, owner OK'd, 2026-12-14). To settle: whether the CI
+  checks the uniform offsets at all, or leaves `UniformLayoutTests` to the Mac's full run that
+  gates every merge (recommended at 76a, not yet agreed).
   - The layouts JavaScript copies by hand checked by `scripts/test.sh` or at load (step 74's
     fresh-eyes review; recommended, owner OK'd, 2026-12-14): the part stride
     (`PartWords.stride`), the plates' order and `Plate.shownByDefault`, the evidence classes'
@@ -386,6 +385,7 @@ One line each; the feature page has the detail, the merge commit the record.
 | 74 | Batch-end checks and v1.0.1: the code and docs changed since v1.0 read; the web core refuses inputs WebAssembly would wrap ([web-core.md](features/web-core.md)) |
 | 75a | The renderer in WebGPU, studio-lit: the Metal shaders ported to WGSL, the studio light decoded and blurred, materials, finishes and age, 4× multisampling; `Web/index.html` draws the front at a date; `check.py` compares four views with the Mac's in Chrome; `UniformLayoutTests` ([web-renderer.md](features/web-renderer.md)) |
 | 75b | Ambient occlusion and shadows in WebGPU: the Mac's occlusion passes, shadow lights, 4096² maps and soft edges ported; `check.py` with both on and at the reference pictures' dates and options; `UniformLayoutTests` covers their structs ([web-renderer.md](features/web-renderer.md)) |
+| 76a | The web viewer: the Mac window's bar but Settings, the crank knob, running, keys, orbit, pan, zoom and pinch; WebCore holds the date and moves it as the Mac's commands do (`ShownMoment`), with `DateEntry`, `ShownDates` and `Run` moved into Mechanism; no Web Worker ([web-viewer.md](features/web-viewer.md)) |
 
 ## Batch-end checks
 

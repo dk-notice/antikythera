@@ -16,7 +16,7 @@ import Renderer
 ///     epoch                show the epoch, 205 BC May 12 13:21 UT, the moment the dials count
 ///                          from (`Epoch`)
 ///     run <days a second>  run on at that speed (`1`, `0.5`, `1/24`; negative runs backwards;
-///                          at most `Running.fastest` either way)
+///                          at most `Run.fastest` either way)
 ///     stop                 stop running where it has got to
 ///     crank <turns>        turn the crank: one turn moves the date 17532/223 days, about 78.6
 ///                          (`Crank.daysPerTurn`); `1`, `-0.25`, `1/4`; negative turns it back;
@@ -170,7 +170,7 @@ enum ControlCommand: Equatable {
         case "step":
             let words = argument.split(separator: " ")
             // "1 days" reads as well as "1 day".
-            guard words.count == 2, let count = Int(words[0]), (-100_000...100_000).contains(count), count != 0,
+            guard words.count == 2, let count = Int(words[0]), (-CalendarDate.maximumStep...CalendarDate.maximumStep).contains(count), count != 0,
                   let unit = StepUnit(rawValue: words[1].hasSuffix("s") ? String(words[1].dropLast()) : String(words[1]))
             else {
                 return .failure(CommandError("step needs a whole number (not 0) and day, month or year, e.g. step -1 month"))
@@ -188,7 +188,7 @@ enum ControlCommand: Equatable {
         case "stop" where argument.isEmpty:
             return .success(.stop)
         case "crank":
-            guard let turns = exactNumber(argument), turns != Fraction(0), !(maximumTurns < turns), !(turns < -maximumTurns) else {
+            guard let turns = exactNumber(argument), turns != Fraction(0), !(Crank.maximumTurns < turns), !(turns < -Crank.maximumTurns) else {
                 return .failure(CommandError("crank needs a number of turns, not 0, at most 100000 either way: e.g. crank 1, crank -0.25, crank 1/4"))
             }
             return .success(.crank(turns: turns))
@@ -465,10 +465,6 @@ extension ControlCommand {
         if let problem = movie.problem { return .failure(problem) }
         return .success((movie, view))
     }
-
-    /// The most turns one `crank` takes either way, about 21,500 years: far enough for any date
-    /// shown, short of the 128-bit arithmetic's limits.
-    static let maximumTurns = Fraction(100_000)
 
     /// The most turns a movie's camera makes round the mechanism, either way: more is a blur.
     static let maximumOrbit = Fraction(100)

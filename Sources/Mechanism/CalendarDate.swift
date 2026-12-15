@@ -132,6 +132,9 @@ public struct CalendarDate: Sendable, Hashable, CustomStringConvertible {
     /// the readout traps at year 800,000,000,000,000,000 but not at 10^17 (step 9b).
     public static let latestYear = 999_999  // chosen: not published (step 9b)
 
+    /// The most days, months or years one step moves either way. Chosen: not published.
+    public static let maximumStep = 100_000
+
     /// The Julian day number of 15 October 1582, the first Gregorian date.
     static let firstGregorianDay: Int128 = 2_299_161
 

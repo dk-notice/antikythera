@@ -100,6 +100,59 @@ class Core {
         this.#withInputs(date, options, (d, dl, o, ol) =>
             this.#check(this.x.wc_parts(d, dl, o, ol, whole32(plates, 'the plates'), restored ? 1 : 0, english ? 1 : 0,
                                         ageCode)));
+        return this.#readParts();
+    }
+
+    // The parts at the moment shown (`show` and the moves below), as `parts` gives them.
+    shownParts({ options = STANDARD_OPTIONS, plates = DEFAULT_PLATES, restored = false, english = false,
+                 age = 'used' } = {}) {
+        const ageCode = AGES.indexOf(age);
+        if (ageCode < 0) throw new CoreError(`no age ${age}: ${AGES.join(', ')}`);
+        this.#withOptions(options, (o, ol) =>
+            this.#check(this.x.wc_shown_parts(o, ol, whole32(plates, 'the plates'), restored ? 1 : 0, english ? 1 : 0, ageCode)));
+        return this.#readParts();
+    }
+
+    // The moment shown, held by the core as an exact fraction (`ShownMoment`), and its moves.
+    // Each returns what the page shows of it: { field, label, b1, a1, stopped } (the date
+    // field's text, the label above the bar, b1's and a1's angles in radians clockwise, and
+    // whether a run stopped at an end), or throws a CoreError leaving the moment as it was.
+    show(date) { return this.#withText(date, (d, dl) => this.#shown(this.x.wc_show(d, dl))); }
+    // `count` days, months or years, back when negative.
+    step(count, unit) {
+        const units = ['day', 'month', 'year'];
+        if (!units.includes(unit)) throw new CoreError(`no unit ${unit}: ${units.join(', ')}`);
+        return this.#shown(this.x.wc_step(whole32(count, 'a step'), units.indexOf(unit)));
+    }
+    // The crank turned numerator/denominator times; clockwise (forward) when positive.
+    crank(numerator, denominator = 1) {
+        return this.#shown(this.x.wc_crank(whole32(numerator, 'turns'), whole32(denominator, 'turns')));
+    }
+    epoch() { return this.#shown(this.x.wc_epoch()); }
+    now() { return this.#shown(this.x.wc_now(Date.now())); }
+    shown() { return this.#shown(this.x.wc_shown()); }
+    // A run: `runStart` marks where it starts (again after any other move while running), and
+    // `runTo` moves to where it has got `milliseconds` later at `speed` ({ numerator, denominator }
+    // days a second).
+    runStart() { return this.#shown(this.x.wc_run_start()); }
+    runTo(milliseconds, speed) {
+        return this.#shown(this.x.wc_run(milliseconds, whole32(speed.numerator, 'a speed'), whole32(speed.denominator, 'a speed')));
+    }
+    // The speeds the bar offers (`Run.presets`): [{ name, numerator, denominator }], slowest first.
+    speeds() {
+        return this.#text(this.x.wc_speeds()).split('\n').map(line => {
+            const [name, numerator, denominator] = line.split('\t');
+            return { name, numerator: Number(numerator), denominator: Number(denominator) };
+        });
+    }
+
+    #shown(code) {
+        const [field, label, b1, a1, stopped] = this.#text(code).split('\n');
+        return { field, label, b1: Number(b1), a1: Number(a1), stopped: stopped === '1' };
+    }
+
+    // The last answer read as parts (`PartWords`).
+    #readParts() {
         this.#collectLeftOff();
         const length = this.x.wc_answer_length();
         const count = this.#words().getUint32(0, true);
@@ -138,19 +191,34 @@ class Core {
     // The design manifest, as `--design-manifest` prints it.
     designManifest() { return this.#text(this.x.wc_design_manifest()); }
 
+    // Writes the options' numbers into the core's memory, runs `call` with their place and
+    // length, and frees them.
+    #withOptions(options, call) {
+        const o = this.x.wc_alloc(options.length * 4);
+        try {
+            const view = new DataView(this.memory.buffer);
+            options.forEach((n, i) => view.setInt32(o + 4 * i, whole32(n, 'an option'), true));
+            return call(o, options.length);
+        } finally {
+            this.x.wc_free(o);
+        }
+    }
+
     // Writes the date's text and the options' numbers into the core's memory, runs `call` with
     // their places and lengths, and frees them.
     #withInputs(date, options, call) {
-        const text = new TextEncoder().encode(date);
-        const d = this.x.wc_alloc(text.length), o = this.x.wc_alloc(options.length * 4);
+        return this.#withText(date, (d, dl) => this.#withOptions(options, (o, ol) => call(d, dl, o, ol)));
+    }
+
+    // Writes text into the core's memory, runs `call` with its place and length, and frees it.
+    #withText(string, call) {
+        const text = new TextEncoder().encode(string);
+        const d = this.x.wc_alloc(text.length);
         try {
             new Uint8Array(this.memory.buffer, d, text.length).set(text);
-            const view = new DataView(this.memory.buffer);
-            options.forEach((n, i) => view.setInt32(o + 4 * i, whole32(n, 'an option'), true));
-            return call(d, text.length, o, options.length);
+            return call(d, text.length);
         } finally {
             this.x.wc_free(d);
-            this.x.wc_free(o);
         }
     }
 
