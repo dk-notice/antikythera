@@ -11,6 +11,12 @@ worth keeping goes in the feature page's "Decisions".
 
 ## The mechanism
 
+- **A holder for the phase sphere's rod** (2026-12-15, owner, from the app with the Moon phase
+  cylinder hidden): with the rod across the drum's front (the 2021 default), nothing holds the
+  rod or stops it sliding out along its length; F2021's text describes no holder, and [F2021 Fig.
+  6f] draws a small lug by the sphere. Wright's arrangement (a setting) has cheeks and a
+  cross-pin [W2006 p.326]. A change to a part's shape: needs the owner's dated decision under
+  the design lock ([moon-cylinder.md](features/moon-cylinder.md#known-limits)).
 - **Surviving fittings the model lacks, from Price 1974 and Wright 2005** (2026-12-11, from a
   reading of [P1974] and [W2005a–c]; step 47 drew those with a measured size and a place, and
   left the rest, each as a known limit on its feature page, recommended, owner OK'd,
