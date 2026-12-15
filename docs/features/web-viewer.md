@@ -70,7 +70,7 @@ opens at now, Live. Stop the server when done.
 | Run the machine by hand | Calibration and resets: the spiral pointers' reset and the leap step By hand, then Reset Spiral Pointers Now or Set Ring Right Now when the date has moved on; the line beside says when it was last done |
 | Draw faster | Settings → Display: Shadows off (its 192 MB of shadow maps let go until it is on again) or Ambient occlusion off |
 | Keep the settings | Nothing to do: the browser keeps each choice in the drawer, and the dial text, for the next visit. The time is kept only as Faithful: left re-anchored, each visit is set to that day's sky |
-| Share what you see | Settings → Copy Link: a link with the settings away from a first visit's, the date unless Live, and Front or Back if one was pressed (see "Links" below). Where copying is refused, the link is shown below the button, selected |
+| Share what you see | Settings → Copy Link: a link with every setting that changes the dials, the dial text and the time, b1's angle if shown, the date unless Live, and Front or Back if one was pressed; not Shadows or Occlusion (see "Links" below). Where copying is refused, the link is shown below the button, selected |
 | Start again | Settings → Restore Defaults: everything as a first visit opens it, re-anchored to the date shown, and nothing kept |
 
 A step, crank or date past 4713 BC or AD 999,999 is refused and the date stays; a run stops at
@@ -83,7 +83,8 @@ same values (`Web/kept-settings.js`): `?dragon-hand=off&lettering=english&date=2
 They set the mechanism for that visit only: the settings the opener's browser keeps don't
 change unless they then change one, as an option on the Mac's command line lasts one launch.
 The page takes them out of its address once read, so a reload keeps what was changed since.
-Unknown names are ignored; a value refused leaves the kept setting, or the default.
+Unknown names are ignored; a name absent, or its value refused, leaves the opener's kept
+setting, or the default.
 
 | Name | Values |
 |---|---|
@@ -94,7 +95,7 @@ Unknown names are ignored; a value refused leaves the kept setting, or the defau
 | `knob` | `wood`, `bronze` |
 | `planet-calibration` | `whole-tooth`, `exact` |
 | `pointer-reset`, `leap-step` | `auto`, `manual` (by hand, counting as set right at the date opened) |
-| `anchor` | `faithful`, or a date to re-anchor to (absent: re-anchored to the date opened) |
+| `anchor` | `faithful`, or a date to re-anchor to (absent: the opener's kept time, else re-anchored to the date opened) |
 | `lettering` | `greek`, `english` |
 | `shadows` | `on`, `off`: off, the shadow maps (192 MB) aren't made unless Shadows is turned on |
 | `occlusion` | `on`, `off` |
@@ -306,12 +307,16 @@ window (4080 × 2316). The iPhone: an iPhone 18 Pro on battery, Low Power Mode o
   shown: …" on load; missing from `SETTINGS`, it is neither kept nor linked, and no test fails.
 - **A link carries the date and the face** (owner, 2026-12-15, step 77b): the date unless Live
   (a live link opens live at the opener's now), Front or Back once one was pressed, and the
-  time as Faithful or as its anchor's date unless Live, so the opener sees the same dials. Not
+  time as Faithful or as its anchor's date, so the opener sees the same dials. Not
   Explode or the orbited angle: the Mac doesn't keep them either.
 - **A link lasts one visit; the browser keeps only the visitor's own choices** (in the plan
   the owner approved, 2026-12-15, step 77b), as the Mac's command line and `SavedSettings` work.
   The date and the face are never kept: each visit opens at now, Live.
 - **Settings named as the Mac's command-line options** (step 77b): `dragon-hand=off` is
   `--dragon-hand off`, so a link reads like the Mac's command line and both apps share one
-  vocabulary. Copy Link writes only what differs from a first visit, so links stay short.
+  vocabulary.
+- **Copy Link writes every dial setting, not only those changed** (step 77b): the opener's
+  kept settings are applied first and a link replaces only what it names, so a link of changes
+  alone showed the opener's own choices for the rest (the fact-check found it). Shadows and
+  Occlusion are left out: they suit the opener's device, not the dials.
 

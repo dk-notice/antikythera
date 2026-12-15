@@ -43,6 +43,10 @@ check('a link\'s Moon phase replaces the kept Sun distance',
       opening({ 'moon-phase': 'carman-di-cocco', 'sun-distance': '40' }, { 'moon-phase': 'differential' }),
       { 'moon-phase': 'differential' });
 
+check('a link\'s Sun distance alone goes with the kept Moon phase',
+      commands(opening({ 'moon-phase': 'carman-di-cocco', 'sun-distance': '40' }, { 'sun-distance': '100' })),
+      ['moon-phase carman-di-cocco 100']);
+
 // The commands, in the order applied; the Sun distance joins its Moon phase.
 check('the commands come in the settings\' order, the Mac\'s words',
       commands({ shadows: 'off', 'sun-distance': '40', 'moon-phase': 'carman-di-cocco', anchor: 'faithful', b1: 'on', date: 'x', view: 'back' }),

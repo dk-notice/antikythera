@@ -64,11 +64,11 @@ export function fromKept(text) {
 }
 
 // What a visit opens with: the kept settings, each replaced by the link's where it gives one. The
-// Moon phase and the Sun's distance are one setting: a link giving either replaces both, as the
-// Mac's `--sun-distance` given on the command line leaves the saved pair unread.
+// Sun's distance belongs to its Moon phase: a link's Moon phase replaces the kept distance too,
+// and a link's distance alone goes with the kept Moon phase.
 export function opening(kept, link) {
     const values = { ...kept };
-    if ('moon-phase' in link || 'sun-distance' in link) { delete values['moon-phase']; delete values['sun-distance']; }
+    if ('moon-phase' in link) delete values['sun-distance'];
     return { ...values, ...link };
 }
 

@@ -346,21 +346,20 @@ let parts = [], camera, shown;
 // Testing aids from the address (bench.js): a pixel density cap, the multisampling, the blur.
 const test = testSettings(location.search);
 // The settings this visit opens with (kept-settings.js): those the browser kept, each replaced by
-// the link's where it gives one, for this visit only. The link's are then taken out of the address,
-// so a reload doesn't undo what the visitor changes after. Storage can be refused (a private
+// the link's where it gives one, for this visit only. Once applied, the link's are taken out of the
+// address, so a reload doesn't undo what the visitor changes after. Storage can be refused (a private
 // window): then nothing is kept, and the page works the same.
 const KEPT = 'antikythera-settings';
 const linked = fromLink(location.search);
 let kept = {};
 try { kept = fromKept(localStorage.getItem(KEPT)); } catch { /* nothing kept */ }
 const starting = openingSettings(kept, linked);
-if (Object.keys(linked).length) history.replaceState(null, '', location.pathname + withoutLink(location.search) + location.hash);
-let look = { shadows: starting.shadows !== 'off', occlusion: starting.occlusion !== 'off', dpr: test.dpr };
+// A link's refused Shadows leaves the kept one, so the shadow maps aren't made only to be let go.
+const lookOf = name => (['on', 'off'].includes(linked[name]) ? linked[name] : kept[name]) !== 'off';
+let look = { shadows: lookOf('shadows'), occlusion: lookOf('occlusion'), dpr: test.dpr };
 // While the visit's opening settings are applied, nothing is kept: a link's settings last only
 // for this visit, as the Mac's command-line options last only for that launch.
 let restoring = false;
-// The settings as a first visit has them, for Copy Link to leave out (`currentValues`).
-let defaultValues = null;
 // Told of each frame drawn, while the benchmark measures one.
 const benchPage = { onFrame: null };
 // The view's choices the core draws with: the dials' language, and how far apart (eased
@@ -949,17 +948,17 @@ function currentValues() {
              occlusion: look.occlusion ? 'on' : 'off', b1: showB1 ? 'on' : 'off' };
 }
 
-// A link to the mechanism as shown: the settings away from a first visit's, the date unless
-// Live, and Front or Back if one was picked. The time goes in as Faithful, or as its anchor's
-// date unless Live (a live link re-anchors to the day it is opened, as a first visit does).
+// A link to the mechanism as shown: every setting that changes the dials, the dial text and the
+// time (Faithful or its anchor's date), even at their defaults, since the opener's browser may
+// keep others and a link replaces only what it names; b1's angle if shown; the date unless Live;
+// Front or Back if one was picked. Not Shadows or Occlusion: those are the opener's device's.
 async function copyLink() {
     settings = core.settings();
-    const values = currentValues();
-    if (settings.choices.time === 0) values.anchor = 'faithful';
-    else if (!live && settings.anchor) values.anchor = settings.anchor;
+    const { shadows, occlusion, ...values } = currentValues();
+    values.anchor = settings.choices.time === 0 ? 'faithful' : settings.anchor;
     if (!live) values.date = shown.field;
     if (facePicked) values.view = facePicked;
-    const link = location.origin + location.pathname + linkFor(values, defaultValues);
+    const link = location.origin + location.pathname + linkFor(values, { b1: 'off' });
     const field = $('link-field');
     try {
         await navigator.clipboard.writeText(link);
@@ -1185,8 +1184,6 @@ try {
     $('ui').hidden = false;
     buildSettings();
     settings = core.settings();
-    // The core opens at the 2021 model's defaults; the page's look may already be the kept one.
-    defaultValues = { ...currentValues(), lettering: 'greek', shadows: 'on', occlusion: 'on', b1: 'off' };
     moved(core.now());
     // The visit's opening settings: the link's date first, so a by-hand reset counts as made
     // there; then the web's first open, re-anchored to the date shown (docs/plan.md, batch 11; the
@@ -1200,6 +1197,7 @@ try {
     if (starting.b1 === 'on' || (starting.b1 !== 'off' && kept.b1 === 'on')) { showB1 = true; $('show-b1').checked = true; showReadings(); }
     if (['front', 'back'].includes(starting.view)) perform(`view ${starting.view}`);
     restoring = false;
+    if (Object.keys(linked).length) history.replaceState(null, '', location.pathname + withoutLink(location.search) + location.hash);
     if (!test.bench && !dated) goLive();
     showBlur(test.blur);
     // Safari shades every sample under multisampling: the scene's own frames decide (step 76f),
