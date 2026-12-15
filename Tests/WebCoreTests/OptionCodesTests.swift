@@ -1,4 +1,5 @@
 import Mechanism
+import Scene
 import Testing
 @testable import WebCore
 
@@ -44,8 +45,9 @@ import Testing
             #expect(throws: Refusal.self, "\(codes)") { try OptionCodes.options(codes, at: Self.moment).get() }
         }
         #expect(OptionCodes.plates(-1) == nil)
-        #expect(OptionCodes.plates(1 << 9) == nil)
-        #expect(OptionCodes.plates((1 << 9) - 1)?.count == 9)
+        let plates = Int32(Plate.allCases.count)  // 10 since the Moon phase cylinder (2026-12-15)
+        #expect(OptionCodes.plates(1 << plates) == nil)
+        #expect(OptionCodes.plates((1 << plates) - 1)?.count == Int(plates))
         #expect(OptionCodes.age(-1) == nil)
         #expect(OptionCodes.age(3) == nil)
         #expect((0...2).map { OptionCodes.age(Int32($0)) } == [.polished, .toned, .used])

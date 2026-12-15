@@ -94,6 +94,15 @@ lines and the stale comments: recommended, owner OK'd, 2026-12-14):
 
 ### Batch 11 (v1.1) — The web version
 
+- Open, not yet agreed (2026-12-15): the web UI shell's design, before 77 and 78. Proposed: a
+  new step 76d (the shell: a full-window view, a time bar, a plain-English readings placard,
+  one panel that is a side drawer on desktop and a bottom sheet on phones, every control sending
+  the Mac's command strings), with 77, 78 and 80 filling that panel. Peel-back as presets of the
+  plate list, its order following the face in view. Open questions: panel contents exported by
+  WebCore so both apps share the wording; clicking a part for its sources (declined 2026-12-08);
+  framing fixed on the Mac too; a Safari blur and pixel-density check first; an Explore/Study
+  switch; a scroll-driven story beside the viewer (parked idea or front door). Mock-up (private):
+  https://claude.ai/artifact/K5GCoWMAKF7anA4ieToqUn. Settle these with the owner before 77.
 - **77 — Settings caught up:** the Settings panel and every reconstruction option, Re-anchor and
   the rest of the commands. Re-anchor needs the App's `Anchoring` (ModernSky's sky turned into
   Mechanism's options) where WebCore can call it: WebCore may import ModernSky since step 73;
@@ -107,7 +116,8 @@ lines and the stale comments: recommended, owner OK'd, 2026-12-14):
   cutaway with the cut's shader, `meshCutFragment`, which step 75a left unported). Video
   stays Mac-only (`docs/ideas.md`).
 - **79 — Batch-end checks and v1.1:** the two tracks written into `CLAUDE.md`'s project
-  sections and `docs/howto.md` (not into `/next-step`, which comes from the template).
+  sections and `docs/howto.md` (not into `/next-step`, which comes from the template). The outside
+  review of Scene, WebCore and `Web/`, put off at 75a (owner, 2026-12-14), offered again here.
 
 ## Later batches
 

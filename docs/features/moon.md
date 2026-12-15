@@ -122,7 +122,7 @@ carman-di-cocco 12`, `scripts/control.sh moon-phase differential`; the replies a
   scripts/control.sh date -204-06-03T06:00
   scripts/control.sh moon-phase carman-di-cocco
   scripts/control.sh moon-cylinder wright
-  scripts/control.sh plates none
+  scripts/control.sh plates cylinder
   scripts/control.sh parts only Moon phase cylinder, Moon phase sphere, Moon phase sphere arbor, q1, Moon phase slot gear, Moon phase pin, Moon phase gear stud, Moon phase gear bridge
   scripts/control.sh camera 120 -30 40 3.6 -9.8 50
   ```

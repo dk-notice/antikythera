@@ -19,14 +19,19 @@
 /// 2026-12-08): the Front Cover with its molding, and the Back Cover with its catches. The
 /// slots in the case's walls the Back Cover's bolts run into stay with the case.
 ///
-/// And the Earth's dome on the Moon phase cylinder (step 26c; the cylinder itself is always
-/// drawn, step 40), which hides q1 where it comes through the cylinder's disc: shown by default, as the 2021 model has it, and switched on its own (owner,
+/// And the Earth's dome on the Moon phase cylinder (step 26c), which hides q1 where it comes through the cylinder's disc: shown by default, as the 2021 model has it, and switched on its own (owner,
 /// 2026-12-09), not with the ring display.
+///
+/// And the Moon phase cylinder itself (owner, 2026-12-15), whose disc covers b0 and the phase
+/// gearing: hidden, it takes its spacer and the Earth's dome, which stands on it, and leaves the
+/// Moon pointer, the phase sphere with its rod or arbor, q1, b0 and Carman & Di Cocco's gears, so
+/// the phase gearing can be watched turning.
 public enum Plate: String, CaseIterable, Comparable, Sendable {
     case front, back, circular, display, main
     case woodenCase = "case"
     case frontCover = "front-cover", backCover = "back-cover"
     case earthDome = "dome"
+    case moonCylinder = "cylinder"
 
     public static func < (a: Plate, b: Plate) -> Bool { a.rawValue < b.rawValue }
 
@@ -35,8 +40,9 @@ public enum Plate: String, CaseIterable, Comparable, Sendable {
     /// they show the gearing behind.
     /// The Circular Plate too, since it was drawn (owner, 2026-12-07).
     /// The ring display too, since it was made of discs (step 8e). The Main Plate too (step 22).
-    /// The case too (owner, 2026-12-08, step 23a). The Earth's dome too (owner, 2026-12-09).
-    public static let shownByDefault: Set<Plate> = [.back, .front, .circular, .display, .main, .woodenCase, .earthDome]
+    /// The case too (owner, 2026-12-08, step 23a). The Earth's dome too (owner, 2026-12-09). The
+    /// Moon phase cylinder too (owner, 2026-12-15).
+    public static let shownByDefault: Set<Plate> = [.back, .front, .circular, .display, .main, .woodenCase, .earthDome, .moonCylinder]
 
     /// Its name in the View menu and the Settings panel.
     public var label: String {
@@ -50,6 +56,7 @@ public enum Plate: String, CaseIterable, Comparable, Sendable {
         case .frontCover: "Front Cover"
         case .backCover: "Back Cover"
         case .earthDome: "Earth's dome"
+        case .moonCylinder: "Moon phase cylinder"
         }
     }
 

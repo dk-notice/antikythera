@@ -10,10 +10,10 @@ import { wasiImports, Exit } from './wasi.js';
 // and fails when one no longer matches.
 
 // The plates, in the order of their bits (`Plate.allCases` in Sources/Scene/Plate.swift).
-export const PLATES = ['front', 'back', 'circular', 'display', 'main', 'case', 'front-cover', 'back-cover', 'dome'];
+export const PLATES = ['front', 'back', 'circular', 'display', 'main', 'case', 'front-cover', 'back-cover', 'dome', 'cylinder'];
 // Every plate shown, and the ones the window shows at first (`Plate.shownByDefault`).
 export const ALL_PLATES = (1 << PLATES.length) - 1;
-export const DEFAULT_PLATES = plateBits(['front', 'back', 'circular', 'display', 'main', 'case', 'dome']);
+export const DEFAULT_PLATES = plateBits(['front', 'back', 'circular', 'display', 'main', 'case', 'dome', 'cylinder']);
 // The options' codes for the pure 2021 model (`OptionCodes` in Sources/WebCore/OptionCodes.swift
 // says what each number means).
 export const STANDARD_OPTIONS = [0, 0, 0, 365, 0, 1, 0, 0];

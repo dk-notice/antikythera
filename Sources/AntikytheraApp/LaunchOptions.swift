@@ -113,7 +113,7 @@ import Renderer
 /// (`--video` only) opens or closes it over the movie.
 ///
 /// `--plates` lists the plates to draw from `front`, `back`, `circular`, `display` (the ring display), `main`, `case`,
-/// `dome` (the Earth's dome), `front-cover` and `back-cover`, comma-separated, or `none`. The default is
+/// `dome` (the Earth's dome), `cylinder` (the Moon phase cylinder), `front-cover` and `back-cover`, comma-separated, or `none`. The default is
 /// `Plate.shownByDefault`: every plate but the two covers.
 ///
 /// Dates are UT, Julian calendar before 15 October 1582: `-204-05-12`, `2026-12-06T18:30`.

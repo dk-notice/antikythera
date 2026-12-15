@@ -23,7 +23,7 @@ import Mechanism
 /// the stepped stud k1 and k2 turn on go round with them. The back dials' pointers
 /// (`BackDialPointers`) and the front's central pointers (`FrontDial`) are drawn with or without
 /// the plates, the front's ring display and what rests on it with `Plate.display`, the Earth's
-/// dome with `Plate.earthDome`; the engraved
+/// dome with `Plate.earthDome` and the Moon phase cylinder with `Plate.moonCylinder`; the engraved
 /// scales only with the plates. The gearing on b1's front, its pillars
 /// and the Strap (`FrontGearTrains`), turning with b1, are drawn always, as the back gears are.
 @MainActor
@@ -80,7 +80,8 @@ public final class MechanismScene {
     private let pointers: BackDialPointers
     /// The front dial: the Dial Plate round it and the calendar ring (with the front plate), the
     /// ring display with what rests on it (with `Plate.display`), the Earth's dome (with
-    /// `Plate.earthDome`), and the central pointers (always).
+    /// `Plate.earthDome`, on the Moon phase cylinder), the cylinder with its spacer (with
+    /// `Plate.moonCylinder`), and the central pointers (always).
     private let frontDial: FrontDial
     /// The gearing on b1's front, between b1 and the Strap, with the pillars and the Strap.
     private let frontGears: FrontGearTrains
@@ -457,12 +458,13 @@ public final class MechanismScene {
                                         $0.name) }
         items += pointers.items(at: moment, options: options)
         items += frontDial.items(at: moment, options: options)
+        if shown.contains(.moonCylinder) { items += frontDial.cylinderItems(at: moment, options: options) }
         items += frontGears.items(at: moment, options: options, lettering: lettering)
         items += circularPlate.items(at: moment, showsPlate: shown.contains(.circular), options: options)
         items += crank.items(at: moment, knob: options.knob)
         if shown.contains(.front) { items += frontDial.plateItems(at: moment, options: options, lettering: lettering) }
         if shown.contains(.display) { items += frontDial.displayItems(at: moment, options: options, lettering: lettering) }
-        if shown.contains(.earthDome) { items += frontDial.domeItems(at: moment, options: options) }
+        if shown.isSuperset(of: [.earthDome, .moonCylinder]) { items += frontDial.domeItems(at: moment, options: options) }
         if shown.contains(.main) {
             items += brackets.map { ScenePart(DrawItem(mesh: $0.mesh, transform: Self.placed(.zero, turnedBy: $0.angle), material: .bronze),
                                               "b1 bracket") }

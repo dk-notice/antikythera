@@ -102,7 +102,7 @@ names any alternative in use in orange ("In use: 354 ring, re-anchored"), so non
 |---|---|---|
 | *View tab:* | | |
 | Colors | Bronze, Mark Hypothetical, By Evidence; Hide hypothetical parts ([evidence-view.md](evidence-view.md)) | `colors bronze\|marked\|evidence`, `hypothetical shown\|hidden` |
-| Show | Front plate, Back plate, Circular Plate, Ring display, Main Plate, Case, Front Cover, Back Cover, Earth's dome; which are shown by default: [back-gearing-3d.md](back-gearing-3d.md#decisions) | `plates …` |
+| Show | Front plate, Back plate, Circular Plate, Ring display, Main Plate, Case, Front Cover, Back Cover, Earth's dome, Moon phase cylinder; which are shown by default: [back-gearing-3d.md](back-gearing-3d.md#decisions) | `plates …` |
 | One train | All parts, or one output's train ([one-train.md](one-train.md)); not kept between launches | `train <output>\|all` |
 | Labels | Gear, plate and bracket labels ([labels.md](labels.md)) | `labels on\|off` |
 | Lettering | The dials' words and the four long inscriptions in Greek or English ([english-lettering.md](english-lettering.md)) | `lettering greek\|english` |

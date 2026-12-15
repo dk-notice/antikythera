@@ -105,6 +105,27 @@ import Testing
         #expect(Connections.evidence(of: "Moon phase cylinder") == .survives)
     }
 
+    /// Hiding the Moon phase cylinder (owner, 2026-12-15) takes exactly the drum, its spacer and
+    /// the Earth's dome on it, and leaves the phase gearing where it was, under each phase gearing
+    /// and with the sphere on the rod or behind the disc.
+    @Test(arguments: [ReconstructionOptions.standard, ReconstructionOptions(moonCylinder: .arborBehind),
+                      ReconstructionOptions(moonPhase: .carmanDiCocco(sunDistanceInMoonDistances: ReconstructionOptions.aristarchusDistanceRatio))])
+    func hidingTheCylinderShowsThePhaseGearing(_ options: ReconstructionOptions) throws {
+        let scene = try SharedScene.get()
+        var plates = Plate.shownByDefault
+        let shown = scene.parts(at: Epoch.moment, plates: plates, options: options)
+        plates.remove(.moonCylinder)
+        let hidden = scene.parts(at: Epoch.moment, plates: plates, options: options)
+        let gone = Set(shown.map(\.name)).subtracting(hidden.map(\.name))
+        #expect(gone == ["Moon phase cylinder", "Moon phase cylinder spacer", "Earth's dome"])
+        #expect(shown.count - hidden.count == 3)
+        for part in hidden {
+            #expect(shown.contains { $0.name == part.name && $0.item.transform == part.item.transform }, "\(part.name) moved")
+        }
+        #expect(hidden.contains { $0.name == "q1" } && hidden.contains { $0.name == "Moon phase sphere" })
+        #expect(hidden.contains { $0.name == "Moon pointer" })
+    }
+
     /// The Moon phase cylinder as Fragment C has it [W2006 p.326]: the sphere's hole touches the
     /// rim's inner face, and the sphere turns in it; the arbor runs from q1 to the sphere's
     /// center, between the cheeks; q1 turns in its rectangular hole, which lies between the
