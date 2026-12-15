@@ -100,8 +100,8 @@ bronze for bronze, dark pale bronze for dark bronze, pale iron for iron (the pin
 [materials.md](materials.md)) and the Callippic Scale's pale engraving for engraving, and nothing
 else. The Callippic Scale is the one marking drawn pale in the plain look, since it lies on the
 surviving Back Plate; the other hypothetical markings lie on pale rings and are dark there, or
-they would vanish into the ring. Its material, `paleEngraving`, draws exactly as pale bronze but
-is a value of its own, so the other looks treat it as engraving
+they would vanish into the ring. Its material, `paleEngraving`, has pale bronze's color and sheen
+and a cut line's plain finish; it is a material of its own, so the other looks treat it as engraving
 (`EvidenceViewTests/hypotheticalMarkingsAreEngravedInEveryLook`). By Evidence swaps each
 metal material, iron included, and the wood of parts that don't survive, for its class's color: the surviving case keeps its wood, the reconstructed
 rails turn blue steel. A dark pointer gets the class's dark shade, so it still shows against its
@@ -253,7 +253,7 @@ are "Saros fiducial marks, reconstructed" [J2020 §2] (step 37).
   default) and By Evidence replace the tint's on/off switch. The command is `colors
   bronze|marked|evidence` and `--colors` (recommended, owner OK'd, 2026-12-13); `evidence on|off`
   and `--evidence` were dropped, not kept as old spellings, as v1.0 is the first public release,
-  and a tint saved by an earlier version is ignored. Bronze changes only the pale metals and
+  and a tint saved by an earlier version is ignored. Bronze changes only the pale metals (and engraves the Callippic Scale's pale lines) and
   says so in the corner while they are shown, since nothing in it marks a hypothetical part. Mark Hypothetical
   stays enabled while hypothetical parts are hidden (recommended, owner OK'd, 2026-12-13): it was
   grayed out from 2026-12-10 as looking the same as Bronze but for the restored letters, but it

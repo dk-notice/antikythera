@@ -74,7 +74,8 @@ part of their own, "Saros fiducial marks, reconstructed", blue with the evidence
 
 **Engraving.** The renderer has no textures, so each engraved line is a thin dark strip,
 0.25 mm wide, lying 0.05 mm proud of the plate (`EngravingShape`). The Callippic dial's lines
-are pale; its pointer is the darker gray of the hypothetical pointers (`darkPaleBronze`, step 55).
+are pale in the plain look (`paleEngraving`: dark engraving in Bronze, gray in By Evidence,
+[evidence-view.md](evidence-view.md)); its pointer is the darker gray of the hypothetical pointers (`darkPaleBronze`, step 55).
 
 **Glyph marks.** Each glyph is drawn as lines of letters, top to bottom: Σ if lunar, Η if
 solar, then the index letter at the bottom [F2014 p.5] (`BackDialLayout.glyphMark`). The papers

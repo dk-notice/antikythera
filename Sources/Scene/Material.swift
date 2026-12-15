@@ -76,10 +76,11 @@ public struct Material: Sendable, Equatable {
     public static let engraving = Material(baseColor: linear(fromSRGB: [0.16, 0.10, 0.05]), metallic: 0, roughness: 0.8)
 
     /// The hypothetical Callippic Scale's lines in the plain look: pale bronze, so on the
-    /// surviving Back Plate they read as hypothetical, as the other pale parts do. It draws
-    /// exactly as `paleBronze` (a metal's reflectance comes from its color, so the 0 here is never
-    /// used), and differs from it only so the other looks know these are cut lines, not a part:
-    /// Bronze draws them in `engraving`, By Evidence gray (`EvidenceView`).
+    /// surviving Back Plate they read as hypothetical, as the other pale parts do. It has
+    /// `paleBronze`'s color and sheen (a metal's reflectance comes from its color, so the 0 here
+    /// is never used) and, as every cut line, the plain finish (`PartFinish`); it is a value of
+    /// its own so the other looks know these are cut lines, not a part: Bronze draws them in
+    /// `engraving`, By Evidence gray (`EvidenceView`).
     public static let paleEngraving = Material(baseColor: paleBronze.baseColor, metallic: paleBronze.metallic,
                                                roughness: paleBronze.roughness, reflectance: 0)
 
