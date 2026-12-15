@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-15 (the web interface agreed; step 76d next)
+Updated: 2026-12-15 (step 76d's benchmark landed; its iPhone run next)
 
 Last workflow retro: 2026-12-14.
 
@@ -28,8 +28,13 @@ Keeping it short without losing anything:
 ## Now
 
 - Batch 11, the web version: 75a to 76c done ([ci-and-site.md](docs/features/ci-and-site.md)).
-- The web interface agreed (2026-12-15): next 76d, a Safari and iPhone check, then 76e, 77,
+- The web interface agreed (2026-12-15): 76d, a Safari and iPhone check, then 76e, 77,
   78, 78b (`docs/plan.md`).
+- 76d in progress: the benchmark (`?bench`) is published; on the Mac, Safari draws about 10×
+  slower than Chrome, two thirds of it shadows, and the blur costs nothing
+  ([web-viewer.md](docs/features/web-viewer.md#measuring-its-speed)). Next: the owner runs
+  `https://dk-notice.github.io/antikythera/?bench` on an iPhone; the results go on that page,
+  and with them a proposal for a step finding why Safari's shadow shading is slow.
 - Fragment A's CT readings and pictures: `reference/PAK2018-CT/`, outside git ([ASSETS.md](ASSETS.md)).
 
 ## Decisions that steer future work
