@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antikythera Mechanism</title>
+<style>
+    :root { color-scheme: dark; --text: #f5f5f7; --muted: #a1a1a6; --back: #1e1e20; --panel: #2a2a2d; }
+    html, body { height: 100%; }
+    body { margin: 0; display: flex; flex-direction: column; background: var(--back); color: var(--text);
+           font: 14px/1.4 -apple-system, system-ui, sans-serif; }
+    form { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; padding: .6rem 16px; background: var(--panel); }
+    input { font: inherit; padding: .25rem .5rem; width: 12rem; }
+    button { font: inherit; padding: .25rem .8rem; }
+    #status { color: var(--muted); }
+    #status.problem { color: #ff9f8a; }
+    canvas { flex: 1; min-height: 0; width: 100%; display: block; }
+</style>
+</head>
+<body>
+<!-- The mechanism drawn in WebGPU (step 75a): the front at a typed date, lit by the studio as
+     the Mac app is with shadows and occlusion off. The viewer's controls come in step 76. -->
+<form id="form">
+    <input id="date" value="-204-05-12" aria-label="Date" autocomplete="off" spellcheck="false">
+    <button>Show</button>
+    <span id="status">Loading…</span>
+</form>
+<canvas id="canvas"></canvas>
+<script type="module">
+import { loadCore } from './core/core.js';
+import { Renderer, NoWebGPU } from './renderer/renderer.js';
+import { namedView } from './renderer/camera.js';
+
+const canvas = document.getElementById('canvas');
+const status = document.getElementById('status');
+let core, renderer, context, format, shown;
+
+function say(text, problem = false) {
+    status.textContent = text;
+    status.className = problem ? 'problem' : '';
+}
+
+function show(date) {
+    const { parts, meshCount, leftOff } = core.parts(date);
+    renderer.catchUp(core, meshCount);
+    shown = { parts, camera: namedView('front'), finishes: true };
+    draw();
+    say(`${date}: ${parts.length} parts.` + (leftOff.length ? ` Left off: ${leftOff.join('; ')}` : ''), leftOff.length > 0);
+}
+
+function draw() {
+    if (!shown) return;
+    const width = Math.max(1, Math.round(canvas.clientWidth * devicePixelRatio));
+    const height = Math.max(1, Math.round(canvas.clientHeight * devicePixelRatio));
+    if (canvas.width !== width || canvas.height !== height) { canvas.width = width; canvas.height = height; }
+    // The canvas is plain 8-bit; its sRGB view converts the linear light on write, as the Mac's
+    // bgra8Unorm_srgb target does.
+    renderer.draw(shown, context.getCurrentTexture().createView({ format: format + '-srgb' }), format + '-srgb', width, height);
+}
+
+document.getElementById('form').addEventListener('submit', event => {
+    event.preventDefault();
+    try { show(document.getElementById('date').value.trim()); }
+    catch (error) { say(`Refused: ${error.message}`, true); }
+});
+new ResizeObserver(draw).observe(canvas);
+
+try {
+    const [module, made] = await Promise.all([
+        fetch('core/.build/core.wasm').then(r => { if (!r.ok) throw new Error(`core.wasm: ${r.status}`); return r.arrayBuffer(); })
+            .then(bytes => WebAssembly.compile(bytes)),
+        Renderer.create()]);
+    renderer = made;
+    core = await loadCore(module);
+    core.buildScene();
+    context = canvas.getContext('webgpu');
+    format = navigator.gpu.getPreferredCanvasFormat();
+    context.configure({ device: renderer.device, format, viewFormats: [format + '-srgb'], alphaMode: 'opaque' });
+    show(document.getElementById('date').value);
+} catch (error) {
+    say(error instanceof NoWebGPU ? error.message : `Failed: ${error.message}`, true);
+}
+</script>
+</body>
+</html>
