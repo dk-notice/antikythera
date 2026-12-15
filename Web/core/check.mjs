@@ -11,7 +11,9 @@
 //   1. the readout, for each date and options in readouts.txt, against the Mac's `--readout`
 //      stored there, character for character;
 //   2. the design manifest the core writes, against Tests/SceneTests/References/design-manifest.txt,
-//      character for character;
+//      each section filled in from the first as `DesignManifest.tables(from:)` does, part by part
+//      within the manifest's own slack (`DesignManifest.slack`, `volumeSlack`): WASI's `sin` and
+//      `cos` may round the last bit differently from Darwin's, and the text shows two decimals;
 //   3. the arrays a renderer reads: every part's triangle count, box and volume worked out here
 //      from `parts` and `mesh`, against the stored manifest's first section, within the
 //      manifest's own slack (`DesignManifest.slack`, `volumeSlack`); and no lettering left off.
@@ -60,15 +62,55 @@ for (const { date, codes, flags, lines } of readouts) {
     }
 }
 
+// Two manifest entries are the same part as `DesignManifest.Entry.matches` has it: the same pieces
+// and triangles, the box's corners within the slack, the volume within it or its fraction.
+const slack = 0.011, volumeSlack = 1e-6; // DesignManifest.slack and volumeSlack
+const near = (a, b) => Math.abs(a - b) <= slack;
+function matches(a, b) {
+    return a.pieces === b.pieces && a.triangles === b.triangles
+        && a.min.every((v, k) => near(v, b.min[k])) && a.max.every((v, k) => near(v, b.max[k]))
+        && Math.abs(a.volume - b.volume) <= Math.max(slack, Math.abs(a.volume) * volumeSlack);
+}
+
+// A manifest's text as its sections, each a Map from name to entry, filled in from the first
+// (`DesignManifest.tables(from:)`): a later section lists only what differs from the first.
+function manifestTables(text) {
+    const sections = [];
+    for (const line of text.split('\n')) {
+        if (line.startsWith('## ')) { sections.push({ title: line.slice(3), table: new Map(), gone: new Set() }); continue; }
+        if (line === '' || line.startsWith('#')) continue;
+        const [name, ...fields] = line.split(' | ');
+        const section = sections[sections.length - 1];
+        if (fields.length === 1 && fields[0] === 'not drawn') { section.gone.add(name); continue; }
+        const xyz = s => s.split(' ').map(Number);
+        const [pieces, min, max, triangles, volume] = fields;
+        section.table.set(name, { pieces: Number(pieces), min: xyz(min), max: xyz(max), triangles: Number(triangles), volume: Number(volume) });
+    }
+    const base = sections[0].table;
+    return sections.map(({ title, table, gone }, i) => {
+        if (i === 0) return { title, table: base };
+        const filled = new Map([...base].filter(([name]) => !gone.has(name)));
+        for (const [name, entry] of table) filled.set(name, entry);
+        return { title, table: filled };
+    });
+}
+
 // 2. The manifest, written by the same Swift as on the Mac.
 core.buildScene();
 const stored = await readFile(manifestPath, 'utf8');
 const written = core.designManifest();
-report('design manifest, written in WebAssembly', written === stored);
-if (written !== stored) {
-    const storedLines = new Set(stored.split('\n'));
-    written.split('\n').filter(l => !storedLines.has(l)).slice(0, 10).forEach(l => console.log(`  web: ${l}`));
-}
+const storedTables = manifestTables(stored), writtenTables = manifestTables(written);
+const manifestWrong = [];
+if (storedTables.map(t => t.title).join('\n') !== writtenTables.map(t => t.title).join('\n')) manifestWrong.push('the settings differ');
+storedTables.forEach(({ title, table }, i) => {
+    const other = writtenTables[i]?.table ?? new Map();
+    for (const name of new Set([...table.keys(), ...other.keys()])) {
+        const a = table.get(name), b = other.get(name);
+        if (!a || !b || !matches(a, b)) manifestWrong.push(`${title}: ${name}: stored ${a ? JSON.stringify(a) : 'none'}; web ${b ? JSON.stringify(b) : 'none'}`);
+    }
+});
+report('design manifest, written in WebAssembly', manifestWrong.length === 0, written === stored ? 'to the character' : 'within the slack');
+manifestWrong.slice(0, 10).forEach(w => console.log(`  ${w}`));
 
 // 3. The arrays. Measured as `DesignManifest.tables` measures: at the epoch, every plate and
 // cover, the restored letters drawn, in Greek; each mesh's own box carried by its part's
@@ -112,23 +154,16 @@ for (const part of parts) {
         measured.set(part.name, { pieces: 1, min: low, max: high, triangles: mesh.triangles, volume: mesh.volume });
     }
 }
-// The stored manifest's first section: `name | pieces | min x y z | max x y z | triangles | volume`.
-const firstSection = stored.split('\n## ')[1].split('\n').slice(1).filter(l => l.includes(' | '));
-const slack = 0.011, volumeSlack = 1e-6; // DesignManifest.slack and volumeSlack
+// Against the stored manifest's first section, which lists every part.
+const firstSection = storedTables[0].table;
 const wrong = [];
-for (const line of firstSection) {
-    const [name, pieces, min, max, triangles, volume] = line.split(' | ');
+for (const [name, entry] of firstSection) {
     const got = measured.get(name);
-    const xyz = s => s.split(' ').map(Number);
-    const near = (a, b) => Math.abs(a - b) <= slack;
     if (!got) { wrong.push(`${name}: not among the parts`); continue; }
-    const same = got.pieces === Number(pieces) && got.triangles === Number(triangles)
-        && xyz(min).every((v, k) => near(v, got.min[k])) && xyz(max).every((v, k) => near(v, got.max[k]))
-        && Math.abs(got.volume - Number(volume)) <= Math.max(slack, Math.abs(got.volume) * volumeSlack);
-    if (!same) wrong.push(`${name}: stored ${line.slice(name.length + 3)}; arrays ${got.pieces} | ${got.min.map(v => v.toFixed(2)).join(' ')} | ${got.max.map(v => v.toFixed(2)).join(' ')} | ${got.triangles} | ${got.volume.toFixed(2)}`);
+    if (!matches(got, entry)) wrong.push(`${name}: stored ${JSON.stringify(entry)}; arrays ${got.pieces} | ${got.min.map(v => v.toFixed(2)).join(' ')} | ${got.max.map(v => v.toFixed(2)).join(' ')} | ${got.triangles} | ${got.volume.toFixed(2)}`);
 }
 for (const name of measured.keys()) {
-    if (!firstSection.some(l => l.startsWith(name + ' | '))) wrong.push(`${name}: not in the stored manifest`);
+    if (!firstSection.has(name)) wrong.push(`${name}: not in the stored manifest`);
 }
 report(`arrays: ${parts.length} parts, ${meshes.size} meshes, against the manifest`, wrong.length === 0,
        `${measured.size} names`);
