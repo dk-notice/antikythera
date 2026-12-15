@@ -1,10 +1,8 @@
 import Foundation
 import Testing
-@testable import AntikytheraApp
 @testable import Scene
 import Geometry
 import Mechanism
-import simd
 
 /// The Strap's hole for the end of r1's arbor, and the D-plate's bearing under it, are cut where
 /// the arbor stands once each plate is turned into place along the Strap (step 36): for r1's own
@@ -31,12 +29,12 @@ import simd
     /// whatever angle the gear's teeth ask for, and it stays so as b1 turns. A hole turned the
     /// wrong way round by the gear's angle fails.
     @Test func theFixedGearsSquareHolesSitOnTheTubesSquare() throws {
-        let scene = try SharedScene.get().scene, renderer = try SharedScene.get().renderer
+        let scene = try SharedScene.get()
         let half = Float(FrontGearLayout.fixedPipeSquare / 2)
         for moment in [Epoch.moment, CalendarDate("-100-03-01")!.moment] {
             for part in scene.parts(at: moment) where FrontGearLayout.onThePipesSquare.contains(part.name) {
                 let mesh = scene.meshes[part.item.mesh]
-                let near = mesh.positions.map { part.item.matrix * SIMD4($0, 1) }.filter { simd_length(SIMD2($0.x, $0.y)) < 5 }
+                let near = mesh.positions.map { part.item.transform * SIMD4($0, 1) }.filter { length(SIMD2($0.x, $0.y)) < 5 }
                 #expect(!near.isEmpty, "\(part.name) has no hole")
                 for p in near {
                     #expect(abs(abs(p.x) - half) < 1e-3 && abs(abs(p.y) - half) < 1e-3, "\(part.name): a hole corner at \(p.x), \(p.y)")

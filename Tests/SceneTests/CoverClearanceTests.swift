@@ -1,10 +1,8 @@
 import Foundation
 import Testing
-@testable import AntikytheraApp
 import Mechanism
 @testable import Scene
-import Renderer
-import simd
+import Geometry
 
 /// The covers against the drawn scene (step 23b): every other part stays clear of both covers at
 /// many dates and with each option that changes the front's stack; the back pointers hold the
@@ -27,10 +25,10 @@ import simd
     static func box(_ part: ScenePart, _ meshes: MeshList) -> (min: SIMD3<Double>, max: SIMD3<Double>) {
         let b = meshes.bounds(of: part.item.mesh)
         let corners = (0..<8).map { i in
-            part.item.matrix * SIMD4<Float>(i & 1 == 0 ? b.min.x : b.max.x, i & 2 == 0 ? b.min.y : b.max.y, i & 4 == 0 ? b.min.z : b.max.z, 1)
+            part.item.transform * SIMD4<Float>(i & 1 == 0 ? b.min.x : b.max.x, i & 2 == 0 ? b.min.y : b.max.y, i & 4 == 0 ? b.min.z : b.max.z, 1)
         }
-        let low = corners.reduce(SIMD4<Float>(repeating: .infinity)) { simd_min($0, $1) }
-        let high = corners.reduce(SIMD4<Float>(repeating: -.infinity)) { simd_max($0, $1) }
+        let low = corners.reduce(SIMD4<Float>(repeating: .infinity)) { pointwiseMin($0, $1) }
+        let high = corners.reduce(SIMD4<Float>(repeating: -.infinity)) { pointwiseMax($0, $1) }
         return (SIMD3(Double(low.x), Double(low.y), Double(low.z)), SIMD3(Double(high.x), Double(high.y), Double(high.z)))
     }
 
@@ -39,11 +37,11 @@ import simd
     /// Both hold the part: a spiral pointer slides through its axis as it turns, so its circle
     /// is far too big, and its box counts.
     static func sweptBox(_ part: ScenePart, _ meshes: MeshList) -> (min: SIMD3<Double>, max: SIMD3<Double>) {
-        let box = Self.box(part, meshes), t = part.item.matrix
+        let box = Self.box(part, meshes), t = part.item.transform
         guard abs(t.columns.2.x) < 1e-4, abs(t.columns.2.y) < 1e-4 else { return box }
-        let reach = Double(meshes.reach(of: part.item.mesh) * simd_length(t.columns.0))
+        let reach = Double(meshes.reach(of: part.item.mesh) * length(SIMD3(t.columns.0.x, t.columns.0.y, t.columns.0.z)))
         let x = Double(t.columns.3.x), y = Double(t.columns.3.y)
-        return (simd_max(box.min, SIMD3(x - reach, y - reach, box.min.z)), simd_min(box.max, SIMD3(x + reach, y + reach, box.max.z)))
+        return (pointwiseMax(box.min, SIMD3(x - reach, y - reach, box.min.z)), pointwiseMin(box.max, SIMD3(x + reach, y + reach, box.max.z)))
     }
 
     /// Every part drawn at each of the 40 dates with each option set, built once for the tests
@@ -109,7 +107,7 @@ import simd
     /// the front. The crank is left out: its axle turns in the right wall's hole
     /// (`CaseTests/crankTurnsInAHoleInTheRightWall`).
     @Test func nothingThatTurnsReachesTheWood() throws {
-        let (renderer, scene) = try SharedScene.get()
+        let scene = try SharedScene.get()
         let wood = Self.wood()
         var compared = 0
         for (options, parts) in Self.partsAtEveryDate(scene) {
@@ -128,7 +126,7 @@ import simd
     }
 
     @Test func everythingStaysClearOfTheCovers() throws {
-        let (renderer, scene) = try SharedScene.get()
+        let scene = try SharedScene.get()
         let catches = scene.parts(at: Epoch.moment, plates: [.backCover], options: .standard).filter { $0.name.hasPrefix("Back Cover catch") }
         #expect(catches.count == 8, "each of the four catches in two pieces: its bearing, and its button and bolt")
         let catchBoxes = catches.map { Self.box($0, scene.meshes) }
@@ -180,7 +178,7 @@ import simd
     /// bar behind the cap, the bracket's sides past the bar, and the guiding pin forward in the
     /// slot. A piece built or placed the wrong way round front to back fails here.
     @Test func eachSpiralPointerStandsOnItsCapAndBracket() throws {
-        let (renderer, scene) = try SharedScene.get()
+        let scene = try SharedScene.get()
         let parts = scene.parts(at: Epoch.moment, plates: [.back], options: .standard)
         let plateBack = BackLayout.backPlateBack
         for spiral in [BackDialLayout.metonic, BackDialLayout.saros] {

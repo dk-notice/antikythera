@@ -6,6 +6,9 @@
 
 import { wasiImports, Exit } from './wasi.js';
 
+// The constants below copy Swift's by hand; `CoreLayoutTests` (Tests/WebCoreTests) reads this file
+// and fails when one no longer matches.
+
 // The plates, in the order of their bits (`Plate.allCases` in Sources/Scene/Plate.swift).
 export const PLATES = ['front', 'back', 'circular', 'display', 'main', 'case', 'front-cover', 'back-cover', 'dome'];
 // Every plate shown, and the ones the window shows at first (`Plate.shownByDefault`).
@@ -18,8 +21,9 @@ export const EVIDENCE = ['survives', 'reconstructed', 'hypothetical'];
 // The bronze's ages, by code (`Age.allCases` in Sources/Scene/Age.swift). The app's default is
 // used (`LaunchOptions.age`; owner, 2026-12-13), and so is `parts`'.
 export const AGES = ['polished', 'toned', 'used'];
-// Words a part takes in wc_parts's answer (`PartWords.stride`).
-const PART_STRIDE = 32 + 9 * 4;
+// Words a part takes in wc_parts's answer (`PartWords.stride`: 32, then 9 for each of
+// `Finish.maxBoards` boards).
+const PART_STRIDE = 68;
 
 export function plateBits(names) {
     return names.reduce((bits, name) => {

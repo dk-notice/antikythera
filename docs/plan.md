@@ -6,7 +6,7 @@ is on its page in `docs/features/`; what a step did and how it was checked is in
 (`git log --grep "Step 7c"`).
 
 **Status:** batches 1 to 10 done, `v1.0.1` released. Batch 11, the web version: steps 75a, 75b,
-76a and 76b done, the viewer published; next, 76c (re-read with the owner on 2026-12-14). The
+76a, 76b and 76c done, the viewer published; next, 77 (re-read with the owner on 2026-12-14). The
 design is locked from step 53 on (owner, 2026-12-12): no later step changes a part's shape,
 size or place ([design-lock.md](features/design-lock.md)).
 
@@ -94,20 +94,6 @@ lines and the stale comments: recommended, owner OK'd, 2026-12-14):
 
 ### Batch 11 (v1.1) — The web version
 
-- **76c — Scene tests on Linux** (split from 76b, recommended, owner OK'd, 2026-12-14): the App
-  tests that only read the scene's meshes and parts (no GPU since step 72: closed meshes, the
-  exploded view, labels, clearances) move to `SceneTests`, so the Linux CI covers the parts'
-  placing (recommended, owner OK'd, 2026-12-14). Step 76b's survey: about 80 move with only
-  `DrawItem.matrix` → `transform` and Apple's `simd` calls → `VectorMath`, and a `SharedScene`
-  with no renderer; about 12 more if `ConnectionAudit`'s checks, `TrainListing`, the layout
-  drawings and `MomentFromClock` leave the App first; the rest render or drive `Viewer`.
-  - The layouts JavaScript copies by hand checked by `scripts/test.sh` or at load (step 74's
-    fresh-eyes review; recommended, owner OK'd, 2026-12-14): the part stride
-    (`PartWords.stride`), the plates' order and `Plate.shownByDefault`, the evidence classes'
-    order and the standard options, by a test reading `core.js` as text or by the core
-    exporting them; a Swift test decoding `PartWords.words` and `MeshWords.words` field by field
-    (`check.mjs` ignores material and finish); `check.mjs`'s manifest comparison within
-    `DesignManifest.slack`, as WASI's and Darwin's `sin` and `cos` may differ in the last bit.
 - **77 — Settings caught up:** the Settings panel and every reconstruction option, Re-anchor and
   the rest of the commands. Re-anchor needs the App's `Anchoring` (ModernSky's sky turned into
   Mechanism's options) where WebCore can call it: WebCore may import ModernSky since step 73;
@@ -381,6 +367,7 @@ One line each; the feature page has the detail, the merge commit the record.
 | 75b | Ambient occlusion and shadows in WebGPU: the Mac's occlusion passes, shadow lights, 4096² maps and soft edges ported; `check.py` with both on and at the reference pictures' dates and options; `UniformLayoutTests` covers their structs ([web-renderer.md](features/web-renderer.md)) |
 | 76a | The web viewer: the Mac window's bar but Settings, the crank knob, running, keys, orbit, pan, zoom and pinch; WebCore holds the date and moves it as the Mac's commands do (`ShownMoment`), with `DateEntry`, `ShownDates` and `Run` moved into Mechanism; no Web Worker ([web-viewer.md](features/web-viewer.md)) |
 | 76b | Published: the Linux CI (the portable modules' tests, `check-docs`, `check-tests`, the core built and checked against the Mac's stored readouts) and the web viewer on GitHub Pages from `main`; the readout tests that need no App moved to MechanismTests; `UniformLayoutTests` left to the Mac ([ci-and-site.md](features/ci-and-site.md)) |
+| 76c | Scene tests on Linux: the App tests that only read the scene's parts moved to SceneTests, so the Linux CI covers where every part goes; `core.js`'s hand-copied constants and word offsets held to Swift (`CoreLayoutTests`); `check.mjs`'s manifest within the slack; the Linux test folders' imports checked ([testing.md](testing.md)) |
 
 ## Batch-end checks
 

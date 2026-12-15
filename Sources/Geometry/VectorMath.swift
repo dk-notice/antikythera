@@ -7,25 +7,29 @@
 /// Floats differ in the last bit or two: Apple's normalize starts from the chip's quick
 /// square-root estimate, and its cross product fuses multiplies and adds, neither of which every
 /// platform has. Only meshes' normals and a few unit directions are Floats.
+///
+/// `@inlinable`, so a caller in another module gets them specialized for Float or Double, as
+/// Apple's header functions are: unspecialized, the generic calls made SceneTests' label checks
+/// take 70 s instead of a few (step 76c). The arithmetic is the same either way.
 
-public func dot<T: BinaryFloatingPoint & SIMDScalar>(_ a: SIMD2<T>, _ b: SIMD2<T>) -> T {
+@inlinable public func dot<T: BinaryFloatingPoint & SIMDScalar>(_ a: SIMD2<T>, _ b: SIMD2<T>) -> T {
     a.x * b.x + a.y * b.y
 }
 
-public func dot<T: BinaryFloatingPoint & SIMDScalar>(_ a: SIMD3<T>, _ b: SIMD3<T>) -> T {
+@inlinable public func dot<T: BinaryFloatingPoint & SIMDScalar>(_ a: SIMD3<T>, _ b: SIMD3<T>) -> T {
     a.x * b.x + a.y * b.y + a.z * b.z
 }
 
-public func cross<T: BinaryFloatingPoint & SIMDScalar>(_ a: SIMD3<T>, _ b: SIMD3<T>) -> SIMD3<T> {
+@inlinable public func cross<T: BinaryFloatingPoint & SIMDScalar>(_ a: SIMD3<T>, _ b: SIMD3<T>) -> SIMD3<T> {
     SIMD3(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x)
 }
 
-public func lengthSquared<T: BinaryFloatingPoint & SIMDScalar>(_ v: SIMD2<T>) -> T { dot(v, v) }
-public func lengthSquared<T: BinaryFloatingPoint & SIMDScalar>(_ v: SIMD3<T>) -> T { dot(v, v) }
-public func length<T: BinaryFloatingPoint & SIMDScalar>(_ v: SIMD2<T>) -> T { dot(v, v).squareRoot() }
-public func length<T: BinaryFloatingPoint & SIMDScalar>(_ v: SIMD3<T>) -> T { dot(v, v).squareRoot() }
+@inlinable public func lengthSquared<T: BinaryFloatingPoint & SIMDScalar>(_ v: SIMD2<T>) -> T { dot(v, v) }
+@inlinable public func lengthSquared<T: BinaryFloatingPoint & SIMDScalar>(_ v: SIMD3<T>) -> T { dot(v, v) }
+@inlinable public func length<T: BinaryFloatingPoint & SIMDScalar>(_ v: SIMD2<T>) -> T { dot(v, v).squareRoot() }
+@inlinable public func length<T: BinaryFloatingPoint & SIMDScalar>(_ v: SIMD3<T>) -> T { dot(v, v).squareRoot() }
 
 /// `v` scaled to length 1, as `v` times the reciprocal of its length: a zero vector gives NaNs,
 /// as `simd_normalize` does.
-public func normalize<T: BinaryFloatingPoint & SIMDScalar>(_ v: SIMD2<T>) -> SIMD2<T> { v * (1 / length(v)) }
-public func normalize<T: BinaryFloatingPoint & SIMDScalar>(_ v: SIMD3<T>) -> SIMD3<T> { v * (1 / length(v)) }
+@inlinable public func normalize<T: BinaryFloatingPoint & SIMDScalar>(_ v: SIMD2<T>) -> SIMD2<T> { v * (1 / length(v)) }
+@inlinable public func normalize<T: BinaryFloatingPoint & SIMDScalar>(_ v: SIMD3<T>) -> SIMD3<T> { v * (1 / length(v)) }

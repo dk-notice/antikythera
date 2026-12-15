@@ -30,8 +30,8 @@ var targets: [Target] = [
     // What Scene decides with no GPU: the bronze's age, the cutaway's wedge, the transforms
     // and the design lock. The approved design manifest is read from References/ by path.
     .testTarget(name: "SceneTests", dependencies: ["Scene", "Geometry", "Mechanism"], exclude: ["References"]),
-    // The options' codes JavaScript passes the core (step 73).
-    .testTarget(name: "WebCoreTests", dependencies: ["WebCore", "Mechanism"]),
+    // The options' codes JavaScript passes the core (step 73), and what core.js copies (step 76c).
+    .testTarget(name: "WebCoreTests", dependencies: ["WebCore", "Mechanism", "Geometry", "Scene"]),
     // Reads the source files as text; depends on no module.
     .testTarget(name: "ArchitectureTests"),
 ]

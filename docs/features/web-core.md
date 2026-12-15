@@ -36,7 +36,7 @@ no npm packages are used. It prints `same` or `DIFFERS` for each comparison and 
 readouts stored: 9 cases                                 same
 readout -204-05-12                                       same
 ...
-design manifest, written in WebAssembly                  same
+design manifest, written in WebAssembly                  same  to the character
 lettering: nothing left off                              same
 arrays: 333 parts, 312 meshes, against the manifest      same  252 names
 refusals: 8 bad inputs                                   same
@@ -51,7 +51,9 @@ core.wasm: 11.9 MB, 3.24 MB gzipped, limit 10 MB         same
   that file true; when it fails, it writes the fresh file to `build/readouts.txt`, to look at and
   copy over.
 - **Design manifest:** the text the core writes, against
-  `Tests/SceneTests/References/design-manifest.txt`, character for character.
+  `Tests/SceneTests/References/design-manifest.txt`, each setting's table filled in from the
+  first as `DesignManifest` reads it, part by part within the manifest's own slack. It says
+  `to the character` when the texts are equal, `within the slack` when only rounding differs.
 - **Arrays:** what a renderer will read. Every part's piece count, box, triangle count and volume
   are worked out in JavaScript from the exported parts and meshes. They must match the stored
   manifest's first section within the manifest's own slack (0.011 mm, and a millionth of a large
@@ -102,7 +104,9 @@ readout, the number of parts and meshes, and how long the scene took to build.
 - **`core.js`** is the only JavaScript that knows those layouts. The page, `check.mjs` and the
   renderer read plain objects from it (`readout`, `buildScene`, `mesh`, `parts`,
   `designManifest`, and the moment's moves and `shownParts`). It checks each answer's length against what it decodes, so a layout that
-  drifted from Swift's is refused rather than read. `parts` also returns the scene's mesh count
+  drifted from Swift's is refused rather than read. Its constants (the plates' order, the
+  default plates, the evidence classes, the ages, the standard options, the part stride) are
+  copied from Swift by hand, and `CoreLayoutTests` reads `core.js` as text to hold them to it. `parts` also returns the scene's mesh count
   after drawing (lettering is built the first time it is drawn) and every piece of lettering the
   scene couldn't build. The scene says that once, on standard error; `core.js` keeps it, so every
   later answer says it too.
@@ -138,7 +142,8 @@ readout, the number of parts and meshes, and how long the scene took to build.
   WASI layer) and `index.html` (the page).
 - The readout's text and its decimal writing, `Readout`, in Mechanism; the system clock's date
   as a moment (`Moment(Date)`), in App, the one App-only part of the readout.
-- Tests: `OptionCodesTests` (the option codes and their refusals), `ArchitectureTests` (no
+- Tests: `OptionCodesTests` (the option codes and their refusals), `CoreLayoutTests` (what
+  `core.js` copies, and the words read back), `ArchitectureTests` (no
   Foundation in the portable modules or WebCore), `ShownMomentTests`, `ReadoutDecimalsTests`,
   `ReadoutTests`, `StoredReadoutTests`.
 
@@ -209,3 +214,11 @@ readout, the number of parts and meshes, and how long the scene took to build.
 - **Toolchain:** the open-source Swift 6.4.2 through swiftly, the version Xcode 27.2 ships,
   with swift.org's WebAssembly SDK for the same version (step 68). Xcode's `swift` stays the
   default, so `scripts/test.sh` is unaffected.
+- **The manifest within the slack, not character for character** (step 76c, in the plan the
+  owner approved, 2026-12-14): WASI's `sin` and `cos` may round the last bit differently from
+  Darwin's, which could tip a printed second decimal with nothing moved. `check.mjs` reads both
+  manifests as `DesignManifest.tables(from:)` does and compares each part as
+  `DesignManifest.Entry.matches` does.
+- **`core.js`'s constants checked from Swift** (step 76c, from step 74's fresh-eyes review): a
+  WebCoreTests test reads the file as text, so the Linux CI runs it too and no export was added
+  for it. The part stride is written in `core.js` as a plain number for that reason.

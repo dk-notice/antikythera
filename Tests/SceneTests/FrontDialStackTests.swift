@@ -1,10 +1,8 @@
+import Foundation
 import Testing
-@testable import AntikytheraApp
 import Mechanism
 @testable import Scene
-import Renderer
 import Geometry
-import simd
 
 /// The front dial's parts lie in layers front to back (`FrontDial`). Each turns about the center
 /// on its own, so two parts can meet only if their depths overlap where their reaches do: each
@@ -66,14 +64,14 @@ import simd
         #expect(FrontDial.sunRaysMiddle - half - dateFront > FrontDial.gap - 1e-9)
         #expect(FrontDial.sunRaysMiddle + half < FrontDial.sunSphereTop)
         let behind = FrontDial.heldRing("venus").positions.filter {
-            Double($0.z) < -FrontDial.ringThickness / 2 - 1e-4 && Double(simd_length(SIMD2($0.x, $0.y))) > FrontDial.hub("venus").upperBound + 0.5
+            Double($0.z) < -FrontDial.ringThickness / 2 - 1e-4 && Double(length(SIMD2($0.x, $0.y))) > FrontDial.hub("venus").upperBound + 0.5
         }
         var quarters = Set<Int>()
         for p in behind {
             let degrees = Double(atan2(p.x, p.y)) * 180 / .pi
             let quarter = (degrees / 90).rounded()
             // Within the arm's half width of the quarter's direction, as seen from the center.
-            #expect(abs(Double(simd_length(SIMD2(p.x, p.y))) * sin((degrees - quarter * 90) * .pi / 180)) < FrontDial.armWidth / 2 + 1e-3)
+            #expect(abs(Double(length(SIMD2(p.x, p.y))) * sin((degrees - quarter * 90) * .pi / 180)) < FrontDial.armWidth / 2 + 1e-3)
             quarters.insert((Int(quarter) + 4) % 4)
         }
         #expect(quarters == [0, 1, 2, 3])
@@ -120,7 +118,7 @@ import simd
         #expect(hub.lowerBound <= FrontGearLayout.tubeBore(.nodes) + 1e-9)
         #expect(hub.upperBound > FrontGearLayout.tubeRadius(.nodes))
         func innermost(_ mesh: Mesh) -> Double {
-            Double(mesh.positions.map { simd_length(SIMD2($0.x, $0.y)) }.min()!)
+            Double(mesh.positions.map { length(SIMD2($0.x, $0.y)) }.min()!)
         }
         let b0 = GearShape.mesh(for: FrontGearing.gear("b0").spec, spokes: nil, bore: b0Bore)
         #expect(innermost(b0) > b0Bore - 1e-4)
