@@ -6,7 +6,7 @@ is on its page in `docs/features/`; what a step did and how it was checked is in
 (`git log --grep "Step 7c"`).
 
 **Status:** batches 1 to 10 done, `v1.0.1` released. Batch 11, the web version: steps 75a, 75b
-and 76a done; next, 76b (re-read with the owner on 2026-12-14). The
+and 76a done; next, 76b, then 76c (re-read with the owner on 2026-12-14). The
 design is locked from step 53 on (owner, 2026-12-12): no later step changes a part's shape,
 size or place ([design-lock.md](features/design-lock.md)).
 
@@ -102,11 +102,15 @@ lines and the stale comments: recommended, owner OK'd, 2026-12-14):
   GitHub Pages published on each merge to `main`. `CLAUDE.md`'s "No CI" rule rewritten to match.
   `ReadoutTests`' tests that need no App move to `MechanismTests` first, so the Linux CI covers
   Mechanism's `Readout` (step 68's review: two of them use the App's `Anchoring`).
-  Likewise the App tests that only read the scene's meshes and parts (no GPU since step 72:
-  closed meshes, the exploded view, labels, clearances) move to `SceneTests`, so the Linux CI
-  covers the parts' placing (recommended, owner OK'd, 2026-12-14). To settle: whether the CI
-  checks the uniform offsets at all, or leaves `UniformLayoutTests` to the Mac's full run that
-  gates every merge (recommended at 76a, not yet agreed).
+  `UniformLayoutTests` stays out of the CI, left to the Mac's full run that gates every merge
+  (recommended, owner OK'd, 2026-12-14).
+- **76c — Scene tests on Linux** (split from 76b, recommended, owner OK'd, 2026-12-14): the App
+  tests that only read the scene's meshes and parts (no GPU since step 72: closed meshes, the
+  exploded view, labels, clearances) move to `SceneTests`, so the Linux CI covers the parts'
+  placing (recommended, owner OK'd, 2026-12-14). Step 76b's survey: about 80 move with only
+  `DrawItem.matrix` → `transform` and Apple's `simd` calls → `VectorMath`, and a `SharedScene`
+  with no renderer; about 12 more if `ConnectionAudit`'s checks, `TrainListing`, the layout
+  drawings and `MomentFromClock` leave the App first; the rest render or drive `Viewer`.
   - The layouts JavaScript copies by hand checked by `scripts/test.sh` or at load (step 74's
     fresh-eyes review; recommended, owner OK'd, 2026-12-14): the part stride
     (`PartWords.stride`), the plates' order and `Plate.shownByDefault`, the evidence classes'
