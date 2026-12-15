@@ -73,9 +73,9 @@ The flat drawing has both too (in Greek): `.build/release/Antikythera --layout f
 ## How it works
 
 **The text** is `ParapegmaInscription.columnOne` to `columnFour`, one typed line per line number,
-one character per letter's place, read by `InscriptionLetter` as the back plates' inscriptions are
-([back-cover-inscription.md](back-cover-inscription.md)): a capital is read on the plate, a small
-letter is restored, `·` is lost, `_` is a blank. Line numbers are IAM2016 §3.9's, where the
+one character per letter's place, typed as the Back Plate Inscription's lines are
+([back-plate-inscription.md](back-plate-inscription.md#how-it-works)) and read by
+`InscriptionLetter`. Line numbers are IAM2016 §3.9's, where the
 reconstruction places Fragment C's lines (x+1 is line 3 of col. ii). Details left to the typing:
 
 - Letters read only on Karo's 1905 photograph count as read.
@@ -155,23 +155,16 @@ fitted is shared with the other inscriptions ([english-lettering.md](english-let
 
 ## Files
 
-- `Sources/Mechanism/ParapegmaInscription.swift`: the text, the sizes, where each line goes, the
-  index letters
-- `Sources/Mechanism/GlyphMarks.swift`: `Lettering`'s curved line read from the front, with a
-  width limit
-- `Sources/Geometry/FrontScalesShape.swift`: the index letters on the zodiac
-- `Sources/Scene/MechanismScene.swift`: the engraved letters on the plates
-- `Sources/AntikytheraApp/FrontLayoutDrawing.swift`: both in the flat drawing
-- `Sources/Mechanism/Connections.swift`: the part's entry
-- `Sources/Mechanism/IAM2016Translations.swift`: the English (CC BY-NC 4.0, step 27j)
-
-- Tests: `ParapegmaInscriptionTests` (each line's surviving letters, lost stretches, places,
-  spacing and margins, columns where the drawings put them, narrowed lines, everything on its
-  plate clear of the rivets, the index letters in their degrees outside the strokes; the
-  placement tests run in both languages), `LongInscriptionEnglishTests/parapegmaIndexLettersStayGreek`,
-  `EnglishLetteringTests/iam2016TranslationsAsCorrected` (the names by meaning, the 21),
-  `FrontLayoutDrawingTests/drawingShowsEveryRingSignPillarAndThePointer` (every letter in the
-  flat drawing), `ReferenceImageTests` (the front views).
+- In Mechanism: `ParapegmaInscription` (the text, sizes, placing and index letters), the curved
+  index letters by `Lettering`, the part's entry in `Connections`, the English in
+  `IAM2016Translations` (its own license, CC BY-NC 4.0: [english-lettering.md](english-lettering.md)).
+  The index letters shaped into the zodiac by `FrontScalesShape`, in Geometry; the plates' letters
+  engraved by `MechanismScene`, in Scene; both drawn flat by `FrontLayoutDrawing`, in App.
+- Tests: `ParapegmaInscriptionTests` (letters, places, spacing, columns, narrowed lines, clear of
+  the rivets, the index letters in their degrees; placement in both languages),
+  `LongInscriptionEnglishTests` and `EnglishLetteringTests` (the English, the index letters
+  staying Greek), `FrontLayoutDrawingTests` (every letter in the flat drawing),
+  `ReferenceImageTests` (the front views).
 
 ## Known limits
 

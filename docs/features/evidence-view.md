@@ -6,7 +6,8 @@ It shows how much of the machine is evidence and how much is reconstruction. Two
 colors, one of three looks, and whether the hypothetical parts are shown.
 
 - **Mark Hypothetical**, the default, is the plain look: what is hypothetical or inferred pale,
-  the rest bronze, the inscriptions as they survive. With the hypothetical parts hidden, the
+  the rest bronze, the inscriptions as they survive. The window's corner reads "Pale and gray
+  parts: hypothetical or inferred (View → Colors → By Evidence tells them apart)". With the hypothetical parts hidden, the
   window's corner says the pale parts left are inferred, not hypothetical.
 - **Bronze** draws every metal part in bronze (the pins iron), the machine as it might have looked new, and adds the
   letters the editors restore in the four long inscriptions, as a complete machine had them. Only
@@ -124,8 +125,8 @@ own:
   - **k1's pin survives:** it "can just be seen" on Fragment A's back face [FJ2012 Fig. 9].
   - **Arbor p and the Callippic dial's arbor are hypothetical:** an arbor is, when every gear
     on it is.
-  - **One Parapegma rivet survives,** the lower plate's, in Fragment 20 [IAM2016 §3.9]
-    ("Parapegma rivet, lower plate"); the upper plate's ("Parapegma rivet") is reconstructed.
+  - **One Parapegma rivet survives,** the lower plate's; the upper plate's is reconstructed
+    ([case.md](case.md#how-it-works), "The rails").
 
 By Evidence gives a reconstructed or hypothetical engraving its class's dark shade (dark blue steel,
 dark pale bronze) and leaves a surviving one, the stones, the golden sphere with its rays and the phase sphere in
@@ -159,35 +160,26 @@ are "Saros fiducial marks, reconstructed" [J2020 §2] (step 37).
 
 ## Files
 
-- `Sources/Mechanism/Evidence.swift`: the three classes, the surviving and forced gears, and
-  each other kind of part with its class and source.
-- `Sources/Scene/ScenePart.swift`: a draw item with its name and class.
-- `Sources/Mechanism/Connections.swift`: each drawn part's name with its class (step 15).
-- `Sources/Scene/EvidenceView.swift`: the three looks (`Colors`), hiding, the recoloring and the legend.
-- `Sources/AntikytheraApp/AntikytheraApp.swift`: View → Colors and View → Hypothetical Parts (`ColorsChoice`); the panel's Colors group is in `SettingsPanel.swift`.
-- `Sources/Scene/Material.swift`: `blueSteel` and `darkBlueSteel`.
-- `Sources/Mechanism/MarkingEvidence.swift`: the dials' readings and the front's surviving
-  stretches, with their sources (step 27f); `Lettering.lost` in `GlyphMarks.swift`, and
-  `LetteringShape.Letters` for drawing a line's surviving or lost letters.
-- Each part is named where it is drawn (`MechanismScene`, `FrontDial`, `FrontGearTrains`,
-  `CircularPlate`, `CrankParts`, `BackDialPointers`), and its class comes from that name's entry
-  in `Connections` (since step 15).
+- The classes, with a source for each, in `Evidence`; each drawn part's name and class in
+  `Connections`; the dials' readings and the front's surviving stretches in `MarkingEvidence`,
+  and each line's lost letters in `Lettering`; all in Mechanism.
+- A line's surviving or lost letters drawn by `LetteringShape`, in Geometry.
+- In Scene: each part a `ScenePart`, named where it is drawn (`MechanismScene`, `FrontDial`,
+  `FrontGearTrains`, `CircularPlate`, `CrankParts`, `BackDialPointers`); the looks, hiding,
+  recoloring and legend in `EvidenceView`; `Material.blueSteel` and `darkBlueSteel`.
+- In App: View → Colors in `ColorsChoice`, View → Hypothetical Parts in the View menu
+  (`AntikytheraApp`), the panel's group in `SettingsPanel`.
 
-- Tests: `EvidenceTests` (the 30 surviving gears, only m3, n1 and n3 reconstructed among the
-  gears, the named parts' classes, arbors, nothing surviving held by a hypothetical part but q1 on
-  the 2021 rod), `EvidenceViewTests` (bronze never hypothetical and pale never surviving, hiding
-  drops exactly the hypothetical parts, By Evidence's colors and engraving shades, Bronze's
-  `bronzeTurnsEveryPaleMetalBronzeAndNothingElse`;
-  `theSurvivingRivetIsTheLowerPlates`, `restoredLettersInBronzeAndByEvidence`,
-  `lostMarkingsShowBlueWithTheTint`), `MarkingEvidenceTests` (each reading the letters the model
-  engraves there; the front's surviving stretches and 81 holes), `MarkingSplitTests` (the
-  surviving and lost halves make the whole line), `ConnectionAuditTests` (the catches named
-  apart); with the restored letters too: each inscription's `eachLetterStandsInItsPlace` and
-  clearance tests, `LetteringFontTests`, `CutawayTests/everyDrawnMeshIsClosed`, the exploded
-  view's layer test; the switches: `ControlChannelTests/leapStepStepRingAndMoonPhaseCommands`,
-  `LaunchOptionsTests/evidenceViewIsOffUnlessAskedFor` and `refusesWhatItCantDo`,
-  `EvidenceViewTests/renderDrawsWithTheEvidenceViewAskedFor`, `SavedSettingsTests`;
-  `ReferenceImageTests` (the plain look unchanged).
+- Tests: `EvidenceTests` (the surviving and reconstructed gears, the named parts' classes,
+  nothing surviving held by a hypothetical part but q1 on the 2021 rod), `EvidenceViewTests`
+  (bronze never hypothetical and pale never surviving, hiding exactly the hypothetical parts,
+  each look's colors and engraving, the restored letters and lost markings, `--render`),
+  `MarkingEvidenceTests` (each reading against the letters engraved there, the front's stretches
+  and holes), `MarkingSplitTests` (the two halves make the whole line), `ConnectionAuditTests`;
+  with the restored letters too, each inscription's placement and clearance tests,
+  `LetteringFontTests`, `CutawayTests`, `ExplodedViewTests`; the switches in
+  `ControlChannelTests`, `LaunchOptionsTests` and `SavedSettingsTests`; `ReferenceImageTests`
+  (the plain look unchanged).
 
 ## Known limits
 
@@ -224,7 +216,7 @@ are "Saros fiducial marks, reconstructed" [J2020 §2] (step 37).
 - Not verified by a test: the View menu's and the panel's items (looked at in the window at
   step 55).
 - No part's class is checked against the fragments themselves: the classes come from the
-  sources cited in `Evidence.swift`, not from the CT scans.
+  sources cited in `Evidence`, not from the CT scans.
 
 ## Decisions
 

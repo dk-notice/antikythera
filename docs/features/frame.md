@@ -109,31 +109,28 @@ arbors stay.
   bronze gears in front of it can be read from the back. The brackets and spacers are plain bronze.
   All are shown or hidden with the `main` plate setting (`Plate.main`).
 - **Depth overall**: b1's back face is 15.55 mm from the back plate's front face.
-  From the front plates' face to the back plate's back is 55.25 mm; the case, with room behind
-  for the Back Cover, is 66.35 mm deep, and about 104.7 mm with the Front Cover's molding (105.65 mm with its bead), against
+  The plates' own depth, front face to back: [back-gearing-3d.md](back-gearing-3d.md#how-it-works)
+  ("The front plates"); the case, with room behind
+  for the Back Cover, is 66.35 mm deep ([case.md](case.md#how-it-works)), and about 104.7 mm with the Front Cover's molding (105.65 mm with its bead), against
   the "something more than 80 mm from front to back" [IAM2016 §1.1].
 
 ## Files
 
-- `Sources/Mechanism/Frame.swift` (the plate's outline and holes, brackets, spacers);
-  `BackLayout.swift` (the plate's depth, `shaft`, `heldByBackPlate`); `FrontGearLayout.swift`
-  (the fixed tube's start); `BridgeOverD1.swift`; `Connections.swift`, `Evidence.swift`
-  (`mainPlate`, `frameFitting`, `d1BridgeSupport`, `lostD1Bridge`)
-- `Sources/Geometry/FrameShape.swift`; `BackPlateShape.swift` (the arbor holes)
-- `Sources/Scene/MechanismScene.swift`, `Sources/AntikytheraApp/SavedSettings.swift`, `Sources/Scene/ExplodedView.swift`
-  (spacers join layers); `Sources/Scene/Plate.swift` (`main`)
+- The plate, its holes, b1's brackets and spacers and d2's spacer in `Frame`; the bridge over d1
+  in `BridgeOverD1`; the plate's depth and each arbor's bearing in `BackLayout`; the fixed tube's
+  start in `FrontGearLayout`; the parts' holders and evidence classes in `Connections` and
+  `Evidence`; all in Mechanism.
+- Shaped by `FrameShape` and, for the back plate's arbor holes, `BackPlateShape`, in Geometry.
+  Drawn by `MechanismScene` as `Plate.main`, in Scene, where `ExplodedView` lets the spacers
+  join layers; an older saved plate list is read by `SavedSettings`, in App.
 
-- Tests: `FrameTests` (the plate between m1 and m2; every arbor held by it but f's; each arbor
-  clear of other gears along its whole length; every back gear's axis on the plate and within its width, only h1 overhanging its lower end (about 4.9 mm); the brackets over b1's
-  teeth and clear of the pillars and a1; the spacers in one ring where the CT has them, each
-  bracket within 1.5° of its CT direction; spacers and brackets clear of the gears in front of
-  the plate, d2's spacer clear of e1, the bridge over d1 clear of d1, c1, c2, b1 and its
-  spacers and brackets), `BackPlateShapeTests/plateIsTheRectangleLessTheSlot` (the
-  back plate's holes), `SavedSettingsTests/aPlateListKeptBeforeTheMainPlateShowsIt`,
-  `LaunchOptionsTests` and `ControlChannelTests/platesCommandShowsAndHidesThePlates` (the `main`
-  plate setting), `ConnectionAuditTests` and `OneTrainTests/nothingInATrainFloats` (the Main
-  Plate as a holder), `ExplodedViewTests`, `CutawayTests`, `ReferenceImageTests` (the stored
-  back-quarter-year frame).
+- Tests: `FrameTests` (the plate's place and size, every arbor held and clear along its length,
+  the brackets and spacers where the CT has them and clear of what turns beside them, the bridge
+  over d1 clear of d1, c1, c2 and b1), `CTRedrawsTests` (the drawn brackets and spacer measured
+  against the CT), `BackPlateShapeTests` (the back plate's holes), `ConnectionAuditTests` and
+  `OneTrainTests` (the Main Plate as a holder), `SavedSettingsTests`, `LaunchOptionsTests`,
+  `ControlChannelTests` (the `main` setting), `ExplodedViewTests`, `CutawayTests`,
+  `ReferenceImageTests` (`back-quarter-year`).
 
 ## Known limits
 

@@ -77,7 +77,7 @@ stopped by the manual reset reads "none until the pointer is reset".
 - **The Metonic calendar** (`MetonicCalendar`): the 235 cells are 19 Corinthian years of the
   months I Phoinikaios to XII Apellaios [J2020 Table 2], with month IV repeated in the intercalary
   years 1, 3, 6, 9, 11, 14 and 17 [J2020 §5]: twelve years of 12 months and seven of 13. Cell 1 is
-  year 1, month I.
+  year 1, month I. With 110 months of 29 days and 125 of 30, the cycle is 6,940 days.
 - **Games dial**: four quarters, years 1 to 4, each with two festivals: Isthmia and Olympia;
   Nemea and Naa; Isthmia and Pythia; Nemea and Halieia [J2020 Table 4]. The pointer is straight down when
   Metonic year 1 starts; year 1 begins a month later, where the tilted divider is ([layout.md](layout.md)).
@@ -103,7 +103,7 @@ own ranges.
 | FM1, the first full moon of the Saros dial, 205 BC May 12, 13:21 UT | [F2014-SI Table S6] | the epoch moment | Met exactly |
 | At FM1 the Saros pointer is 17/38 through cell 1 (full moon 17 of a month's 38 units after first crescent) | [F2014] | Saros 17/38 at FM1 | Met exactly. Cell 1 then starts April 29, 08:17 UT, 1.34 days after the true conjunction of April 28, 00:01 UT [F2014-SI Table S6]: where first crescent should be |
 | Exeligmos dial reads zero for the Saros cycle starting at FM1 | [CE2014, abstract] | Exeligmos 0 when Saros cell 1 starts | Met exactly |
-| Mean Sun at FM1: 46.53° in the model | [F2014; F2014-SI Table S5] | mean Sun 46.53° | Met exactly; the sky's mean Sun was 46.75°, so the model is 0.22° behind it |
+| Mean Sun at FM1: 46.53° in the model | [F2014; F2014-SI Table S5] | mean Sun 46.53° | Met exactly; the sky's mean Sun was 46.75° [F2014-SI Note S5], so the model is 0.22° behind it |
 | Moon at apogee at FM1 | [F2014; CE2014] | lunar anomaly 0 at FM1 | Met exactly; checked against the sky in step 6 |
 | Metonic year 1 begins with the month of the conjunction of 205 BC August 23, "or one or two days later" | [I2017 via J2020 §5] | Metonic cell 1 starts where Saros cell 5 does | Met: cell 1 starts August 25, 11:15 UT, about 1.6 days after that conjunction (about 21:00 UT on the 23rd, estimated from the May 27 new moon [F2014-SI Table S6] plus three mean months). Not exact: the dials run on mean months |
 | Metonic and Olympiad pointers straight down at the start of Metonic year 1 (a hypothesis) | [F2008-SI p.21; J2020 §5] | both 0 then | Met exactly |
@@ -118,20 +118,17 @@ Exeligmos pointer a little clockwise of its blank sector's middle).
 
 ## Files
 
-- `Sources/Mechanism/BackGearing.swift` (`Arbor`, `BackGearing`), `BackDials.swift` (positions and
-  readings by name), `MetonicCalendar.swift`, `Epoch.swift`, `Fraction.swift` (`modulo`)
-- `Sources/Mechanism/Readout.swift`
+All in Mechanism: the trains as exact `Fraction`s in `BackGearing` (with `Arbor`), the dials'
+positions and readings by name in `BackDials`, the calendar and its skipped days in
+`MetonicCalendar`, the starting readings in `Epoch`, and the readout's lines in `Readout`.
 
-- Tests: `BackGearingTests` (each pointer's rate against its period relation, 239 anomalistic
-  months per Saros [F2006], which arbors are hypothetical, no "q1"), `EpochTests` (each row of
-  the epoch check that has a moment, `metonicYearOneBeginsAtTheAugustConjunction`),
-  `BackDialsTests` (each dial closing after its cycle, the spirals' months in step),
-  `MetonicCalendarTests` (`nineteenYearsHold235MonthsWithIVRepeated`,
-  `everySurvivingMonthIsInItsCell` [J2020 Table 3], the Games, Callippic and Exeligmos readings,
-  `gamesYearChangesAtTheTiltedDividers`; the skipped days: `skippedDaysMakeTheCycle6940Days`,
-  `everySurvivingSkippedDayIsOnItsRadius` [IAM2016 §4.4 ii],
-  `skippedDaysAreSixtyFourOrSixtyFiveDaysApart`, `dayWithinTheMonthSkipsItsDay`),
-  `ReadoutTests` (the back dials read by name, `cellsReadUpToButNotPastTheirEnd`).
+Tests: `BackGearingTests` (each pointer's rate against its period relation, 239 anomalistic
+months per Saros [F2006], which arbors are hypothetical, no "q1"), `EpochTests` (each row of the
+epoch check that has a moment), `BackDialsTests` (each dial closing after its cycle, the spirals'
+months in step), `MetonicCalendarTests` (the months and intercalation, every surviving month in
+its cell [J2020 Table 3], the small dials' readings, the skipped days against the surviving
+numerals [IAM2016 §4.4 ii]), `ReadoutTests` (the back dials read by name, cells read up to but
+not past their end).
 
 ## Known limits
 

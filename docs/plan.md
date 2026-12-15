@@ -6,8 +6,8 @@ is on its page in `docs/features/`; what a step did and how it was checked is in
 (`git log --grep "Step 7c"`).
 
 **Status:** batches 1 to 9 done, `v1.0` released (the first full release). Batch 10, the
-portable core, under way: steps 68 to 73 done (finished-steps table); next, two light sessions,
-then step 74, batch-end checks and `v1.0.1`. Then batch 11, the web version. Both re-read with
+portable core, under way: steps 68 to 73 done (finished-steps table) and the docs rewritten to
+the retro's rules (a light session); next, a light session (the movie flake), then step 74, batch-end checks and `v1.0.1`. Then batch 11, the web version. Both re-read with
 the owner on 2026-12-14. The
 design is locked from step 53 on (owner, 2026-12-12): no later step changes a part's shape,
 size or place ([design-lock.md](features/design-lock.md)).
@@ -96,12 +96,6 @@ lines and the stale comments: recommended, owner OK'd, 2026-12-14):
 
 ### Batch 10 (v1.0.1) — The portable core
 
-- **Light session — the docs rewritten to the new rules** (workflow retro, recommended, owner
-  OK'd, 2026-12-14; `docs/howto.md`, "Project additions", "Docs for a step"): every feature
-  page's "Files" as main types and test suites, not paths; facts said once and linked;
-  `docs/how-it-works.md`'s folder table by each module's job; `docs/testing.md` by test groups.
-  No fact lost: a page's decisions, limits and sources stay. Before step 74, whose docs read
-  then checks the result.
 - **Light session — the movie flake and a compare script** (same retro): find and fix the
   `MovieTests` flake (`docs/bugs.md`, seen in steps 67 and 72); write
   `scripts/compare-outputs.sh`, recording before a change and comparing after, from
@@ -387,7 +381,7 @@ One line each; the feature page has the detail, the merge commit the record.
 | 54 | Batch-end checks, kept lean; `v0.6` released |
 | 55 | The views reworked: View → Colors, the View menu in groups, a Mechanism menu, the Settings panel in tabs ([evidence-view.md](features/evidence-view.md), [window-and-commands.md](features/window-and-commands.md)) |
 | 56 | Credit on exports: every picture written carries the reconstruction's credit and its record ([export-credit.md](features/export-credit.md)) |
-| 57 | M1 and M2 Macs: the studio light as half floats; `v0.7` a pre-release ([window-and-commands.md](features/window-and-commands.md), [releases.md](features/releases.md)) |
+| 57 | M1 and M2 Macs: the studio light as half floats; `v0.7` a pre-release ([lighting.md](features/lighting.md), [releases.md](features/releases.md)) |
 | 58 | Materials research in `docs/research.md`, "Materials and workmanship" |
 | 59 | Ambient occlusion, on by default ([lighting.md](features/lighting.md)) |
 | 60 | Soft shadows from the studio's lights, on by default ([lighting.md](features/lighting.md)) |

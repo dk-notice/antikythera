@@ -102,7 +102,7 @@ names any alternative in use in orange ("In use: 354 ring, re-anchored"), so non
 |---|---|---|
 | *View tab:* | | |
 | Colors | Bronze, Mark Hypothetical, By Evidence; Hide hypothetical parts ([evidence-view.md](evidence-view.md)) | `colors bronze\|marked\|evidence`, `hypothetical shown\|hidden` |
-| Show | Front plate, Back plate, Circular Plate, Ring display, Main Plate, Case, Front Cover, Back Cover, Earth's dome | `plates …` |
+| Show | Front plate, Back plate, Circular Plate, Ring display, Main Plate, Case, Front Cover, Back Cover, Earth's dome; which are shown by default: [back-gearing-3d.md](back-gearing-3d.md#decisions) | `plates …` |
 | One train | All parts, or one output's train ([one-train.md](one-train.md)); not kept between launches | `train <output>\|all` |
 | Labels | Gear, plate and bracket labels ([labels.md](labels.md)) | `labels on\|off` |
 | Lettering | The dials' words and the four long inscriptions in Greek or English ([english-lettering.md](english-lettering.md)) | `lettering greek\|english` |
@@ -196,7 +196,7 @@ scripts/control.sh date -204-08-11T20:51     # show that moment; "205 BC May 12 
 scripts/control.sh step -1 month             # step: a whole number of days, months or years
 scripts/control.sh run 30                    # run on at 30 days a second (negative: backwards); stop stops it
 scripts/control.sh camera 30 20 400          # orbit and zoom: yaw°, pitch°, distance in mm; three more numbers pan
-scripts/control.sh plates back               # which plates to draw; by default all but the two covers
+scripts/control.sh plates back               # which plates to draw
 scripts/control.sh capture frame.png         # save the window's frame, with the credit (--credit off at launch: without)
 scripts/control.sh readout                   # as --readout prints it
 scripts/control.sh defaults                  # every setting back to its default, the saved ones forgotten
@@ -205,7 +205,7 @@ scripts/control.sh defaults                  # every setting back to its default
 The commands are the ones in the tables above, plus `now`, `epoch`, `crank <turns>`,
 `view front|back|side`, `capture`, `readout`, `video` ([video.md](video.md)), `parts`
 ([single-parts.md](single-parts.md)) and `about`; the
-full list is `ControlCommand.swift`. Each prints the window's reply, one line such as
+full list is in `ControlCommand`. Each prints the window's reply, one line such as
 `date -0204-08-11 20:51:00` (one line per reading for `readout`; `run 30` answers `running 30 days a second from <date>`,
 `stop` `stopped at <date>` or `not running; date <date>`), or a line starting `error:`
 and exits 1; it exits 1 too when no reply comes (a dropped connection). For `capture` and `video` it makes a relative file name absolute: the channel
@@ -215,13 +215,13 @@ a socket nobody is listening on, and leaves it alone. A socket left by a window 
 `kill` is replaced by the next `--control`.
 
 An option the command doesn't use, two actions at once (`--render` with `--readout`) and unknown
-commands are refused rather than ignored (the rules are in `LaunchOptions.swift`): a bad option
+commands are refused rather than ignored (the rules are in `LaunchOptions`): a bad option
 prints the usage and exits 2, a failed `--render`, `--video` or `--layout` exits 1. `--render`
 draws 1280 × 800 pixels unless `--size` says otherwise (1 to 16384 a side; `--video`: 1920 ×
 1080, at most 8192). Without `--date` the window opens at the moment it was started and stays
 there; it doesn't follow the clock.
 
-The views `front` and `back` look at a face, and `side` at the right side (yaw 90), from 20° below, 400 mm from b1's center (enough for the whole back gearing), with a 30°
+The views `front` and `back` look at a face, and `side` at the right side (yaw 90), from 20° below, 400 mm from b1's center (enough for the whole back gearing, about 200 mm from the top of p1 to the bottom of h1; 300 mm fitted b1 alone), with a 30°
 field of view; dragging turns the view about the vertical and tilts it up to straight above or
 below; zooming goes from 40 to 1200 mm. Shift-dragging or right-dragging pans: the mechanism
 follows the pointer, the point in the middle of the picture moving exactly with it at any zoom, and the view then turns and
@@ -258,16 +258,12 @@ and orbits about the point panned to.
   ([finishes.md](finishes.md)), darkened by ambient occlusion and shadowed
   from the studio's three brightest lights ([lighting.md](lighting.md)), into a high-range image with 4 samples a pixel; the samples are
   averaged, tone-mapped (Khronos PBR Neutral) and blended over a dark gray background by how much
-  of the pixel the parts cover. `--render` averages 8 such pictures, each shifted within the
-  pixel; the window and `capture` draw one. No part reflects another. Lepine's ray
+  of the pixel the parts cover. Stills and movies average several such pictures, the window and
+  `capture` draw one, and no part reflects another ([lighting.md](lighting.md)). Lepine's ray
   tracing and depth of field were left out.
-- **Bronze** (`Material.bronze`): a metal of sRGB base color (0.94, 0.75, 0.54), roughness 0.3,
-  lightly toned bronze matched to photographs of uncirculated 95/5 bronze cents; the pins are
-  `Material.iron`, sRGB (0.42, 0.42, 0.43), roughness 0.45, pale iron if hypothetical
-  ([materials.md](materials.md)). Hypothetical parts are `Material.paleBronze`, sRGB (0.70, 0.66, 0.60), roughness
-  0.45, also chosen by eye; hypothetical front pointers over the pale rings are
-  `Material.darkPaleBronze`, a gray of sRGB (0.36, 0.34, 0.31), roughness 0.4; the date label's
-  last line says what the pale and gray parts are.
+- **Materials:** a lightly toned bronze, pins of iron, hypothetical parts in pale bronze, each
+  material's color and roughness on [materials.md](materials.md); the date label's last line says
+  what the pale and gray parts are.
 - **Control channel** (`ControlChannel`): a Unix-domain socket, `antikythera.sock` in macOS's
   temporary folder for the user (`getconf DARWIN_USER_TEMP_DIR`, under `/var/folders/`, which
   no other user can open; not the shared `/tmp`), or the path after `--control`. One connection per command: a line in, a reply out. A
@@ -281,30 +277,26 @@ and orbits about the point panned to.
 
 ## Files
 
-- `Sources/AntikytheraApp/`: `AntikytheraMain.swift` (entry), `LaunchOptions.swift`,
-  `AntikytheraApp.swift` (window, date label), `MechanismView.swift`, `Viewer.swift`,
-  `ControlCommand.swift`, `ControlChannel.swift`, `OrbitCamera.swift`, `MechanismFrame.swift` (the scene as a frame;
-  the scene itself is `Sources/Scene/MechanismScene.swift`), `ControlBar.swift` (the bar), the menus in `AntikytheraApp.swift` (`ViewMenu`, `MechanismMenu`), `CrankKnob.swift` (its crank knob), `SettingsPanel.swift` (the panel), `SavedSettings.swift` (settings kept between launches), `DateKeys.swift` (the keys), `DateEntry.swift` (typed dates),
-  `Running.swift`,
-  `MomentFromClock.swift` (the clock's date as a moment), `LayoutDrawing.swift`, `FrontLayoutDrawing.swift` and `TrainDrawing.swift` (`--layout`),
-  `AboutPanel.swift` (the version, the About panel, `--version`), `ConnectionAudit.swift`
-  (`--connections`: [connections.md](connections.md))
-- `Sources/Scene/`: what is drawn, with no platform of its own: `Material.swift`, `Camera.swift`,
-  `DrawItem.swift`, `Transform.swift`, `Cut.swift` (the cutaway's cut), `Finish.swift`,
-  `Age.swift`, and the views' choices (`Plate.swift`, `EvidenceView.swift`, `Cutaway.swift`,
-  `PartFinish.swift`, `ScenePart.swift`)
-- `Sources/Renderer/`: `FrameRenderer.swift`, `Shaders.metal`, `MeshShading.h`,
-  `CameraMatrices.swift`, `Transform+simd.swift`, `OffscreenImage.swift`, `RenderScene.swift`,
-  `GPUMesh.swift`, the ambient occlusion, shadows and supersampling ([lighting.md](lighting.md)), the finishes
-  (`Finishes.h`: [finishes.md](finishes.md)), the age ([age.md](age.md)), and the studio
-  light (`StudioEnvironment.swift`, `Environment.metal`, `EnvironmentMapping.h`, the `.hdr` file
-  in `Resources/`)
-- `scripts/control.sh`, `scripts/make-app.sh` (with `scripts/make-icon.swift`: [releases.md](releases.md))
-
+- In App: `AntikytheraMain` (the entry and the command-line outputs), `LaunchOptions`,
+  `AntikytheraApp` (the window, the date label and the menus), `MechanismView`, `Viewer`,
+  `ControlCommand`, `ControlChannel`, `OrbitCamera`, `ControlBar`, `CrankKnob`, `SettingsPanel`,
+  `SavedSettings`, `DateKeys`, `DateEntry`, `Running`, `AboutPanel` (the version, the About
+  panel, `--version`); the scene as one frame for the renderer (an extension of
+  `MechanismScene`); the clock's date as a moment (`Moment(Date)`); `--layout` in
+  `LayoutDrawing`, `FrontLayoutDrawing` and `TrainDrawing`; `--connections` in `ConnectionAudit`
+  ([connections.md](connections.md)).
+- In Scene, what is drawn, with no platform of its own: `MechanismScene`, `Material`, `Camera`,
+  `DrawItem`, `Transform`, `Cut`, `Finish`, `Age`, and the views' choices (`Plate`,
+  `EvidenceView`, `Cutaway`, `PartFinish`, `ScenePart`).
+- In the Renderer: `FrameRenderer` and its shaders, the camera's matrices, Scene's transforms as
+  Apple's `simd`, `OffscreenImage`, `RenderScene`, `GPUMesh`; the light ([lighting.md](lighting.md)), the finishes
+  ([finishes.md](finishes.md)), the age ([age.md](age.md)), and the studio light
+  (`StudioEnvironment`, with the `.hdr` file in `Resources/`).
+- `scripts/control.sh`, `scripts/make-app.sh` (the icon: [releases.md](releases.md)).
 - Tests (what each covers: [docs/testing.md](../testing.md)): `ControlChannelTests`,
   `LaunchOptionsTests`, `SavedSettingsTests`, `SettingsPanelTests`, `OrbitCameraTests`,
-  `RunningTests`, `DateEntryTests`, `ReadoutTests`, `ReferenceImageTests`, and
-  `ReconstructionOptionsTests/defaultsArePure2021`.
+  `RunningTests`, `DateEntryTests`, `IdleWindowTests`, `ReadoutTests`, `ReferenceImageTests`,
+  and `ReconstructionOptionsTests` (the defaults pure 2021).
 
 ## Known limits
 
@@ -343,6 +335,7 @@ and orbits about the point panned to.
   first frame.
 - Every action runs without the window, from the command line or over the control channel, a
   local socket driven by `scripts/control.sh`; no MCP server (owner, 2026-12-06).
+- The named views 400 mm from b1, to fit the gearing.
 - The Settings panel is a side panel in the window (an inspector), not macOS's separate Settings
   window: these settings change what the machine shows, so it stays in view beside them. The plates
   are in it too, so every switch is in one place (owner, 2026-12-07).
@@ -394,10 +387,3 @@ and orbits about the point panned to.
   reflect one patch of the studio and read as a flat disc (step 1).
 - The control channel ignores SIGPIPE for the whole process: setting `SO_NOSIGPIPE` on each
   connection didn't stop a hung-up client killing the app (step 1).
-- Lepine's studio turn (1.0 rad) and exposure (1.15) are kept as they were chosen there (step 1).
-- The studio light is decoded as half floats, which every Apple GPU filters, on every Mac alike, so
-  every Mac lights the parts from the same image the reference pictures were made with (step 57). Lepine's 32-bit floats only M3 and later
-  filter. The image itself loses nothing: the `.hdr` file's 8-bit mantissas fit half floats exactly
-  and its brightest lamp is 548, against half floats' 65,504 (`StudioLightTests`, which fails if a
-  new studio image doesn't fit). Its blurred levels are averaged in half floats, so pictures
-  differed from the 32-bit ones by at most 1 in 255 on under 2% of channels.

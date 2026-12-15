@@ -94,13 +94,12 @@ Once per Mac, it needs:
 
 ## Files
 
-- `scripts/make-release.sh`, `scripts/publish-release.sh`
-- `CHANGELOG.md` (each version's notes)
-- `scripts/make-app.sh` (the bundle, the icon, the version), `scripts/make-icon.swift`
-- `Sources/AntikytheraApp/AboutPanel.swift` (the version and credits)
-
-- Tests: `LaunchOptionsTests/versionStandsAlone` and `ControlChannelTests` (`about`): the version
-  and credits text. The scripts themselves have no automated test.
+- `scripts/make-release.sh` and `scripts/publish-release.sh`; `CHANGELOG.md`, each version's
+  notes.
+- `scripts/make-app.sh` (the bundle, the icon, the version) and `scripts/make-icon.swift`.
+- `AboutPanel`, in App: the version and credits.
+- Tests: `LaunchOptionsTests` (`--version`) and `ControlChannelTests` (`about`): the version and
+  credits text. The scripts themselves have no automated test.
 
 ## Known limits
 

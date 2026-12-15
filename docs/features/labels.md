@@ -71,7 +71,7 @@ shade of its part's tint.
 - **The fit** is Geometry's `GearLabelShape.fit`. The letters' outlines come from Routed Gothic
   Narrow (`fonts/routed-gothic-narrow.ttf`), baked with its kerning by the project's own
   TrueType reader as the engraved Greek is ([lettering.md](lettering.md)) and shipped as
-  "Antikythera Labels" (`Sources/Geometry/AntikytheraLabelsOutlines.swift`): OFL 1.1 reserves the
+  "Antikythera Labels" (`BakedFont.antikytheraLabels`): OFL 1.1 reserves the
   font's name to unmodified copies, and the app carries the license. They run clockwise round a circle, tops outward, the highest point
   0.25 mm inside the edge of the metal: the teeth's roots, or a crown gear's rim. A placement fits when every point along every letter's outline
   (at most 0.05 mm apart) is on metal with 0.25 mm to spare: inside the roots, clear of every hole
@@ -116,35 +116,25 @@ shade of its part's tint.
 
 ## Files
 
-- `Sources/Mechanism/GearLabel.swift`: a gear's text. `Sources/Mechanism/PartLabel.swift`: the
-  plates and brackets labeled, their faces and text.
-- `fonts/routed-gothic-narrow.ttf` and `fonts/routed-gothic-LICENSE.md`: the labels' font,
-  unchanged and not shipped, and its license, copied into the app by `scripts/make-app.sh`.
-  `Sources/Geometry/AntikytheraLabelsOutlines.swift`: its outlines as baked
-  (`scripts/bake-fonts.sh`).
-- `Sources/Geometry/GearLabelShape.swift`: the labels' font, the fit round a rim and the inlay's mesh;
-  `GearShape.outline` gives the face it is fitted to. `Sources/Geometry/PartLabelShape.swift`: the
-  straight fit on a face's grid.
-- `Sources/Scene/GearLabels.swift`: each gear's face, the labels built the first time they are shown, the
-  darker material. `Sources/Scene/PartLabels.swift`: each plate's and bracket's face, what
-  stands on it and in front of it, the labels built. `ScenePart.label`;
-  `MechanismScene.labeled`.
-- The switch: `LaunchOptions` (`--labels`), passed on by `AntikytheraMain` (`--render`,
-  `--video`) and `Movie.write`, `ControlCommand` (`labels`), `Viewer.labels`,
-  `SavedSettings`, `SettingsPanel`, the View menu in `AntikytheraApp`.
-
-- Tests: `GearLabelTextTests` (`everyLabelComesFromTheGearsData`,
-  `eachPartLabelSaysNameAndSource`: the text from the model's data), `GearLabelTests`
-  (`everyGearIsLabeledOnEachFace`, `largeGearsCarryTheWholeMark`,
-  `everyLabelIsOnItsGearAndClearOfOthers`: on its own metal and inside no other part, plates' and
-  brackets' labels too, with every option set; `labelsGoWithTheirGears`: one train, evidence,
-  exploded and cutaway), `PartLabelTests` (`everyListedFaceIsLabeled`,
-  `largePlatesCarryLargeLetters`, `circularPlateIsLabeledRoundItsRim`),
-  `CutawayTests/everyDrawnMeshIsClosed` (the labels' meshes closed),
-  `TrueTypeFontTests/labelsFontKernsAsCoreTextDid` and `everyLabelCharacterIsInTheLabelsFont`
-  (the font), and the switch:
-  `LaunchOptionsTests/labelsAreOffUnlessAskedFor`, `refusesWhatItCantDo`, `ControlChannelTests`
-  (`labels on` and `off`), `SavedSettingsTests/everySettingComesBackAtTheNextLaunch`.
+- The text: `GearLabel` (a gear's) and `PartLabel` (the plates and brackets labeled, their faces
+  and text), in Mechanism.
+- The fit and the inlay's mesh: `GearLabelShape` (round a rim, on the face `GearShape.outline`
+  gives) and `PartLabelShape` (straight, on a face's grid), in Geometry; the font's outlines as
+  baked, `BakedFont.antikytheraLabels`, in Geometry.
+- The font itself, unchanged and not shipped, with its license: `fonts/routed-gothic-narrow.ttf`
+  and `fonts/routed-gothic-LICENSE.md`; baked by `scripts/bake-fonts.sh`.
+- Drawing: `GearLabels` (each gear's face, the darker material) and `PartLabels` (what stands on
+  and in front of each plate's face), in Scene; `ScenePart.label`, `MechanismScene.labeled`.
+- The switch: `LaunchOptions`, `AntikytheraMain` and `Movie`, `ControlCommand` and `Viewer`,
+  `SavedSettings`, `SettingsPanel`, the View menu, in App.
+- Tests: `GearLabelTextTests` (the text from the model's data), `GearLabelTests` (every gear
+  labeled on each face, on its own metal and inside no other part, plates' and brackets' labels
+  too, with every option set; labels going with their gears in one train, evidence, exploded and
+  cutaway), `PartLabelTests` (every listed face labeled, large letters on large plates, the
+  Circular Plate round its rim, a fixed order), `PartLabelShapeTests`,
+  `CutawayTests` (the labels' meshes closed), `TrueTypeFontTests` (the labels' font and its
+  kerning); the switch in `LaunchOptionsTests` (off unless asked for), `ControlChannelTests`,
+  `SavedSettingsTests`.
 
 ## Known limits
 

@@ -64,14 +64,9 @@ Part II close up once the window is exploded.
 ## How it works
 
 **The text** is `BackCoverInscription.partOne` and `partTwo`, one string per line, one character
-per letter's place, typed as `InscriptionLetter` reads them (the same code the Back Plate,
-Front Cover and Parapegma inscriptions use):
-
-- a capital is a letter read on the plate (uncertain, dotted ones included);
-- a small letter is one the editors restore;
-- `·` is a letter lost but not restored, or a trace;
-- `_` is a letter's width left blank (the edition's *v*);
-- a combining macron after a letter puts a bar over it.
+per letter's place, typed as `InscriptionLetter` reads them, the same way as the Back Plate
+Inscription's: capitals read, small letters restored, `·` lost, `_` blank
+([back-plate-inscription.md](back-plate-inscription.md#how-it-works)).
 
 Each line's comment gives the edition's line as printed (Part I line 26's with the 2021
 authors' α). Some details are left to the typing:
@@ -122,21 +117,18 @@ line's Greek letters stay where `lettering` puts them.
 
 ## Files
 
-- `Sources/Mechanism/BackCoverInscription.swift`: the text, the sizes, where each line goes
-- `Sources/Mechanism/InscriptionLetter.swift`: reading a typed line into letters' places,
-  shared with `BackPlateInscription`, `FrontCoverInscription` and `ParapegmaInscription`
-- `Sources/Mechanism/GlyphMarks.swift`: `Lettering`, with straight lines read from the front
-- `Sources/Geometry/LetteringShape.swift`: drawing a straight line read from the front
-- `Sources/Scene/MechanismScene.swift`: the engraved letters on the Back Cover
-- `Sources/Mechanism/Connections.swift`: the part's entry
-- `Sources/Mechanism/IAM2016Translations.swift`: the English (CC BY-NC 4.0, step 27j)
+The text, its sizes and where each line goes are `BackCoverInscription`, in Mechanism, which
+reads its typed lines through `InscriptionLetter`, as the other three long inscriptions do; the
+English is `IAM2016Translations` (CC BY-NC 4.0, [english-lettering.md](english-lettering.md));
+the part's entry is in `Connections`. The letters are `Lettering` values (straight lines read
+from the front), shaped by `LetteringShape`, in Geometry, and engraved on the Back Cover by
+`MechanismScene`, in Scene.
 
-- Tests: `BackCoverInscriptionTests` (each line's surviving letters against IAM2016, typed again
-  in the test; each letter in its place, read from the front, on the cover clear of its catches,
-  not touching; the measured spacing and the placement on the Exeligmos dial; the catches and not-touching tests
-  run in both languages), `LongInscriptionEnglishTests` (the English lines' starts, squeeze, restored
-  words and untranslated lines), `CoverClearanceTests/everythingStaysClearOfTheCovers` (the
-  letters clear of the deepest back part).
+Tests: `BackCoverInscriptionTests` (the surviving letters against IAM2016, typed again in the
+test; each letter's place, the measured spacing, Part II's lines level with the Exeligmos
+dial; clear of the catches and not touching,
+in both languages), `LongInscriptionEnglishTests` (the English lines), `CoverClearanceTests`
+(the letters clear of the deepest back part).
 
 ## Known limits
 

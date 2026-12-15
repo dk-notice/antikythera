@@ -30,8 +30,8 @@ arbor and tubes, stay with the plates hidden.
   fraction [F2021-SI p.53]; `angle(at:)` takes off the whole turns exactly, then turns what is
   left into radians, clockwise seen from the front [F2021-SI §4.1.2]. The angle is measured from
   where Fragment A shows the spokes, and at the epoch b1 has already turned 16.53°
-  (`MainDrive.turnsAtEpoch`): the Date pointer, fixed on b1 along Spoke A, then points at the
-  mean Sun, 46.53° on the zodiac ([layout.md](layout.md), the front face).
+  (`MainDrive.turnsAtEpoch`), so that the Date pointer points at the mean Sun
+  ([layout.md](layout.md#how-it-works-the-front-face), "b1 against the zodiac").
 - **Shape:** `GearShape` draws 223 even triangular teeth from the root circle (63.8 mm) to the
   tip circle (65.0 mm), 2.7 mm thick [F2021-SI Table S8]. The four spokes A to D stand at 1, 4, 7
   and 10 o'clock [F2021-SI §5.1], and Spokes B and C have round holes 27.0 and 25.6 mm from the
@@ -73,21 +73,14 @@ arbor and tubes, stay with the plates hidden.
 
 ## Files
 
-- `Sources/Mechanism/MainDrive.swift`, `GearSpec.swift`
-- `Sources/Geometry/GearShape.swift` (with `SpokeLayout`), and from Lepine `Outline.swift`,
-  `Triangulation.swift`, `Extrusion.swift`, `Mesh.swift`
-- `Sources/Scene/MechanismScene.swift`: places b1 at its angle
-- `Sources/Mechanism/FrontGearLayout.swift` (the central disk's and rivets' sizes) and
-  `Sources/Scene/FrontGearTrains.swift` (draws them and Spoke C's flat)
-
-- Tests: `MainDriveTests` (b1's turns from the date, exact over 2,600 years),
-  `FrontLayoutTests` (b1 at 16.53° at the epoch, the Date pointer on the mean Sun),
-  `GearShapeTests` (a closed solid, teeth on the published circles, the spokes and every feature
-  of Fig. S12; `spokeAsFlatIsSunkIntoB1sFront`, `spokeCsRingStandsOutPastTheSpokesSides`),
-  `FrontGearLayoutTests/nothingCollides` (the central disk and rivets clear of the spokes' arbors
-  and Spoke D's block), `theHubsRivetsAreInTheHubClearOfTheHole` (each rivet inside the disk and clear
-  of b1's hole), `ReferenceImageTests` (front and back, 92 days after the epoch, in
-  `Tests/AppTests/References/`).
+- b1's turns in `MainDrive` and its published numbers in `GearSpec`, in Mechanism, with the
+  central disk's and rivets' sizes in `FrontGearLayout`; shaped by `GearShape` with `SpokeLayout`,
+  in Geometry, on Lepine's `Outline`, `Triangulation`, `Extrusion` and `Mesh`; placed at its angle
+  by `MechanismScene`, and the disk, rivets and Spoke C's flat by `FrontGearTrains`, in Scene.
+- Tests: `MainDriveTests` (b1's turns from the date, exact over 2,600 years), `FrontLayoutTests`
+  (b1 at 16.53° at the epoch), `GearShapeTests` (a closed solid, the teeth, spokes, flats and holes
+  of Fig. S12), `FrontGearLayoutTests` (the central disk and rivets in place and clear),
+  `ReferenceImageTests` (front and back, 92 days after the epoch, in `Tests/AppTests/References/`).
 
 ## Known limits
 
@@ -105,9 +98,9 @@ arbor and tubes, stay with the plates hidden.
 
 ## Decisions
 
-- Unturned b1 has its spokes at 1, 4, 7 and 10 o'clock, as in Fragment A (step 1); at the epoch
-  it has turned 16.53° from there, so the Date pointer along Spoke A reads the mean Sun (step 3b,
-  owner, 2026-12-06).
+- Unturned b1 has its spokes at 1, 4, 7 and 10 o'clock, as in Fragment A (step 1). Why it has
+  turned 16.53° at the epoch (the Date pointer along Spoke A):
+  [layout.md](layout.md#decisions).
 - The rim begins 56.0 mm from the axis and Spokes A and C are 15.0 mm wide, measured [FJ2012
   §2.6], replacing step 1's chosen 57.0 mm rim (step 3b). Checked on Fragment A's CT in step 51
   (docs/research.md, "The CT checks"): A reads 15.2 and 14.6 (± 0.4) at 35 and 45 mm out and C
