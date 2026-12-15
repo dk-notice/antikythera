@@ -12,7 +12,8 @@ Shows the bronze at one of three ages, youngest first:
 
 Only the plain bronze ages: the gears, plates, rings and arbors. The dark bronze of the
 pointers and the Main Plate keeps the pointers readable against their plates, pale still means
-hypothetical, and iron, wood, gold, silver and the stones keep their colors. In the Bronze and
+hypothetical, and iron, wood, gold, silver and the stones keep their colors (in Mark
+Hypothetical and By Evidence those are pale or blue by their class: [evidence-view.md](evidence-view.md)). In the Bronze and
 By Evidence looks, every part drawn in plain bronze ages too.
 
 Not "as found": the corroded look of the fragments is not wanted ([ideas.md](../ideas.md), "Not

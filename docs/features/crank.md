@@ -82,7 +82,7 @@ overflow.
   Every size is chosen. Wood by default, drawn as a warm mid-brown cedar (`Material.turnedWood`), lighter than the
   case's wood so it reads against the wall beside it; bronze as the setting
   (`ReconstructionOptions.KnobMaterial`), the same shape. The bronze one is pale, and the pin pale
-  bronze, as hypothetical (Mark Hypothetical; the Bronze look draws them bronze); the evidence view tints both pale. The knob stays within the box's depth.
+  bronze, as hypothetical (Mark Hypothetical; the Bronze look draws them bronze); the evidence view tints both pale. The cedar knob is pale too in Mark Hypothetical and By Evidence, and cedar in Bronze (owner, 2026-12-15). The knob stays within the box's depth.
 - **The bar's knob** (`CrankKnob`): each bit of a drag sends `crank` with a whole number of
   720ths of a turn, the shortest way round from the last point, and keeps what is left over for
   the next bit, so a whole circle sends exactly one turn. A drag through the knob's middle waits
