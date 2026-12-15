@@ -5,14 +5,12 @@ result), committed. How a finished feature works, which tests guard it and why i
 is on its page in `docs/features/`; what a step did and how it was checked is in its merge commit
 (`git log --grep "Step 7c"`).
 
-**Status:** batches 1 to 9 done, `v1.0` released (the first full release). Batch 10, the
-portable core, under way: steps 68 to 73 done (finished-steps table) and the docs rewritten to
-the retro's rules and the movie flake and a compare script (two light sessions); next, step 74, batch-end checks and `v1.0.1`. Then batch 11, the web version. Both re-read with
-the owner on 2026-12-14. The
+**Status:** batches 1 to 10 done, `v1.0.1` released. Next, batch 11, the web version, from
+step 75 (re-read with the owner on 2026-12-14). The
 design is locked from step 53 on (owner, 2026-12-12): no later step changes a part's shape,
 size or place ([design-lock.md](features/design-lock.md)).
 
-Contents: how the batches work; the next two batches; later batches; not scheduled; finished batches;
+Contents: how the batches work; the next batch; later batches; not scheduled; finished batches;
 finished steps; batch-end checks.
 
 ## How the batches work (Part 2)
@@ -52,7 +50,7 @@ Part 1 (steps 0–9b) built a first working version; Part 2 improves it in batch
   - guide mode describes dials the inscriptions batch drew; the guided tour needs the keyframed
     camera.
 
-## Next: Batch 10 (v1.0.1) — The portable core, then Batch 11 (v1.1) — The web version
+## Next: Batch 11 (v1.1) — The web version
 
 Decided (owner, 2026-12-10):
 
@@ -93,10 +91,6 @@ lines and the stale comments: recommended, owner OK'd, 2026-12-14):
   Stopping at the Mac app, and drawing the web version with Three.js over the WebAssembly core,
   were considered and declined: the Mac-only start was deliberate, and now that others may be
   interested the web version is wanted.
-
-### Batch 10 (v1.0.1) — The portable core
-
-- **74 — Batch-end checks and v1.0.1:** the Mac release, its new labels its visible change.
 
 ### Batch 11 (v1.1) — The web version
 
@@ -273,6 +267,7 @@ One line each; the steps are in the next table, the record in each batch-end mer
 | 7 | Ready for release | 55–57 | `v0.7`, `v0.7.1` (pre-releases) | Clearer views, honest exports, every Apple silicon Mac. Closed early when materials and light moved before the release (owner, 2026-12-13); its batch-end checks folded into batch 8's |
 | 8 | Materials and light | 58–64 | `v0.8` (pre-release) | Without ray tracing and with only Metal features WebGPU has, so the web version lights the same; three light sessions between its steps; no part's shape, size or place changed; `v0.8` seen working on an M1 with macOS 15 |
 | 9 | The release | 65–67 | `v1.0` | The first full release, seen working on an M1 with macOS 15 (owner, 2026-12-14). Step 65 split in three (recommended, owner OK'd, 2026-12-13) |
+| 10 | The portable core | 68–74 | `v1.0.1` | Mechanism, ModernSky, Geometry and the new Scene free of Apple's frameworks, built to WebAssembly by the new WebCore and checked against the Mac; the labels in Antikythera Labels |
 
 ## Finished steps
 
@@ -393,11 +388,27 @@ One line each; the feature page has the detail, the merge commit the record.
 | 71 | The Scene module's foundation: materials, finishes, age, cut, camera, draw items and the views' choices moved out of the Renderer and App into a platform-neutral module, with its own `Transform`; `SceneTests`; the step split, 72 placing the parts ([web-core.md](features/web-core.md)) |
 | 72 | The parts placed in Scene: every part's place for a moment, the exploded view, the labels, the parts filter and the design manifest moved from the App; Scene's `MeshList` numbers every mesh and the renderer copies it to the GPU; `Transform` with Apple's turns to the last bit; `DesignLockTests` in `SceneTests`, with no GPU ([web-core.md](features/web-core.md)) |
 | 73 | The core in WebAssembly: WebCore, a seventh module, hands the readout, meshes, parts and design manifest to JavaScript; `Web/core/` builds one 3.24 MB (gzipped) file and `check.sh` compares it with the Mac; step 68's probe folded in ([web-core.md](features/web-core.md)) |
+| 74 | Batch-end checks and v1.0.1: the code and docs changed since v1.0 read; the web core refuses inputs WebAssembly would wrap ([web-core.md](features/web-core.md)) |
 
 ## Batch-end checks
 
 One line per batch: what came back and where it went. The detail is in each batch-end merge.
 
+- **Batch 10 (step 74, 2026-12-14):** aimed at what changed since v1.0, as step 67 had read
+  everything (recommended, owner OK'd, 2026-12-14). Fresh-eyes code review (Opus) of the code
+  since v1.0, 10 points: 3 fixed (`core.js` refuses numbers WebAssembly would wrap; WebCore
+  refuses a wrong option count or long date before reading, which trapped the core, with a
+  refusals check in `check.mjs` shown failing on the planted fault; a parts-filter test that
+  GPU noise alone could pass), 7 parked under Tools in `docs/ideas.md` for steps 75 and 76 (the
+  web core's hand-kept layouts and loose ends). Docs: the 57 changed since v1.0 read by 4
+  Sonnet readers, 16 points: 9 corrected, 7 not taken (step numbers as history in
+  `how-it-works.md`, `testing.md`, `ASSETS.md`, `accuracy.md`, and the step-68 probe's sizes in
+  `web-core.md`, left as before). No outside review (offered before batch 11, owner,
+  2026-12-14). A full run 677 tests in 32.4 s, so no hunt for slow tests. Renders, readouts and a
+  movie at both ends of the date range looked right; `Web/core/check.sh` all same.
+  `scripts/compare-outputs.sh` v1.0 against v1.0.1: 11 of 25 outputs differ, all holding
+  lettering, labels or the Callippic scale (the manifest's changes only in lettering). `state.md`
+  303 → 298 lines (the Now lines; the batch order a pointer to this file), `plan.md` 465 → 476 (this note). Accuracy unchanged.
 - **Batch 9 (step 67, 2026-12-14):** the whole docs audited, as batch 6 had left for this step:
   9 Sonnet readers over the README, `how-it-works.md`, `testing.md`, `howto.md`, `ASSETS.md`, the
   changelog and all 44 feature pages; about 90 points, nearly all corrected (most of them build

@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-14 (light session: movie parts filter, test noise; step 74 next)
+Updated: 2026-12-14 (step 74: batch 10's end, v1.0.1; step 75 next)
 
 Last workflow retro: 2026-12-14.
 
@@ -27,11 +27,10 @@ Keeping it short without losing anything:
 
 ## Now
 
-- `v1.0` is published (batch 9; `docs/plan.md`, finished batches).
-- Batch 10, the portable core (`v1.0.1`), under way; then batch 11, the web version (`v1.1`).
-  Both re-read with the owner and written out (owner, 2026-12-14: `docs/plan.md`).
-- Steps 68 to 73, the docs' rewrite and three light sessions done.
-- Next: step 74, batch-end checks and `v1.0.1` (`docs/plan.md`, batch 10).
+- Batch 10, the portable core, done: `v1.0.1` released (step 74; `docs/plan.md`, finished
+  batches).
+- Next: batch 11, the web version, from step 75 (`docs/plan.md`). Offer the owner an outside
+  review of Scene, WebCore and `Web/core/` at its start (owner, 2026-12-14).
 - Fragment A's CT readings and pictures: `reference/PAK2018-CT/`, outside git ([ASSETS.md](ASSETS.md)).
 
 ## Decisions that steer future work
