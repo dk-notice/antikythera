@@ -24,7 +24,7 @@ rim along the same radius. The rod is pale, as every hypothetical part. From the
 ![The same with the dome hidden](moon-cylinder-rod.png)
 
 *The dome hidden: the crown gear q1 comes up through its hole in the disc and turns the rod.
-(The same, after `plates back,front,circular,display,main,case`.)*
+(The same, after `plates back,front,circular,display,main,case,cylinder`.)*
 
 ![The cylinder as Fragment C has it](moon-cylinder-wright.png)
 
@@ -56,12 +56,19 @@ To see inside it:
 ```
 .build/release/Antikythera --render behind.png --date -204-06-03T06:00 --view back --plates none --moon-cylinder wright \
   --parts "only Moon phase cylinder,Moon phase cylinder spacer,Moon pointer,Moon phase sphere,Moon phase sphere arbor,q1,b0,central arbor"
-.build/release/Antikythera --render cut.png --date -204-05-12T13:21 --view side --cutaway half --plates front,display,dome
+.build/release/Antikythera --render cut.png --date -204-05-12T13:21 --view side --cutaway half --plates front,display,dome,cylinder
 ```
 
 In a window, `scripts/control.sh parts only …` does the same ([single-parts.md](single-parts.md)).
 Leaving `dome` out of `--plates` hides the Earth's dome, so q1 shows where it comes through the
-disc. The phase gearing is a setting ([moon.md](moon.md)).
+disc. Leaving `cylinder` out (View → Plates → Moon phase cylinder) hides the drum, its spacer
+and the dome on it, so b0, q1 and the phase gearing under the disc show, turning; the Moon
+pointer, the phase sphere and its rod or arbor stay. The phase gearing is a setting
+([moon.md](moon.md)).
+
+```
+.build/release/Antikythera --render gearing.png --date -204-06-03T06:00 --view front --plates front,back,circular,display,main,case,dome
+```
 
 ## How it works
 
@@ -236,7 +243,10 @@ groove behind the disc and nothing on the front ([evidence-view.md](evidence-vie
   has them, not a 4.4 mm open slot round the drum (owner, 2026-12-11, step 40).
 - The spacer between the cylinder and the Dragon Hand (owner, 2026-12-11), a hair above the part
   below it: the one place on the front where a part stands closer than the 0.3 mm gap.
-- The cylinder is always drawn, with the pointer and sphere fixed to it; the `dome` plates entry
+- The cylinder has its own plates entry, `cylinder`, shown by default (owner, 2026-12-15):
+  hidden, it takes its spacer and the dome standing on it, never leaving the dome floating, and
+  leaves the pointer, the sphere with its rod or arbor, and the phase gearing, so the gearing
+  can be watched (`PhaseDeviceTests/hidingTheCylinderShowsThePhaseGearing`). The `dome` entry
   hides only the dome.
 - The Moon's parts hang from `FrontDial.cylinderBack`, the disc's inside face, down to
   `moonReach`, the rim (the sphere's arbor is `phaseAxleMiddle`, 0.19 mm in front of that face

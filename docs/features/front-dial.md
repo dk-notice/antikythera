@@ -12,8 +12,9 @@ Draws the front dial as the 2021 model has it, moving with the date:
   until `step-ring` in manual. With `--calendar-ring 354`, the ring has 354 marks and holes and a
   lunar-day pointer reads it ([lunar-ring.md](lunar-ring.md)).
 - **The Moon phase cylinder** of Fragment C over the display's middle, carrying the phase sphere
-  and the Moon pointer ([moon-cylinder.md](moon-cylinder.md)), and **the Earth's dome** on it
-  [F2021 Fig. 7], with its own plates entry, `dome` ([ring-markings.md](ring-markings.md)).
+  and the Moon pointer ([moon-cylinder.md](moon-cylinder.md)), with its own plates entry,
+  `cylinder`, and **the Earth's dome** on it [F2021 Fig. 7], with its own, `dome`
+  ([ring-markings.md](ring-markings.md)).
 - **The ring display** [F2021 Fig. 7]:
   - the narrow Date ring with its short Date pointer (the mean Sun), reaching over the zodiac to
     the calendar;

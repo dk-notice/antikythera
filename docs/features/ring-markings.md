@@ -52,8 +52,8 @@ panel in the window, `dome` in `--plates` or the `plates` command). Hidden, it s
 gearing it covers. The markings go with the ring display (`display`).
 
 ```
-.build/release/Antikythera --render hub.png --date -203-02-20 --view front --plates front,back,circular,display,main,case
-scripts/control.sh plates front,back,circular,display,main,case   # a running window, the dome hidden
+.build/release/Antikythera --render hub.png --date -203-02-20 --view front --plates front,back,circular,display,main,case,cylinder
+scripts/control.sh plates front,back,circular,display,main,case,cylinder   # a running window, the dome hidden
 ```
 
 ## How it works

@@ -38,17 +38,17 @@ battens run down the sides of the Main Plate behind. The knob is outside the rig
 
 ![The Front Cover over the dial](covers.png)
 
-*The same moment with the Front Cover shown (`--plates back,front,circular,display,main,case,dome,front-cover`):
+*The same moment with the Front Cover shown (`--plates back,front,circular,display,main,case,dome,front-cover,cylinder`):
 the plate in its molding over the dial, the Parapegma Plates open above and below.*
 
 ## How to use it
 
 ```
-.build/release/Antikythera --render case.png --date -204-08-12T13:21 --view front --plates back,main,circular,display,case,dome --credit off   # the picture above
-.build/release/Antikythera --render side.png --view side --plates back,front,circular,display,main                         # the gearing from the side, case hidden
-scripts/control.sh plates back,front,circular,display,main                                                                # a running window: hide the case
-.build/release/Antikythera --render covers.png --date -204-08-12T13:21 --view front --plates back,front,circular,display,main,case,dome,front-cover --size 960x600 --credit off   # the second picture
-scripts/control.sh plates back,front,circular,display,main,case,dome,front-cover,back-cover                               # a running window: both covers on
+.build/release/Antikythera --render case.png --date -204-08-12T13:21 --view front --plates back,main,circular,display,case,dome,cylinder --credit off   # the picture above
+.build/release/Antikythera --render side.png --view side --plates back,front,circular,display,main,cylinder                         # the gearing from the side, case hidden
+scripts/control.sh plates back,front,circular,display,main,cylinder                                                                # a running window: hide the case
+.build/release/Antikythera --render covers.png --date -204-08-12T13:21 --view front --plates back,front,circular,display,main,case,dome,front-cover,cylinder --size 960x600 --credit off   # the second picture
+scripts/control.sh plates back,front,circular,display,main,case,dome,front-cover,back-cover,cylinder                               # a running window: both covers on
 ```
 
 In the window: View → Plates → Case, Front Cover, Back Cover. Hiding the case hides the walls,

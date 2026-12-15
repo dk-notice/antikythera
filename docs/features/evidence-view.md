@@ -66,7 +66,7 @@ Circular Plate and the Date tube), so it differs from Bronze in more than the re
 
 ![The back with the plates hidden, tinted](evidence-back.png)
 
-(`--render evidence-back.png --date -204-05-12 --view back --plates front,circular,display --colors evidence --size 800x600 --credit off`.)
+(`--render evidence-back.png --date -204-05-12 --view back --plates front,circular,display,cylinder --colors evidence --size 800x600 --credit off`.)
 
 ![The back dials tinted: the readings dark, the rest blue](evidence-dials.png)
 
@@ -83,7 +83,7 @@ middle and scaled to 800 × 600.)
   and `--hypothetical shown|hidden`.
 
   ```
-  .build/release/Antikythera --render evidence.png --date -204-05-12 --view back --plates front,circular,display --colors evidence
+  .build/release/Antikythera --render evidence.png --date -204-05-12 --view back --plates front,circular,display,cylinder --colors evidence
   .build/release/Antikythera --render proven.png --date -204-05-12 --colors evidence --hypothetical hidden
   .build/release/Antikythera --render new.png --date -204-05-12 --colors bronze
   ```

@@ -106,8 +106,8 @@ days); and runs the mechanism on, forwards or backwards, from an hour to a year 
   Hypothetical (hypothetical parts pale) or By Evidence (bronze survives, blue is
   reconstructed, pale is hypothetical, the restored letters in blue); View → Hypothetical Parts →
   Hide leaves only what the evidence supports. View → Plates shows or hides the front and back
-  plates, the Circular Plate, the Main Plate, the front's ring display, the case and the Earth's
-  dome, and puts on the Front and Back Covers; View → Show Train shows one output's train alone,
+  plates, the Circular Plate, the Main Plate, the front's ring display, the case, the Earth's
+  dome and the Moon phase cylinder (to see the phase gearing under it), and puts on the Front and Back Covers; View → Show Train shows one output's train alone,
   from the crank; View → Labels (⌥⌘L) stamps each gear's name, teeth and source on it, and each
   plate's and bracket's name and source; View → English Lettering engraves the dials' words and
   the four long inscriptions in English, as the editions translate them

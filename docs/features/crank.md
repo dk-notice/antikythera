@@ -30,7 +30,7 @@ scripts/control.sh crank -0.25     # back a quarter turn; 1/4 works too
 scripts/control.sh view side
 scripts/control.sh knob bronze      # the knob in bronze; knob wood puts it back
 .build/release/Antikythera --readout --date -204-08-11T20:51   # "crank turns since epoch: …"
-.build/release/Antikythera --render side.png --date -204-05-12T13:21 --view side --plates back,front,circular,display,main
+.build/release/Antikythera --render side.png --date -204-05-12T13:21 --view side --plates back,front,circular,display,main,cylinder
 ```
 
 `crank` answers as `date` does (`crank 1` at the epoch: `date -0204-07-30 04:12:07`). It takes a whole number, a decimal

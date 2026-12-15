@@ -51,7 +51,7 @@ back,front,circular,display,main,case,front-cover --size 1000x1000 --credit off`
 The Front Cover is hidden by default. Show it and look from the front:
 
 ```
-.build/release/Antikythera --render fci.png --view front --plates back,front,circular,display,main,case,front-cover --date -204-08-25T12:00
+.build/release/Antikythera --render fci.png --view front --plates back,front,circular,display,main,case,front-cover,cylinder --date -204-08-25T12:00
 ```
 
 In English, add `--lettering english`.
