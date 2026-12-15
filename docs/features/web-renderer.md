@@ -121,15 +121,17 @@ drawing without shadows or without occlusion on every front and back case, but n
 - The three shadow maps take 192 MB of GPU memory, made at load and kept, where the Mac lets
   them go when Shadows is turned off. A device short of memory fails at load, unless the page
   is opened with `?shadows=off` ([web-viewer.md](web-viewer.md#measuring-its-speed)), which never
-  makes them. Desktop first; phones untried.
+  makes them. Desktop first; an iPhone 18 Pro drew with them (step 76d), other phones untried.
 - One pass and no history, as the Mac's window: a line thinner than a pixel, such as the
   engraved dividers between the back dials' cells at 960 × 600, breaks into dots where the
   Mac's 8-pass still shows a faint line. The Mac's window draws one pass too, so it should break
   up alike at that size in pixels (a guess: the window was looked at only at 4080 × 2420, where
   the dividers are solid lines).
-- Checked in Chrome on this Mac (Apple GPU, Metal) only; Safari on this Mac only run through the
-  benchmark ([web-viewer.md](web-viewer.md#measuring-its-speed)), its pictures not compared. Edge,
-  Firefox and other GPUs are untested. A browser with no `navigator.gpu` at all shows the message but wasn't tried.
+- Checked in Chrome on this Mac (Apple GPU, Metal) only; Safari on this Mac and on an iPhone 18 Pro
+  only run through the benchmark ([web-viewer.md](web-viewer.md#measuring-its-speed)), its pictures not compared. Edge,
+  Firefox and other GPUs are untested. Safari is 5 to 9 times slower than it could be under the
+  4× multisampling, which it shades a sample at a time (WebKit bug 326660; measured in
+  [web-viewer.md](web-viewer.md#measuring-its-speed); step 76f). A browser with no `navigator.gpu` at all shows the message but wasn't tried.
 - `check.py` needs Chrome at its usual place in `/Applications`, and runs only by hand: no test
   in `scripts/test.sh` drives a browser.
 - `UniformLayoutTests` lives in AppTests, which needs Metal, so it runs only in the Mac's

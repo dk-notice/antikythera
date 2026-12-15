@@ -96,6 +96,17 @@ worth keeping goes in the feature page's "Decisions".
   switch between a visitor's and a student's set of controls (raised in the web interface's
   design, 2026-12-15; not taken up then).
 
+## Look on the web
+
+- **Adaptive quality** (step 76d, 2026-12-15): the page watches its own frame rate for the
+  first seconds and steps down (shadows off, then density 1.5) if a device is slow. Not needed
+  once 76f is in: every device measured then runs at 60 fps at full quality; worth it if a
+  slower phone or GPU is found.
+- **Cheaper soft shadows** (Gemini's review at step 76d, 2026-12-15): about 240 shadow-map
+  reads a pixel (three lights, a 16-gather blocker search and two 32-tap filters); fewer taps,
+  or the specular filter skipped where the reflection misses the light, would cut it. Changes
+  the look, so the Mac's shaders change with the web's; not needed once 76f is in.
+
 ## Tools
 
 Debugging and picture tools parked when the design was locked (owner, 2026-12-12).

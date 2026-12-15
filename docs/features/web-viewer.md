@@ -66,27 +66,35 @@ with a normal unpaced time, unmarked: run it in view. Above the table, the GPU t
 gave (WebGPU's adapter information) and the multisampling: a user agent says "Intel Mac OS X" on every Mac, Apple
 silicon included.
 
-Step 76d's results, at the same canvas (4080 × 2316, a full-screen window on this MacBook Pro,
-M4 Max, macOS 27):
+Step 76d's results (fps, unpaced ms). The Mac: a MacBook Pro, M4 Max, macOS 27, a full-screen
+window (4080 × 2316). The iPhone: an iPhone 18 Pro on battery, Low Power Mode off, Safari 27.2
+(1206 × 2142).
 
-| Setup | Chrome 156: fps, unpaced ms | Safari 27: fps, unpaced ms |
-|---|---|---|
-| As opened | 120, 6.4 | 18, 65.4 |
-| Frosted panel | 120, 6.3 | 15, 68.8 |
-| No blur | 120, 6.5 | 15, 68.5 |
-| Shadows off | 103, 5.8 | 47, 22.1 |
-| Occlusion off | 120, 6.3 | 16, 63.8 |
-| Density 1.5 (3060 × 1737) | 120, 6.3 | 25, 43.3 |
-| Density 1 (2040 × 1158) | 120, 6.3 | 40, 26.4 |
-| Shadows off, density 1.5, panel | 120, 6.0 | 60, 13.8 |
+| Setup | Mac, Chrome 156 | Mac, Safari 27 | Mac, Safari, `?msaa=1` | iPhone | iPhone, `?msaa=1` |
+|---|---|---|---|---|---|
+| As opened | 120, 6.4 | 18, 65.4 | 60, 7.2 | 14, 76.7 | 60, 14.9 |
+| Frosted panel | 120, 6.3 | 15, 68.8 | 60, 7.2 | 13, 76.3 | 60, 14.9 |
+| No blur | 120, 6.5 | 15, 68.5 | 60, 7.2 | 13, 76.7 | 60, 15.0 |
+| Shadows off | 103, 5.8 | 47, 22.1 | 60, 4.6 | 35, 30.5 | 60, 6.8 |
+| Occlusion off | 120, 6.3 | 16, 63.8 | 60, 6.0 | 14, 74.2 | 60, 12.6 |
+| Density 2 | | | | 25, 41.2 | 60, 8.8 |
+| Density 1.5 | 120, 6.3 | 25, 43.3 | 60, 5.1 | 36, 27.8 | 60, 6.5 |
+| Density 1 | 120, 6.3 | 40, 26.4 | 60, 5.0 | 58, 18.4 | 60, 5.1 |
+| Shadows off, density 1.5, panel | 120, 6.0 | 60, 13.8 | 60, 4.7 | 60, 10.2 | 60, 3.0 |
 
-- Safari draws the same frame about ten times slower than Chrome; Chrome is held by the page's
-  own work (the same 6.3 ms at every size), Safari by the GPU's.
-- In Safari the shadows are two thirds of a frame, and their cost falls with the pixel count:
-  it is the shading of each pixel from the shadow maps, not drawing the maps.
-- The frosted blur costs nothing measurable in either browser (its rows are within the runs'
-  scatter).
-- The iPhone: not measured yet.
+- Safari shades every sample of a multisampled pass, four times a pixel (WebKit bug 326660,
+  measured the same way by [NiiVue](https://github.com/niivue/niivue/issues/1619)), where
+  Chrome and Firefox shade once a pixel. That is all of Safari's slowness: without
+  multisampling it is 9× faster on the Mac, level with Chrome, and 5× faster on the iPhone,
+  which then runs at 60 fps with shadows at full density. Step 76f draws without
+  multisampling where the bug is.
+- With multisampling, the shadows were two thirds of Safari's frame (about 240 shadow-map
+  reads a pixel, done four times); without it they cost 2.6 ms on the Mac.
+- Chrome is held by the page's own work, the same 6.3 ms at every size.
+- The frosted blur costs nothing measurable anywhere (its rows are within the runs' scatter).
+- Safari holds a page to 60 frames a second, even on the Mac's 120 Hz screen; the GPU line
+  reads "apple, apple, apple" in Safari, which keeps the GPU's name back.
+- The iPhone drew with the 192 MB of shadow maps; `?shadows=off` was not needed.
 
 ## How it works
 
@@ -128,9 +136,11 @@ M4 Max, macOS 27):
 
 - No Settings (step 77) and no views beyond Front, Back and Side (step 78); no switch for occlusion
   or shadows on the page (only the test settings in the address, above), and the look always Bronze.
+- Safari, on the Mac and the iPhone, draws 5 to 9 times slower than it could, from its
+  per-sample shading under multisampling (above), until step 76f.
 - Checked in Chrome on this Mac, with a mouse, keys and simulated touches; in Safari on this Mac
-  only by the benchmark above, which also shows it drawing ten times slower there; never on a
-  real touch screen or a phone. Reported working well in Firefox with WebGPU turned on, on
+  and on an iPhone 18 Pro only by the benchmark above, so never with touch on a real touch
+  screen. Reported working well in Firefox with WebGPU turned on, on
   CachyOS Linux with an Intel i9-12900K and an NVIDIA RTX 4090 (the owner, 2026-12-15; not
   benchmarked). Laid out for the desktop: at 1200 px wide the bar takes two
   lines, at 840 three.
