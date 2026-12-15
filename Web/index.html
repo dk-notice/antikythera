@@ -75,6 +75,8 @@
     .drawer #credits p + p { margin-top: 8px; }
     .drawer #copyright { margin-top: 8px; }
     .drawer a { color: var(--accent); }
+    .drawer .foot { margin-top: auto; padding-top: 4px; }
+    .drawer .foot .row { gap: 6px; flex-wrap: wrap; }
 
     /* Bottom left: the face, Explode, the dials' language. */
     #view-controls { position: fixed; left: var(--gap); bottom: var(--gap); padding: 6px; }
@@ -243,6 +245,14 @@
         <div id="credits"></div>
         <p id="copyright"></p>
     </details>
+    <section class="foot">
+        <div class="row">
+            <button id="copy-link">Copy Link</button>
+            <button id="restore-defaults">Restore Defaults</button>
+        </div>
+        <input id="link-field" readonly aria-label="Link to this view" hidden>
+        <p>This browser keeps your settings for your next visit. A link opens the mechanism with these settings, the date (unless Live) and the face picked; it doesn't change the settings kept by whoever opens it.</p>
+    </section>
 </aside>
 
 <div id="view-controls" class="glass row">
@@ -325,6 +335,7 @@ import { Renderer, NoWebGPU } from './renderer/renderer.js';
 import { checkMultisampling } from './renderer/multisampling-check.js';
 import { orbit, opening, dragged, panned, zoomed, cameraOf } from './renderer/camera.js';
 import { testSettings, showBlur, runBench } from './bench.js';
+import { fromLink, withoutLink, fromKept, opening as openingSettings, commands, remembered, linkFor } from './kept-settings.js';
 
 const $ = id => document.getElementById(id);
 const all = selector => [...document.querySelectorAll(selector)];
@@ -332,14 +343,31 @@ const canvas = $('canvas'), message = $('message');
 let core, renderer, context, format;
 // What is drawn: the parts at the moment shown, and where the camera is.
 let parts = [], camera, shown;
-// Testing aids from the address (bench.js): shadows, occlusion, a pixel density cap, the blur.
+// Testing aids from the address (bench.js): a pixel density cap, the multisampling, the blur.
 const test = testSettings(location.search);
-let look = { shadows: test.shadows, occlusion: test.occlusion, dpr: test.dpr };
+// The settings this visit opens with (kept-settings.js): those the browser kept, each replaced by
+// the link's where it gives one, for this visit only. The link's are then taken out of the address,
+// so a reload doesn't undo what the visitor changes after. Storage can be refused (a private
+// window): then nothing is kept, and the page works the same.
+const KEPT = 'antikythera-settings';
+const linked = fromLink(location.search);
+let kept = {};
+try { kept = fromKept(localStorage.getItem(KEPT)); } catch { /* nothing kept */ }
+const starting = openingSettings(kept, linked);
+if (Object.keys(linked).length) history.replaceState(null, '', location.pathname + withoutLink(location.search) + location.hash);
+let look = { shadows: starting.shadows !== 'off', occlusion: starting.occlusion !== 'off', dpr: test.dpr };
+// While the visit's opening settings are applied, nothing is kept: a link's settings last only
+// for this visit, as the Mac's command-line options last only for that launch.
+let restoring = false;
+// The settings as a first visit has them, for Copy Link to leave out (`currentValues`).
+let defaultValues = null;
 // Told of each frame drawn, while the benchmark measures one.
 const benchPage = { onFrame: null };
 // The view's choices the core draws with: the dials' language, and how far apart (eased
 // towards `explode.to` over a second a whole amount, as the Mac's `Viewer` eases).
 let english = false, face = 'front', showB1 = false;
+// Front or Back, once one was picked, for Copy Link; until then a link opens at the opening view.
+let facePicked = null;
 // The reconstruction settings as the core holds them (`core.settings()`), shown in the drawer.
 let settings = null;
 const explode = { to: 0, from: 0, startedAt: 0, now: 0 };
@@ -400,7 +428,7 @@ function perform(line) {
     case 'view':
         if (!['front', 'back', 'side'].includes(argument)) return false;
         camera = orbit(argument, canvas.clientWidth / Math.max(canvas.clientHeight, 1));
-        if (argument !== 'side') face = argument;
+        if (argument !== 'side') face = facePicked = argument;
         updateControls();
         requestFrame();
         return true;
@@ -415,6 +443,7 @@ function perform(line) {
     case 'lettering':
         if (!['greek', 'english'].includes(argument)) return false;
         english = argument === 'english';
+        keep(line);
         updateControls();
         refreshParts();
         return true;
@@ -423,8 +452,25 @@ function perform(line) {
         look[word] = argument === 'on';
         // Off, the shadow maps' 192 MB are let go until shadows are drawn again, as on the Mac.
         if (word === 'shadows' && !look.shadows) renderer.letGoOfShadowMaps();
+        keep(line);
         showSettings();
         requestFrame();
+        return true;
+    }
+    case 'defaults': {
+        // Restore Defaults: as a first visit opens, re-anchored to the date shown, and nothing kept.
+        if (argument) return false;
+        settings = core.setting('defaults');
+        const wasRestoring = restoring;
+        restoring = true;
+        for (const command of ['shadows on', 'occlusion on', 'lettering greek', `anchor ${shown.field}`]) perform(command);
+        restoring = wasRestoring;
+        showB1 = false;
+        $('show-b1').checked = false;
+        keep('defaults');
+        refreshParts();
+        showReadings();
+        showSettings();
         return true;
     }
     default:
@@ -437,11 +483,19 @@ function perform(line) {
             showSettings();
             return false;
         }
+        keep(line);
         refreshParts();
         showReadings();
         showSettings();
         return true;
     }
+}
+
+// Keeps what a command the visitor gave chose, for the next visit (kept-settings.js).
+function keep(line) {
+    if (restoring) return;
+    try { localStorage.setItem(KEPT, JSON.stringify(remembered(fromKept(localStorage.getItem(KEPT)), line))); }
+    catch { /* storage refused: nothing is kept */ }
 }
 
 // The Mac's setting commands the core takes (`ShownSettings`).
@@ -877,6 +931,52 @@ function showSettings() {
     $('occlusion').checked = look.occlusion !== false;
 }
 
+// --- Copy Link and Restore Defaults, at the drawer's foot.
+
+// Every setting as the page shows it, by its link name (kept-settings.js): the core's choices
+// through their commands (`SETTING_COMMANDS`: choice 1 of the Dragon Hand is `dragon-hand on`),
+// then the page's own. The time isn't among them: `copyLink` adds it.
+function currentValues() {
+    const values = {};
+    for (const [name, choices] of Object.entries(SETTING_COMMANDS)) {
+        const command = choices[settings.choices[name]];
+        if (typeof command !== 'string') continue;
+        const [word, value] = command.split(' ');
+        if (word !== 'anchor') values[word] = value;
+    }
+    if (settings.choices.moonPhase === 1 && settings.sunDistance) values['sun-distance'] = settings.sunDistance;
+    return { ...values, lettering: english ? 'english' : 'greek', shadows: look.shadows ? 'on' : 'off',
+             occlusion: look.occlusion ? 'on' : 'off', b1: showB1 ? 'on' : 'off' };
+}
+
+// A link to the mechanism as shown: the settings away from a first visit's, the date unless
+// Live, and Front or Back if one was picked. The time goes in as Faithful, or as its anchor's
+// date unless Live (a live link re-anchors to the day it is opened, as a first visit does).
+async function copyLink() {
+    settings = core.settings();
+    const values = currentValues();
+    if (settings.choices.time === 0) values.anchor = 'faithful';
+    else if (!live && settings.anchor) values.anchor = settings.anchor;
+    if (!live) values.date = shown.field;
+    if (facePicked) values.view = facePicked;
+    const link = location.origin + location.pathname + linkFor(values, defaultValues);
+    const field = $('link-field');
+    try {
+        await navigator.clipboard.writeText(link);
+        field.hidden = true;
+        $('copy-link').textContent = 'Copied';
+        setTimeout(() => { $('copy-link').textContent = 'Copy Link'; }, 2000);
+    } catch {
+        // Copying refused (an old browser, a page not in front): the link shown, selected.
+        field.value = link;
+        field.hidden = false;
+        field.select();
+    }
+}
+$('copy-link').addEventListener('click', copyLink);
+$('restore-defaults').addEventListener('click', () => perform('defaults'));
+$('link-field').addEventListener('keydown', event => event.stopPropagation());
+
 $('shadows').addEventListener('change', event => perform(`shadows ${event.target.checked ? 'on' : 'off'}`));
 $('occlusion').addEventListener('change', event => perform(`occlusion ${event.target.checked ? 'on' : 'off'}`));
 
@@ -907,7 +1007,11 @@ function setTimeSheet(open) {
 }
 $('time-button').addEventListener('click', () => setTimeSheet(!$('timebar').classList.contains('open')));
 
-$('show-b1').addEventListener('change', event => { showB1 = event.target.checked; showReadings(); });
+$('show-b1').addEventListener('change', event => {
+    showB1 = event.target.checked;
+    keep(`b1 ${showB1 ? 'on' : 'off'}`);
+    showReadings();
+});
 
 // A button clicked with the mouse lets go of the focus, so space then plays or pauses rather
 // than pressing that button again; from the keyboard (detail 0) it keeps it.
@@ -1065,7 +1169,7 @@ try {
     const [module, made] = await Promise.all([
         fetch('core/core.wasm').then(r => { if (!r.ok) throw new Error(`core.wasm: ${r.status}`); return r.arrayBuffer(); })
             .then(bytes => WebAssembly.compile(bytes)),
-        Renderer.create(undefined, { shadows: test.shadows, samples: test.msaa === 'auto' ? 4 : test.msaa })]);
+        Renderer.create(undefined, { shadows: look.shadows, samples: test.msaa === 'auto' ? 4 : test.msaa })]);
     renderer = made;
     core = await loadCore(module);
     say('Building the mechanism…');
@@ -1081,11 +1185,20 @@ try {
     $('ui').hidden = false;
     buildSettings();
     settings = core.settings();
+    defaultValues = currentValues();
     moved(core.now());
-    // The web's first open is re-anchored to today's sky (docs/plan.md, batch 11); the Mac, the
-    // command line and the tests stay faithful (Pure 2021).
+    // The visit's opening settings: the link's date first, so a by-hand reset counts as made
+    // there; then the web's first open, re-anchored to the date shown (docs/plan.md, batch 11; the
+    // Mac, the command line and the tests stay faithful, Pure 2021); then the kept and linked
+    // settings, each refused one left at its default; then the face.
+    restoring = true;
+    const dated = starting.date !== undefined && perform(`date ${starting.date}`);
     perform(`anchor ${shown.field}`);
-    if (!test.bench) goLive();
+    for (const line of commands(starting)) perform(line);
+    if (starting.b1 === 'on') { showB1 = true; $('show-b1').checked = true; showReadings(); }
+    if (['front', 'back'].includes(starting.view)) perform(`view ${starting.view}`);
+    restoring = false;
+    if (!test.bench && !dated) goLive();
     showBlur(test.blur);
     // Safari shades every sample under multisampling: the scene's own frames decide (step 76f),
     // unless the address forces it.
@@ -1133,8 +1246,8 @@ try {
                 return (performance.now() - start) / count;
             },
         });
-        runBench(benchPage, { shadows: test.shadows, occlusion: test.occlusion, dpr: test.dpr, blur: test.blur },
-                 test.shadows).catch(error => say(`Benchmark failed: ${error.message}`, true));
+        runBench(benchPage, { shadows: look.shadows, occlusion: look.occlusion, dpr: test.dpr, blur: test.blur },
+                 look.shadows).catch(error => say(`Benchmark failed: ${error.message}`, true));
     }
 } catch (error) {
     say(error instanceof NoWebGPU ? error.message : `Failed: ${error.message}`, true);

@@ -1,10 +1,9 @@
 // Testing aids for the web viewer's speed (step 76d): settings read from the page's address, and
 // a benchmark that runs the date through each setup in turn and shows a table of frame rates.
-// Nothing here is shown unless the address asks for it. The measured results and what they
+// Nothing here is shown unless the address asks for it. Shadows and occlusion, once test settings
+// here, are visitors' settings since step 77b (`?shadows=off`, kept-settings.js). The measured results and what they
 // decided are in docs/features/web-viewer.md.
 //
-//   ?shadows=off      start without shadows: the shadow maps (192 MB) aren't made unless Shadows is turned on in Settings
-//   ?occlusion=off    draw without the ambient occlusion
 //   ?dpr=1.5          cap the pixel density (0.5 to 4; the screen's own when absent)
 //   ?msaa=1, ?msaa=4  draw without multisampling, or with 4×; absent, the renderer picks (step 76f)
 //   ?blur=panel       a drawer-sized frosted-glass panel over the canvas, as step 76e's drawers
@@ -16,11 +15,8 @@
 
 export function testSettings(search) {
     const query = new URLSearchParams(search);
-    const onOff = name => ({ on: true, off: false })[query.get(name)];
     const dpr = Number(query.get('dpr'));
     return {
-        shadows: onOff('shadows') ?? true,
-        occlusion: onOff('occlusion') ?? true,
         dpr: query.has('dpr') && dpr >= 0.5 && dpr <= 4 ? dpr : null,
         blur: ['bar', 'panel', 'none'].includes(query.get('blur')) ? query.get('blur') : 'bar',
         msaa: ['1', '4'].includes(query.get('msaa')) ? Number(query.get('msaa')) : 'auto',
