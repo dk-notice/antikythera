@@ -1,0 +1,182 @@
+#!/usr/bin/env python3
+"""Compares the web renderer's pictures with the Mac app's (step 75a), on this Mac, in Chrome.
+
+    Web/renderer/check.py
+
+Builds core.wasm and the Mac app (Web/core/build.sh, `swift build -c release`), has the Mac
+app render each case of check-cases.json with `--render`, serves Web/ on loopback for the
+check's length, and opens check.html in Chrome without a window, which draws the same cases
+in WebGPU and measures each against the Mac's picture. Both pictures of each case are left in
+Web/renderer/.check/ to look at. Prints one line a case and exits 1 if any is past the
+tolerance below. No npm, no packages: Python's standard library and Chrome.
+
+The Mac's pictures are drawn with ambient occlusion and shadows off until step 75b ports them.
+They are `--render`'s stills, averaged over 8 shifted passes, while the web draws one pass, as
+the window does: the edges differ by that much as well as by the two GPUs.
+"""
+
+import base64
+import http.server
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+WEB = ROOT / "Web"
+HERE = WEB / "renderer"
+OUT = HERE / ".check"
+CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+SIZE = (960, 600)  # as check.html draws
+
+# Two GPUs never match pixel for pixel, and the Mac's stills average 8 passes where the web draws
+# one, so edges differ pixel by pixel. Judged over 4 × 4 blocks (check.html, `compare`): per
+# case, the mean difference at most 1.0 of 255, and at most 0.25% of blocks off by more than 16
+# in some channel (recommended, owner OK'd, 2026-12-14). Measured in step 75a: 0.09 to 0.67 and
+# 0.02 to 0.08%; the exposure 4% too low gave 1.8 to 2.5 on the front and back.
+TOLERANCE = {"mean": 1.0, "over16": 0.0025}
+
+
+def run(*command, **kwargs):
+    subprocess.run(command, cwd=ROOT, check=True, **kwargs)
+
+
+def build():
+    run(str(WEB / "core" / "build.sh"), stdout=subprocess.DEVNULL)
+    run("swift", "build", "-c", "release", stdout=subprocess.DEVNULL)
+
+
+def render_mac(cases):
+    OUT.mkdir(exist_ok=True)
+    for case in cases:
+        run(str(ROOT / ".build" / "release" / "Antikythera"), "--render", str(OUT / f"mac-{case['name']}.png"),
+            "--view", case["view"], "--date", case["date"], "--age", case["age"],
+            "--occlusion", "off", "--shadows", "off", "--credit", "off", "--size", f"{SIZE[0]}x{SIZE[1]}",
+            stdout=subprocess.DEVNULL)
+
+
+class Quiet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+def serve():
+    """Web/ on a free loopback port, in a thread, for the check's length only."""
+    handler = lambda *a, **k: Quiet(*a, directory=str(WEB), **k)
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    return server
+
+
+class DevTools:
+    """Chrome's DevTools protocol over the pipe Chrome opens with --remote-debugging-pipe: JSON
+    messages ended by a zero byte, Chrome reading from our descriptor 3 and writing to 4. A
+    pipe, not a port, so nothing listens on the network."""
+
+    def __init__(self, url, profile):
+        to_chrome_read, self.to_chrome = os.pipe()
+        self.from_chrome, from_chrome_write = os.pipe()
+
+        def descriptors():
+            os.dup2(to_chrome_read, 3)
+            os.dup2(from_chrome_write, 4)
+
+        self.process = subprocess.Popen(
+            [CHROME, "--headless=new", "--enable-unsafe-webgpu", "--remote-debugging-pipe", f"--user-data-dir={profile}",
+             "--no-first-run", url],
+            # Python closes every descriptor but those kept after `preexec_fn` runs, which would
+            # close 3 and 4 again; nothing else of ours is open to leak.
+            close_fds=False, preexec_fn=descriptors,
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        os.close(to_chrome_read)
+        os.close(from_chrome_write)
+        self.pending = b""
+        self.next_id = 0
+
+    def call(self, method, session=None, **params):
+        self.next_id += 1
+        message = {"id": self.next_id, "method": method, "params": params}
+        if session:
+            message["sessionId"] = session
+        os.write(self.to_chrome, json.dumps(message).encode() + b"\0")
+        while True:
+            while b"\0" not in self.pending:
+                chunk = os.read(self.from_chrome, 1 << 20)
+                if not chunk:
+                    sys.exit("Chrome closed the pipe")
+                self.pending += chunk
+            text, self.pending = self.pending.split(b"\0", 1)
+            reply = json.loads(text)
+            if reply.get("id") == self.next_id:
+                if "error" in reply:
+                    sys.exit(f"Chrome refused {method}: {reply['error']}")
+                return reply["result"]
+
+    def close(self):
+        try:
+            self.call("Browser.close")
+        finally:
+            self.process.wait(timeout=30)
+
+
+def chrome(url):
+    """What check.html's `window.checked` resolves to, in Chrome without a window, with its own
+    empty profile."""
+    with tempfile.TemporaryDirectory() as profile:
+        tools = DevTools(url, profile)
+        try:
+            page = next(t for t in tools.call("Target.getTargets")["targetInfos"] if t["type"] == "page")
+            session = tools.call("Target.attachToTarget", targetId=page["targetId"], flatten=True)["sessionId"]
+            for _ in range(600):
+                ready = tools.call("Runtime.evaluate", session, expression="window.checked !== undefined",
+                                   returnByValue=True)["result"].get("value")
+                if ready:
+                    break
+                time.sleep(0.1)
+            else:
+                sys.exit("check.html didn't start within a minute")
+            answer = tools.call("Runtime.evaluate", session, expression="window.checked", awaitPromise=True,
+                                returnByValue=True, timeout=300000)
+            if "exceptionDetails" in answer:
+                sys.exit(f"check.html failed: {answer['exceptionDetails']}")
+            return answer["result"]["value"]
+        finally:
+            tools.close()
+
+
+def main():
+    if not os.path.exists(CHROME):
+        sys.exit(f"No Chrome at {CHROME}")
+    cases = json.loads((HERE / "check-cases.json").read_text())
+    build()
+    render_mac(cases)
+    server = serve()
+    try:
+        answer = chrome(f"http://127.0.0.1:{server.server_address[1]}/renderer/check.html")
+    finally:
+        server.shutdown()
+    if "error" in answer:
+        sys.exit(f"check.html failed: {answer['error']}")
+    print(f"WebGPU on {answer['adapter']}, {SIZE[0]} × {SIZE[1]}, against the Mac's --render "
+          f"(occlusion and shadows off); limits over 4 × 4 blocks: mean {TOLERANCE['mean']}, "
+          f"over 16 in {TOLERANCE['over16']:.2%}")
+    failed = 0
+    for a in answer["answers"]:
+        png = a["png"].split(",", 1)[1]
+        (OUT / f"web-{a['name']}.png").write_bytes(base64.b64decode(png))
+        blocks = a["blocks"]
+        within = blocks["mean"] <= TOLERANCE["mean"] and blocks["over16"] <= TOLERANCE["over16"]
+        failed += not within
+        print(f"{a['name']:<12} blocks: mean {blocks['mean']:4.2f}  over 16 {blocks['over16']:6.2%}  "
+              f"{'within' if within else 'PAST THE TOLERANCE'}   pixels: mean {a['mean']:4.2f}  over 16 {a['over16']:6.2%}  "
+              f"over 32 {a['over32']:6.2%}")
+    print(f"Pictures: {OUT.relative_to(ROOT)}/mac-*.png and web-*.png")
+    sys.exit(1 if failed else 0)
+
+
+if __name__ == "__main__":
+    main()

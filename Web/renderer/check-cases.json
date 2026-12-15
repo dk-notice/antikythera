@@ -1,0 +1,6 @@
+[
+    { "name": "front-epoch", "view": "front", "date": "-204-05-12", "age": "toned" },
+    { "name": "back-epoch", "view": "back", "date": "-204-05-12", "age": "toned" },
+    { "name": "side-today", "view": "side", "date": "2026-12-14", "age": "toned" },
+    { "name": "front-used", "view": "front", "date": "2026-12-14", "age": "used" }
+]

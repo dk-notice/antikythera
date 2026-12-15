@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WebGPU check</title>
+</head>
+<body>
+<!-- Draws each case of check-cases.json with the web renderer and compares it with the Mac's
+     picture of the same case (written by check.py into .check/), pixel by pixel. check.py opens
+     this page in Chrome without a window and waits for `window.checked`; #result shows it too,
+     for a person opening the page in a browser. -->
+<pre id="result">running</pre>
+<script type="module">
+import { loadCore } from '../core/core.js';
+import { Renderer } from './renderer.js';
+import { namedView } from './camera.js';
+
+const result = document.getElementById('result');
+const WIDTH = 960, HEIGHT = 600;
+
+// The Mac's PNG, decoded by the browser with no color conversion: its bytes are sRGB already.
+async function macPixels(url) {
+    const response = await fetch(url, { cache: 'no-store' });
+    if (!response.ok) throw new Error(`${url}: ${response.status}`);
+    const bitmap = await createImageBitmap(await response.blob(), { colorSpaceConversion: 'none', premultiplyAlpha: 'none' });
+    const canvas = new OffscreenCanvas(bitmap.width, bitmap.height);
+    const context = canvas.getContext('2d', { colorSpace: 'srgb' });
+    context.drawImage(bitmap, 0, 0);
+    return { width: bitmap.width, height: bitmap.height, pixels: context.getImageData(0, 0, bitmap.width, bitmap.height).data };
+}
+
+// The web picture as a PNG, for a person to look at beside the Mac's.
+function png({ width, height, pixels }) {
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    canvas.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(pixels), width, height), 0, 0);
+    return canvas.toDataURL('image/png');
+}
+
+// How far apart two pictures are: for each pixel, its largest difference over red, green and
+// blue, out of 255; how many pixels differ by more than 8, 16 and 32, the mean and the largest.
+// Then the same over 4 × 4 blocks, each pixel the mean of its block: the Mac's stills average 8
+// shifted passes and the web draws one, so edges differ pixel by pixel, but a wrong color or
+// light differs over whole blocks.
+function compare(web, mac) {
+    if (web.width !== mac.width || web.height !== mac.height) throw new Error(`sizes differ: ${mac.width} × ${mac.height} on the Mac`);
+    const pixelwise = differences(web.pixels, mac.pixels, web.width * web.height);
+    const w = web.width >> 2, h = web.height >> 2;
+    const blocks = differences(blocked(web, w, h), blocked(mac, w, h), w * h);
+    return { ...pixelwise, blocks };
+}
+
+function differences(a, b, count) {
+    const over = { 8: 0, 16: 0, 32: 0 };
+    let total = 0, largest = 0;
+    for (let i = 0; i < count * 4; i += 4) {
+        const d = Math.max(Math.abs(a[i] - b[i]), Math.abs(a[i + 1] - b[i + 1]), Math.abs(a[i + 2] - b[i + 2]));
+        total += d;
+        largest = Math.max(largest, d);
+        for (const level of [8, 16, 32]) if (d > level) over[level]++;
+    }
+    return { mean: total / count, largest, over8: over[8] / count, over16: over[16] / count, over32: over[32] / count };
+}
+
+function blocked({ width, pixels }, w, h) {
+    const out = new Float32Array(w * h * 4);
+    for (let y = 0; y < 4 * h; y++) {
+        for (let x = 0; x < 4 * w; x++) {
+            const o = 4 * ((y >> 2) * w + (x >> 2)), i = 4 * (y * width + x);
+            for (let c = 0; c < 4; c++) out[o + c] += pixels[i + c] / 16;
+        }
+    }
+    return out;
+}
+
+async function check() {
+    const cases = await (await fetch('check-cases.json', { cache: 'no-store' })).json();
+    const [module, renderer] = await Promise.all([
+        fetch('../core/.build/core.wasm', { cache: 'no-store' }).then(r => r.arrayBuffer()).then(b => WebAssembly.compile(b)),
+        Renderer.create()]);
+    const core = await loadCore(module);
+    core.buildScene();
+    const answers = [];
+    for (const c of cases) {
+        const { parts, meshCount, leftOff } = core.parts(c.date, { age: c.age });
+        if (leftOff.length) throw new Error(`lettering left off: ${leftOff.join('; ')}`);
+        renderer.catchUp(core, meshCount);
+        const web = await renderer.capture({ parts, camera: namedView(c.view), finishes: true }, WIDTH, HEIGHT);
+        const mac = await macPixels(`.check/mac-${c.name}.png`);
+        answers.push({ name: c.name, ...compare(web, mac), png: png(web) });
+    }
+    const { vendor, architecture } = (await navigator.gpu.requestAdapter()).info;
+    return { adapter: `${vendor} ${architecture}`.trim() || 'an unnamed GPU', answers };
+}
+
+window.checked = check().catch(error => ({ error: String(error && error.stack || error) }));
+window.checked.then(answer => {
+    result.textContent = JSON.stringify(answer, (key, value) => key === 'png' ? undefined : value, 1);
+});
+</script>
+</body>
+</html>
