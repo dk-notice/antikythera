@@ -96,7 +96,8 @@ import Renderer
         }
         let everything = try frame("")
         #expect(try frame("--train saros") != everything)
-        #expect(try frame("--train all") == everything)
+        // Two 8-pass renders may differ by the GPU's rounding noise (`GPUNoise`).
+        #expect(GPUNoise.sameUpToNoise(try frame("--train all"), everything))
     }
 
     /// `--train <output>` on its own prints; it takes only the options that change the parts, and

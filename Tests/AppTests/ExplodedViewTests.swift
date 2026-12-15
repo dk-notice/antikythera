@@ -403,7 +403,8 @@ import simd
                                       renderer: renderer, scene: scene).bgraBytes
         }
         #expect(try frame("--explode 1") != frame(""))
-        #expect(try frame("--explode 0") == frame(""))
+        // Two 8-pass renders may differ by the GPU's rounding noise (`GPUNoise`).
+        #expect(GPUNoise.sameUpToNoise(try frame("--explode 0"), try frame("")))
 
         guard case .video(let movie) = try parse("--video a.mp4 --from -204-05-12 --to -204-06-12 --explode 0:1").get().action else {
             Issue.record("not a video"); return
