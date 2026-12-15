@@ -35,21 +35,24 @@ the Linux CI runs the same check ([ci-and-site.md](ci-and-site.md)). Node has to
 no npm packages are used. It prints `same` or `DIFFERS` for each comparison and exits 1 if any differs:
 
 ```
-readouts stored: 9 cases                                 same
+readouts stored: 11 cases                                same
 readout -204-05-12                                       same
+readout -204-05-12, by settings                          same
 ...
 design manifest, written in WebAssembly                  same  to the character
 lettering: nothing left off                              same
 arrays: 333 parts, 312 meshes, against the manifest      same  252 names
-refusals: 8 bad inputs                                   same
-the moment shown: typed, cranked, stepped, run, refused  same
+refusals: 9 bad inputs                                   same
+the moment shown: typed, cranked, stepped, run, refused, exploded, read, settings same
 core.wasm: 12.0 MB, 3.28 MB gzipped, limit 10 MB         same
 ```
 
 - **Readout:** six dates with the default options (the epoch, an eclipse in the Saros dial's
   first cycle, J2000, a recent date, both ends of the date range), then three dates with every
-  readout option changed from its default, each against the Mac's `--readout` with the matching
-  flags, stored in `Web/core/readouts.txt`, character for character. `StoredReadoutTests` keeps
+  readout option changed from its default, then two re-anchored dates, each against the Mac's `--readout` with the matching
+  flags, stored in `Web/core/readouts.txt`, character for character. Each is compared twice: by
+  its option codes, and through the settings (its flags sent as setting commands, `…, by
+  settings`); the re-anchored ones, which no code expresses (`-`), only through the settings. `StoredReadoutTests` keeps
   that file true; when it fails, it writes the fresh file to `build/readouts.txt`, to look at and
   copy over.
 - **Design manifest:** the text the core writes, against
@@ -60,13 +63,16 @@ core.wasm: 12.0 MB, 3.28 MB gzipped, limit 10 MB         same
   are worked out in JavaScript from the exported parts and meshes. They must match the stored
   manifest's first section within the manifest's own slack (0.011 mm, and a millionth of a large
   volume).
-- **Refusals:** eight bad inputs must each be refused as a `CoreError`, not run and not a
+- **Refusals:** nine bad inputs must each be refused as a `CoreError`, not run and not a
   trap: numbers JavaScript would wrap into valid ones (2^32 + 365 arrives as 365, NaN as 0), the
-  wrong number of options, an age past the last, and lengths that would read past the memory.
+  wrong number of options, an age past the last, and lengths that would read past the memory
+  (a date's and a setting's).
 - **The moment shown:** a typed date, a crank turn, a year's step, the epoch and a run land
   where the Mac's commands do (`crank 1` at the epoch: -0204-07-30 04:12:07), a refused crank
   leaves the date, the speeds are `Run.presets`, and the parts there are those `parts` gives for the
-  same date.
+  same date, and come apart when exploded. Re-anchored there, the readings say so; a refused
+  setting leaves the anchor; every setting has its words and choices, and the credits carry the
+  CC BY-NC 4.0 line.
 - **Lettering:** none left off (below).
 - **Size:** fails above 10 MB gzipped.
 

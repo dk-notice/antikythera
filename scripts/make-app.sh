@@ -17,7 +17,8 @@
 # scripts/make-icon.swift and packed into AppIcon.icns by iconutil. The version comes from
 # AboutPanel.version, so it is written in one place; the commit, from git, goes in Info.plist's
 # AntikytheraCommit for the exports' records. The build number (CFBundleVersion) is the count of
-# commits, so each release's is higher than the last's; the copyright line is AboutPanel.copyright.
+# commits, so each release's is higher than the last's; the copyright line is Credits.copyright
+# (in Mechanism since step 77a, shared with the web's About and credits).
 #
 # Before signing it checks that the program is arm64 only, that the shaders (default.metallib)
 # are a 64-bit macOS library, and that neither needs a macOS newer than LSMinimumSystemVersion: an SDK or toolchain update
@@ -40,9 +41,9 @@ cp fonts/routed-gothic-LICENSE.md "$app/Contents/Resources/"
 version=$(sed -n 's/.*static let version = "\(.*\)".*/\1/p' Sources/AntikytheraApp/AboutPanel.swift)
 [ -n "$version" ] || { echo "No version found in Sources/AntikytheraApp/AboutPanel.swift"; exit 1; }
 # XML-escaped, since the line holds an "&".
-copyright=$(sed -n 's/.*static let copyright = "\(.*\)".*/\1/p' Sources/AntikytheraApp/AboutPanel.swift \
+copyright=$(sed -n 's/.*static let copyright = "\(.*\)".*/\1/p' Sources/Mechanism/Credits.swift \
     | sed 's/&/\&amp;/g; s/</\&lt;/g; s/>/\&gt;/g')
-[ -n "$copyright" ] || { echo "No copyright found in Sources/AntikytheraApp/AboutPanel.swift"; exit 1; }
+[ -n "$copyright" ] || { echo "No copyright found in Sources/Mechanism/Credits.swift"; exit 1; }
 # Without git history (GitHub's "Download ZIP") the build is numbered 1; a shallow clone counts
 # only the commits it has. Releases are built from a full checkout's tag, so neither affects them.
 build=$(git rev-list --count HEAD 2>/dev/null || echo 1)

@@ -177,6 +177,9 @@ its page's Decisions (`docs/features/`); read the page before changing that feat
   (`PointerResetTests`, `CalendarRingTests`, `MoonPhaseTests`), with a group in the Settings
   panel (`SettingsPanelTests`); a new option that changes which parts are drawn goes in
   `PartLabels.optionSets`, so the label tests cover it.
+  Its words go in Mechanism's `Setting` (shared with the web), and the web drawer needs it in
+  `Web/index.html`'s `SETTING_COMMANDS` and its `MACHINE` or `CALIBRATION` list, and its command
+  words in WebCore's `ShownSettings` (the page says "Settings not shown" otherwise; no test fails).
 - The window keeps every Settings panel choice between launches (`SavedSettings`, kept as the
   command-line option and value); a new setting gets a line in `SavedSettings.remember` and
   `SavedSettings.options`, and a command in

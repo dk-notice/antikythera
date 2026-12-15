@@ -219,6 +219,7 @@ const refusals = [
         finally { core.x.wc_free(d); }
     }],
     ['a billion-byte date', () => { if (core.x.wc_readout(0, 1e9, 0, 8) !== 0) throw new CoreError('refused'); }],
+    ['a billion-byte setting', () => { if (core.x.wc_setting(0, 1e9) !== 0) throw new CoreError('refused'); }],
 ];
 const accepted = [];
 for (const [what, call] of refusals) {

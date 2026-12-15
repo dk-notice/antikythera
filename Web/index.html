@@ -433,6 +433,8 @@ function perform(line) {
         try { settings = core.setting(line.trim()); }
         catch (error) {
             if (!(error instanceof CoreError)) say(`Failed: ${error.message}`, true);
+            // The browser has already ticked what was clicked: show what the core still holds.
+            showSettings();
             return false;
         }
         refreshParts();
@@ -775,6 +777,10 @@ function element(tag, properties = {}, ...children) {
 
 function buildSettings() {
     const words = core.settingWords();
+    // A setting Mechanism has but this page doesn't lay out would be missing unseen: say so.
+    const missing = words.settings.map(s => s.name).filter(name => !(name in SETTING_COMMANDS)
+        || ![...MACHINE, ...CALIBRATION].includes(name));
+    if (missing.length) say(`Settings not shown: ${missing.join(', ')}`, true);
     for (const [group, names] of [['machine-settings', MACHINE], ['calibration-settings', CALIBRATION]]) {
         for (const name of names) {
             const setting = words.settings.find(s => s.name === name);

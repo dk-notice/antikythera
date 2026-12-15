@@ -142,8 +142,8 @@ page's multisampling check also runs on the first case and must keep Chrome at 4
 - No cut, so no cutaway (step 78). Occlusion and shadows are switched in the Settings drawer
   (step 77a), or off from the start by the address (`?shadows=off`, `?occlusion=off`:
   [web-viewer.md](web-viewer.md#measuring-its-speed)).
-- The three shadow maps take 192 MB of GPU memory, made when a frame is first drawn with shadows
-  and let go when Shadows is turned off (`letGoOfShadowMaps`), as the Mac does (step 77a). A device
+- The three shadow maps take 192 MB of GPU memory, made at load (with `?shadows=off`, only when
+  Shadows is first turned on) and let go when Shadows is turned off (`letGoOfShadowMaps`), as the Mac does (step 77a). A device
   short of memory fails at load, unless the page is opened with `?shadows=off`
   ([web-viewer.md](web-viewer.md#measuring-its-speed)), which doesn't make them. Desktop first; an iPhone 18 Pro drew with them (step 76d), other phones untried.
 - One pass and no history, as the Mac's window: a line thinner than a pixel, such as the

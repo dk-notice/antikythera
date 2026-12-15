@@ -216,7 +216,7 @@ window (4080 × 2316). The iPhone: an iPhone 18 Pro on battery, Low Power Mode o
 - **The web interface** (agreed 2026-12-15, step 76e; recommended, owner OK'd, but the speed
   slider's stops, owner): a museum instrument, full-window, floating frosted panels; words, not
   icons; no modal dialogs, drawers that never block the mechanism; the layout under "What it
-  does". Its later steps fill it: Settings (77), Views (78), Moments (78b), Guide (80), with no
+  does". Its later steps fill it: Settings (77a, 77b), Views (78), Moments (78b), Guide (80), with no
   button before its step.
 - **Explode and the dial text in the Views drawer from 76e** (recommended, owner OK'd,
   2026-12-15): on a phone they have no other place, and step 78 puts them there anyway, so no
