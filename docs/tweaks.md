@@ -22,3 +22,10 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
   of history ("in the project this workflow came from…", "cost 57% less…"). The block is
   shared, so `scripts/check-docs.py` refuses an edit here: the fix goes to the template, with
   the owner's OK, and comes back with `/update-from-template`.
+- **A stale name in a test comment** (2026-12-14, docs rewrite): `CoverClearanceTests.swift`
+  line 38 says `FrameRenderer.reach`; since step 72 it is `MeshList.reach(of:)`. Change the
+  comment.
+- **Check the mean Sun at the epoch against the paper** (2026-12-14, docs rewrite):
+  `back-gearing.md`'s accuracy table cites [F2014-SI Table S5] for the model's 46.53° and
+  [F2014-SI Note S5] for the sky's 46.75°, as the code does; nobody has read both in
+  `reference/papers/F2014-SI.pdf`. Confirm each number is where it is cited, or fix the tag.
