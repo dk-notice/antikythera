@@ -148,6 +148,38 @@ import Testing
         #expect(found >= Self.rules.count, "Expected at least one Swift file per module under \(Self.sources.path)")
     }
 
+    /// The test folders the Linux CI builds (`swift test` on Linux, step 76b), and what they may
+    /// import: the portable modules, Foundation and Swift Testing. On the Mac every module is
+    /// visible to every test, so an `import Renderer` left in a test moved to SceneTests passes
+    /// `scripts/test.sh` and breaks only the Linux build, after the push (step 76c). This folder
+    /// is left out: its parser tests hold imports as text, and it imports only Foundation.
+    static let linuxTestFolders = ["MechanismTests", "ModernSkyTests", "GeometryTests", "SceneTests", "WebCoreTests"]
+    static let linuxTestsMayImport = cMath.union(["Testing", "Foundation", "Mechanism", "ModernSky", "Geometry", "Scene", "WebCore"])
+
+    /// A file's text without its `#if canImport(…)` blocks: what is inside builds only where the
+    /// module exists (`TransformTests` compares with Apple's `simd` on the Mac). Not nested.
+    static func withoutCanImportBlocks(_ text: String) -> String {
+        text.replacing(#/#if canImport\([^)]*\)[\s\S]*?#endif/#, with: " ")
+    }
+
+    @Test func testsTheLinuxCIBuildsImportOnlyPortableModules() throws {
+        let tests = Self.sources.deletingLastPathComponent().appendingPathComponent("Tests")
+        var found = 0
+        for folder in Self.linuxTestFolders {
+            let walker = FileManager.default.enumerator(at: tests.appendingPathComponent(folder), includingPropertiesForKeys: nil)
+            for case let file as URL in walker?.allObjects ?? [] where file.pathExtension == "swift" {
+                found += 1
+                let text = Self.withoutCanImportBlocks(try String(contentsOf: file, encoding: .utf8))
+                for name in Self.imports(of: text) where !Self.linuxTestsMayImport.contains(name) {
+                    Issue.record("\(folder)/\(file.lastPathComponent) imports \(name), which the Linux CI can't build")
+                }
+            }
+        }
+        #expect(found > Self.linuxTestFolders.count, "the test folders were found")
+        #expect(Self.imports(of: Self.withoutCanImportBlocks("import Scene\n#if canImport(simd)\nimport simd\n#endif\nimport Renderer"))
+                == ["Scene", "Renderer"])
+    }
+
     @Test func mechanismNeverReadsTheClock() throws {
         for file in try Self.files(in: "Mechanism") {
             let reads = Self.clockReads(in: try String(contentsOf: file, encoding: .utf8))

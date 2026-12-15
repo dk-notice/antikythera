@@ -2,10 +2,7 @@ import Foundation
 import Geometry
 import Mechanism
 @testable import Scene
-import Renderer
 import Testing
-import simd
-@testable import AntikytheraApp
 
 /// The Moon's phase device as drawn (step 16a): q1's teeth mesh b0's, and the phase sphere turns
 /// with q1 on its axle; and Carman & Di Cocco's gears in b0's stead (step 43).
@@ -36,8 +33,8 @@ import simd
         var checked = 0
         for moment in Self.moments {
             let items = dial.items(at: moment, options: options)
-            let q1Place = try #require(items.first { $0.name == "q1" }).item.matrix
-            let b0Place = try #require(items.first { $0.name == "b0" }).item.matrix
+            let q1Place = try #require(items.first { $0.name == "q1" }).item.transform
+            let b0Place = try #require(items.first { $0.name == "b0" }).item.transform
             let b0Middle = Double(b0Place.columns.3.z)
             // b0's tooth 0, unturned along +y, is turned to this angle, clockwise from 12.
             let tooth0 = b0Place * SIMD4(0, 1, 0, 0)
@@ -85,11 +82,11 @@ import simd
     /// on a drum and a rod of other shapes, while the drum, its spacer and the Moon pointer stay
     /// where they are. The rod is its own part, hypothetical; the arbor behind is reconstructed.
     @Test func theRodOnTheFrontLiftsTheSphereAndItsGearing() throws {
-        let scene = try SharedScene.get().scene
+        let scene = try SharedScene.get()
         let rod = scene.parts(at: Epoch.moment, options: .standard)
         let behind = scene.parts(at: Epoch.moment, options: ReconstructionOptions(moonCylinder: .arborBehind))
         func part(_ name: String, in items: [ScenePart]) throws -> DrawItem { try #require(items.first { $0.name == name }).item }
-        func depth(_ item: DrawItem) -> Double { Double(item.matrix.columns.3.z) }
+        func depth(_ item: DrawItem) -> Double { Double(item.transform.columns.3.z) }
         let pairs = [("Moon phase sphere", "Moon phase sphere"), ("q1", "q1"), ("b0", "b0"), (Connections.phaseRod, "Moon phase sphere arbor")]
         for (onFront, atBack) in pairs {
             let rise = depth(try part(onFront, in: rod)) - depth(try part(atBack, in: behind))
@@ -98,7 +95,7 @@ import simd
         }
         #expect(abs(FrontDialLayout.phaseRodRise - 3.85) < 1e-9)
         for name in ["Moon phase cylinder", "Moon phase cylinder spacer", "Moon pointer"] {
-            #expect(try part(name, in: rod).matrix == part(name, in: behind).matrix, "\(name)")
+            #expect(try part(name, in: rod).transform == part(name, in: behind).transform, "\(name)")
         }
         #expect(try part("Moon phase cylinder", in: rod).mesh != part("Moon phase cylinder", in: behind).mesh)
         #expect(try part(Connections.phaseRod, in: rod).mesh != part("Moon phase sphere arbor", in: behind).mesh)
@@ -158,7 +155,7 @@ import simd
     @Test(arguments: FrontDial.cylinders)
     func carmanDiCoccosGearsMesh(_ cylinder: ReconstructionOptions.MoonCylinder) throws {
         typealias A = MoonPhaseAnomaly
-        let scene = try SharedScene.get().scene, options = Self.carman(cylinder)
+        let scene = try SharedScene.get(), options = Self.carman(cylinder)
         let q1 = FrontGearing.q1, slotSpec = A.slotGearSpec
         let band = FrontDialLayout.b0BelowAxle, tipHeight = q1.thickness / 2 + 2 * q1.module
         let tips = (0..<q1.teeth).map { k -> SIMD4<Float> in
@@ -166,13 +163,13 @@ import simd
             return SIMD4(Float(band * cos(a)), Float(band * sin(a)), Float(tipHeight), 1)
         }
         // A flat gear's center, and its tooth 0's direction clockwise from 12, as drawn.
-        func center(_ t: simd_float4x4) -> SIMD2<Double> { SIMD2(Double(t.columns.3.x), Double(t.columns.3.y)) }
-        func tooth0(_ t: simd_float4x4) -> Double { let d = t * SIMD4(0, 1, 0, 0); return atan2(Double(d.x), Double(d.y)) }
+        func center(_ t: Transform) -> SIMD2<Double> { SIMD2(Double(t.columns.3.x), Double(t.columns.3.y)) }
+        func tooth0(_ t: Transform) -> Double { let d = t * SIMD4(0, 1, 0, 0); return atan2(Double(d.x), Double(d.y)) }
         func fraction(_ x: Double) -> Double { x - x.rounded(.down) }
         var checked = 0
         for moment in Self.moments {
             let items = scene.parts(at: moment, options: options)
-            func place(_ name: String) throws -> simd_float4x4 { try #require(items.first { $0.name == name }, "\(name)").item.matrix }
+            func place(_ name: String) throws -> Transform { try #require(items.first { $0.name == name }, "\(name)").item.transform }
             let input = try place(A.inputGear), pinGear = try place(A.pinGear), slotGear = try place(A.slotGear)
             // The input gear's teeth past the line of centers and the pin gear's past it the
             // other way add to half a tooth: tip to gap (`BackGearAngles.meshingAngle`).
@@ -181,12 +178,12 @@ import simd
             let meshing = fraction((tooth0(input) - line) * teeth + (tooth0(pinGear) - line - .pi) * teeth)
             #expect(abs(meshing - 0.5) < 0.02, "the input and pin gears' teeth \(meshing) of a tooth apart at \(moment)")
             // The pin, in the slot gear's own frame: on tooth 0's line, inside the slot.
-            let pin = simd_inverse(slotGear) * (try place(A.pin)).columns.3
+            let pin = slotGear.inverse * (try place(A.pin)).columns.3
             #expect(abs(Double(pin.x)) < 1e-3, "the pin \(pin.x) mm off the slot's middle")
             #expect(A.slot.contains(Double(pin.y) - A.pinRadius) && A.slot.contains(Double(pin.y) + A.pinRadius))
             // q1's tips in the slot gear's frame.
-            let q1Place = simd_inverse(slotGear) * (try place("q1"))
-            let towardsCenter = simd_inverse(slotGear) * SIMD4(0, 0, slotGear.columns.3.z, 1)
+            let q1Place = slotGear.inverse * (try place("q1"))
+            let towardsCenter = slotGear.inverse * SIMD4(0, 0, slotGear.columns.3.z, 1)
             let centerAngle = atan2(Double(towardsCenter.x), Double(towardsCenter.y))
             var inMesh = 0
             for tip in tips {
@@ -213,9 +210,9 @@ import simd
     @Test(arguments: FrontDial.cylinders)
     func carmanDiCoccosGearsAreDrawnInsideTheCylinder(_ cylinder: ReconstructionOptions.MoonCylinder) throws {
         typealias A = MoonPhaseAnomaly
-        let items = try SharedScene.get().scene.parts(at: Epoch.moment, options: Self.carman(cylinder))
+        let items = try SharedScene.get().parts(at: Epoch.moment, options: Self.carman(cylinder))
         func all(_ name: String) -> [DrawItem] { items.filter { $0.name == name }.map(\.item) }
-        func depth(_ name: String) throws -> Double { Double(try #require(all(name).first, "\(name)").matrix.columns.3.z) }
+        func depth(_ name: String) throws -> Double { Double(try #require(all(name).first, "\(name)").transform.columns.3.z) }
         for name in [A.inputGear, A.pinGear, A.slotGear] {
             #expect(all(name).count == 1 && all(name)[0].material == .paleBronze, "\(name)")
             #expect(Connections.evidence(of: name) == .hypothetical)
@@ -224,17 +221,17 @@ import simd
         #expect(all(A.stud).count == 2 && all(A.bridge).count == (cylinder == .arborBehind ? 1 : 0) && all("b0").isEmpty)
         #expect(Connections.evidence(of: A.stud) == .hypothetical && Connections.evidence(of: A.bridge) == .hypothetical)
         #expect(all("q1").count == 1 && all("q1")[0].material == .bronze && Connections.evidence(of: "q1") == .survives)
-        let q1 = all("q1")[0].matrix.columns.3
-        #expect(abs(Double(simd_length(SIMD2(q1.x, q1.y))) - A.q1Out) < 1e-4)
+        let q1 = all("q1")[0].transform.columns.3
+        #expect(abs(Double(length(SIMD2(q1.x, q1.y))) - A.q1Out) < 1e-4)
         let inside = try depth("Moon phase cylinder"), half = A.thickness / 2
         #expect(try depth(A.inputGear) == depth(A.pinGear))
         #expect(try depth(A.slotGear) - depth(A.pinGear) > 2 * half)
         #expect(try inside - (depth(A.slotGear) + half) > FrontDial.gap - 1e-4, "the slot gear under the disc")
         #expect(try depth(A.pinGear) - half > inside - FrontDialLayout.moonCylinderRimHeight, "the pin gear above the rim's edge")
-        let tube = try #require(all(Connections.tube(.meanSun)).first).matrix
+        let tube = try #require(all(Connections.tube(.meanSun)).first).transform
         #expect(abs(Double(tube.columns.3.z + tube.columns.2.z / 2) - (try depth(A.inputGear))) < 1e-4, "the tube ends in the input gear")
         // The stud hangs from the disc's back, or from the bridge on the cheeks.
-        let studTop = all(A.stud).map { Double($0.matrix.columns.3.z) }.max()! + (FrontDial.anomalyStudTop(cylinder) - FrontDial.anomalyStudStep) / 2
+        let studTop = all(A.stud).map { Double($0.transform.columns.3.z) }.max()! + (FrontDial.anomalyStudTop(cylinder) - FrontDial.anomalyStudStep) / 2
         let holder = cylinder == .rodOnFront ? inside : try depth(A.bridge) - A.bridgeThickness / 2
         #expect(abs(studTop - holder) < 1e-4, "the stud's top \(studTop - holder) mm from what holds it")
     }

@@ -2,10 +2,7 @@ import Foundation
 import Geometry
 import Mechanism
 @testable import Scene
-import Renderer
-import simd
 import Testing
-@testable import AntikytheraApp
 
 /// The sizes step 50 took from a source that outranks a choice, measured on the parts as drawn:
 /// each drawn part's own mesh, in its own frame, against the published number and its tolerance.
@@ -14,7 +11,7 @@ import Testing
     /// Every vertex of the mesh drawn for each part named, in the part's own frame: the scene's
     /// parts are listed once for all of them.
     static func vertices(of names: [String], options: ReconstructionOptions = .standard) throws -> [String: [SIMD3<Float>]] {
-        let scene = try SharedScene.get().scene
+        let scene = try SharedScene.get()
         let parts = scene.parts(at: Epoch.moment, plates: Set(Plate.allCases), options: options)
         var found: [String: [SIMD3<Float>]] = [:]
         for name in names {
@@ -25,7 +22,7 @@ import Testing
     }
 
     static func span(_ values: [Float]) -> Double { Double(values.max()! - values.min()!) }
-    static func radii(_ vertices: [SIMD3<Float>]) -> [Double] { vertices.map { Double(simd_length(SIMD2($0.x, $0.y))) } }
+    static func radii(_ vertices: [SIMD3<Float>]) -> [Double] { vertices.map { Double(length(SIMD2($0.x, $0.y))) } }
 
     /// The Circular Plate's central hole, 40.0 mm across [FJ2012 §4.2.2], and the planets' pins,
     /// "1 mm in radius" [FJ2012 §4.2.3, §4.2.4].
@@ -71,7 +68,7 @@ import Testing
         #expect(abs(Double(cylinder.map(\.z).max()!) - 1.4 * 0.9) < 1e-3, "the disc")
         // The cheeks and holders: what stands behind the disc's inside face inside the rim.
         let inside = FrontDialLayout.moonCylinderRadius - FrontDialLayout.moonCylinderWall - 1e-3
-        let fittings = cylinder.filter { $0.z < -1e-4 && Double(simd_length(SIMD2($0.x, $0.y))) < inside }
+        let fittings = cylinder.filter { $0.z < -1e-4 && Double(length(SIMD2($0.x, $0.y))) < inside }
         let depths = Set(fittings.map { (Double($0.z) * 1000).rounded() / 1000 })
         #expect(depths.contains(-1.2 * 0.9) && depths.min()! >= -2.9 * 0.9 - 1e-3, "cheeks 1.08 and holders 2.61 high")
         // The cheeks' top face (the cross-pin stands proud of them, at other depths).

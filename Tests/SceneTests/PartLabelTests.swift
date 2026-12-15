@@ -1,9 +1,7 @@
 import Testing
-@testable import AntikytheraApp
 import Geometry
 import Mechanism
 @testable import Scene
-@testable import Renderer
 
 /// The plates' and brackets' labels (step 20c): each part in `PartLabel.parts` labeled on each
 /// face it lists, with its whole text, the plates in larger letters. That each label is on its own
@@ -17,7 +15,7 @@ import Mechanism
     static let shortened: Set<String> = ["true Sun pin arm front", "true Sun pin arm back"]  // a short crank round the pin
 
     @Test func everyListedFaceIsLabeled() throws {
-        let scene = try SharedScene.get().scene
+        let scene = try SharedScene.get()
         _ = scene.labeled(scene.parts(at: Epoch.moment, plates: Set(Plate.allCases)))
         let fitted = scene.partLabels.fitted
         for entry in PartLabel.parts {
@@ -42,7 +40,7 @@ import Mechanism
     /// The large plates take large letters, 2 or 3 mm, so their names read without zooming close
     /// (the Circular Plate's back has room for 2 mm round its rim).
     @Test func largePlatesCarryLargeLetters() throws {
-        let scene = try SharedScene.get().scene
+        let scene = try SharedScene.get()
         _ = scene.labeled(scene.parts(at: Epoch.moment, plates: Set(Plate.allCases)))
         for name in ["Back Plate", "Dial Plate", "Circular Plate"] {
             let labels = scene.partLabels.fitted.filter { $0.name == name }
@@ -55,7 +53,7 @@ import Mechanism
     /// case's box and rails, each one mesh round the whole plate, once left the round fit no room
     /// and it fell back to a straight label (found in step 24's review).
     @Test func circularPlateIsLabeledRoundItsRim() throws {
-        let scene = try SharedScene.get().scene
+        let scene = try SharedScene.get()
         _ = scene.labeled(scene.parts(at: Epoch.moment, plates: Set(Plate.allCases)))
         let labels = scene.partLabels.fitted.filter { $0.name == "Circular Plate" }
         #expect(!labels.isEmpty && labels.allSatisfy(\.round), "\(labels.map { ($0.seenFromBack, $0.round) })")
@@ -66,7 +64,7 @@ import Mechanism
     /// came from a `Set` or a `Dictionary`, whose order changes from process to process, so the
     /// label meshes got different handles on each launch (fixed in a light session, 2026-12-13).
     @Test func labelsAreFittedAndUploadedInAFixedOrder() throws {
-        let scene = try SharedScene.get().scene
+        let scene = try SharedScene.get()
         _ = scene.labeled(scene.parts(at: Epoch.moment, plates: Set(Plate.allCases)))
         let fitted = scene.partLabels.fitted
         let drawn = PartLabels.optionSets.flatMap { options in

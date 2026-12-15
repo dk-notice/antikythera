@@ -4,9 +4,9 @@ import Mechanism
 import Scene
 import Renderer
 
-/// The connection audit (step 15): every part the scene draws has an entry in `Connections`
-/// saying what drives it and what holds it, each naming a part drawn beside it, or a gap naming
-/// the step that adds what's missing. So no new part arrives floating, and the gaps only shrink.
+/// The connection audit's printout (`--connections`, step 15) and what hiding the hypothetical
+/// parts leaves unheld, which the App's `ConnectionAudit` marks. The audit of the drawn scene
+/// itself reads only the scene: SceneTests' `ConnectionAuditTests`.
 @MainActor @Suite struct ConnectionAuditTests {
     /// Every set of options that changes what is drawn: the defaults (the Dragon Hand fitted),
     /// without the Dragon Hand, the 354 ring with its lunar-day pointer, Carman & Di Cocco's phase
@@ -33,105 +33,6 @@ import Renderer
         }
     }
 
-    @Test func everyDrawnPartHasAnEntry() throws {
-        // Each set of options against its own list: the Moon phase cylinder's two arrangements
-        // draw the sphere's arbor under two names (step 41).
-        for (options, names) in try Self.drawn() {
-            let listed = Set(Connections.all(options).map(\.part))
-            #expect(names.subtracting(listed).isEmpty, "drawn but not in Connections: \(names.subtracting(listed).sorted())")
-        }
-    }
-
-    /// The class table (`Connections.evidence(of:)`) is built from its own few option sets, apart
-    /// from `all(options)`: a part drawn only under another setting would be tinted hypothetical
-    /// without a word (batch-end review, step 54).
-    @Test func everyDrawnPartHasAClass() throws {
-        let drawn = try Self.drawn().reduce(into: Set<String>()) { $0.formUnion($1.names) }
-        let missing = drawn.filter { Connections.evidence(of: $0) == nil }
-        #expect(missing.isEmpty, "drawn but without a class: \(missing.sorted())")
-    }
-
-    /// Two-way: an entry for a part that is never drawn is stale.
-    @Test func everyEntryIsDrawnWithSomeOptions() throws {
-        let drawn = try Self.drawn().reduce(into: Set<String>()) { $0.formUnion($1.names) }
-        let listed = Connections.all().map(\.part)
-        #expect(Set(listed).subtracting(drawn).isEmpty, "in Connections but never drawn: \(Set(listed).subtracting(drawn).sorted())")
-        #expect(Set(listed).count == listed.count, "a part is listed twice")
-    }
-
-    /// The heart of the audit: each drawn part's driver and holder are parts drawn in the same
-    /// scene; where there is none, a gap names the step that adds it.
-    @Test func everyDrawnPartIsDrivenAndHeldOrAKnownGap() throws {
-        for (options, names) in try Self.drawn() {
-            for entry in Connections.all(options) where names.contains(entry.part) {
-                // The case holds itself (step 23a): it is the one part with no holder and no gap.
-                if entry.drive == nil || (entry.heldBy == nil && entry.part != "case") {
-                    #expect(!entry.gaps.isEmpty, "\(entry.part) has no driver or holder and no gap")
-                }
-                if let source = entry.drive?.source {
-                    #expect(names.contains(source), "\(entry.part) is driven by \(source), which isn't drawn")
-                }
-                if let holder = entry.heldBy {
-                    #expect(names.contains(holder), "\(entry.part) is held by \(holder), which isn't drawn")
-                }
-                // A gap names a later step, or the owner's decision to leave it undrawn.
-                for gap in entry.gaps {
-                    if let step = gap.step {
-                        #expect(step > 15, "\(entry.part): a gap must name a later step")
-                    } else {
-                        #expect(gap.missing.contains("owner, 20"), "\(entry.part): an unplanned gap must name the owner's decision")
-                    }
-                }
-            }
-        }
-    }
-
-    /// Following the drives from any part never loops, and ends at a part that is fixed, turned
-    /// by hand (only the crank's knob and the calendar ring are) or a known gap (the lunar-day
-    /// pointer). b1's chain ends at the knob: the
-    /// gearing is one machine turned by one hand.
-    @Test func everyChainOfDrivesEndsAtTheCrankOrSomethingFixed() {
-        for options in Self.optionSets {
-            let entries = Dictionary(uniqueKeysWithValues: Connections.all(options).map { ($0.part, $0) })
-            func end(from start: Connections.Connection) -> Connections.Connection? {
-                var seen: Set<String> = [], part = start
-                while let source = part.drive?.source {
-                    guard seen.insert(part.part).inserted else { Issue.record("the drives from \(start.part) loop"); return nil }
-                    guard let next = entries[source] else { Issue.record("\(part.part) is driven by \(source), not in the table"); return nil }
-                    part = next
-                }
-                return part
-            }
-            for start in entries.values {
-                guard let last = end(from: start) else { continue }
-                switch last.drive {
-                case .byHand: #expect(["crank knob", "Egyptian calendar ring"].contains(last.part), "\(start.part) ends at \(last.part), by hand")
-                case nil: #expect(!last.gaps.isEmpty, "\(start.part)'s chain stops at \(last.part) without a gap")
-                default: break
-                }
-            }
-            #expect(end(from: entries["b1"]!)?.part == "crank knob")
-        }
-    }
-
-    /// Following the holders never loops, and ends at the wooden case (step 23a), which holds
-    /// every plate and the crank's axle. A chain that ended at a gap instead would be a part
-    /// left floating; none does today.
-    @Test func everyChainOfHoldersEndsAtTheCase() {
-        for options in Self.optionSets {
-            let entries = Dictionary(uniqueKeysWithValues: Connections.all(options).map { ($0.part, $0) })
-            for start in entries.values {
-                var seen: Set<String> = [], part = start
-                while let holder = part.heldBy, let next = entries[holder] {
-                    #expect(seen.insert(part.part).inserted, "the holders from \(start.part) loop")
-                    guard seen.count < entries.count else { break }
-                    part = next
-                }
-                #expect(part.part == "case" && part.heldBy == nil, "\(start.part)'s holders end at \(part.part)")
-            }
-        }
-    }
-
     /// Hiding the hypothetical parts takes away some holders (the 2021 rod q1 turns on): every part
     /// left whose holder is gone is one the audit marks as held by a hypothetical part.
     @Test func hidingHypotheticalPartsLeavesOnlyMarkedPartsUnheld() throws {
@@ -151,26 +52,6 @@ import Renderer
         // e3 and k2's bridge partly survives (step 33), and the fixed tube b1 and b2 turn on
         // survives (step 45), so none of those is left unheld any more.
         #expect(unheld.contains("q1") && unheld.isDisjoint(with: ["b1", "b2", "central arbor", "e4", "k2"]))
-    }
-
-    /// The fixings on b1's spokes as the 2021 model has them [F2021-SI §5.4, §6.2.8]: Venus's
-    /// long arbor held by its bracket on Spoke C's flat; Mercury's arbor fixed to b1, its 72 and 89
-    /// turning together on a pipe round it; the spokes riveted to the central disk.
-    @Test func spokeFixingsHoldWhatThe2021ModelSays() {
-        let table = Dictionary(uniqueKeysWithValues: Connections.all().map { ($0.part, $0) })
-        func holders(_ part: String) -> [String] {
-            var chain: [String] = [], next = table[part]?.heldBy
-            while let p = next { chain.append(p); next = table[p]?.heldBy }
-            return chain
-        }
-        #expect(holders("Venus arbor") == ["Venus bracket", "raised flat area", "b1"] + holders("b1"))
-        #expect(table["Mercury arbor"]?.drive == .turnsWith("b1"))
-        #expect(table["Mercury pipe"]?.heldBy == "Mercury arbor")
-        #expect(table["Mercury 72"]?.heldBy == "Mercury pipe" && table["Mercury 89"]?.heldBy == "Mercury pipe")
-        #expect(table["Mercury 89"]?.drive == .turnsWith("Mercury pipe"))
-        #expect(table["Mercury pipe"]?.drive == .turnsWith("Mercury 72"))
-        #expect(holders("spoke rivet").prefix(2) == ["central disk", "b1"])
-        #expect(Connections.all().allSatisfy { $0.gaps.allSatisfy { $0.step != 16 } })
     }
 
     /// `--connections` prints a line for each part drawn with the options given, its driver and

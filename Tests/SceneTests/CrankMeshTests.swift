@@ -2,10 +2,7 @@ import Foundation
 import Geometry
 import Mechanism
 @testable import Scene
-import Renderer
 import Testing
-import simd
-@testable import AntikytheraApp
 
 /// a1's teeth as drawn mesh with b1's: every tip of a1 in mesh, within b1's thickness and a
 /// tooth either side of 3 o'clock, sits in a gap between two of b1's teeth, at 60 dates from 500 BC
@@ -44,7 +41,7 @@ import simd
     /// bronze with `knob bronze`, the same mesh in the same place either way; its pin pale bronze
     /// in both (step 48).
     @MainActor @Test func knobIsWoodOrBronzeAsTheSettingSays() throws {
-        let scene = try SharedScene.get().scene
+        let scene = try SharedScene.get()
         func knob(_ material: ReconstructionOptions.KnobMaterial) -> [DrawItem] {
             scene.parts(at: Epoch.moment, options: ReconstructionOptions(knob: material)).filter { $0.name == "crank knob" }.map(\.item)
         }
@@ -54,7 +51,7 @@ import simd
         #expect(woodLooks == [Material.turnedWood, Material.paleBronze])
         #expect(bronzeLooks == [Material.paleBronze, Material.paleBronze])
         let woodMeshes: [MeshHandle] = wood.map(\.mesh), bronzeMeshes: [MeshHandle] = bronze.map(\.mesh)
-        let woodPlaces: [simd_float4x4] = wood.map(\.matrix), bronzePlaces: [simd_float4x4] = bronze.map(\.matrix)
+        let woodPlaces: [Transform] = wood.map(\.transform), bronzePlaces: [Transform] = bronze.map(\.transform)
         #expect(woodMeshes == bronzeMeshes)
         #expect(woodPlaces == bronzePlaces)
         #expect(ReconstructionOptions.standard.knob == .wood)
