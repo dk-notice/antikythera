@@ -192,8 +192,8 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
   IAM2016's words (the groove at their exterior ends, the index letters outside them); the
   names' places and reading direction were chosen from what the fragment and IAM2016 show, not
   measured.
-- Not verified: how the dial looks to the eye at the window's normal size, where the names are
-  small (1.8 mm).
+- The dial, its 1.8 mm names included, looks right at the window's normal size (the owner,
+  2026-12-15).
 
 ## Decisions
 

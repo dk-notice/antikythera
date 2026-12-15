@@ -163,7 +163,7 @@ arbors stay.
   ([front-gearing.md](front-gearing.md)).
 - The Main Plate, the brackets and the spacers carry no label ([labels.md](labels.md)): none is
   in `PartLabel`'s list.
-- Not verified by hand: how the plate looks and feels in the window.
+- The plate looks right in the window (the owner, 2026-12-15).
 
 ## Decisions
 

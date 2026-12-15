@@ -105,8 +105,8 @@ names it.
   grain at the box's sides. How the case's boards were joined is not known.
 - The pyrite flecks are 0.25 mm across, so they show only close up: smaller ones, nearer most
   lapis, were under a pixel at the usual views.
-- Shimmer while cranking in the window is not checked by eye; frames a small crank step apart
-  showed no sparkle.
+- No shimmer while cranking in the window (the owner, 2026-12-15, by eye); frames a small crank
+  step apart showed no sparkle either.
 
 ## Decisions
 
