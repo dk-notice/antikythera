@@ -2,6 +2,8 @@
 // ported by hand to WebGPU, so both draw the mechanism alike. It draws the parts the core places
 // (core.js) with their meshes, lit by the studio (studio.js, environment.wgsl), into a 4×
 // multisampled high-range image, then tone-maps it into an sRGB target (mesh.wgsl, tone.wgsl).
+// Without multisampling (Safari, step 76f: multisampling-check.js), the tone-mapped picture is
+// smoothed by FXAA on its way to the target (fxaa.wgsl).
 // Since step 75b, the ambient occlusion (occlusion.js) and the shadows (shadows.js) as the Mac
 // draws them. One pass, as the Mac's window draws; no supersampling, as the web version exports
 // no stills. Not yet: the cut (step 78).
@@ -36,6 +38,11 @@ export const TONE = { exposure: 0, weight: 4, background: 16, size: 32 };
 export const PREFILTER = { roughness: 0, sampleCount: 4, sourceTexelSolidAngle: 8, size: 12 };
 
 const SCENE_FORMAT = 'rgba16float', DEPTH_FORMAT = 'depth32float';
+// The tone-mapped picture FXAA reads, without multisampling (step 76f): 8 bits as the screen's.
+const TONED_FORMAT = 'rgba8unorm-srgb';
+// Position and normal, three floats each, as `GPUMesh` interleaves them.
+const VERTEX_BUFFERS = [{ arrayStride: 24, attributes: [{ shaderLocation: 0, offset: 0, format: 'float32x3' },
+                                                        { shaderLocation: 1, offset: 12, format: 'float32x3' }] }];
 
 // Why a page can't draw, in words for the reader, not a stack trace.
 export class NoWebGPU extends Error {}
@@ -54,9 +61,8 @@ export class Renderer {
     // Asks the browser for a GPU, compiles the shaders and prepares the studio light (decoded,
     // mipmapped, blurred for each roughness). `studioURL` is the `.hdr` file. With `shadows`
     // false the shadow maps (192 MB) are never made and every frame is drawn without them: a
-    // phone short of memory can still draw (step 76d's `?shadows=off`). With `samples` 1 the lit
-    // pass draws without multisampling (step 76d's `?msaa=1`: Safari shades every sample of a
-    // multisampled pass, WebKit bug 326660).
+    // phone short of memory can still draw (step 76d's `?shadows=off`). `samples` is the lit
+    // pass's multisampling, 4 as on the Mac or 1; `useSamples` changes it later (step 76f).
     static async create(studioURL = new URL('studio_small_09_2k.hdr', import.meta.url),
                         { shadows = true, samples = SAMPLE_COUNT } = {}) {
         if (!navigator.gpu) throw new NoWebGPU('This browser has no WebGPU, which the model needs to draw it. Recent versions of Chrome, Edge and Safari have it.');
@@ -70,7 +76,7 @@ export class Renderer {
         const info = adapter.info ?? {};
         const gpu = [info.vendor, info.architecture, info.description].filter(Boolean).join(', ') || 'not reported';
         const here = name => new URL(name, import.meta.url);
-        const names = ['mapping', 'mesh', 'environment', 'tone', 'occlusion', 'occlusion-passes', 'shadows', 'shadow-maps'];
+        const names = ['mapping', 'mesh', 'environment', 'tone', 'fxaa', 'occlusion', 'occlusion-passes', 'shadows', 'shadow-maps'];
         const [studio, ...sources] = await Promise.all([
             fetch(studioURL).then(r => { if (!r.ok) throw new Error(`${studioURL}: ${r.status}`); return r.arrayBuffer(); }),
             ...names.map(name => text(here(`${name}.wgsl`)))]);
@@ -78,7 +84,7 @@ export class Renderer {
         // Each module is its file with the shared files it needs put in front, as Metal includes headers.
         const renderer = new Renderer(device, samples, {
             mesh: wgsl.mapping + wgsl.occlusion + wgsl.shadows + wgsl.mesh,
-            environment: wgsl.mapping + wgsl.environment, tone: wgsl.tone,
+            environment: wgsl.mapping + wgsl.environment, tone: wgsl.tone, fxaa: wgsl.fxaa,
             occlusionPasses: wgsl.occlusion + wgsl['occlusion-passes'], shadowMaps: wgsl.shadows + wgsl['shadow-maps'] });
         const image = decodeRadiance(studio);
         await renderer.#prepareStudio(image, shadowLights(image), shadows);
@@ -95,6 +101,7 @@ export class Renderer {
             * device.limits.minUniformBufferOffsetAlignment;
         const module = code => device.createShaderModule({ code });
         this.modules = { mesh: module(shaders.mesh), environment: module(shaders.environment), tone: module(shaders.tone),
+                         fxaa: module(shaders.fxaa),
                          occlusionPasses: module(shaders.occlusionPasses), shadowMaps: module(shaders.shadowMaps) };
         this.frameLayout = device.createBindGroupLayout({ entries: [
             { binding: 0, visibility: GPUShaderStage.VERTEX | GPUShaderStage.FRAGMENT, buffer: {} },
@@ -119,23 +126,11 @@ export class Renderer {
             { binding: 0, visibility: GPUShaderStage.VERTEX | GPUShaderStage.FRAGMENT,
               buffer: { hasDynamicOffset: true, minBindingSize: DRAW.size } },
         ] });
-        // Position and normal, three floats each, as `GPUMesh` interleaves them.
-        const vertexBuffers = [{ arrayStride: 24, attributes: [{ shaderLocation: 0, offset: 0, format: 'float32x3' },
-                                                               { shaderLocation: 1, offset: 12, format: 'float32x3' }] }];
-        // The studio-lit pipelines, by whether they cast shadows (`castShadows`, as the Mac's
-        // function constant).
-        this.meshPipelines = [false, true].map(castShadows => device.createRenderPipeline({
-            layout: device.createPipelineLayout({ bindGroupLayouts: [this.frameLayout, this.drawLayout, this.shadowLayout] }),
-            vertex: { module: this.modules.mesh, entryPoint: 'meshVertex', buffers: vertexBuffers },
-            fragment: { module: this.modules.mesh, entryPoint: 'meshFragment', targets: [{ format: SCENE_FORMAT }],
-                        constants: { castShadows: castShadows ? 1 : 0 } },
-            // Meshes are closed, so back faces are never seen (until the cut, step 78).
-            primitive: { topology: 'triangle-list', frontFace: 'ccw', cullMode: 'back' },
-            depthStencil: { format: DEPTH_FORMAT, depthWriteEnabled: true, depthCompare: 'less' },
-            multisample: { count: sampleCount },
-        }));
+        this.meshPipelines = this.#meshPipelines(sampleCount);
+        // Smoothing without multisampling: 'fxaa', or 'none' to compare pictures (check.html).
+        this.smoothing = 'fxaa';
         this.occlusion = new ScreenSpaceOcclusion(device, this.modules.mesh, this.modules.occlusionPasses,
-                                                  this.frameLayout, this.drawLayout, vertexBuffers);
+                                                  this.frameLayout, this.drawLayout, VERTEX_BUFFERS);
         this.frameBuffer = device.createBuffer({ size: FRAME.size, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
         this.toneBuffer = device.createBuffer({ size: TONE.size, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
         const tone = new DataView(new ArrayBuffer(TONE.size));
@@ -277,6 +272,31 @@ export class Renderer {
         }
     }
 
+    // The studio-lit pipelines for `sampleCount`, by whether they cast shadows (`castShadows`, as
+    // the Mac's function constant).
+    #meshPipelines(sampleCount) {
+        const device = this.device;
+        return [false, true].map(castShadows => device.createRenderPipeline({
+            layout: device.createPipelineLayout({ bindGroupLayouts: [this.frameLayout, this.drawLayout, this.shadowLayout] }),
+            vertex: { module: this.modules.mesh, entryPoint: 'meshVertex', buffers: VERTEX_BUFFERS },
+            fragment: { module: this.modules.mesh, entryPoint: 'meshFragment', targets: [{ format: SCENE_FORMAT }],
+                        constants: { castShadows: castShadows ? 1 : 0 } },
+            // Meshes are closed, so back faces are never seen (until the cut, step 78).
+            primitive: { topology: 'triangle-list', frontFace: 'ccw', cullMode: 'back' },
+            depthStencil: { format: DEPTH_FORMAT, depthWriteEnabled: true, depthCompare: 'less' },
+            multisample: { count: sampleCount },
+        }));
+    }
+
+    // Draws the lit pass with `count` samples a pixel from the next frame on: 4, or 1 with FXAA
+    // (step 76f). The pipelines and targets are made again; nothing else changes.
+    useSamples(count) {
+        if (count === this.sampleCount) return;
+        this.sampleCount = count;
+        this.meshPipelines = this.#meshPipelines(count);
+        this.#dropTargets();
+    }
+
     // Draws `scene` ({ parts, camera, finishes, occlusion, shadows }) into `view`, a texture view
     // of an sRGB format (`format`), `width` × `height`; occlusion and shadows are on unless
     // `false`, as in the Mac app. Returns once the commands are submitted. As
@@ -339,12 +359,22 @@ export class Renderer {
         drawParts(light);
         light.end();
 
-        const tone = encoder.beginRenderPass({ colorAttachments: [{ view, loadOp: 'clear', clearValue: [0, 0, 0, 1],
-                                                                   storeOp: 'store' }] });
-        tone.setPipeline(this.#tonePipeline(format));
+        // Without multisampling, the tone mapping goes into a picture FXAA smooths on its way to `view`.
+        const smoothed = targets.toned && this.smoothing === 'fxaa';
+        const tone = encoder.beginRenderPass({ colorAttachments: [{ view: smoothed ? targets.toned : view,
+            loadOp: 'clear', clearValue: [0, 0, 0, 1], storeOp: 'store' }] });
+        tone.setPipeline(this.#tonePipeline(smoothed ? TONED_FORMAT : format));
         tone.setBindGroup(0, targets.toneGroup);
         tone.draw(3);
         tone.end();
+        if (smoothed) {
+            const fxaa = encoder.beginRenderPass({ colorAttachments: [{ view, loadOp: 'clear', clearValue: [0, 0, 0, 1],
+                                                                        storeOp: 'store' }] });
+            fxaa.setPipeline(this.#fxaaPipeline(format));
+            fxaa.setBindGroup(0, targets.fxaaGroup);
+            fxaa.draw(3);
+            fxaa.end();
+        }
         device.queue.submit([encoder.finish()]);
         this.shadowMaps?.submitted(mapped);
     }
@@ -401,7 +431,7 @@ export class Renderer {
     // the occlusion at that size (or the open stand-in, with occlusion off).
     #targets(width, height) {
         if (this.targets?.width === width && this.targets?.height === height) return this.targets;
-        if (this.targets) for (const t of ['samplesTexture', 'depthsTexture', 'resolvedTexture', 'sizeBuffer']) this.targets[t]?.destroy();
+        this.#dropTargets();
         const make = (format, sampleCount, usage) =>
             this.device.createTexture({ size: [width, height], format, sampleCount, usage });
         // Without multisampling the light is drawn straight into the resolved image.
@@ -410,6 +440,8 @@ export class Renderer {
         const depthsTexture = make(DEPTH_FORMAT, this.sampleCount, GPUTextureUsage.RENDER_ATTACHMENT);
         const resolvedTexture = make(SCENE_FORMAT, 1, GPUTextureUsage.RENDER_ATTACHMENT | GPUTextureUsage.TEXTURE_BINDING);
         const resolved = resolvedTexture.createView();
+        const tonedTexture = multisampled ? null
+            : make(TONED_FORMAT, 1, GPUTextureUsage.RENDER_ATTACHMENT | GPUTextureUsage.TEXTURE_BINDING);
         const sizeBuffer = this.device.createBuffer({ size: 16, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
         this.device.queue.writeBuffer(sizeBuffer, 0, new Float32Array([width, height, 0, 0]));
         const frameGroup = occlusion => this.device.createBindGroup({ layout: this.frameLayout, entries: [
@@ -423,14 +455,38 @@ export class Renderer {
             { binding: 7, resource: occlusion },
         ] });
         this.targets = {
-            width, height, samplesTexture, depthsTexture, resolvedTexture, sizeBuffer,
+            width, height, samplesTexture, depthsTexture, resolvedTexture, tonedTexture, sizeBuffer,
             openGroup: frameGroup(this.occlusion.open.createView()),
             occludedGroup: frameGroup(this.occlusion.view(width, height)),
             samples: samplesTexture?.createView(), depths: depthsTexture.createView(), resolved,
             toneGroup: this.device.createBindGroup({ layout: this.#tonePipeline('rgba8unorm-srgb').getBindGroupLayout(0),
                 entries: [{ binding: 0, resource: resolved }, { binding: 1, resource: { buffer: this.toneBuffer } }] }),
+            toned: tonedTexture?.createView(),
+            fxaaGroup: tonedTexture && this.device.createBindGroup({ layout: this.#fxaaPipeline('rgba8unorm-srgb').getBindGroupLayout(0),
+                entries: [{ binding: 0, resource: tonedTexture.createView() },
+                          { binding: 1, resource: this.fxaaSampler ??= this.device.createSampler({ magFilter: 'linear', minFilter: 'linear' }) }] }),
         };
         return this.targets;
+    }
+
+    #dropTargets() {
+        if (this.targets) for (const t of ['samplesTexture', 'depthsTexture', 'resolvedTexture', 'tonedTexture', 'sizeBuffer']) this.targets[t]?.destroy();
+        this.targets = null;
+    }
+
+    #fxaaPipeline(format) {
+        this.fxaaPipelines ??= new Map();  // by target format
+        if (!this.fxaaPipelines.has(format)) {
+            this.fxaaPipelines.set(format, this.device.createRenderPipeline({
+                layout: this.fxaaLayout ??= this.device.createPipelineLayout({ bindGroupLayouts: [
+                    this.device.createBindGroupLayout({ entries: [
+                        { binding: 0, visibility: GPUShaderStage.FRAGMENT, texture: {} },
+                        { binding: 1, visibility: GPUShaderStage.FRAGMENT, sampler: {} }] })] }),
+                vertex: { module: this.modules.fxaa, entryPoint: 'screenVertex' },
+                fragment: { module: this.modules.fxaa, entryPoint: 'fxaaFragment', targets: [{ format }] },
+            }));
+        }
+        return this.fxaaPipelines.get(format);
     }
 
     #tonePipeline(format) {

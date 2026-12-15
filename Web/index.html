@@ -105,6 +105,7 @@
 <script type="module">
 import { loadCore, CoreError } from './core/core.js';
 import { Renderer, NoWebGPU } from './renderer/renderer.js';
+import { checkMultisampling } from './renderer/multisampling-check.js';
 import { orbit, dragged, panned, zoomed, cameraOf } from './renderer/camera.js';
 import { testSettings, showBlur, runBench } from './bench.js';
 
@@ -155,15 +156,54 @@ function frame() {
 
 function draw() {
     if (!renderer || !shown) return;
-    const density = Math.min(devicePixelRatio, look.dpr ?? Infinity);
-    const width = Math.max(1, Math.round(canvas.clientWidth * density));
-    const height = Math.max(1, Math.round(canvas.clientHeight * density));
+    const { width, height } = canvasSize();
     if (canvas.width !== width || canvas.height !== height) { canvas.width = width; canvas.height = height; }
     // The canvas is plain 8-bit; its sRGB view converts the linear light on write, as the Mac's
     // bgra8Unorm_srgb target does.
-    renderer.draw({ parts, camera: cameraOf(camera), finishes: true, shadows: look.shadows, occlusion: look.occlusion },
-                  context.getCurrentTexture().createView({ format: format + '-srgb' }), format + '-srgb', width, height);
+    renderer.draw(sceneShown(), context.getCurrentTexture().createView({ format: format + '-srgb' }), format + '-srgb',
+                  width, height);
     benchPage.onFrame?.();
+}
+
+// The canvas's size in pixels at the density in use.
+function canvasSize() {
+    const density = Math.min(devicePixelRatio, look.dpr ?? Infinity);
+    return { width: Math.max(1, Math.round(canvas.clientWidth * density)),
+             height: Math.max(1, Math.round(canvas.clientHeight * density)) };
+}
+
+// The largest the canvas can grow to: the whole screen at the density in use. The multisampling
+// check times frames at this size, as a small window's frames could pass at 4× and then crawl
+// once the window is made full screen.
+function screenSize() {
+    const density = Math.min(devicePixelRatio, look.dpr ?? Infinity);
+    return { width: Math.round(screen.width * density), height: Math.round(screen.height * density) };
+}
+
+function sceneShown() {
+    return { parts, camera: cameraOf(camera), finishes: true, shadows: look.shadows, occlusion: look.occlusion };
+}
+
+// A texture of the canvas's format, the canvas's size unless given, to draw frames into without
+// showing them; `draw` puts the scene shown into it. The caller destroys `texture`.
+function offscreen({ width, height } = canvasSize()) {
+    const texture = renderer.device.createTexture({ size: [width, height], format: format + '-srgb',
+                                                    usage: GPUTextureUsage.RENDER_ATTACHMENT });
+    return { texture, draw: () => renderer.draw(sceneShown(), texture.createView(), format + '-srgb', width, height) };
+}
+
+// Resolves once the page is in view: a hidden tab's frames are slowed, which would mislead the
+// multisampling check.
+function inView() {
+    return new Promise(resolve => {
+        const check = () => {
+            if (document.visibilityState !== 'visible') return;
+            document.removeEventListener('visibilitychange', check);
+            resolve();
+        };
+        document.addEventListener('visibilitychange', check);
+        check();
+    });
 }
 
 // --- The date: every move goes through the core, which answers with what to show.
@@ -412,7 +452,7 @@ try {
     const [module, made] = await Promise.all([
         fetch('core/core.wasm').then(r => { if (!r.ok) throw new Error(`core.wasm: ${r.status}`); return r.arrayBuffer(); })
             .then(bytes => WebAssembly.compile(bytes)),
-        Renderer.create(undefined, { shadows: test.shadows, samples: test.msaa })]);
+        Renderer.create(undefined, { shadows: test.shadows, samples: test.msaa === 'auto' ? 4 : test.msaa })]);
     renderer = made;
     core = await loadCore(module);
     say('Building the mechanism…');
@@ -434,6 +474,24 @@ try {
     moved(core.now());
     $('bottom').hidden = false;
     showBlur(test.blur);
+    // Safari shades every sample under multisampling: the scene's own frames decide (step 76f),
+    // unless the address forces it.
+    // A check during which the page went out of view is run again: a hidden page's frames are slowed.
+    let multisampling = null;
+    if (test.msaa === 'auto') {
+        let hidden;
+        const noteHidden = () => { if (document.visibilityState !== 'visible') hidden = true; };
+        document.addEventListener('visibilitychange', noteHidden);
+        do {
+            await inView();
+            hidden = false;
+            const target = offscreen(screenSize());
+            multisampling = await checkMultisampling(renderer, target.draw);
+            target.texture.destroy();
+        } while (hidden);
+        document.removeEventListener('visibilitychange', noteHidden);
+        requestFrame();
+    }
     if (test.bench) {
         const weekly = speeds.find(s => s.numerator === 7 && s.denominator === 1);
         Object.assign(benchPage, {
@@ -445,13 +503,13 @@ try {
             },
             stop: stopRunning,
             gpu: renderer.gpu,
-            msaa: test.msaa,
+            msaa: renderer.sampleCount,
+            multisampling,
             size: () => ({ width: canvas.width, height: canvas.height }),
             // Frames drawn into a texture the canvas's size, a day apart so the shadow maps are
             // redrawn too, then waited for: the GPU's own time a frame, with no display pacing.
             async unpaced(count) {
-                const target = renderer.device.createTexture({ size: [canvas.width, canvas.height], format: format + '-srgb',
-                                                               usage: GPUTextureUsage.RENDER_ATTACHMENT });
+                const target = offscreen();
                 const start = performance.now();
                 // The parts taken straight from the core, not through `moved`, which would queue a
                 // frame on the canvas inside the timing.
@@ -460,11 +518,10 @@ try {
                     const result = core.shownParts();
                     renderer.catchUp(core, result.meshCount);
                     parts = result.parts;
-                    renderer.draw({ parts, camera: cameraOf(camera), finishes: true, shadows: look.shadows,
-                                    occlusion: look.occlusion }, target.createView(), format + '-srgb', canvas.width, canvas.height);
+                    target.draw();
                 }
                 await renderer.device.queue.onSubmittedWorkDone();
-                target.destroy();
+                target.texture.destroy();
                 return (performance.now() - start) / count;
             },
         });

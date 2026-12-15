@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-15 (step 76d done; 76f next, before 76e)
+Updated: 2026-12-15 (step 76f done; 76e next)
 
 Last workflow retro: 2026-12-14.
 
@@ -27,9 +27,8 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Batch 11, the web version: 75a to 76d done; next 76f (Safari without multisampling), then
-  76e, 77, 78, 78b (`docs/plan.md`). 76d found Safari's slowness is its per-sample shading
-  under multisampling ([web-viewer.md](docs/features/web-viewer.md#measuring-its-speed)).
+- Batch 11, the web version: 75a to 76d and 76f done; next 76e, then 77, 78, 78b
+  (`docs/plan.md`). 76f: the iPhone not re-run.
 
 ## Decisions that steer future work
 
@@ -135,7 +134,8 @@ its page's Decisions (`docs/features/`); read the page before changing that feat
   `Web/core/readouts.txt` the readout's text (`StoredReadoutTests`).
 - A test that only reads the scene goes in SceneTests, so the Linux CI runs it; AppTests only
   for rendering, the `Viewer` or the command line ([testing.md](docs/testing.md)).
-- The web renderer copies the Metal shaders function for function (`Web/renderer/*.wgsl`): a
+- The web renderer copies the Metal shaders function for function (`Web/renderer/*.wgsl`,
+  but `fxaa.wgsl`, a web-only pass for drawing without multisampling): a
   change to a shader, a uniform struct or a look the Mac draws is carried to its WGSL twin in the
   same step, and `Web/renderer/check.py` run before merging (`docs/howto.md`, "Checking the web
   renderer"); `UniformLayoutTests` holds the structs' layouts and the copied settings.
