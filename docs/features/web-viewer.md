@@ -18,8 +18,9 @@ default look: all bronze, the inscriptions' restored letters drawn
   distance while Carman & Di Cocco is picked, Moon phase cylinder, Dragon Hand, crank knob),
   each with its plain line; Display (Shadows, Ambient occlusion); then folded, Calibration and
   resets (Time, planet calibration, the spiral pointers' reset and the leap step, b1's angle),
-  its summary naming what is away from the default; at the foot, About and credits. The
-  words are the Mac's Settings panel's, from Mechanism (`Setting`, `Credits`).
+  its summary naming what is away from the default; About and credits; at the foot, Copy Link
+  and Restore Defaults. The words are the Mac's Settings panel's, from Mechanism (`Setting`,
+  `Credits`). The browser keeps every choice for the next visit, as the Mac keeps its panel's.
 - **Bottom left:** Front | Back, Explode, Greek | English. No Side button: orbit to it.
 - **Bottom center:** the time bar: Live, the date, Play/Pause, the crank knob, the speed slider.
   ⌄ folds it to a pill with the date.
@@ -68,18 +69,48 @@ opens at now, Live. Stop the server when done.
 | Set the dials to the sky | Settings → Calibration and resets → Time: Re-anchored sets them to the date shown, Re-anchor to Date Shown again on a later date, Faithful runs on from 205 BC. Outside 3000 BC to AD 3000 they are grayed out, with a note |
 | Run the machine by hand | Calibration and resets: the spiral pointers' reset and the leap step By hand, then Reset Spiral Pointers Now or Set Ring Right Now when the date has moved on; the line beside says when it was last done |
 | Draw faster | Settings → Display: Shadows off (its 192 MB of shadow maps let go until it is on again) or Ambient occlusion off |
+| Keep the settings | Nothing to do: the browser keeps each choice in the drawer, and the dial text, for the next visit. The time is kept only as Faithful: left re-anchored, each visit is set to that day's sky |
+| Share what you see | Settings → Copy Link: a link with every setting that changes the dials, the dial text and the time, b1's angle if shown, the date unless Live, and Front or Back if one was pressed; not Shadows or Occlusion (see "Links" below). Where copying is refused, the link is shown below the button, selected |
+| Start again | Settings → Restore Defaults: everything as a first visit opens it, re-anchored to the date shown, and nothing kept |
 
 A step, crank or date past 4713 BC or AD 999,999 is refused and the date stays; a run stops at
 either end.
 
+## Links
+
+A link's settings are named as the Mac's command-line options without their dashes, with the
+same values (`Web/kept-settings.js`): `?dragon-hand=off&lettering=english&date=205+BC+May+12&view=back`.
+They set the mechanism for that visit only: the settings the opener's browser keeps don't
+change unless they then change one, as an option on the Mac's command line lasts one launch.
+The page takes them out of its address once read, so a reload keeps what was changed since.
+Unknown names are ignored; a name absent, or its value refused, leaves the opener's kept
+setting, or the default.
+
+| Name | Values |
+|---|---|
+| `calendar-ring` | `365`, `354` |
+| `moon-phase`, `sun-distance` | `differential`, `carman-di-cocco`; with it, the Sun's distance, 2 to 1000 Moon distances |
+| `moon-cylinder` | `2021`, `wright` |
+| `dragon-hand` | `on`, `off` |
+| `knob` | `wood`, `bronze` |
+| `planet-calibration` | `whole-tooth`, `exact` |
+| `pointer-reset`, `leap-step` | `auto`, `manual` (by hand, counting as set right at the date opened) |
+| `anchor` | `faithful`, or a date to re-anchor to (absent: the opener's kept time, else re-anchored to the date opened) |
+| `lettering` | `greek`, `english` |
+| `shadows` | `on`, `off`: off, the shadow maps (192 MB) aren't made unless Shadows is turned on |
+| `occlusion` | `on`, `off` |
+| `b1` | `on`, `off`: b1's angle in the readings (the page's own; the Mac has no option for it) |
+| `date` | Any date the date field takes (`2026-12-06T18:30`, `205 BC May 12 13:21`); absent, Live |
+| `view` | `front`, `back`; absent, the opening three-quarter view |
+
 ## Measuring its speed
 
 Testing aids, read from the page's address (`Web/bench.js`); nothing changes without them.
+`?shadows=off` and `?occlusion=off`, testing aids until step 77b, are links' settings now
+(above): the benchmark starts from them, as from the kept settings.
 
 | Address | Effect |
 |---|---|
-| `?shadows=off` | Starts without shadows; the shadow maps (192 MB) aren't made unless Shadows is turned on in Settings |
-| `?occlusion=off` | Draws without the ambient occlusion |
 | `?dpr=1.5` | Caps the pixel density (0.5 to 4) |
 | `?msaa=1`, `?msaa=4` | Draws without multisampling, or with 4×, instead of letting the page decide from its first frames ([web-renderer.md](web-renderer.md#how-it-works)) |
 | `?blur=panel` / `?blur=none` | Adds a drawer-sized frosted-glass panel over the canvas / removes all blur: every panel becomes plain dark glass |
@@ -140,7 +171,7 @@ window (4080 × 2316). The iPhone: an iPhone 18 Pro on battery, Low Power Mode o
   The settings send theirs too: `dragon-hand off`, `moon-phase carman-di-cocco 40`,
   `anchor AD 2026 Dec 15 13:21:00`, `reset`, `step-ring`, `shadows off`, `occlusion off`.
   The drawers, the folds and Settings' b1 switch only change the page. So what a click does is what a typed
-  command or step 77b's links will do. `window.viewer.perform` runs one from the browser's console.
+  command or a link does. `window.viewer.perform` runs one from the browser's console.
 - **The date lives in the core.** WebCore's `ShownMoment` holds the moment shown as an exact
   fraction, and every move goes through it, using the same Mechanism calls as the Mac's
   commands: `DateEntry` for typed dates, `CalendarDate.adding(months:)` for the steps,
@@ -172,13 +203,20 @@ window (4080 × 2316). The iPhone: an iPhone 18 Pro on battery, Low Power Mode o
   the Mac's points.
 - **Drawing on demand:** a frame is drawn when something changed, every frame while running or
   easing, and once a second while Live.
+- **Kept and shared settings are commands too.** The browser keeps the settings as a link
+  names them (`localStorage`), updated after each of the visitor's setting commands is taken.
+  A visit opens at now, moves to a link's date if it has one, re-anchors there as a first visit
+  does, then runs the kept settings' commands, then the link's (so a link's refused value leaves
+  the kept one), then its face; nothing is kept while it does. Copy Link turns the core's
+  choices back into names through the same table of commands the drawer sends.
 - **No Web Worker.** Building the scene took 0.17 s and each later date about 4 ms (Node, this
   Mac), so there was nothing slow to move off the page's thread.
 
 ## Files
 
 - The page, `Web/index.html` (its commands in `perform`, the drawer in `buildSettings` and
-  `showSettings`); the benchmark and test settings,
+  `showSettings`, Copy Link in `copyLink`); the settings kept and shared, `Web/kept-settings.js`,
+  checked by `Web/check-kept-settings.mjs`; the benchmark and test settings,
   `Web/bench.js`; the camera, `Web/renderer/camera.js` (the opening view in `opening`); the
   core's calls in `core.js`.
 - `ShownMoment`, `ShownSettings` and their exports, in WebCore; `Setting` and `Credits`, in
@@ -193,9 +231,15 @@ window (4080 × 2316). The iPhone: an iPhone 18 Pro on battery, Low Power Mode o
 ## Known limits
 
 - Views holds only Explode and the dial text (step 78), and the look is always Bronze.
-- The settings last only until the page is reloaded; kept between visits, Restore Defaults and
-  links that carry them are step 77b. A visit is re-anchored to the moment it opens, so a page
-  left open overnight stays anchored to the day before.
+- A visit is re-anchored to the moment it opens, so a page left open overnight stays anchored
+  to the day before.
+- The settings are kept per browser: another browser, a private window, or one that refuses
+  storage opens at the defaults (and keeps nothing, with no message).
+- A link's refused value is ignored without a word; a link's date refused opens Live.
+- A link carries Front or Back, not the angle the visitor orbited to, and not Explode.
+- Kept settings, links, Copy Link and Restore Defaults checked in the in-app browser (Chrome) at
+  desktop and phone sizes; copying to the clipboard only by its fallback there (the pane refuses
+  it); not in Safari or on a phone.
 - Settings checked in the in-app browser (Chrome) at desktop and phone sizes, each control
   driven and read back; not in Safari or on a phone.
 - Checked in Chrome on this Mac, with a mouse, keys and simulated touches and pointer drags, at
@@ -240,8 +284,8 @@ window (4080 × 2316). The iPhone: an iPhone 18 Pro on battery, Low Power Mode o
   moved from the App into Mechanism so both sides share them.
 - **Test settings only from the address** (step 76d): the benchmark and its switches have no
   control on the page, so a visitor never meets them; each value is checked and anything else
-  ignored, as `CLAUDE.md`'s "Exposure" asks of URL parameters. The Settings drawer (step 77a)
-  switches shadows and occlusion for visitors.
+  ignored, as `CLAUDE.md`'s "Exposure" asks of URL parameters. Shadows and occlusion became
+  visitors' settings, in the drawer (step 77a) and in links (step 77b).
 - **A wheel notch capped at the Mac's one line** (step 76a): browsers send a notch as about 100
   pixels, and five notches at 0.01 a pixel zoomed from the default all the way in; a trackpad's
   small deltas pass unchanged.
@@ -256,8 +300,23 @@ window (4080 × 2316). The iPhone: an iPhone 18 Pro on battery, Low Power Mode o
 - **The drawer refreshed on each move of the date only while open** (step 77a): whether the date
   shown can be an anchor changes as it moves, but a run would otherwise ask the core for the
   settings every frame with no one looking.
-- **A new reconstruction setting reaches the web in three places** (step 77a): its words in
-  Mechanism's `Setting`, its command words in WebCore's `ShownSettings`, and its commands and
-  place in `Web/index.html`'s `SETTING_COMMANDS` and `MACHINE` or `CALIBRATION`. Missing from
-  the page, it shows "Settings not shown: …" on load; no test fails.
+- **A new reconstruction setting reaches the web in four places** (steps 77a, 77b): its words
+  in Mechanism's `Setting`, its command words in WebCore's `ShownSettings`, its commands and
+  place in `Web/index.html`'s `SETTING_COMMANDS` and `MACHINE` or `CALIBRATION`, and its link
+  name in `Web/kept-settings.js`'s `SETTINGS`. Missing from the page, it shows "Settings not
+  shown: …" on load; missing from `SETTINGS`, it is neither kept nor linked, and no test fails.
+- **A link carries the date and the face** (owner, 2026-12-15, step 77b): the date unless Live
+  (a live link opens live at the opener's now), Front or Back once one was pressed, and the
+  time as Faithful or as its anchor's date, so the opener sees the same dials. Not
+  Explode or the orbited angle: the Mac doesn't keep them either.
+- **A link lasts one visit; the browser keeps only the visitor's own choices** (in the plan
+  the owner approved, 2026-12-15, step 77b), as the Mac's command line and `SavedSettings` work.
+  The date and the face are never kept: each visit opens at now, Live.
+- **Settings named as the Mac's command-line options** (step 77b): `dragon-hand=off` is
+  `--dragon-hand off`, so a link reads like the Mac's command line and both apps share one
+  vocabulary.
+- **Copy Link writes every dial setting, not only those changed** (step 77b): the opener's
+  kept settings are applied first and a link replaces only what it names, so a link of changes
+  alone showed the opener's own choices for the rest (the fact-check found it). Shadows and
+  Occlusion are left out: they suit the opener's device, not the dials.
 

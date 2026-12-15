@@ -33,7 +33,7 @@ The Mac side has no CI: `scripts/test.sh` on a Mac gates every merge into `main`
 |---|---|---|
 | `portable-tests` | `swift test` on Mechanism, ModernSky, Geometry, Scene, WebCore and `ArchitectureTests`, optimized with `assert` kept, as `scripts/test.sh` builds them | every push and pull request |
 | `checks` | `scripts/check-docs.py`; `scripts/check-tests.py` against the push's previous commit (where the branch left `main` for a new branch or a pull request) | every push and pull request |
-| `web` | `Web/core/build.sh`, `node Web/core/check.mjs`, `Web/assemble-site.sh` | every push and pull request |
+| `web` | `Web/core/build.sh`, `node Web/core/check.mjs`, `node Web/check-kept-settings.mjs`, `Web/assemble-site.sh` | every push and pull request |
 | `deploy` | GitHub's `deploy-pages` with the assembled site | a push to `main`, once the other three passed |
 
 - **Linux builds the package without the Mac's parts.** `Package.swift` adds Renderer, the App

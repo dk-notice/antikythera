@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-15 (step 77a done; 77b next)
+Updated: 2026-12-15 (step 77b done; 78 next)
 
 Last workflow retro: 2026-12-14.
 
@@ -27,8 +27,8 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Batch 11, the web version: 75a to 76f and 77a done; next 77b, then 78, 78b (`docs/plan.md`).
-  77a's drawer is unchecked in Safari, on an iPhone, and the Mac's panel by eye.
+- Batch 11, the web version: 75a to 76f, 77a and 77b done; next 78, then 78b.
+  77a and 77b unchecked in Safari and on an iPhone (web-viewer.md, Known limits).
 
 ## Decisions that steer future work
 
@@ -176,7 +176,7 @@ its page's Decisions (`docs/features/`); read the page before changing that feat
   (`PointerResetTests`, `CalendarRingTests`, `MoonPhaseTests`), with a group in the Settings
   panel (`SettingsPanelTests`); a new option that changes which parts are drawn goes in
   `PartLabels.optionSets`, so the label tests cover it.
-  The web's drawer needs it too ([web-viewer.md](docs/features/web-viewer.md#decisions)).
+  The web needs it in three more places ([web-viewer.md](docs/features/web-viewer.md#decisions)).
 - The window keeps every Settings panel choice between launches (`SavedSettings`, kept as the
   command-line option and value); a new setting gets a line in `SavedSettings.remember` and
   `SavedSettings.options`, and a command in

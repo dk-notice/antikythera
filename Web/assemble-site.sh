@@ -23,7 +23,7 @@ fi
 rm -rf "$OUT"
 mkdir -p "$OUT/core" "$OUT/renderer"
 touch "$OUT/$MARKER"
-cp index.html bench.js "$OUT/"
+cp index.html bench.js kept-settings.js "$OUT/"
 cp core/core.js core/wasi.js core/core.wasm "$OUT/core/"
 cp renderer/*.js renderer/*.wgsl "$OUT/renderer/"
 # -L: the image itself, not the link to Sources/Renderer/Resources/.

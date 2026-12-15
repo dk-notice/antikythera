@@ -56,7 +56,8 @@ jobs:
           fi
 
   # The core built to WebAssembly and compared with the Mac's stored results (Web/core/check.mjs),
-  # then the site assembled; on main it is handed to the deploy job.
+  # the page's kept and shared settings checked (Web/check-kept-settings.mjs), then the site
+  # assembled; on main it is handed to the deploy job.
   web:
     runs-on: ubuntu-24.04
     container: swift:6.4.2-noble
@@ -76,6 +77,8 @@ jobs:
         run: Web/core/build.sh
       - name: Check the core
         run: node Web/core/check.mjs
+      - name: Check the kept and shared settings
+        run: node Web/check-kept-settings.mjs
       - name: Assemble the site
         run: Web/assemble-site.sh _site
       # On every push, so a branch's run tries the upload too; only main deploys it.
