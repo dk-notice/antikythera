@@ -6,7 +6,8 @@ It shows how much of the machine is evidence and how much is reconstruction. Two
 colors, one of three looks, and whether the hypothetical parts are shown.
 
 - **Mark Hypothetical**, the default, is the plain look: what is hypothetical or inferred pale,
-  the rest bronze, the inscriptions as they survive. With the hypothetical parts hidden, the
+  the rest bronze, the inscriptions as they survive. The window's corner reads "Pale and gray
+  parts: hypothetical or inferred (View → Colors → By Evidence tells them apart)". With the hypothetical parts hidden, the
   window's corner says the pale parts left are inferred, not hypothetical.
 - **Bronze** draws every metal part in bronze (the pins iron), the machine as it might have looked new, and adds the
   letters the editors restore in the four long inscriptions, as a complete machine had them. Only

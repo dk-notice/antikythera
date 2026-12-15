@@ -31,10 +31,8 @@ keep turning with the date while apart.
   amount; the window then eases there over up to a second, so a `capture` sent at once still shows
   the parts nearly assembled, and one sent half a second later shows them on their way.
 - Pictures: `--render out.png --view side --train mars --explode 1`.
-- Movies: `--video … --explode 1` stays apart; `--explode 0:1` comes apart over the movie, the
-  first frame assembled and the last fully apart (`1:0` goes back together). The `video` command
-  takes `explode` the same way; without it, a movie from the window is as far apart as the window
-  is set to ([video.md](video.md)).
+- Movies: `--video … --explode 0:1` comes apart over the movie; the options, and the `video`
+  command's `explode`: [video.md](video.md#how-to-use-it).
 
 Look from the side or at an angle: from the front or back, the near layers come towards the
 camera and the far ones go away, so little looks different.

@@ -387,7 +387,7 @@ One line each; the feature page has the detail, the merge commit the record.
 | 54 | Batch-end checks, kept lean; `v0.6` released |
 | 55 | The views reworked: View → Colors, the View menu in groups, a Mechanism menu, the Settings panel in tabs ([evidence-view.md](features/evidence-view.md), [window-and-commands.md](features/window-and-commands.md)) |
 | 56 | Credit on exports: every picture written carries the reconstruction's credit and its record ([export-credit.md](features/export-credit.md)) |
-| 57 | M1 and M2 Macs: the studio light as half floats; `v0.7` a pre-release ([window-and-commands.md](features/window-and-commands.md), [releases.md](features/releases.md)) |
+| 57 | M1 and M2 Macs: the studio light as half floats; `v0.7` a pre-release ([lighting.md](features/lighting.md), [releases.md](features/releases.md)) |
 | 58 | Materials research in `docs/research.md`, "Materials and workmanship" |
 | 59 | Ambient occlusion, on by default ([lighting.md](features/lighting.md)) |
 | 60 | Soft shadows from the studio's lights, on by default ([lighting.md](features/lighting.md)) |

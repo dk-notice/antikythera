@@ -15,7 +15,8 @@ and festivals; and the Exeligmos dial's hours. Each spiral pointer stands off th
 cap and bracket and slides through the bracket, so that the guiding pin under its turned-down tip
 rides in the slot, in the turn its reading is in. When a cycle ends, the pin goes back from the outer end of the slot
 to the inner end, by itself or, with the manual reset, when you reset it
-([pointer-reset.md](pointer-reset.md)). The back plate is shown by default.
+([pointer-reset.md](pointer-reset.md)). The back plate is shown by default
+([back-gearing-3d.md](back-gearing-3d.md#decisions)).
 
 ![The back dials thirteen days before Metonic year 1 begins](../../Tests/AppTests/References/back-quarter-year.png)
 
@@ -175,16 +176,16 @@ the Games and Callippic pointers' hubs are taken the same.
 **Depths**, behind the plate's back face: the engraved lines (0.05 mm proud); 0.3 mm behind the
 face, the small pointers (1 mm) and the spiral pointers' tips and arrow pins; the caps' narrow
 ends from 0.3 mm; the brackets' bases from 1.4 mm; the bars from 5.6 to 7.9 mm; the tops of the
-brackets' sides at 8.8 mm, the deepest part of the back, which the Back Cover rests 0.3 mm clear
-of ([case.md](case.md)).
+brackets' sides at 8.8 mm, the deepest part of the back, which the Back Cover clears
+([case.md](case.md#how-it-works)).
 
 **Colors.** Pointers and the spiral pointers' brackets are a darker bronze than the plate
 (`Material.darkBronze`, but the hypothetical Callippic pointer's `darkPaleBronze`; the head caps and the shafts' ends are plain bronze, the pins iron): chosen when
 the renderer cast no shadows, and bronze on bronze showed only as a thin edge, and kept with
 shadows, without which the back pointers vanish into the Back Plate (step 61,
 [materials.md](materials.md)). Engraved lines are a dark
-matte brown (`Material.engraving`). Hypothetical parts are pale bronze, and the window's legend
-reads "Pale and gray parts: hypothetical or inferred" ([evidence view](evidence-view.md)).
+matte brown (`Material.engraving`). Hypothetical parts are pale bronze, as the window's legend says
+([evidence-view.md](evidence-view.md)).
 
 ## Files
 
@@ -251,8 +252,8 @@ plates setting), `ReferenceImageTests` against `back-quarter-year.png` and
   not the glyphs' 1.4; the glyphs keep 1.4, between that and the 1.6 mm of the inscriptions
   beside the dials [F2014 p.2] (`PublishedSizesTests/theBackLettersAreTheirMeasuredSizes`).
 
-- The back plate and the front plate are shown by default (owner, 2026-12-06;
-  [front-dial.md](front-dial.md)).
+- Which plates are shown by default, the back plate among them:
+  [back-gearing-3d.md](back-gearing-3d.md#decisions).
 - The small pointers' tails end a millimeter past their hubs (hub radius + 1 mm), 3.7 mm from
   the axis (recommended, owner OK'd, 2026-12-11).
 - The two slots cut as one continuous hole, since the layout makes their ends meet (step 5b).
@@ -275,7 +276,7 @@ plates setting), `ReferenceImageTests` against `back-quarter-year.png` and
   turned-down tip, arrow pin (owner, 2026-12-10; step 35). F2021 says nothing of how they are
   built; ASCE2014 is the only source that does. Sizes not dimensioned there are measured on its
   Fig. 5 section, so every height is in `SpiralPointerFixing` and the Back Cover's place follows
-  from it (`Case.backCoverStandOff`): it stands 9.1 mm behind the plate.
+  from it ([case.md](case.md#decisions)).
   The disc's cavities are drawn because they were found on the CT (owner, 2026-12-11). The
   shaft is drawn 4.4 mm across from the plate out only (owner, 2026-12-11).
 - All three small pointers' hubs 5.4 mm across, the lost Games and Callippic ones copied from

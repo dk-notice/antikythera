@@ -59,13 +59,14 @@ View → Plates has a checkbox for it.
 relative to the plate it goes back one turn a year. The 52 turns 56/52 the other way, and the
 true Sun's 56 turns back again by 52/56: −1 turn a year relative to the plate, none at all seen
 from outside. So the true Sun's 56 keeps one direction in space all year, which is the 2021
-model's period relation (1, 1) [F2021-SI Fig. S23]. `FrontGearing` holds the gears with their
+model's period relation (1, 1) [F2021-SI §4.3.1, Fig. S23]. `FrontGearing` holds the gears with their
 turns relative to b1, like the gears between b1 and the Strap.
 
 **The true Sun's pin and follower.** The true Sun's arbor runs back through the plate to a crank.
-The crank's pin stands 1/24 of the gear's distance from the center away from the gear's axis:
-Hipparchos' eccentricity [Almagest III.4], 1.72 mm. Since the gear keeps its direction, the pin
-always points the same way from its axis: towards the solar apogee (65.5°), turned as far as the
+The crank's pin stands 1.72 mm from the gear's axis: Hipparchos' eccentricity times the gear's
+distance from the center (the eccentricity and the apogee, with their sources:
+[sun-and-calendar.md](sun-and-calendar.md#how-it-works)). Since the gear keeps its direction, the pin
+always points the same way from its axis: towards the solar apogee, turned as far as the
 gear's axis stands from the Date pointer on b1. The axis goes round with the mean Sun, so the pin
 is the Sun on Hipparchos' eccentre, turned by that same fixed angle. A slotted follower pivoted on
 the center points at the pin, and its tube turns the true Sun's ring. This is the drawn form of
@@ -165,9 +166,9 @@ passes 0.3 mm over the long pillars' tops, the only parts turning below it that 
 
 **The tubes.** The Circular Plate's outputs nest outside Venus's in the order of the rings: the
 true Sun's, Mars's, Jupiter's and Saturn's, then the Date tube, fixed to the plate's front, whose
-outside is the output system's 8.8 mm radius [F2021-SI §3.4]. All nine tubes are spread evenly from the
-central arbor to 8.8 mm, 0.744 mm apart, and drawn hollow with 0.5 mm walls (chosen): from Venus's 5.08 mm, the true Sun's 5.82,
-Mars's 6.57, Jupiter's 7.31, Saturn's 8.06, the Date's 8.8 mm in outside radius. Each starts at its follower or output gear (the Date tube at the
+outside is the output system's 8.8 mm radius. All nine tubes are spaced evenly and drawn hollow
+([front-gearing.md](front-gearing.md#how-it-works), "The outputs nest"); outside radii, on from
+Venus's 5.08 mm: the true Sun's 5.82, Mars's 6.57, Jupiter's 7.31, Saturn's 8.06, the Date's 8.8 mm. Each starts at its follower or output gear (the Date tube at the
 plate's front face) and runs to its ring's hub, where the ring's arms meet (step 28); each output gear is a solid ring round its own
 tube. Mercury's and Venus's tubes run on from the Strap to their rings too.
 
@@ -248,9 +249,8 @@ tube. Mercury's and Venus's tubes run on from the Strap to their rings too.
 - **The sub-plate held by a bar riveted to the Front Plate's back,** always drawn, pale, as our
   interpretation, not a switch; rivet heads where something is riveted, no holes yet (owner,
   2026-12-07).
-- **All nine tubes spread evenly from the central arbor to the Date tube's 8.8 mm** [F2021-SI §3.4],
-  0.744 mm apart, hollow with 0.5 mm walls (owner, 2026-12-11, step 38). From step 7d these five
-  were spread from Venus's 3.9 mm, 0.98 mm apart, while the inner four stood closer.
+- How the nine tubes are spaced, these five among them:
+  [front-gearing.md](front-gearing.md#decisions).
 - **Split from the superior planets** (owner, 2026-12-07): the 52 was placed in step 7d, and step
   7e built Saturn's train around it rather than moving it.
 - On the Circular Plate, `FrontGearing`'s list holds its gears, `CircularPlateLayout` their

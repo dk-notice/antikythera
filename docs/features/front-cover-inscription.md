@@ -62,14 +62,10 @@ camera 0 0 160` looks at it closer.
 ## How it works
 
 **The text** is `FrontCoverInscription.lines`, one string per line, one character per letter's
-place, typed as `InscriptionLetter` reads them (as the other plate inscriptions are):
-
-- a capital is a letter read on the plate (uncertain, dotted ones included);
-- a small letter is one the editors restore;
-- `·` is a letter lost but not restored, or a trace;
-- `_` is a letter's width left blank (the edition's *v*);
-- a combining macron after a letter would put a bar over it; none is typed here, as the bronze's
-  numerals have none (step 29).
+place, typed as the Back Plate Inscription's lines are
+([back-plate-inscription.md](back-plate-inscription.md#how-it-works)) and read by
+`InscriptionLetter`. No combining macron (a bar over a letter) is typed here, as the bronze's
+numerals have none (step 29).
 
 Each line's comment gives the edition's line as printed, its numerals' bars included. A line
 starts with the letters the
@@ -168,8 +164,8 @@ line is fitted is shared with the other inscriptions ([english-lettering.md](eng
 
 - On the outside face, read from the front with the cover on, as the evidence has it [IAM2016
   §6.1]. (Step 26b.)
-- The 2021 dial-only cover kept: the inscription fits it, 49 lines at 2.6 mm on 128.8 mm; the
-  whole-face cover is not wanted (owner, 2026-12-09; [ideas.md](../ideas.md), "Not wanted").
+- The inscription fits the 2021 dial-only cover, 49 lines at 2.6 mm on 128.8 mm. Which cover is
+  drawn, and why not the whole-face one: [case.md](case.md#decisions).
 - Side to side: each line's first place at the plate's broken edge measured on IAM2016 Fig. 6.1,
   line 33's restored start at a 2 mm margin; not the edition's printed layout, whose spacing
   between words doesn't match the bronze (owner, 2026-12-09). (Step 26b.)

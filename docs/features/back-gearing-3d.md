@@ -48,10 +48,10 @@ Main Plate ([frame.md](frame.md)), the front's ring display, the case, the Earth
   (`Epoch`) are a separate choice, untouched.
 - **The Moon's uneven train** (`LunarTable`): e5 ~ k1 ⊕ k2 ~ e6, e6 + e1 on e's inner shaft,
   e1 ~ b3 [F2006 Fig. 6; F2006-SN pp.20–22]. The stud's base, k1's axis, stands on e3, 26.0 mm from e, straight up from e with e3 unturned
-  (chosen); k2's 1.1 mm from k1's [F2006], straight out, away from e. That is the only way k2
+  (chosen); k2's 1.1 mm from k1's ([moon.md](moon.md#how-it-works)), straight out, away from e. That is the only way k2
   reaches e6: k2 ~ e6's pitch radii add up to 26.9 mm and e5 ~ k1's to 25.6, so k2's axis can be
   at most k1's distance + 1.1 mm from e. 26.0 mm leaves e5 ~ k1 0.40 mm loose and k2 ~ e6 0.20 mm.
-  k1 turns on the table by the anomaly (e3 − e2, exact); the pin, 9.6 mm out, points back towards
+  k1 turns on the table by the anomaly (e3 − e2, exact); the pin points back towards
   e at apogee, where it is farthest from k2's axis. k2's slot points at the pin, which is
   `PinAndSlot.correction` round from the pin's own direction, and k2 is fixed with its slot at
   its 12 o'clock. e6 turns on the table as far as k2 the other way (equal teeth), so
@@ -131,8 +131,8 @@ Main Plate ([frame.md](frame.md)), the front's ring display, the case, the Earth
 - **Drawing** (`MechanismScene`): each mesh is built once; for a date each gear is turned about
   its own axis and moved to its place. Surviving gears are `Material.bronze`, hypothetical ones
   `Material.paleBronze`.
-- **The camera**: the named views stand 400 mm from b1's center, to fit the gearing, about 200 mm
-  from the top of p1 to the bottom of h1 (300 mm fitted b1 alone).
+- **The camera**: the named views stand far enough back to fit the whole gearing
+  ([window-and-commands.md](window-and-commands.md#how-to-use-it)).
 
 ## Files
 
@@ -200,7 +200,8 @@ August 12, 13:21 UT).
 - The Main Plate and the arbors' bearings: [frame.md](frame.md); what holds the plates:
   [case.md](case.md).
 - The slot's clearance (0.3 mm either side of the pin) and the pin's stick-out are wider than a
-  working part's, so the pin shows; the motion uses the published 1.1 and 9.6 mm only.
+  working part's, so the pin shows; the motion uses only the published sizes
+  ([moon.md](moon.md#how-it-works)).
 - The Parapegma Plates are plain slabs with no holes for arbors. Only the Main Plate and the back plate have holes
   for the arbors ([frame.md](frame.md)).
 - The front gearing is on its own pages ([front-gearing.md](front-gearing.md),
@@ -224,7 +225,9 @@ August 12, 13:21 UT).
 
 - Each gear, not each arbor, gets its own starting angle, so the pointers' starts stay as step 2
   set them (owner, 2026-12-06).
-- Every plate is shown by default except the two covers (`Plate.shownByDefault`).
+- Every plate is shown by default except the two covers (`Plate.shownByDefault`): the back plate
+  and the front plate (owner, 2026-12-06; [front-dial.md](front-dial.md)), and each plate added
+  since; why the covers are hidden: [case.md](case.md#decisions).
 - Each back gear at its own depth, from Fragment A's CT, with its published thickness, faces
   0.02 mm apart, not layers each as thick as its thickest gear (that stood the back plate 22.95 mm
   behind b1's middle, 6 mm too deep). The plates are 2.0 mm thick.
@@ -238,12 +241,11 @@ August 12, 13:21 UT).
 - Every gear but b1 solid: no paper gives another gear spokes, and e3 is a whole disc on the
   CT; e4 a ring with its inner edge from the CT (owner, 2026-12-11), drawn 40.65 mm out so k2
   stands a hair behind it.
-- Hypothetical gears in pale bronze, with the window's label "Pale and gray parts"
-  saying what it means (the Callippic dial is pale too, and the front's hypothetical pointers
-  gray).
-- The named views 400 mm from b1, to fit the gearing.
-- k2's axis straight out from k1's, k1 26.0 mm from e: the only arrangement in which k2, 1.1 mm
-  from k1 [F2006], still meshes e6; it leaves e5 ~ k1 0.40 mm and k2 ~ e6 0.20 mm loose
+- Hypothetical gears in pale bronze, with the window's label saying what it means
+  ([evidence-view.md](evidence-view.md)); the Callippic dial is pale too, and the front's
+  hypothetical pointers gray.
+- k2's axis straight out from k1's, k1 26.0 mm from e: the only arrangement in which k2, at
+  F2006's distance from k1 ([moon.md](moon.md#decisions)), still meshes e6; it leaves e5 ~ k1 0.40 mm and k2 ~ e6 0.20 mm loose
   (owner, 2026-12-06).
 - k1's stud on e3 at its 12 o'clock; the pin points back towards e at apogee (step 4b).
 - e3 and e4 one piece [J2017 p.219] and a bridge over k2 on a lug [FJ2012 §2.4.3], in plain

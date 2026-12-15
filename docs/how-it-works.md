@@ -46,8 +46,8 @@ papers behind them), see [research.md](research.md).
 - **Callippic:** four Metonic cycles less a day, 76 years; a small dial inside the Metonic spiral
   (hypothetical).
 - **Olympiad (Games dial):** the 4-year cycle of the Panhellenic games; a small dial inside the
-  Metonic spiral, turning the other way, naming two festivals for each year (Isthmia and Olympia
-  in year 1).
+  Metonic spiral, turning the other way, naming two festivals for each year
+  ([which festivals](features/back-gearing.md#how-it-works)).
 - **Scale, cell lines, follower:** each back spiral is a slot cut through the plate; the scale
   is the engraved strip outside it, divided by radial cell lines into month cells. A spiral
   pointer's follower is the pin at its end that rides in the slot, so the pointer slides through
@@ -73,8 +73,8 @@ papers behind them), see [research.md](research.md).
   small dial inside the Saros spiral adds 0, 8 or 16 hours.
 - **Lunar anomaly:** the Moon's varying speed, fastest at perigee (nearest the Earth) and slowest
   at apogee (farthest); the pin-and-slot on the e3/e4 table reproduces it.
-- **Pin-and-slot:** two gears, k1 and k2, on axes 1.1 mm apart; a pin on k1 drives k2 through a
-  slot, so k2 runs alternately ahead of and behind k1, by up to about 6.5°.
+- **Pin-and-slot:** two gears, k1 and k2, on axes a little apart; a pin on k1 drives k2 through a
+  slot, so k2 runs alternately ahead of and behind k1 ([sizes and swing](features/moon.md#how-it-works)).
 - **Mean / true:** a mean position moves evenly (the Moon's from the gear ratio alone); the true
   one adds the anomaly. The mechanism's Sun on the back dials and in the phase is the mean Sun.
 - **True Sun, eccentre:** the Sun with its uneven speed through the year (slowest at its apogee),

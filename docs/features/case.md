@@ -23,7 +23,8 @@ the dials, as the evidence gives them:
   bronze molding standing on the Dial Plate, clear of every pointer [F2021-SI §2.4.2]. The
   Parapegma Plates above and below stay open.
 
-The case is shown by default, the covers hidden: shown, they hide the dials. The Back Cover
+The case is shown by default, as the plates are
+([back-gearing-3d.md](back-gearing-3d.md#decisions)); the covers are hidden: shown, they hide the dials. The Back Cover
 carries its inscription on its inside face ([back-cover-inscription.md](back-cover-inscription.md));
 the Front Cover carries its inscription on its outside face ([front-cover-inscription.md](front-cover-inscription.md)). Wood survives in Fragments A, F and 14 [FJ2012 §1.4.1; W2006
 p.324–325], as do one batten, one catch, one Parapegma Plate bearing and one rivet, the lower plate's. The box's
@@ -161,8 +162,7 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
   - The case holds the Back Cover's catches, and they hold the Back Cover. The Dial Plate holds
     the Front Cover's molding, and the molding the Front Cover.
 - **Evidence classes** (`Evidence.Part`):
-  - The wood, battens, the lower plate's rivet and both covers survive; the upper plate's rivet is
-    reconstructed. Of the catches, only three do: the Dial
+  - The wood, battens and both covers survive; the two rivets: the rails, above. Of the catches, only three do: the Dial
     Plate's lower left, the Parapegma Plate's upper right bearing, and the Back Cover's bottom
     right (Fragment F); the other three of each kind are reconstructed.
   - The rails and the Front Cover's molding are reconstructed: Fragment 3 survives, but its
@@ -235,7 +235,7 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
   back plate to hold it; by four sliding catches, as Fragment F's, not hinges, of which none has
   been found (owner, 2026-12-08, step 23b).
 - The 2021 Front Cover over the dial only; the whole-face cover some have proposed is not offered
-  (owner, 2026-12-08; not wanted, owner, 2026-12-09): the evidence doesn't settle it [FJ2012
+  (owner, 2026-12-08; not wanted, owner, 2026-12-09; [ideas.md](../ideas.md), "Not wanted"): the evidence doesn't settle it [FJ2012
   §1.4.1], and the inscription fits the 2021 cover ([front-cover-inscription.md](front-cover-inscription.md)).
 - The case (`Case`) holds every plate and the crank's axle; it is the one part with no holder
   and no gap, and every chain of holders ends at it

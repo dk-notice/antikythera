@@ -73,9 +73,9 @@ The flat drawing has both too (in Greek): `.build/release/Antikythera --layout f
 ## How it works
 
 **The text** is `ParapegmaInscription.columnOne` to `columnFour`, one typed line per line number,
-one character per letter's place, read by `InscriptionLetter` as the back plates' inscriptions are
-([back-cover-inscription.md](back-cover-inscription.md)): a capital is read on the plate, a small
-letter is restored, `·` is lost, `_` is a blank. Line numbers are IAM2016 §3.9's, where the
+one character per letter's place, typed as the Back Plate Inscription's lines are
+([back-plate-inscription.md](back-plate-inscription.md#how-it-works)) and read by
+`InscriptionLetter`. Line numbers are IAM2016 §3.9's, where the
 reconstruction places Fragment C's lines (x+1 is line 3 of col. ii). Details left to the typing:
 
 - Letters read only on Karo's 1905 photograph count as read.

@@ -74,7 +74,7 @@ A date that doesn't exist (`2026-02-30`, `1582-10-10`, `-203-02-29`) is refused.
 - Calendar conversion is part of step 1, since `--date` needs it (owner, 2026-12-06).
 - Exact fractions, not floating point, for every moment: no dial can drift from rounding
   (`CLAUDE.md`, "Exact arithmetic").
-- The epoch is FM1's real time, 13:21 UT, not 0h UT (owner, 2026-12-06).
+- Why the epoch is FM1's real time, not 0h UT: [back-gearing.md](back-gearing.md#decisions).
 - Dates end at AD 999,999, well short of where the 128-bit arithmetic traps: with a setting off
   its default, `--readout` trapped at year 800,000,000,000,000,000 and not at 10^17, and a limit
   raised that far crashed the control channel's test at both ends (step 9b).

@@ -37,10 +37,8 @@ with the date under the cut.
   it closed.
 - Pictures: `--render out.png --view side --cutaway quarter --cut-angle 45` (`--cut-open 0.5` for
   part of the wedge).
-- Movies: `--video … --cutaway half --cut-open 0:1` opens over the movie, the first frame uncut and
-  the last fully open (`1:0` closes it). The `video` command takes `cutaway half 45` (the angle 90
-  if left out) and `cut-open 0:1` (1 if left out); without them, a movie from the window is cut as the window is
-  ([video.md](video.md)).
+- Movies: `--video … --cutaway half --cut-open 0:1` opens over the movie; the options, and the
+  `video` command's `cutaway` and `cut-open`: [video.md](video.md#how-to-use-it).
 
 Look at an angle to the cut: straight at the cut plane, little but cut faces shows; along it,
 little is cut.

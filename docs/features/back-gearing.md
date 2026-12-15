@@ -103,7 +103,7 @@ own ranges.
 | FM1, the first full moon of the Saros dial, 205 BC May 12, 13:21 UT | [F2014-SI Table S6] | the epoch moment | Met exactly |
 | At FM1 the Saros pointer is 17/38 through cell 1 (full moon 17 of a month's 38 units after first crescent) | [F2014] | Saros 17/38 at FM1 | Met exactly. Cell 1 then starts April 29, 08:17 UT, 1.34 days after the true conjunction of April 28, 00:01 UT [F2014-SI Table S6]: where first crescent should be |
 | Exeligmos dial reads zero for the Saros cycle starting at FM1 | [CE2014, abstract] | Exeligmos 0 when Saros cell 1 starts | Met exactly |
-| Mean Sun at FM1: 46.53° in the model | [F2014; F2014-SI Table S5] | mean Sun 46.53° | Met exactly; the sky's mean Sun was 46.75°, so the model is 0.22° behind it |
+| Mean Sun at FM1: 46.53° in the model | [F2014; F2014-SI Table S5] | mean Sun 46.53° | Met exactly; the sky's mean Sun was 46.75° [F2014-SI Note S5], so the model is 0.22° behind it |
 | Moon at apogee at FM1 | [F2014; CE2014] | lunar anomaly 0 at FM1 | Met exactly; checked against the sky in step 6 |
 | Metonic year 1 begins with the month of the conjunction of 205 BC August 23, "or one or two days later" | [I2017 via J2020 §5] | Metonic cell 1 starts where Saros cell 5 does | Met: cell 1 starts August 25, 11:15 UT, about 1.6 days after that conjunction (about 21:00 UT on the 23rd, estimated from the May 27 new moon [F2014-SI Table S6] plus three mean months). Not exact: the dials run on mean months |
 | Metonic and Olympiad pointers straight down at the start of Metonic year 1 (a hypothesis) | [F2008-SI p.21; J2020 §5] | both 0 then | Met exactly |

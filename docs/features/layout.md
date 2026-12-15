@@ -331,9 +331,10 @@ Labels on the same or nearby axes would overprint, so each tries the places roun
   2026-12-06).
 - The zodiac's 0° straight up: Aries points "straight upwards" [IAM2016 §3.2, §3.9], and F2021 Fig. 7 agrees (step 3b; source found by the step 49 audit).
 - The Date pointer stands on b1 along Spoke A (chosen: not published); b1's angle follows from it
-  so the pointer reads the mean Sun (owner, 2026-12-06).
-- Short pillars where Fragment A's CT has them (step 52; under the Strap's corners from step 3b), the Strap 11° anticlockwise of Spokes B and D,
-  its B end towards Spoke A, as [F2021-SI Fig. S21] draws it (step 7c; step 3b had chosen clockwise).
+  so the pointer reads the mean Sun: at the epoch b1 has turned 16.53° from where Fragment A shows
+  its spokes (step 3b, owner, 2026-12-06).
+- Short pillars where Fragment A's CT has them (step 52; under the Strap's corners from step 3b).
+  Which way the Strap is turned: [front-gearing.md](front-gearing.md#decisions).
 - The front face's layout, as drawn here, approved (owner, 2026-12-06).
 - The back face's layout, as drawn here, approved (owner, 2026-12-06; again with axes e, c, d
   and f moved, owner, 2026-12-11, step 31).

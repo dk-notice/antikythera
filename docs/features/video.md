@@ -35,9 +35,9 @@ and the record in the file, [export-credit.md](export-credit.md)), and every set
 `--pointer-reset` with `--last-reset`, `--leap-step` with `--last-leap-step`, `--moon-phase` with `--sun-distance`, `--calendar-ring`, `--planet-calibration`,
 `--dragon-hand`, `--moon-cylinder`, `--knob`, `--anchor`, `--train`, `--colors`, `--hypothetical`, `--labels`, `--lettering greek|english`, `--occlusion on|off`, `--shadows on|off`, `--finishes on|off`, `--age polished|toned|used`), and `--explode <amount>` or
 `--explode <from>:<to>`: the parts pulled apart, or coming apart over the movie from its first frame to
-exactly its last ([exploded-view.md](exploded-view.md)), and `--cutaway half|quarter` with
+exactly its last (`0:1`; `1:0` goes back together) ([exploded-view.md](exploded-view.md)), and `--cutaway half|quarter` with
 `--cut-angle <degrees>` and `--cut-open <amount>` or `--cut-open <from>:<to>`: a wedge cut away, or
-opening over the movie ([cutaway-view.md](cutaway-view.md)). It prints its progress every tenth of the way. A manual pointer
+opening over the movie (`0:1`, the first frame uncut and the last fully open; `1:0` closes it) ([cutaway-view.md](cutaway-view.md)). It prints its progress every tenth of the way. A manual pointer
 reset or leap step counts as set right at `--from`. A failed movie exits 1.
 
 Refused, with the reason, before any frame is drawn: equal start and end dates; a date before

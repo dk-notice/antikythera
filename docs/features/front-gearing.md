@@ -218,9 +218,6 @@ reconstructed from their holes, and bronze too; the evidence view tints them blu
 
 ## Known limits
 
-- With Carman & Di Cocco's phase setting b0 is not drawn: the mean Sun's tube carries their
-  input gear in its place, a layer lower ([moon.md](moon.md)).
-
 - The axle has no bearings, straps or groove drawn: it lies half sunk in the pointer's front face.
 - The layer order isn't the 2021 model's own, which isn't published: only its outputs' order
   [F2021-SI §6.2.3] and the evidence pictures [F2021-SI Fig. S22] constrain it. The paper packs
@@ -261,8 +258,8 @@ reconstructed from their holes, and bronze too; the evidence view tints them blu
   superior planets: `FrontGearLayout.slot(forTravel:)`), where they had been 0.5 mm, chosen
   (step 50, `PublishedSizesTests/theFrontPlatesHoleAndPinsAreFreethAndJoness`).
 
-- **The Strap's B end turned anticlockwise, towards Spoke A,** as F2021-SI Fig. S21 draws it;
-  step 3b had chosen clockwise (step 7c). Fragment A's CT bears out its 11°: the two short
+- **The Strap's B end turned anticlockwise, towards Spoke A,** 11° of Spokes B and D [F2021-SI
+  p.37], as F2021-SI Fig. S21 draws it; step 3b had chosen clockwise (step 7c). Fragment A's CT bears out its 11°: the two short
   pillars standing at Spoke B have their middle 9.7° ± 2° anticlockwise of it (step 51,
   `FragmentACTReadingsTests`).
 - **The pillars on Fragment A's CT** (step 51; docs/research.md, "The CT checks"): three stand,
@@ -305,8 +302,9 @@ reconstructed from their holes, and bronze too; the evidence view tints them blu
   radius, and b0 the same, as a flat gear meshing a crown gear of as many teeth must be. Step 7c
   had chosen 2.9 mm to fit under the pointer; the larger pair lifts the Moon's parts about 2 mm
   and needs the taller dome ([ring-markings.md](ring-markings.md)). b0 is
-  hidden with Carman & Di Cocco's phase setting, which draws its own gears and turns q1 round
-  (step 43, [moon.md](moon.md)).
+  hidden with Carman & Di Cocco's phase setting, which draws its own gears and turns q1 round:
+  the mean Sun's tube carries their input gear in b0's place, a layer lower (step 43,
+  [moon.md](moon.md)).
 - **The lunar-day pointer's train isn't drawn** (owner, 2026-12-07): it needs Spoke D's block and
   about three more layers, and has drawn little interest beyond the 354-hole count; the full
   reason is in [lunar-ring.md](lunar-ring.md#known-limits).
@@ -317,8 +315,10 @@ reconstructed from their holes, and bronze too; the evidence view tints them blu
   behind b1's middle plane, in place of the nine's innermost size; Price's "6.3 mm square" [P1974 p.28]
   differs by 0.3 mm, within the CT's error. In the fragment the square ends 0.8 mm in front of b1's hub;
   here it runs on to carry the fixed 51 and 49 on square holes [W2005c p.2; FJ2012 §3] (owner, 2026-12-12).
-- **The nine tubes hollow, spaced evenly from the 4.2 mm arbor to 8.8 mm, with 0.5 mm walls**
-  as FJ2012's own model has [FJ2012 §3.8] (owner, 2026-12-11, step 38).
+- **The nine tubes hollow, spaced evenly from the 4.2 mm arbor to the Date tube's 8.8 mm**
+  [F2021-SI §3.4], 0.744 mm apart, **with 0.5 mm walls** as FJ2012's own model has [FJ2012 §3.8]
+  (owner, 2026-12-11, step 38). From step 7d the Circular Plate's five were spread from Venus's
+  3.9 mm, 0.98 mm apart, while the inner four stood closer.
 - **Fragment D's arbor at the sizes Fig. S14 draws,** 3.6 mm square, and round at the CT
   slices' 4.6 mm since step 52 (5.2 on Fig. S14), in place of a chosen 1.2 mm; three rivets, as FJ2012 counts them; the cross pin and the pillars' pins
   drawn in their holes; "ME" engraved where the 2021 text puts it, though the Strap hides it

@@ -102,7 +102,7 @@ names any alternative in use in orange ("In use: 354 ring, re-anchored"), so non
 |---|---|---|
 | *View tab:* | | |
 | Colors | Bronze, Mark Hypothetical, By Evidence; Hide hypothetical parts ([evidence-view.md](evidence-view.md)) | `colors bronze\|marked\|evidence`, `hypothetical shown\|hidden` |
-| Show | Front plate, Back plate, Circular Plate, Ring display, Main Plate, Case, Front Cover, Back Cover, Earth's dome | `plates …` |
+| Show | Front plate, Back plate, Circular Plate, Ring display, Main Plate, Case, Front Cover, Back Cover, Earth's dome; which are shown by default: [back-gearing-3d.md](back-gearing-3d.md#decisions) | `plates …` |
 | One train | All parts, or one output's train ([one-train.md](one-train.md)); not kept between launches | `train <output>\|all` |
 | Labels | Gear, plate and bracket labels ([labels.md](labels.md)) | `labels on\|off` |
 | Lettering | The dials' words and the four long inscriptions in Greek or English ([english-lettering.md](english-lettering.md)) | `lettering greek\|english` |
@@ -196,7 +196,7 @@ scripts/control.sh date -204-08-11T20:51     # show that moment; "205 BC May 12 
 scripts/control.sh step -1 month             # step: a whole number of days, months or years
 scripts/control.sh run 30                    # run on at 30 days a second (negative: backwards); stop stops it
 scripts/control.sh camera 30 20 400          # orbit and zoom: yaw°, pitch°, distance in mm; three more numbers pan
-scripts/control.sh plates back               # which plates to draw; by default all but the two covers
+scripts/control.sh plates back               # which plates to draw
 scripts/control.sh capture frame.png         # save the window's frame, with the credit (--credit off at launch: without)
 scripts/control.sh readout                   # as --readout prints it
 scripts/control.sh defaults                  # every setting back to its default, the saved ones forgotten
@@ -221,7 +221,7 @@ draws 1280 × 800 pixels unless `--size` says otherwise (1 to 16384 a side; `--v
 1080, at most 8192). Without `--date` the window opens at the moment it was started and stays
 there; it doesn't follow the clock.
 
-The views `front` and `back` look at a face, and `side` at the right side (yaw 90), from 20° below, 400 mm from b1's center (enough for the whole back gearing), with a 30°
+The views `front` and `back` look at a face, and `side` at the right side (yaw 90), from 20° below, 400 mm from b1's center (enough for the whole back gearing, about 200 mm from the top of p1 to the bottom of h1; 300 mm fitted b1 alone), with a 30°
 field of view; dragging turns the view about the vertical and tilts it up to straight above or
 below; zooming goes from 40 to 1200 mm. Shift-dragging or right-dragging pans: the mechanism
 follows the pointer, the point in the middle of the picture moving exactly with it at any zoom, and the view then turns and
@@ -335,6 +335,7 @@ and orbits about the point panned to.
   first frame.
 - Every action runs without the window, from the command line or over the control channel, a
   local socket driven by `scripts/control.sh`; no MCP server (owner, 2026-12-06).
+- The named views 400 mm from b1, to fit the gearing.
 - The Settings panel is a side panel in the window (an inspector), not macOS's separate Settings
   window: these settings change what the machine shows, so it stays in view beside them. The plates
   are in it too, so every switch is in one place (owner, 2026-12-07).
