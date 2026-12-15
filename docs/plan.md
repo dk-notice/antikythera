@@ -6,7 +6,7 @@ is on its page in `docs/features/`; what a step did and how it was checked is in
 (`git log --grep "Step 7c"`).
 
 **Status:** batches 1 to 10 done, `v1.0.1` released. Batch 11, the web version: steps 75a, 75b,
-76a to 76f done, the viewer published in the web interface's shell; next, 77a (Settings). The
+76a to 76f and 77a done, the viewer published in the web interface's shell with its Settings; next, 77b (settings kept and shared). The
 design is locked from step 53 on (owner, 2026-12-12): no later step changes a part's shape,
 size or place ([design-lock.md](features/design-lock.md)).
 
@@ -134,21 +134,6 @@ which 76e built and 77a, 77b, 78 and 78b fill, so no step writes throwaway HTML 
   are frosted glass, the blur costing nothing measurable on the Mac or an iPhone (owner,
   2026-12-15); phones start at full quality, shadows and full density, since 76f draws Safari
   without multisampling.
-- **77a — Settings caught up** (split from 77, recommended, owner OK'd, 2026-12-15): the
-  Settings panel and every reconstruction option, Re-anchor and the rest of the commands.
-  Re-anchor needs the App's `Anchoring` (ModernSky's sky turned into Mechanism's options) where
-  WebCore can call it: a copy in WebCore, as the architecture allows no shared one, held equal by
-  the stored readouts. The core holds the options, the anchor and the moments the pointers were
-  last reset and the ring last stepped (`--last-reset`), as the Mac's `Viewer` does. With the
-  Occlusion and Shadows switches, the shadow maps' 192 MB let go while Shadows is off, as the Mac
-  does (step 75b makes them at load and keeps them). In the Settings drawer, in this order: the
-  alternatives, each with one plain line (the Sun-distance field only while Carman & Di Cocco is
-  picked); Display (Shadows, Occlusion); then, folded, Calibration and resets (Faithful or
-  Re-anchored, Re-anchor to Date Shown, planet calibration, pointer reset and leap step as two
-  Automatic/By hand choices with the reset control, b1's angle). At the foot, About and credits,
-  opened in place: the inscription translations' CC BY 4.0 and CC BY-NC 4.0 require their credit
-  on the web too. The options' words and the credits move into Mechanism, shared with the Mac.
-  The re-anchored first open above lands here.
 - **77b — Settings kept and shared:** settings kept in localStorage as `SavedSettings` keeps them
   on the Mac, with Restore Defaults; shareable URL parameters override them for that visit, as
   command-line options do on the Mac (`CLAUDE.md`, "Exposure"), and `bench.js`'s `shadows` and
@@ -441,6 +426,7 @@ One line each; the feature page has the detail, the merge commit the record.
 | 76d | Safari and iPhone measured: a benchmark and test settings from the address (`?bench`, `?shadows=off`, which never makes the shadow maps, `?occlusion`, `?dpr`, `?blur`, `?msaa=1`); the blur free, and Safari's slowness all from shading every sample under multisampling ([web-viewer.md](features/web-viewer.md#measuring-its-speed)) |
 | 76e | The web interface's shell: full-window with floating frosted panels, Views and Settings drawers, the time bar (Live, the date popover, Play, the crank, the speed slider), the readings card worded in Mechanism (`Readings`), Explode through the core, a phone layout with a dock; opening live at today at a three-quarter angle; every control sends the Mac's command words ([web-viewer.md](features/web-viewer.md)) |
 | 76f | Safari without multisampling: the page times its first frames at 4× and, only if slow, without, and keeps the faster by a clear margin; FXAA smooths the edges then; Safari on the Mac at 60 fps, 7 ms a frame; `check.py` draws two cases with FXAA and holds Chrome at 4× ([web-renderer.md](features/web-renderer.md#how-it-works)) |
+| 77a | The web's Settings drawer: every reconstruction option, Re-anchor, the by-hand resets, Shadows (its maps let go while off) and Occlusion, About and credits; the core holds the settings set by the Mac's command words (`ShownSettings`), with a copy of `Anchoring`; the words and credits moved into Mechanism for both apps; the web opens re-anchored to today ([web-viewer.md](features/web-viewer.md)) |
 
 ## Batch-end checks
 

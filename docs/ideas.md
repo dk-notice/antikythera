@@ -148,7 +148,7 @@ Debugging and picture tools parked when the design was locked (owner, 2026-12-12
   `RenderScene` defaults to `.toned` where the app defaults to `.used`; a new path that forgets one
   draws another look than its record claims. To do: one `Look` value in the Renderer, passed
   whole. Since step 64, `SavedSettingsTests/restoreDefaultsForgetsEverything` holds Restore
-  Defaults to a launch's look. Fits the step that next adds a look setting, or step 77, which brings the look settings to the web.
+  Defaults to a launch's look. Fits the step that next adds a look setting (step 77a brought only Shadows and Occlusion to the web).
 - **Behavior keyed on exact material values** (fresh-eyes review, step 64): `Age.aged`,
   `PartFinish.kind`, `EvidenceView.tinted` and `bronzed`, and `ScenePart.labelMaterial` compare
   materials by `==`, so a bronze with a retuned roughness would not age, take a finish or tint.

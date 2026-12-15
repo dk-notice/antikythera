@@ -171,11 +171,16 @@ doesn't cover, so a change there is checked another way.
 - **Guards:** each option's number reaches its own option, and a number out of range, too many or
   too few is refused (`OptionCodesTests`); the web viewer's date, typed, stepped, cranked, set to
   now or run, lands where the Mac's command does, and a refused move leaves it (`ShownMomentTests`);
+  the settings it holds keep a by-hand reset and an anchor where they were made as the date moves,
+  a refused setting changes nothing, and the drawer's words and state cover every setting
+  (`ShownSettingsTests`);
   what `core.js` copies by hand: its plates' order, default plates, evidence classes, ages,
   standard options and part stride, read from the file as text, and the parts' and meshes'
   words read back at the offsets it uses, material and finish included (`CoreLayoutTests`).
 - **Doesn't guard:** what crosses to JavaScript in WebAssembly, which `Web/core/check.sh` checks,
-  by hand and in the Linux CI (above). `CoreLayoutTests` reads the words at the offsets
+  by hand and in the Linux CI (above), including each setting word's effect and WebCore's copy of
+  `Anchoring`, through the stored readouts. The Settings drawer itself has no test: its controls
+  were checked by hand in the browser. `CoreLayoutTests` reads the words at the offsets
   `PartWords` documents, not `core.js`'s own code: a typo in `core.js`'s reader shows only in
   `check.mjs` (the places) or the renderer's pictures (material and finish).
 
