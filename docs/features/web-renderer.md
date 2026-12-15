@@ -94,8 +94,7 @@ its DevTools pipe (`--remote-debugging-pipe`), not a port, since its "virtual ti
 for the GPU. Both pictures of each case are left in `Web/renderer/.check/`.
 
 Each case says whether occlusion and shadows are on; the cases at the stored reference
-pictures' dates are drawn in the default look on both sides, since the web core can't switch to
-their all-bronze look until step 78. A case passes when, over 4 × 4 blocks, the mean difference
+pictures' dates are drawn in the default look, all bronze, on both sides. A case passes when, over 4 × 4 blocks, the mean difference
 is at most 1.0 of 255 and at most 0.25% of blocks are off by more than 16. Lowering the exposure
 by 4% gave a mean of 1.8 to 2.5 on the front and back, so the check catches an error of that
 size; the side view is mostly background and caught it only weakly (0.68). It catches the web
@@ -143,8 +142,9 @@ drawing without shadows or without occlusion on every front and back case, but n
   textures up to 8192 on every device, so the planned fallback to 2048 was dropped; one size
   draws the same shadows as the Mac.
 - **The reference pictures' cases against a fresh Mac render** (recommended, owner OK'd,
-  2026-12-14): not against the stored pictures, whose all-bronze look the web core can't draw
-  until step 78; the same dates and options, in the default look on both sides.
+  2026-12-14): not against the stored pictures (their age and the 8 passes aside, the same
+  look since Bronze became the default, owner, 2026-12-14); the same dates and options, in the
+  default look on both sides.
 - **No supersampling on the web** (recommended, owner OK'd, 2026-12-14): the web version exports
   no stills, and the window draws one pass.
 - **WGSL structs laid out as Metal's** (step 75a): with `@align(16)`, JavaScript writes the same
