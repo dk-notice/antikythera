@@ -132,7 +132,7 @@ import Renderer
         let (renderer, scene) = try SharedScene.get()
         let plain = try renderer.renderOffscreen(scene.scene(at: Epoch.moment, camera: OrbitCamera(.front).camera), width: 320, height: 200)
         let record = ExportRecord.still(of: scene, at: Epoch.moment, camera: OrbitCamera(.front), width: 320, height: 200,
-                                        plates: Plate.shownByDefault, options: .standard, evidence: .off, train: nil,
+                                        plates: Plate.shownByDefault, options: .standard, evidence: .standard, train: nil,
                                         exploded: .assembled, cutaway: .closed, labels: false, lettering: .greek, parts: .all,
                                         occlusion: true, shadows: true, finishes: true, age: .used)
         let url = Self.folder.appendingPathComponent("still.png")

@@ -146,14 +146,16 @@ import Mechanism
         #expect(try #require(parse("--plates none")).plates == [])
     }
 
-    /// The evidence view is off unless asked for, for the window, `--render` and `--video` alike.
+    /// The evidence view is the standard one, all bronze (owner, 2026-12-14), unless asked for, for
+    /// the window, `--render` and `--video` alike.
     @Test func evidenceViewIsOffUnlessAskedFor() throws {
-        #expect(try #require(parse("--render a.png")).evidence == .off)
+        #expect(try #require(parse("--render a.png")).evidence == .standard)
         #expect(try #require(parse("--render a.png --colors evidence")).evidence == EvidenceView(colors: .evidence))
         #expect(try #require(parse("--hypothetical hidden")).evidence == EvidenceView(hidesHypothetical: true))
         #expect(try #require(parse("--video a.mp4 --from -204-05-12 --to -204-06-12 --colors evidence --hypothetical hidden")).evidence
                 == EvidenceView(colors: .evidence, hidesHypothetical: true))
-        #expect(try #require(parse("--colors marked --hypothetical shown")).evidence == .off)
+        #expect(try #require(parse("--colors bronze --hypothetical shown")).evidence == .standard)
+        #expect(try #require(parse("--render a.png --colors marked")).evidence == EvidenceView(colors: .marked))
         #expect(try #require(parse("--render a.png --colors bronze")).evidence == EvidenceView(colors: .bronze))
     }
 

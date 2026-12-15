@@ -53,7 +53,8 @@ import Mechanism
     /// Every part drawn at 0 is exactly where it is assembled.
     @Test func assembledLeavesEveryPartWhereItIs() throws {
         let scene = try SharedScene.get()
-        let parts = scene.parts(at: Self.later, plates: Set(Plate.allCases), options: .standard, train: nil)
+        let parts = scene.parts(at: Self.later, plates: Set(Plate.allCases), options: .standard, train: nil,
+                                restored: EvidenceView.standard.restoresLetters)
         let shown = scene.shownParts(at: Self.later, plates: Set(Plate.allCases), train: nil, exploded: .assembled)
         #expect(parts.map(\.item.transform) == shown.map(\.item.transform))
     }

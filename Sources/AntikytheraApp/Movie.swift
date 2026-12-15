@@ -172,7 +172,7 @@ extension Movie {
     /// 1280 × 720 (eight passes with shadows), and the loop yields between frames so a window stays responsive.
     @MainActor
     func write(scene: MechanismScene, renderer: FrameRenderer, plates: Set<Plate>, options: ReconstructionOptions,
-               evidence: EvidenceView = .off, train: Trains.Output? = nil, labels: Bool = false,
+               evidence: EvidenceView = .standard, train: Trains.Output? = nil, labels: Bool = false,
                lettering: LetteringLanguage = .greek, occlusion: Bool = true, shadows: Bool = true, finishes: Bool = true,
                age: Age = .used, parts: PartFilter = .all,
                progress: (Int) -> Void = { _ in }) async throws {

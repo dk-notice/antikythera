@@ -27,8 +27,8 @@ import Renderer
 ///                          (b1's center if left out; what dragging, scrolling and shift-dragging
 ///                          in the window do)
 ///     plates <list>|none   which plates to draw, comma-separated (`Plate.names`)
-///     colors bronze|marked|evidence   every part in bronze, hypothetical parts pale (the
-///                          default), or every part by its evidence: survives, reconstructed or
+///     colors bronze|marked|evidence   every part in bronze (the default), hypothetical parts
+///                          pale, or every part by its evidence: survives, reconstructed or
 ///                          hypothetical (`EvidenceView.Colors`)
 ///     hypothetical shown|hidden   draw or leave out every hypothetical part (the evidence-only
 ///                          preset)
