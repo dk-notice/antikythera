@@ -23,3 +23,6 @@ __pycache__/
 
 # The web renderer check's pictures (Web/renderer/check.py)
 Web/renderer/.check/
+
+# The core built to WebAssembly (Web/core/build.sh)
+Web/core/core.wasm

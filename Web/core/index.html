@@ -40,7 +40,7 @@ let core;
 
 async function load() {
     const started = performance.now();
-    const response = await fetch('.build/core.wasm', { cache: 'no-store' });
+    const response = await fetch('core.wasm', { cache: 'no-store' });
     // The file's own length, not Content-Length, which a compressing server leaves out or
     // gives as the compressed size.
     const bytes = await response.arrayBuffer();

@@ -385,7 +385,7 @@ new ResizeObserver(requestFrame).observe(canvas);
 try {
     say('Downloading the mechanism and the studio light…');
     const [module, made] = await Promise.all([
-        fetch('core/.build/core.wasm').then(r => { if (!r.ok) throw new Error(`core.wasm: ${r.status}`); return r.arrayBuffer(); })
+        fetch('core/core.wasm').then(r => { if (!r.ok) throw new Error(`core.wasm: ${r.status}`); return r.arrayBuffer(); })
             .then(bytes => WebAssembly.compile(bytes)),
         Renderer.create()]);
     renderer = made;

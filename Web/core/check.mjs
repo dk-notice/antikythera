@@ -3,7 +3,7 @@
 //
 //   node Web/core/check.mjs [<core.wasm>]
 //
-// Default: Web/core/.build/core.wasm, built first (Web/core/check.sh does both). The Mac app's
+// Default: Web/core/core.wasm, built first (Web/core/check.sh does both). The Mac app's
 // side is stored, so this runs where it can't (the Linux CI, step 76b). Prints `same` or
 // `DIFFERS` for each comparison and exits 1 if any differs:
 //
@@ -24,7 +24,7 @@
 import { readFile } from 'node:fs/promises';
 import { loadCore, ALL_PLATES, STANDARD_OPTIONS, CoreError } from './core.js';
 
-const [wasmPath = 'Web/core/.build/core.wasm'] = process.argv.slice(2);
+const [wasmPath = 'Web/core/core.wasm'] = process.argv.slice(2);
 const readoutsPath = 'Web/core/readouts.txt';
 const manifestPath = 'Tests/SceneTests/References/design-manifest.txt';
 const EPOCH = '-204-05-12T13:21'; // `Epoch.date` in Sources/Mechanism/Epoch.swift
