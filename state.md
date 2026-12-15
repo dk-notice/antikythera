@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-15 (step 76d's benchmark landed; its iPhone run next)
+Updated: 2026-12-15 (step 76d done; 76f next, before 76e)
 
 Last workflow retro: 2026-12-14.
 
@@ -27,9 +27,9 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Batch 11, the web version: 75a to 76c done; then 76d to 78b (`docs/plan.md`). 76d: the Mac
-  measured ([web-viewer.md](docs/features/web-viewer.md#measuring-its-speed)); next, the
-  owner's iPhone run of the site's `?bench`, then a step on Safari's slow shadows.
+- Batch 11, the web version: 75a to 76d done; next 76f (Safari without multisampling), then
+  76e, 77, 78, 78b (`docs/plan.md`). 76d found Safari's slowness is its per-sample shading
+  under multisampling ([web-viewer.md](docs/features/web-viewer.md#measuring-its-speed)).
 
 ## Decisions that steer future work
 

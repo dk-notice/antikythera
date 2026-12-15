@@ -7,7 +7,7 @@
 //   ?occlusion=off    draw without the ambient occlusion
 //   ?dpr=1.5          cap the pixel density (0.5 to 4; the screen's own when absent)
 //   ?msaa=1           draw without multisampling (4, the default, otherwise)
-//   ?blur=panel       a drawer-sized frosted-glass panel over the canvas, as step 76e might have
+//   ?blur=panel       a drawer-sized frosted-glass panel over the canvas, as step 76e's drawers
 //   ?blur=none        no blur anywhere: the bar becomes plain dark glass
 //   ?bench            run the benchmark (the settings above become the first setup's)
 //

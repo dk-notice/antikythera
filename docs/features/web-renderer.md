@@ -129,7 +129,9 @@ drawing without shadows or without occlusion on every front and back case, but n
   the dividers are solid lines).
 - Checked in Chrome on this Mac (Apple GPU, Metal) only; Safari on this Mac only run through the
   benchmark ([web-viewer.md](web-viewer.md#measuring-its-speed)), its pictures not compared. Edge,
-  Firefox and other GPUs are untested. A browser with no `navigator.gpu` at all shows the message but wasn't tried.
+  Firefox and other GPUs are untested. Safari is 5 to 9 times slower than it could be under the
+  4× multisampling, which it shades a sample at a time (WebKit bug 326660; measured in
+  [web-viewer.md](web-viewer.md#measuring-its-speed); step 76f). A browser with no `navigator.gpu` at all shows the message but wasn't tried.
 - `check.py` needs Chrome at its usual place in `/Applications`, and runs only by hand: no test
   in `scripts/test.sh` drives a browser.
 - `UniformLayoutTests` lives in AppTests, which needs Metal, so it runs only in the Mac's
