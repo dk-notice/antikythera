@@ -45,8 +45,9 @@ function setups(first, startedWithShadows) {
     add('No blur', { blur: 'none' });
     if (startedWithShadows) add('Shadows off', { shadows: false });
     add('Occlusion off', { occlusion: false });
-    for (const dpr of [2, 1.5, 1]) if (dpr < devicePixelRatio) add(`Density ${dpr}`, { dpr });
-    add('Shadows off, density 1.5, panel', { shadows: false, dpr: Math.min(1.5, devicePixelRatio), blur: 'panel' });
+    const density = Math.min(devicePixelRatio, first.dpr ?? Infinity);
+    for (const dpr of [2, 1.5, 1]) if (dpr < density) add(`Density ${dpr}`, { dpr });
+    add('Shadows off, density 1.5, panel', { shadows: false, dpr: Math.min(1.5, density), blur: 'panel' });
     return list;
 }
 
@@ -63,12 +64,13 @@ function slowest5(values) {
 export async function runBench(page, first, startedWithShadows) {
     const rows = [];
     let measuring = null;
-    page.onFrame = device => {
+    page.onFrame = () => {
         if (!measuring) return;
         const now = performance.now();
         if (measuring.last !== null) measuring.intervals.push(now - measuring.last);
         measuring.last = now;
     };
+    document.addEventListener('visibilitychange', () => { if (measuring && document.hidden) measuring.hidden = true; });
     const box = document.getElementById('bench');
     box.hidden = false;
     const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -78,7 +80,7 @@ export async function runBench(page, first, startedWithShadows) {
         page.apply(setup);
         page.run();
         await wait(WARM_UP);
-        measuring = { last: null, intervals: [] };
+        measuring = { last: null, intervals: [], hidden: document.hidden };
         const start = performance.now();
         await wait(MEASURE);
         const sample = measuring;
@@ -89,7 +91,8 @@ export async function runBench(page, first, startedWithShadows) {
         // own time is measured apart: frames drawn back to back, not shown, the first one not counted.
         await page.unpaced(1);
         const unpaced = await page.unpaced(UNPACED);
-        rows.push({ setup: setup.name, ...page.size(),
+        // A tab sent to the back stops drawing while the clock runs on: that row means nothing.
+        rows.push({ setup: setup.name + (sample.hidden ? ' (interrupted)' : ''), ...page.size(),
                     fps: sample.intervals.length / seconds,
                     slowest5: slowest5(sample.intervals), unpaced });
     }

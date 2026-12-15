@@ -246,7 +246,8 @@ packages, so there is nothing for a dependency audit.
   checksum, and GitHub's own actions pinned to a commit (Node among them); no secret stored, and
   only the deploy job may write to Pages (in the step-76b plan the owner approved, 2026-12-14).
   The published site is `Web/`'s files as they run locally.
-- **URL parameters on the web** (step 77): a shared link's settings are input someone else
+- **URL parameters on the web** (step 77; step 76d's test settings, `Web/bench.js`, read the
+  address the same way): a shared link's settings are input someone else
   wrote. Each value is range-checked as the control channel's are, unknown keys are ignored,
   and nothing from the URL is inserted into the page as HTML (recommended, owner OK'd,
   2026-12-14).

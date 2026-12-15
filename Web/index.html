@@ -451,8 +451,13 @@ try {
                 const target = renderer.device.createTexture({ size: [canvas.width, canvas.height], format: format + '-srgb',
                                                                usage: GPUTextureUsage.RENDER_ATTACHMENT });
                 const start = performance.now();
+                // The parts taken straight from the core, not through `moved`, which would queue a
+                // frame on the canvas inside the timing.
                 for (let i = 0; i < count; i++) {
-                    moved(core.step(1, 'day'));
+                    shown = core.step(1, 'day');
+                    const result = core.shownParts();
+                    renderer.catchUp(core, result.meshCount);
+                    parts = result.parts;
                     renderer.draw({ parts, camera: cameraOf(camera), finishes: true, shadows: look.shadows,
                                     occlusion: look.occlusion }, target.createView(), format + '-srgb', canvas.width, canvas.height);
                 }
@@ -462,7 +467,7 @@ try {
             },
         });
         runBench(benchPage, { shadows: test.shadows, occlusion: test.occlusion, dpr: test.dpr, blur: test.blur },
-                 test.shadows);
+                 test.shadows).catch(error => say(`Benchmark failed: ${error.message}`, true));
     }
 } catch (error) {
     say(error instanceof NoWebGPU ? error.message : `Failed: ${error.message}`, true);

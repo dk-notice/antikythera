@@ -51,14 +51,15 @@ Testing aids, read from the page's address (`Web/bench.js`); nothing changes wit
 | `?shadows=off` | Starts without shadows; the shadow maps (192 MB) are never made |
 | `?occlusion=off` | Draws without the ambient occlusion |
 | `?dpr=1.5` | Caps the pixel density (0.5 to 4) |
-| `?blur=panel` / `?blur=none` | Adds a drawer-sized frosted-glass panel over the canvas / takes the bar's blur away too |
-| `?bench` | Runs the date at 1 week a second through eight setups, 7 s each, then shows a table |
+| `?blur=panel` / `?blur=none` | Adds a drawer-sized frosted-glass panel over the canvas / removes all blur: the bar becomes plain dark glass |
+| `?bench` | Runs the date at 1 week a second through each setup in turn (one per switch, the densities below the screen's own, then the cheapest combined: eight on this Mac), each warmed up 1 s and measured 6 s, then shows a table |
 
 The table gives, for each setup, the canvas's pixels, frames a second, the slowest 5% of frames,
-and "unpaced": the milliseconds a frame takes drawn off screen back to back, which shows the
-cost under the display's 60 or 120 Hz cap. Browsers report a frame's GPU work done only at the
-next display refresh, so that is the closest a page gets to the GPU's own time without the
-optional `timestamp-query` feature.
+and "unpaced": the milliseconds a frame takes drawn off screen back to back, a day apart, the
+page's own work included: whichever of the processor or the GPU is slower, without the
+display's 60 or 120 Hz cap. Browsers report a frame's GPU work done only at the next display
+refresh, so the GPU's own time isn't measured apart. A setup during which the tab went to the
+back is marked "(interrupted)": its numbers mean nothing.
 
 Step 76d's results, at the same canvas (4080 × 2316, a full-screen window on this MacBook Pro,
 M4 Max, macOS 27):
@@ -120,8 +121,8 @@ M4 Max, macOS 27):
 
 ## Known limits
 
-- No Settings (step 77) and no views beyond Front, Back and Side (step 78); occlusion and shadows
-  always on, and the look always Bronze.
+- No Settings (step 77) and no views beyond Front, Back and Side (step 78); no switch for occlusion
+  or shadows on the page (only the test settings in the address, above), and the look always Bronze.
 - Checked in Chrome on this Mac, with a mouse, keys and simulated touches; in Safari on this Mac
   only by the benchmark above, which also shows it drawing ten times slower there; never on a
   real touch screen or a phone, nor in Firefox. Laid out for the desktop: at 1200 px wide the bar takes two
