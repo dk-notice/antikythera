@@ -22,7 +22,17 @@ import Testing
         let close = try #require(js[open...].firstIndex(of: "]"))
         return js[js.index(after: open)..<close].split(separator: ",")
             .map { $0.trimmingCharacters(in: .whitespacesAndNewlines).trimmingCharacters(in: CharacterSet(charactersIn: "'\"")) }
+            .filter { !$0.isEmpty }  // a trailing comma
     }
+
+    /// One scene for both word tests: building one costs about 0.4 s.
+    static func scene() throws -> MechanismScene {
+        if let built { return built }
+        let made = try MechanismScene()
+        built = made
+        return made
+    }
+    private static var built: MechanismScene?
 
     @Test func coreJSsListsAreSwifts() throws {
         let js = try String(contentsOf: Self.coreJS, encoding: .utf8)
@@ -41,7 +51,7 @@ import Testing
     /// labels shown and every plate, so labels, boards and worn bronze all appear; `check.mjs`
     /// compares only the places, so a material or finish moved in the words would go unseen.
     @Test func partWordsReadBackAtCoreJSsOffsets() throws {
-        let scene = try MechanismScene()
+        let scene = try Self.scene()
         let parts = scene.shownParts(at: Epoch.moment, plates: Set(Plate.allCases), exploded: .assembled, labels: true)
         let words = PartWords.words(of: parts, age: .used)
         #expect(words[0] == UInt32(parts.count) && words.count == 1 + PartWords.stride * parts.count)
@@ -78,7 +88,7 @@ import Testing
     /// A mesh's words read back as `core.js`'s `mesh` reads them: the two counts, the positions,
     /// the normals, the indices.
     @Test func meshWordsReadBackAsCoreJSReadsThem() throws {
-        let mesh = try MechanismScene().meshes[MeshHandle(index: 0)]
+        let mesh = try Self.scene().meshes[MeshHandle(index: 0)]
         let words = MeshWords.words(of: mesh)
         let vertices = Int(words[0]), indices = Int(words[1])
         #expect(vertices == mesh.positions.count && indices == mesh.indices.count && vertices > 0)

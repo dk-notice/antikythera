@@ -11,7 +11,8 @@ import Renderer
     /// Every set of options that changes what is drawn: the defaults (the Dragon Hand fitted),
     /// without the Dragon Hand, the 354 ring with its lunar-day pointer, Carman & Di Cocco's phase
     /// gearing (their three gears for b0) in both arrangements, the Moon phase cylinder with its
-    /// arbor behind the disc.
+    /// arbor behind the disc. A copy of SceneTests' `ConnectionAuditTests.optionSets` (test
+    /// targets can't share code): a setting added there is added here too.
     static let optionSets: [ReconstructionOptions] = [
         .standard,
         ReconstructionOptions(moonCylinder: .arborBehind),
@@ -21,17 +22,6 @@ import Renderer
         ReconstructionOptions(moonPhase: .carmanDiCocco(sunDistanceInMoonDistances: ReconstructionOptions.aristarchusDistanceRatio),
                               moonCylinder: .arborBehind),  // with the bridge on the cheeks (step 43)
     ]
-
-    /// The names drawn with every plate shown, for each set of options, at the epoch and at a later
-    /// date: one scene each, so a part and its holder must be drawn at the same moment. With the
-    /// inscriptions' restored letters, which the evidence view's tint adds (step 27e).
-    static func drawn() throws -> [(options: ReconstructionOptions, names: Set<String>)] {
-        let scene = try SharedScene.get().scene
-        let later = CalendarDate(year: -100, month: 3, day: 1)!.moment
-        return optionSets.flatMap { options in
-            [Epoch.moment, later].map { (options, Set(scene.parts(at: $0, plates: Set(Plate.allCases), options: options, restored: true).map(\.name))) }
-        }
-    }
 
     /// Hiding the hypothetical parts takes away some holders (the 2021 rod q1 turns on): every part
     /// left whose holder is gone is one the audit marks as held by a hypothetical part.

@@ -156,10 +156,11 @@ import Testing
     static let linuxTestFolders = ["MechanismTests", "ModernSkyTests", "GeometryTests", "SceneTests", "WebCoreTests"]
     static let linuxTestsMayImport = cMath.union(["Testing", "Foundation", "Mechanism", "ModernSky", "Geometry", "Scene", "WebCore"])
 
-    /// A file's text without its `#if canImport(…)` blocks: what is inside builds only where the
-    /// module exists (`TransformTests` compares with Apple's `simd` on the Mac). Not nested.
+    /// A file's text without what its `#if canImport(…)` blocks build only where the module exists
+    /// (`TransformTests` compares with Apple's `simd` on the Mac): up to the block's `#else` or
+    /// `#endif`, so an `#else` branch, built where the module is missing, is still read. Not nested.
     static func withoutCanImportBlocks(_ text: String) -> String {
-        text.replacing(#/#if canImport\([^)]*\)[\s\S]*?#endif/#, with: " ")
+        text.replacing(#/#if canImport\([^)]*\)[\s\S]*?(?=#else|#endif)/#, with: " ")
     }
 
     @Test func testsTheLinuxCIBuildsImportOnlyPortableModules() throws {
@@ -178,6 +179,7 @@ import Testing
         #expect(found > Self.linuxTestFolders.count, "the test folders were found")
         #expect(Self.imports(of: Self.withoutCanImportBlocks("import Scene\n#if canImport(simd)\nimport simd\n#endif\nimport Renderer"))
                 == ["Scene", "Renderer"])
+        #expect(Self.imports(of: Self.withoutCanImportBlocks("#if canImport(simd)\nimport simd\n#else\nimport Renderer\n#endif")) == ["Renderer"])
     }
 
     @Test func mechanismNeverReadsTheClock() throws {

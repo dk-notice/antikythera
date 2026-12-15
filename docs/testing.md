@@ -6,7 +6,7 @@
 forms. The full log is `build/test.log`. A full run ends with the tests' time per target:
 
 ```
-Tests took 31.5 s: WebCoreTests 0.0 s, SceneTests 2.2 s, ModernSkyTests 0.0 s, MechanismTests 8.0 s, GeometryTests 1.5 s, ArchitectureTests 0.3 s, AppTests 19.5 s.
+Tests took 43.7 s: WebCoreTests 4.3 s, SceneTests 22.7 s, ModernSkyTests 0.0 s, MechanismTests 8.4 s, GeometryTests 1.6 s, ArchitectureTests 0.3 s, AppTests 6.3 s.
 ```
 
 ## Keeping the suite lean

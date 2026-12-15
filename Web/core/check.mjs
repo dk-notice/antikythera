@@ -81,11 +81,13 @@ function manifestTables(text) {
         if (line === '' || line.startsWith('#')) continue;
         const [name, ...fields] = line.split(' | ');
         const section = sections[sections.length - 1];
+        if (!section) return []; // not a manifest: its settings can't match
         if (fields.length === 1 && fields[0] === 'not drawn') { section.gone.add(name); continue; }
         const xyz = s => s.split(' ').map(Number);
         const [pieces, min, max, triangles, volume] = fields;
         section.table.set(name, { pieces: Number(pieces), min: xyz(min), max: xyz(max), triangles: Number(triangles), volume: Number(volume) });
     }
+    if (!sections.length) return [];
     const base = sections[0].table;
     return sections.map(({ title, table, gone }, i) => {
         if (i === 0) return { title, table: base };
@@ -158,7 +160,7 @@ for (const part of parts) {
     }
 }
 // Against the stored manifest's first section, which lists every part.
-const firstSection = storedTables[0].table;
+const firstSection = storedTables[0]?.table ?? new Map();
 const wrong = [];
 for (const [name, entry] of firstSection) {
     const got = measured.get(name);
