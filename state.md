@@ -27,10 +27,8 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Batch 11, the web version: 75a to 76f, 77a and 77b done; next 78, then 78b (`docs/plan.md`).
-  77a's drawer and 77b's kept settings and links are unchecked in Safari and on an iPhone, and
-  Copy Link's clipboard only by its fallback (the in-app browser refuses it); the Mac's panel
-  not by eye.
+- Batch 11, the web version: 75a to 76f, 77a and 77b done; next 78, then 78b.
+  77a and 77b unchecked in Safari and on an iPhone (web-viewer.md, Known limits).
 
 ## Decisions that steer future work
 
@@ -178,8 +176,7 @@ its page's Decisions (`docs/features/`); read the page before changing that feat
   (`PointerResetTests`, `CalendarRingTests`, `MoonPhaseTests`), with a group in the Settings
   panel (`SettingsPanelTests`); a new option that changes which parts are drawn goes in
   `PartLabels.optionSets`, so the label tests cover it.
-  The web's drawer needs it too, and a link name in `Web/kept-settings.js` to be kept and
-  linked ([web-viewer.md](docs/features/web-viewer.md#decisions)).
+  The web needs it in three more places ([web-viewer.md](docs/features/web-viewer.md#decisions)).
 - The window keeps every Settings panel choice between launches (`SavedSettings`, kept as the
   command-line option and value); a new setting gets a line in `SavedSettings.remember` and
   `SavedSettings.options`, and a command in
