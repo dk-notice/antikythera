@@ -129,7 +129,9 @@ M4 Max, macOS 27):
   or shadows on the page (only the test settings in the address, above), and the look always Bronze.
 - Checked in Chrome on this Mac, with a mouse, keys and simulated touches; in Safari on this Mac
   only by the benchmark above, which also shows it drawing ten times slower there; never on a
-  real touch screen or a phone, nor in Firefox. Laid out for the desktop: at 1200 px wide the bar takes two
+  real touch screen or a phone. Reported working well in Firefox with WebGPU turned on, on
+  CachyOS Linux with an Intel i9-12900K and an NVIDIA RTX 4090 (the owner, 2026-12-15; not
+  benchmarked). Laid out for the desktop: at 1200 px wide the bar takes two
   lines, at 840 three.
 - No page test runs in `scripts/test.sh`: the bar's buttons, keys and gestures were checked by
   hand in the browser.
