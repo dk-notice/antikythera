@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-14 (workflow retro; two light sessions, then step 74)
+Updated: 2026-12-14 (docs rewrite done; movie-flake light session, then step 74)
 
 Last workflow retro: 2026-12-14.
 
