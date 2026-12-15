@@ -88,10 +88,11 @@ public struct Material: Sendable, Equatable {
     /// by eye (step 23a).
     public static let wood = Material(baseColor: linear(fromSRGB: [0.46, 0.31, 0.19]), metallic: 0, roughness: 0.75)
 
-    /// The crank's turned wooden knob: a pale, yellowish close-grained wood such as boxwood, a
-    /// little smoother than the case's, so the knob reads against the case's wall beside it
-    /// (in the case's own wood it all but vanished there). Chosen by eye (step 48).
-    public static let turnedWood = Material(baseColor: linear(fromSRGB: [0.80, 0.66, 0.42]), metallic: 0, roughness: 0.6)
+    /// The crank's turned wooden knob: a warm, mid-brown cedar (cedar of Lebanon), halfway between
+    /// step 48's pale boxwood and the case's darker wood, so it still reads against the case's wall
+    /// beside it (in the case's own wood it all but vanished there), and a little smoother than the
+    /// case's. Chosen by eye (step 48; cedar, owner, 2026-12-14).
+    public static let turnedWood = Material(baseColor: linear(fromSRGB: [0.66, 0.46, 0.30]), metallic: 0, roughness: 0.6)
 
     /// The true Sun's "little golden sphere" [F2021-SI p.5]: polished gold. Chosen by eye (step 6b),
     /// near Filament's gold, sRGB (1.00, 0.77, 0.34).

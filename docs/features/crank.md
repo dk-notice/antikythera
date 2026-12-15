@@ -79,10 +79,10 @@ overflow.
   deep, broad ribs between narrow grooves; they fade in from just past the neck to the widest
   point, run full for 4 mm, and fade out 2 mm before the end, leaving the end's middle smooth.
   Seen end on, as in the Side view, the flutes scallop the rim, so even a small turn shows.
-  Every size is chosen. Wood by default, drawn in a pale, close-grained wood (`Material.turnedWood`) so it
-  reads against the case's darker wood beside it; bronze as the setting
-  (`ReconstructionOptions.KnobMaterial`), the same shape. Both are pale, and the pin pale bronze,
-  as hypothetical; the evidence view tints both pale. The knob stays within the box's depth.
+  Every size is chosen. Wood by default, drawn as a warm mid-brown cedar (`Material.turnedWood`), lighter than the
+  case's wood so it reads against the wall beside it; bronze as the setting
+  (`ReconstructionOptions.KnobMaterial`), the same shape. The bronze one is pale, and the pin pale
+  bronze, as hypothetical; the evidence view tints both pale. The knob stays within the box's depth.
 - **The bar's knob** (`CrankKnob`): each bit of a drag sends `crank` with a whole number of
   720ths of a turn, the shortest way round from the last point, and keeps what is left over for
   the next bit, so a whole circle sends exactly one turn. A drag through the knob's middle waits
@@ -142,8 +142,9 @@ crank at their edge).
   lampstands' shafts and columns were fluted, workable in wood with a gouge or cast in bronze;
   they give the fingers purchase and show the turn end on, where a plain round knob looked the
   same at every angle. A dot on the end face was turned down as adding nothing for the hand.
-- The wooden knob in a paler wood than the case (`Material.turnedWood`): in the case's own wood
-  it all but vanished against the wall (step 48).
+- The wooden knob in a lighter wood than the case (`Material.turnedWood`): in the case's own wood
+  it all but vanished against the wall (step 48). First a pale boxwood; cedar since
+  2026-12-14 (owner: a little darker, not as dark as the case).
   The parts and the command are still called "the crank", as the papers speak of cranking it.
 - Turned from a knob on the control bar, not by grabbing the 3D handle, whose axle is horizontal
   and turns edge-on in the front and back views (owner, 2026-12-07); a Side view added to watch it

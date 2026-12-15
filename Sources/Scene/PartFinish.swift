@@ -13,7 +13,7 @@ import Geometry
 ///   [V2019-MT §3.1], and the knob in either material. Gears and plates are not, though Voulgaris
 ///   et al. think so too: Price's metallography says hammered sheet (recommended, owner OK'd,
 ///   2026-12-13).
-/// - The iron pins forged and filed; the case's wood and the knob's boxwood with their grain;
+/// - The iron pins forged and filed; the case's wood and the knob's cedar with their grain;
 ///   lapis and turquoise with their veins.
 /// - The rest plain: engraving (cut lines), the polished gold, silver and stones.
 public enum PartFinish {

@@ -296,7 +296,7 @@ static inline Surface finishedSurface(constant DrawUniforms &draw, metal::float3
                     seed = draw.finishSeed ^ (0x27d4eb2du * (i + 1));
                 }
             }
-            float spacing = knob ? 0.6 : 1.8;  // chosen: mm between rings; boxwood is close-grained
+            float spacing = knob ? 0.6 : 1.8;  // chosen: mm between rings; the knob's wood is close-grained
             float late = latewood(objectPosition, axis, spacing, knob ? 4 : 120, pixel, seed);  // chosen
             float darker = knob ? 0.12 : 0.30;  // chosen: how much darker latewood is
             // Fine streaks along the grain, the pores' lines (chosen: 0.25 mm across).
