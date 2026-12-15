@@ -35,7 +35,7 @@ import simd
     }
 
     /// A part's box, cut down, for a part on an axis along b1's, to the circle it sweeps about
-    /// its own axis (`FrameRenderer.reach`): a box alone overstates a turned gear at its corners.
+    /// its own axis (`MeshList.reach(of:)`): a box alone overstates a turned gear at its corners.
     /// Both hold the part: a spiral pointer slides through its axis as it turns, so its circle
     /// is far too big, and its box counts.
     static func sweptBox(_ part: ScenePart, _ meshes: MeshList) -> (min: SIMD3<Double>, max: SIMD3<Double>) {
