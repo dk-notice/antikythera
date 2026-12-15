@@ -73,21 +73,14 @@ arbor and tubes, stay with the plates hidden.
 
 ## Files
 
-- `Sources/Mechanism/MainDrive.swift`, `GearSpec.swift`
-- `Sources/Geometry/GearShape.swift` (with `SpokeLayout`), and from Lepine `Outline.swift`,
-  `Triangulation.swift`, `Extrusion.swift`, `Mesh.swift`
-- `Sources/Scene/MechanismScene.swift`: places b1 at its angle
-- `Sources/Mechanism/FrontGearLayout.swift` (the central disk's and rivets' sizes) and
-  `Sources/Scene/FrontGearTrains.swift` (draws them and Spoke C's flat)
-
-- Tests: `MainDriveTests` (b1's turns from the date, exact over 2,600 years),
-  `FrontLayoutTests` (b1 at 16.53° at the epoch, the Date pointer on the mean Sun),
-  `GearShapeTests` (a closed solid, teeth on the published circles, the spokes and every feature
-  of Fig. S12; `spokeAsFlatIsSunkIntoB1sFront`, `spokeCsRingStandsOutPastTheSpokesSides`),
-  `FrontGearLayoutTests/nothingCollides` (the central disk and rivets clear of the spokes' arbors
-  and Spoke D's block), `theHubsRivetsAreInTheHubClearOfTheHole` (each rivet inside the disk and clear
-  of b1's hole), `ReferenceImageTests` (front and back, 92 days after the epoch, in
-  `Tests/AppTests/References/`).
+- b1's turns in `MainDrive` and its published numbers in `GearSpec`, in Mechanism, with the
+  central disk's and rivets' sizes in `FrontGearLayout`; shaped by `GearShape` with `SpokeLayout`,
+  in Geometry, on Lepine's `Outline`, `Triangulation`, `Extrusion` and `Mesh`; placed at its angle
+  by `MechanismScene`, and the disk, rivets and Spoke C's flat by `FrontGearTrains`, in Scene.
+- Tests: `MainDriveTests` (b1's turns from the date, exact over 2,600 years), `FrontLayoutTests`
+  (b1 at 16.53° at the epoch), `GearShapeTests` (a closed solid, the teeth, spokes, flats and holes
+  of Fig. S12), `FrontGearLayoutTests` (the central disk and rivets in place and clear),
+  `ReferenceImageTests` (front and back, 92 days after the epoch, in `Tests/AppTests/References/`).
 
 ## Known limits
 

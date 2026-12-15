@@ -113,25 +113,17 @@ Dragon Hand fitted, else the mean Sun's (step 16a); its train isn't drawn, so no
 
 ## Files
 
-- `Sources/Mechanism/LunarRing.swift`: the pointer's train, the month starts, naming,
-  intercalations, the ring's setting and its reading.
-- `Sources/Mechanism/ReconstructionOptions.swift` (`calendarRing`), `FrontDials.swift`
-  (`lunarDayPointer`), `FrontDialLayout.swift` (marks, names and holes by ring kind, the pointer's
-  size).
-- `Sources/Geometry/FrontScalesShape.swift`; `Sources/Scene/FrontDial.swift`.
-- `Sources/AntikytheraApp/LaunchOptions.swift` (`--calendar-ring`), `ControlCommand.swift` and
-  `Viewer.swift` (`calendar-ring`), `AntikytheraApp.swift` (the orange line);
-  `Sources/Mechanism/Readout.swift`.
-
-- Tests: `LunarRingTests` (the train's 235/228, month starts at mean new moons, naming, the
-  pointer within half a mark of each month's start from 500 BC to AD 2100, the ring's 29- and
-  30-hole moves, 8 or 9 repeats in 25 civil years, "(repeated)" only on the repeated month hour by
-  hour at each end of every intercalary month, the manual setting),
-  `ReanchorTests/lunarRingKeepsTheBackDialsMonthsAndTheCivilNames`,
-  `FrontDialTests/lunarRingSitsInAHoleAndIsRead` (the holes, the peg, the pointer reading
-  `LunarRing`), `ControlChannelTests/leapStepStepRingAndMoonPhaseCommands` and
-  `LaunchOptionsTests` (`calendar-ring`, `--calendar-ring`), `ReferenceImageTests`
-  (`front-lunar-ring` in `Tests/AppTests/References/`).
+- In Mechanism: `LunarRing` (the pointer's train, the month starts, naming, intercalations, the
+  ring's setting and reading), the setting in `ReconstructionOptions`, the pointer's direction in
+  `FrontDials`, the marks, names, holes and pointer by ring kind in `FrontDialLayout`, the
+  readout's lines in `Readout`. Shaped by `FrontScalesShape`, in Geometry; placed by `FrontDial`,
+  in Scene; the setting taken by `LaunchOptions`, `ControlCommand` and `Viewer`, the orange line
+  in `AntikytheraApp`, in App.
+- Tests: `LunarRingTests` (the train, the months and their names, the pointer within half a mark
+  of each month's start from 500 BC to AD 2100, the intercalations), `ReanchorTests` (the names
+  re-anchored), `FrontDialTests` (the peg in a hole, the pointer reading the ring),
+  `ControlChannelTests` and `LaunchOptionsTests` (the setting), `ReferenceImageTests`
+  (`front-lunar-ring`, in `Tests/AppTests/References/`).
 
 ## Known limits
 

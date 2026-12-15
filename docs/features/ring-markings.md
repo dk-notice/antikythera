@@ -118,22 +118,16 @@ end. The shape is [F2021 Fig. 6f]'s, which shows the dome from the side. The `do
 
 ## Files
 
-- `Sources/Mechanism/SynodicScale.swift`: the events, the marks and letters, where each stands
-- `Sources/Mechanism/AgeOfTheMoonScale.swift`: the day strokes and numbers, the Moon pointer's reading
-- `Sources/Mechanism/FrontDialLayout.swift`: the dome's sizes
-- `Sources/Geometry/FrontScalesShape.swift` (`ageOfTheMoon`, `synodicMark`), `SphereShape.swift` (`dome`)
-- `Sources/Scene/FrontDial.swift`: each placed on its ring, the dome on the Moon phase cylinder
-- `Sources/Mechanism/Connections.swift`, `Evidence.swift`: the parts' entries and the dome's class
-
-- Tests: `SynodicScaleTests` (`eachStationAndElongationFallsOnItsMark`: the model run through
-  three cycles lands on every mark, with each calibration and re-anchored;
-  `marksStandWhereTheGeometryPutsThem`; `lettersFollowTheIndexLetterScheme`),
-  `AgeOfTheMoonScaleTests` (the strokes and numbers, clear of the triangles and the Sun's rays;
-  the Moon pointer's reading over 124 months, two-sided), `RingMarkingsTests` (letters clear of
-  stones, strokes and each other on their real outlines),
-  `FrontDialStackTests/earthDomeClearsThePhaseGearingItCovers`,
-  `FrontDialShapeTests/earthDomeIsClosedAndItsSize`, `CoverClearanceTests` (the dome under the
-  Front Cover), `CutawayTests/everyDrawnMeshIsClosed`, `ConnectionAuditTests`.
+- In Mechanism: `SynodicScale` (the events, marks and letters, where each stands),
+  `AgeOfTheMoonScale` (the strokes and numbers, the Moon pointer's reading), the dome's sizes in
+  `FrontDialLayout`, the parts' entries and the dome's class in `Connections` and `Evidence`.
+  Shaped by `FrontScalesShape` and `SphereShape` (the dome), in Geometry; placed on the rings, and
+  the dome on the Moon phase cylinder, by `FrontDial`, in Scene.
+- Tests: `SynodicScaleTests` (the model run through three cycles lands on every mark, with each
+  calibration and re-anchored; the letters), `AgeOfTheMoonScaleTests` (the scale in its place, the
+  Moon pointer's reading over 124 months, two-sided), `RingMarkingsTests` (letters clear of stones,
+  strokes and each other), `FrontDialStackTests` and `FrontDialShapeTests` (the dome),
+  `CoverClearanceTests` (the dome under the Front Cover), `CutawayTests`, `ConnectionAuditTests`.
 
 ## Known limits
 

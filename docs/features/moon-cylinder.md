@@ -143,14 +143,10 @@ measured by eye at 7.9 pixels a millimeter from the dome's 12 mm radius), and no
   start, through a piece between them over the arbor.
 
 **With Carman & Di Cocco's phase gearing** (`--moon-phase carman-di-cocco`, in either
-arrangement; [moon.md](moon.md)): b0 is not drawn. q1 stands in the same hole 1 mm nearer the
-center, turned round, its teeth towards the sphere, and the sphere's arbor or rod reaches in
-through it, 0.72 mm out of its back. An input gear on the mean Sun's tube, a pin gear and a slot gear, all hypothetical, lie in
-two layers: the slot gear level with q1's teeth and the other two below it, under the disc with
-the rod on the front and, with the arbor behind, between q1's edge and the rim's edge, 0.1 mm
-from q1's and 0.29 mm from the rim's. The two gears' stud stands 10.4 mm out, in
-the spacer's opening; it hangs from a bridge across the cheeks' inner ends, or, where the drum
-has no cheeks, from the disc's back.
+arrangement): b0 is not drawn, q1 is turned round in its hole, and three hypothetical gears
+take b0's place ([moon.md](moon.md#how-it-works)). They lie under the disc with the rod on the
+front and, with the arbor behind, between q1's edge and the rim's edge, 0.1 mm from q1's and
+0.29 mm from the rim's. Their stud stands in the spacer's opening.
 
 **Depths.** The rim is the lowest of the Moon's parts. It stands 0.3 mm above the golden sphere,
 or above the Dragon Hand or the lunar-day pointer when they are fitted
@@ -165,20 +161,16 @@ groove behind the disc and nothing on the front ([evidence-view.md](evidence-vie
 
 ## Files
 
-- `Sources/Mechanism/ReconstructionOptions.swift` (`MoonCylinder`), `FrontDialLayout.swift` ("The
-  Moon phase cylinder", "The phase device in the cylinder", "The Earth's dome"),
-  `Connections.swift`, `Evidence.swift` (`moonCylinder`, `moonCylinderSpacer`, `phaseRod`),
-  `Trains.swift` (the Moon's train ends in the pointer and the sphere)
-- `Sources/Geometry/MoonCylinderShape.swift`, `SphereShape.swift` (`dome`, with its collar)
-- `Sources/Scene/FrontDial.swift` (the depths; the cylinder, spacer and arbor's end
-  drawn with the central parts), `Sources/Scene/ExplodedView.swift` (`anchors`); the setting in
-  `Sources/AntikytheraApp/LaunchOptions.swift`, `Sources/AntikytheraApp/ControlCommand.swift`, `Sources/AntikytheraApp/Viewer.swift`, `Sources/AntikytheraApp/SettingsPanel.swift` and
-  `Sources/AntikytheraApp/SavedSettings.swift`
-- `Tests/AppTests/FrontDialStackTests.swift`, `PhaseDeviceTests.swift`
-  (`theRodOnTheFrontLiftsTheSphereAndItsGearing`), `CutawayTests.swift`,
-  `GearLabelTests.swift`, `ExplodedViewTests.swift`, and the settings' tests
-  (`SettingsPanelTests`, `SavedSettingsTests`, `ControlChannelTests`, `LaunchOptionsTests`);
-  `Tests/GeometryTests/FrontDialShapeTests.swift`
+- In Mechanism: the setting in `ReconstructionOptions`, the sizes in `FrontDialLayout`, the parts'
+  entries and evidence classes in `Connections` and `Evidence`, and the Moon's train, ending in the
+  pointer and the sphere, in `Trains`. Shaped by `MoonCylinderShape` and `SphereShape` (the dome
+  with its collar), in Geometry; placed, with the depths, by `FrontDial`, and anchored in the
+  exploded view by `ExplodedView`, in Scene; the setting taken and kept by `LaunchOptions`,
+  `ControlCommand`, `Viewer`, `SettingsPanel` and `SavedSettings`, in App.
+- Tests: `FrontDialStackTests` (the stack under and inside the drum), `PhaseDeviceTests` (q1, b0
+  and the rod), `FrontDialShapeTests`, `CutawayTests`, `GearLabelTests`, `ExplodedViewTests`, and
+  the settings' `SettingsPanelTests`, `SavedSettingsTests`, `ControlChannelTests` and
+  `LaunchOptionsTests`.
 
 ## Known limits
 

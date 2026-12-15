@@ -137,51 +137,35 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
   (step 42: "The Sun's rays" under Decisions). Above the sphere, the
   parts that turn on the central axis and so must pass over the Sun's post: with the 354 ring
   the lunar-day pointer, with the Dragon Hand the hand, then the Moon phase cylinder with the
-  Moon pointer on its rim and the phase sphere at its edge, 25.2 mm out. The sphere is centered
-  on its arbor: by default the rod 2.59 mm above the disc's face, so the sphere stands on the
-  face, with q1 across the rod, mostly above the disc; with the arbor behind the disc
-  (`--moon-cylinder wright`) its middle lies 0.19 mm in front of the disc's inside face, so a
-  little more than half the sphere shows above the disc through its hole, and about half of q1
-  is below. b0 lies below the disc,
-  inside the rim, in both (step 16a; step 40; step 41: [moon-cylinder.md](moon-cylinder.md)). The Moon's parts stand so the lowest, the rim, is a gap
+  Moon pointer on its rim and the phase sphere at its edge, 25.2 mm out, centered on its arbor:
+  standing on the disc's face by default, sunk in a hole at the edge with `--moon-cylinder
+  wright`; b0 lies below the disc, inside the rim, in both (step 16a; step 40; step 41: the
+  heights are in [moon-cylinder.md](moon-cylinder.md#how-it-works)). The Moon's parts stand so the lowest, the rim, is a gap
   above the golden sphere. Each optional pointer lifts them until the rim clears it by a gap, so
   without them the stack is unchanged.
 - **Colors:** the hypothetical pointers that lie over the pale rings (the Sun's, the lunar-day
   pointer, the Dragon Hand) are a darker gray (`darkPaleBronze`), as the back pointers are dark
   bronze against bronze; the window's label says the pale and gray parts are hypothetical or inferred.
-- **The center:** the nested output tubes, out to the Date tube's 8.8 mm [F2021-SI §3.4], all hollow, each
-  ending in its ring's hub ([circular-plate.md](circular-plate.md)), and the central arbor, 4.2 mm across, comes through them as one shaft from b3 behind the Main Plate to the Moon phase cylinder ([back-gearing-3d.md](back-gearing-3d.md)); the mean Sun's
-  tube runs up through the Dragon Hand's disc (37.6 mm across, on the end of the nodes' tube) on to b0
-  inside the Moon phase cylinder, the arbor through a hole in b0 (step 19b) to its squared end in the cylinder's disc, and b0 turns the crown gear q1 in a hole in the
-  disc, and q1 the phase sphere's arbor (b0 only with the 2021 phase gearing: Carman & Di Cocco's draws its own three gears and
-  turns q1 round; q1 and the axle always) ([front-gearing.md](front-gearing.md)).
+- **The center:** the nested output tubes, each ending in its ring's hub, and the central arbor
+  through them to its squared end in the cylinder's disc, through a hole in b0 (step 19b); the
+  mean Sun's tube runs up through the Dragon Hand's disc (on the end of the nodes' tube,
+  [planets.md](planets.md#how-it-works)) to b0, which turns q1 and so the phase sphere. The tubes'
+  sizes, b0 and q1: [front-gearing.md](front-gearing.md#how-it-works); the arbor:
+  [back-gearing-3d.md](back-gearing-3d.md).
 
 ## Files
 
-- `Sources/Mechanism/FrontDialLayout.swift` (the scales, names, holes, peg, pointer and sphere
-  sizes), `FrontDials.swift` (each part's angle at a moment), `GlyphMarks.swift` (`Lettering`,
-  curved and read from the front), `FrontLayout.swift` (`dialPlateHole`)
-- `Sources/Geometry/FrontScalesShape.swift`, `RingShape.swift` (rings, the display's rings on
-  their arms, the drilled sink floor), `SphereShape.swift`, `PointerShape.swift` (`frontMesh`),
-  `MoonCylinderShape.swift`, `LetteringShape.swift` (curved lines);
-  the planets' and Dragon Hand's: [planets.md](planets.md)
-- `Sources/Scene/FrontDial.swift` (the parts placed for a moment, their depths),
-  `Sources/Scene/MechanismScene.swift`, `Sources/AntikytheraApp/LaunchOptions.swift`; `Sources/Scene/Plate.swift` (every plate shown by default except the two covers)
-- `Sources/Scene/Material.swift` (`gold`, `silver`, `phaseDark`, `darkPaleBronze`)
-
-- Tests: `FrontDialTests` (the scales' strokes, dividers and names in place, the peg always in a
-  hole and stepping one hole, each pointer and the sphere where Mechanism puts them, the Date
-  pointer reading the ring's date; `pointersReachTheirScales`, `dragonHandReachesTheZodiac`,
-  `sunRaysStandRoundTheSphere`), `FrontDialShapeTests` (closed spheres, the drilled sink floor,
-  names unmirrored and inside their sectors; `sunRaysAreAClosedStar`), `FrontDialStackTests`
-  (each layer above the rings a gap clear of the next with every combination of the optional
-  pointers; `lunarDayHubRidesOnItsTube`, `b0AndTheDragonHandHaveHolesForWhatPassesThrough`,
-  `eachRingIsHeldByItsTubeAndClearsTheOnesInside`, `moonReachCoversEveryPartBelowTheAxle`,
-  `spacerRunsAHairAboveThePartBelow`, `sunPostStandsWhereNothingElseReaches`,
-  `sunRaysLieInTheSunsLayerOnFourArmedRings`), `ReferenceImageTests` (`front-quarter-year`,
-  `front-lunar-ring`, `front-dragon-hand` in `Tests/AppTests/References/`),
-  `ControlChannelTests/platesCommandShowsAndHidesThePlates` and `LaunchOptionsTests` (the plates
-  shown by default; `--render` taking `--leap-step` and `--moon-phase`).
+- Placed for a moment, with their depths, by `FrontDial`, in Scene, with the colors from
+  `Material`; shaped by `FrontScalesShape`, `RingShape` (the rings on their arms, the drilled sink
+  floor), `SphereShape`, `PointerShape`, `MoonCylinderShape` and `LetteringShape`, in Geometry;
+  the sizes from `FrontDialLayout` and the angles from `FrontDials`, in Mechanism, the curved
+  names from `Lettering`. The planets' and Dragon Hand's parts: [planets.md](planets.md).
+- Tests: `FrontDialTests` (scales, peg and holes, each pointer where Mechanism puts it),
+  `FrontDialShapeTests` (closed shapes, names unmirrored in their sectors), `FrontDialStackTests`
+  (each layer clear of the next with every mix of optional pointers, each ring held by its tube),
+  `ReferenceImageTests` (`front-quarter-year`, `front-lunar-ring`, `front-dragon-hand`, in
+  `Tests/AppTests/References/`), `ControlChannelTests` and `LaunchOptionsTests` (the plates shown
+  by default; `--render` taking `--leap-step` and `--moon-phase`).
 
 ## Known limits
 
@@ -191,8 +175,8 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
 - **Sizes that follow a picture.** The stones, the golden sphere, the Sun's rays, the Sun
   pointer's inner end and the Dragon Hand's disc are sized as [F2021 Figs. 6f, 7] draw them,
   by eye: no text gives them, and a render ranks below every written source
-  ([research.md](../research.md#the-reference-set-which-source-settles-a-part)). The planets'
-  stones are 3.6 mm where the figure has about 3.8, to keep a rim of 0.4 mm on Mercury's band of the figure, 4.4 mm wide.
+  ([research.md](../research.md#the-reference-set-which-source-settles-a-part)). The stones'
+  sizes against the figure: [planets.md](planets.md#decisions).
 - **The pointers are flat bars,** 1.6 or 2.0 mm wide and 0.8 mm thick (chosen), where Fig. 7
   draws round rods about 1.5 mm across, the Moon's a silver blade.
 - **The Dragon Hand's Tail ends in a fork.** Fig. 7 draws an arrowhead on both ends; the fork
