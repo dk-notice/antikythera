@@ -256,4 +256,8 @@ window (4080 × 2316). The iPhone: an iPhone 18 Pro on battery, Low Power Mode o
 - **The drawer refreshed on each move of the date only while open** (step 77a): whether the date
   shown can be an anchor changes as it moves, but a run would otherwise ask the core for the
   settings every frame with no one looking.
+- **A new reconstruction setting reaches the web in three places** (step 77a): its words in
+  Mechanism's `Setting`, its command words in WebCore's `ShownSettings`, and its commands and
+  place in `Web/index.html`'s `SETTING_COMMANDS` and `MACHINE` or `CALIBRATION`. Missing from
+  the page, it shows "Settings not shown: …" on load; no test fails.
 

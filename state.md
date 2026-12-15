@@ -27,10 +27,8 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Batch 11, the web version: 75a to 76f and 77a done; next 77b (settings kept in the browser,
-  Restore Defaults, shareable links), then 78, 78b (`docs/plan.md`). 77a's Settings drawer was
-  checked in the in-app browser (Chrome) at desktop and phone sizes; not yet in Safari, on an
-  iPhone, or the Mac's Settings panel by eye (its words moved to Mechanism, unchanged).
+- Batch 11, the web version: 75a to 76f and 77a done; next 77b, then 78, 78b (`docs/plan.md`).
+  77a's drawer is unchecked in Safari, on an iPhone, and the Mac's panel by eye.
 
 ## Decisions that steer future work
 
@@ -178,9 +176,7 @@ its page's Decisions (`docs/features/`); read the page before changing that feat
   (`PointerResetTests`, `CalendarRingTests`, `MoonPhaseTests`), with a group in the Settings
   panel (`SettingsPanelTests`); a new option that changes which parts are drawn goes in
   `PartLabels.optionSets`, so the label tests cover it.
-  Its words go in Mechanism's `Setting` (shared with the web), and the web drawer needs it in
-  `Web/index.html`'s `SETTING_COMMANDS` and its `MACHINE` or `CALIBRATION` list, and its command
-  words in WebCore's `ShownSettings` (the page says "Settings not shown" otherwise; no test fails).
+  The web's drawer needs it too ([web-viewer.md](docs/features/web-viewer.md#decisions)).
 - The window keeps every Settings panel choice between launches (`SavedSettings`, kept as the
   command-line option and value); a new setting gets a line in `SavedSettings.remember` and
   `SavedSettings.options`, and a command in
