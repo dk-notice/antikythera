@@ -108,14 +108,23 @@ class Core {
         return this.#readParts();
     }
 
-    // The parts at the moment shown (`show` and the moves below), as `parts` gives them.
+    // The parts at the moment shown (`show` and the moves below), as `parts` gives them,
+    // `explode` apart: 0 assembled to 1 fully apart.
     shownParts({ options = STANDARD_OPTIONS, plates = DEFAULT_PLATES, english = false,
-                 age = 'used' } = {}) {
+                 age = 'used', explode = 0 } = {}) {
         const ageCode = AGES.indexOf(age);
         if (ageCode < 0) throw new CoreError(`no age ${age}: ${AGES.join(', ')}`);
+        if (typeof explode !== 'number') throw new CoreError(`explode must be a number, not ${explode}`);
         this.#withOptions(options, (o, ol) =>
-            this.#check(this.x.wc_shown_parts(o, ol, whole32(plates, 'the plates'), english ? 1 : 0, ageCode)));
+            this.#check(this.x.wc_shown_parts(o, ol, whole32(plates, 'the plates'), english ? 1 : 0, ageCode,
+                                              explode)));
         return this.#readParts();
+    }
+    // What the dials show at the moment shown, in a visitor's words (`Readings`): { setting,
+    // moon, sun, metonic, games, saros, nextEclipse, b1 }, each a short text.
+    shownReadings(options = STANDARD_OPTIONS) {
+        const text = this.#withOptions(options, (o, ol) => this.#text(this.x.wc_shown_readings(o, ol)));
+        return Object.fromEntries(text.split('\n').map(line => line.split('\t')));
     }
 
     // The moment shown, held by the core as an exact fraction (`ShownMoment`), and its moves.

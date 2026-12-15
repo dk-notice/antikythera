@@ -227,7 +227,16 @@ core.readout('2026-12-14'); // still alive after them
     const there = core.shownParts().parts, typed = core.parts('-204-05-14T13:21').parts;
     expect('parts there', there.length === typed.length && there.every((p, i) => p.name === typed[i].name
         && p.transform.every((v, k) => v === typed[i].transform[k])), true);
-    report('the moment shown: typed, cranked, stepped, run, refused', wrong.length === 0);
+    // Exploded, the parts come apart along b1's axis; past 1, refused (`ExplodedView.amounts`).
+    const apart = core.shownParts({ explode: 1 }).parts;
+    expect('exploded', apart.length === there.length && apart.some((p, i) => p.transform[14] !== there[i].transform[14]), true);
+    try { core.shownParts({ explode: 2 }); wrong.push('explode 2: accepted'); } catch (error) { if (!(error instanceof CoreError)) wrong.push(`explode 2: ${error}`); }
+    // The readings card's words, as `ReadingsTests/readsAsTheReadoutDoes` has them.
+    core.show('2026-12-15');
+    const readings = core.shownReadings();
+    expect('readings', [readings.moon, readings.sun, readings.saros, readings.nextEclipse, readings.b1].join(' | '),
+           'New moon | Sagittarius, 6.6° | Cell 160 of 223 | Lunar, AD 2026 Dec 31 | 216.55°');
+    report('the moment shown: typed, cranked, stepped, run, refused, exploded, read', wrong.length === 0);
     wrong.forEach(w => console.log(`  ${w}`));
 }
 

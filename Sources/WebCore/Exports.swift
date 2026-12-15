@@ -97,14 +97,31 @@ public func wcParts(_ date: UnsafeRawPointer?, _ dateLength: Int32, _ codes: Uns
     }
 }
 
-/// The same at the moment shown (`wc_show` and the moves after it).
+/// The same at the moment shown (`wc_show` and the moves after it), `explode` apart (0
+/// assembled to 1 fully apart, `ExplodedView`; step 76e).
 @_expose(wasm, "wc_shown_parts")
 @_cdecl("wc_shown_parts")
 public func wcShownParts(_ codes: UnsafeRawPointer?, _ codeCount: Int32, _ plates: Int32,
-                         _ lettering: Int32, _ age: Int32) -> Int32 {
+                         _ lettering: Int32, _ age: Int32, _ explode: Double) -> Int32 {
+    answering {
+        guard ExplodedView.amounts.contains(explode) else { throw Refusal("explode needs 0 to 1, not \(explode)") }
+        let moment = Shown.moment.moment
+        try answerParts(at: moment, options: try options(codes, codeCount, at: moment), plates, lettering, age,
+                        exploded: ExplodedView(amount: explode))
+    }
+}
+
+/// What the dials show at the moment shown with the options' codes, for the readings card
+/// (`Readings`, step 76e): one `name<tab>value` line a field, in the order `Readings` lists them.
+@_expose(wasm, "wc_shown_readings")
+@_cdecl("wc_shown_readings")
+public func wcShownReadings(_ codes: UnsafeRawPointer?, _ codeCount: Int32) -> Int32 {
     answering {
         let moment = Shown.moment.moment
-        try answerParts(at: moment, options: try options(codes, codeCount, at: moment), plates, lettering, age)
+        let r = Readings(at: moment, options: try options(codes, codeCount, at: moment))
+        Handoff.answer([("setting", r.setting), ("moon", r.moon), ("sun", r.sun), ("metonic", r.metonic),
+                        ("games", r.games), ("saros", r.saros), ("nextEclipse", r.nextEclipse), ("b1", r.b1)]
+            .map { "\($0.0)\t\($0.1)" }.joined(separator: "\n"))
     }
 }
 
@@ -237,16 +254,17 @@ private func moving(_ move: (inout ShownMoment) throws(Refusal) -> Void) -> Int3
 }
 
 private func answerParts(at moment: Moment, options: ReconstructionOptions, _ plates: Int32,
-                         _ lettering: Int32, _ age: Int32) throws {
+                         _ lettering: Int32, _ age: Int32, exploded: ExplodedView = .assembled) throws {
     guard let shown = OptionCodes.plates(plates) else { throw Refusal("no plate has bit \(plates)") }
     guard lettering == 0 || lettering == 1 else { throw Refusal("lettering needs 0 (Greek) or 1 (English), not \(lettering)") }
     guard let aged = OptionCodes.age(age) else { throw Refusal("the age needs 0 to \(Age.allCases.count - 1), not \(age)") }
     try MainActor.assumeIsolated {
         // The window's default look (owner, 2026-12-14); the web's Colors choice is step 78's.
         let look = EvidenceView.standard
-        let parts = try Built.needed().parts(at: moment, plates: shown, options: options,
-                                             restored: look.restoresLetters,
-                                             lettering: lettering == 1 ? .english : .greek)
+        // The exploded layout is the window's: worked out at the epoch and kept, so no part
+        // jumps as the date runs (`MechanismScene.shownParts`).
+        let parts = try Built.needed().shownParts(at: moment, plates: shown, options: options, evidence: look,
+                                                  exploded: exploded, lettering: lettering == 1 ? .english : .greek)
         Handoff.answer(bytes: PartWords.answer(of: look.parts(parts), age: aged))
     }
 }
