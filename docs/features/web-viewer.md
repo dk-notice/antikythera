@@ -59,7 +59,11 @@ and "unpaced": the milliseconds a frame takes drawn off screen back to back, a d
 page's own work included: whichever of the processor or the GPU is slower, without the
 display's 60 or 120 Hz cap. Browsers report a frame's GPU work done only at the next display
 refresh, so the GPU's own time isn't measured apart. A setup during which the tab went to the
-back is marked "(interrupted)": its numbers mean nothing.
+back is marked "(interrupted)": its numbers mean nothing. A browser that slows a page it isn't
+showing without calling it hidden (the Claude app's browser pane, folded away) gives low fps
+with a normal unpaced time, unmarked: run it in view. Above the table, the GPU the browser
+gave (WebGPU's adapter information): a user agent says "Intel Mac OS X" on every Mac, Apple
+silicon included.
 
 Step 76d's results, at the same canvas (4080 × 2316, a full-screen window on this MacBook Pro,
 M4 Max, macOS 27):

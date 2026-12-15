@@ -444,6 +444,7 @@ try {
                 run(1);
             },
             stop: stopRunning,
+            gpu: renderer.gpu,
             size: () => ({ width: canvas.width, height: canvas.height }),
             // Frames drawn into a texture the canvas's size, a day apart so the shadow maps are
             // redrawn too, then waited for: the GPU's own time a frame, with no display pacing.

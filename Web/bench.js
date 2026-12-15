@@ -57,7 +57,7 @@ function slowest5(values) {
 }
 
 // Runs every setup: `page.apply(setup)` switches the page to it, `page.run()` starts the date at
-// 1 week a second, `page.stop()` stops it, `page.size()` gives the canvas's pixels, and
+// 1 week a second, `page.stop()` stops it, `page.size()` gives the canvas's pixels, `page.gpu` names the GPU, and
 // `page.unpaced(count)` draws `count` frames off screen as fast as the GPU goes, a day apart, and
 // gives the milliseconds a frame took. While a setup is measured, the page calls `page.onFrame()`
 // after each frame is submitted.
@@ -98,15 +98,16 @@ export async function runBench(page, first, startedWithShadows) {
     }
     page.stop();
     page.apply(first);
-    showTable(box, rows);
+    showTable(box, rows, page);
     console.log('bench', JSON.stringify(rows));
     window.benchResult = rows;
 }
 
-function showTable(box, rows) {
+function showTable(box, rows, page) {
     const pad = (text, width) => String(text).padEnd(width);
     const lines = [
         `${navigator.userAgent}`,
+        `GPU: ${page.gpu}`,
         `Screen ${screen.width} × ${screen.height} points, density ${devicePixelRatio}`,
         '',
         `${pad('Setup', 32)}${pad('Canvas', 12)}${pad('fps', 6)}${pad('slow 5%', 9)}unpaced`,

@@ -62,6 +62,10 @@ export class Renderer {
         const adapter = await navigator.gpu.requestAdapter();
         if (!adapter) throw new NoWebGPU('WebGPU is turned off or this GPU isn\'t supported, so the model can\'t be drawn.');
         const device = await adapter.requestDevice();
+        // Which GPU the browser gave, for the benchmark's table: a user agent says "Intel Mac" on
+        // every Mac. Fields the browser keeps back are empty strings.
+        const info = adapter.info ?? {};
+        const gpu = [info.vendor, info.architecture, info.description].filter(Boolean).join(', ') || 'not reported';
         const here = name => new URL(name, import.meta.url);
         const names = ['mapping', 'mesh', 'environment', 'tone', 'occlusion', 'occlusion-passes', 'shadows', 'shadow-maps'];
         const [studio, ...sources] = await Promise.all([
@@ -75,6 +79,7 @@ export class Renderer {
             occlusionPasses: wgsl.occlusion + wgsl['occlusion-passes'], shadowMaps: wgsl.shadows + wgsl['shadow-maps'] });
         const image = decodeRadiance(studio);
         await renderer.#prepareStudio(image, shadowLights(image), shadows);
+        renderer.gpu = gpu;
         return renderer;
     }
 
