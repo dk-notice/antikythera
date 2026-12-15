@@ -197,6 +197,8 @@ page's multisampling check also runs on the first case and must keep Chrome at 4
   (the write itself made Chrome shade every sample: 4 a pixel) and reading each sample's position
   (it stays at the pixel's center even when shading per sample). Anything that shows per-sample
   shading also causes it.
+- **The FXAA cases' looser limit** (recommended, owner OK'd, 2026-12-15): a mean of 3.0 and 5%
+  of blocks, to catch a broken pass; one sample a pixel can't meet the 8-pass Mac average's.
 - **FXAA, not a higher density** (step 76f): drawing at twice the density shades four times the
   pixels, the very cost being removed. FXAA's softening at 0.25 (Lottes: 0.75), chosen in pictures
   at densities 1 and 2.

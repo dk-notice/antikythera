@@ -51,7 +51,8 @@ TOLERANCE = {"mean": 1.0, "over16": 0.0025}
 # The FXAA cases (step 76f): one sample a pixel at density 1, where the dials' ticks are thinner
 # than a pixel, against the Mac's average of 8; measured 1.27 and 2.16, and 1.3% and 3.5%. These
 # limits catch a broken pass (a shifted, dark or unsmoothed picture), not a pixel's shade; how it
-# looks at the screens' real density was judged in pictures (docs/features/web-renderer.md).
+# looks at the screens' real density was judged in pictures (docs/features/web-renderer.md)
+# (recommended, owner OK'd, 2026-12-15).
 FXAA_TOLERANCE = {"mean": 3.0, "over16": 0.05}
 
 
