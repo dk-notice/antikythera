@@ -8,11 +8,14 @@
 <!-- Draws each case of check-cases.json with the web renderer and compares it with the Mac's
      picture of the same case (written by check.py into .check/), pixel by pixel. check.py opens
      this page in Chrome without a window and waits for `window.checked`; #result shows it too,
-     for a person opening the page in a browser. -->
+     for a person opening the page in a browser. A case with "fxaa" is drawn a second time without
+     multisampling, smoothed by FXAA as Safari draws it (step 76f), and compared the same way; and
+     the page's multisampling check runs on the first case, which must keep Chrome at 4×. -->
 <pre id="result">running</pre>
 <script type="module">
 import { loadCore, STANDARD_OPTIONS } from '../core/core.js';
 import { Renderer } from './renderer.js';
+import { checkMultisampling } from './multisampling-check.js';
 import { namedView } from './camera.js';
 
 const result = document.getElementById('result');
@@ -82,6 +85,7 @@ async function check() {
     const core = await loadCore(module);
     core.buildScene();
     const answers = [];
+    let multisampling = null;
     for (const c of cases) {
         // The ring (code 3) and the Dragon Hand (code 5) as the case says, the rest standard.
         const options = STANDARD_OPTIONS.map((code, i) =>
@@ -90,13 +94,27 @@ async function check() {
         if (leftOff.length) throw new Error(`lettering left off: ${leftOff.join('; ')}`);
         renderer.catchUp(core, meshCount);
         const lit = c.light === 'on';
-        const web = await renderer.capture({ parts, camera: namedView(c.view), finishes: true, occlusion: lit, shadows: lit },
-                                           WIDTH, HEIGHT);
+        const scene = { parts, camera: namedView(c.view), finishes: true, occlusion: lit, shadows: lit };
         const mac = await macPixels(`.check/mac-${c.name}.png`);
+        if (!multisampling) {
+            const target = renderer.device.createTexture({ size: [WIDTH, HEIGHT], format: 'rgba8unorm-srgb',
+                                                            usage: GPUTextureUsage.RENDER_ATTACHMENT });
+            multisampling = await checkMultisampling(renderer,
+                () => renderer.draw(scene, target.createView(), 'rgba8unorm-srgb', WIDTH, HEIGHT));
+            target.destroy();
+            renderer.useSamples(4);
+        }
+        const web = await renderer.capture(scene, WIDTH, HEIGHT);
         answers.push({ name: c.name, ...compare(web, mac), png: png(web) });
+        if (c.fxaa) {
+            renderer.useSamples(1);
+            const smoothed = await renderer.capture(scene, WIDTH, HEIGHT);
+            renderer.useSamples(4);
+            answers.push({ name: `${c.name}-fxaa`, ...compare(smoothed, mac), png: png(smoothed) });
+        }
     }
     const { vendor, architecture } = (await navigator.gpu.requestAdapter()).info;
-    return { adapter: `${vendor} ${architecture}`.trim() || 'an unnamed GPU', answers };
+    return { adapter: `${vendor} ${architecture}`.trim() || 'an unnamed GPU', multisampling, answers };
 }
 
 window.checked = check().catch(error => ({ error: String(error && error.stack || error) }));

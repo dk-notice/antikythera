@@ -10,6 +10,10 @@ in WebGPU and measures each against the Mac's picture. Both pictures of each cas
 Web/renderer/.check/ to look at. Prints one line a case and exits 1 if any is past the
 tolerance below. No npm, no packages: Python's standard library and Chrome.
 
+A case marked "fxaa" is also drawn without multisampling, smoothed by FXAA as Safari draws it
+(step 76f), as `<name>-fxaa`, against the same Mac picture and tolerance; and the page's
+multisampling check must keep Chrome at 4×.
+
 Each case says whether ambient occlusion and shadows are on ("light"): the cases with both off
 check the studio light alone, as step 75a did; those with both on, the occlusion and the shadows
 (step 75b), the last four at the dates and options of the stored reference pictures
@@ -43,6 +47,11 @@ SIZE = (960, 600)  # as check.html draws
 # in some channel (recommended, owner OK'd, 2026-12-14). Measured in step 75a: 0.09 to 0.67 and
 # 0.02 to 0.08%; the exposure 4% too low gave 1.8 to 2.5 on the front and back.
 TOLERANCE = {"mean": 1.0, "over16": 0.0025}
+# The FXAA cases (step 76f): one sample a pixel at density 1, where the dials' ticks are thinner
+# than a pixel, against the Mac's average of 8; measured 1.27 and 2.16, and 1.3% and 3.5%. These
+# limits catch a broken pass (a shifted, dark or unsmoothed picture), not a pixel's shade; how it
+# looks at the screens' real density was judged in pictures (docs/features/web-renderer.md).
+FXAA_TOLERANCE = {"mean": 3.0, "over16": 0.05}
 
 
 def run(*command, **kwargs):
@@ -181,15 +190,22 @@ def main():
         sys.exit(f"check.html failed: {answer['error']}")
     print(f"WebGPU on {answer['adapter']}, {SIZE[0]} × {SIZE[1]}, against the Mac's --render; "
           f"limits over 4 × 4 blocks: mean {TOLERANCE['mean']}, "
-          f"over 16 in {TOLERANCE['over16']:.2%}")
-    failed = 0
+          f"over 16 in {TOLERANCE['over16']:.2%} (FXAA: {FXAA_TOLERANCE['mean']}, {FXAA_TOLERANCE['over16']:.0%})")
+    # Chrome shades once a pixel, so the page's multisampling check (step 76f) must keep its 4×.
+    ms = answer["multisampling"]
+    kept = ms["samples"] == 4
+    without = "" if ms["ms1"] is None else f", without {ms['ms1']:.1f} ms"
+    print(f"Multisampling check: a frame at 4× {ms['ms4']:.1f} ms{without}: "
+          f"{'keeps 4×' if kept else 'DROPPED MULTISAMPLING IN CHROME'}")
+    failed = 0 if kept else 1
     for a in answer["answers"]:
         png = a["png"].split(",", 1)[1]
         (OUT / f"web-{a['name']}.png").write_bytes(base64.b64decode(png))
         blocks = a["blocks"]
-        within = blocks["mean"] <= TOLERANCE["mean"] and blocks["over16"] <= TOLERANCE["over16"]
+        limit = FXAA_TOLERANCE if a["name"].endswith("-fxaa") else TOLERANCE
+        within = blocks["mean"] <= limit["mean"] and blocks["over16"] <= limit["over16"]
         failed += not within
-        print(f"{a['name']:<18} blocks: mean {blocks['mean']:4.2f}  over 16 {blocks['over16']:6.2%}  "
+        print(f"{a['name']:<20} blocks: mean {blocks['mean']:4.2f}  over 16 {blocks['over16']:6.2%}  "
               f"{'within' if within else 'PAST THE TOLERANCE'}   pixels: mean {a['mean']:4.2f}  over 16 {a['over16']:6.2%}  "
               f"over 32 {a['over32']:6.2%}")
     print(f"Pictures: {OUT.relative_to(ROOT)}/mac-*.png and web-*.png")

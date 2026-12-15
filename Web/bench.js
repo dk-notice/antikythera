@@ -6,7 +6,7 @@
 //   ?shadows=off      start without shadows: the shadow maps (192 MB) are never made
 //   ?occlusion=off    draw without the ambient occlusion
 //   ?dpr=1.5          cap the pixel density (0.5 to 4; the screen's own when absent)
-//   ?msaa=1           draw without multisampling (4, the default, otherwise)
+//   ?msaa=1, ?msaa=4  draw without multisampling, or with 4×; absent, the renderer picks (step 76f)
 //   ?blur=panel       a drawer-sized frosted-glass panel over the canvas, as step 76e's drawers
 //   ?blur=none        no blur anywhere: the bar becomes plain dark glass
 //   ?bench            run the benchmark (the settings above become the first setup's)
@@ -23,7 +23,7 @@ export function testSettings(search) {
         occlusion: onOff('occlusion') ?? true,
         dpr: query.has('dpr') && dpr >= 0.5 && dpr <= 4 ? dpr : null,
         blur: ['bar', 'panel', 'none'].includes(query.get('blur')) ? query.get('blur') : 'bar',
-        msaa: query.get('msaa') === '1' ? 1 : 4,
+        msaa: ({ 1: 1, 4: 4 })[query.get('msaa')] ?? 'auto',
         bench: query.has('bench'),
     };
 }
@@ -105,11 +105,19 @@ export async function runBench(page, first, startedWithShadows) {
     window.benchResult = rows;
 }
 
+// What the multisampling check measured (multisampling-check.js), or that the address forced it.
+function checked(result) {
+    if (!result) return 'forced by the address';
+    const ms = value => `${value.toFixed(1)} ms`;
+    return result.ms1 === null ? `a frame at 4× ${ms(result.ms4)}, fast enough`
+        : `a frame at 4× ${ms(result.ms4)}, without ${ms(result.ms1)}`;
+}
+
 function showTable(box, rows, page) {
     const pad = (text, width) => String(text).padEnd(width);
     const lines = [
         `${navigator.userAgent}`,
-        `GPU: ${page.gpu}; multisampling ${page.msaa}×`,
+        `GPU: ${page.gpu}; multisampling ${page.msaa}×, ${checked(page.multisampling)}`,
         `Screen ${screen.width} × ${screen.height} points, density ${devicePixelRatio}`,
         '',
         `${pad('Setup', 32)}${pad('Canvas', 12)}${pad('fps', 6)}${pad('slow 5%', 9)}unpaced`,
