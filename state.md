@@ -112,8 +112,8 @@ its page's Decisions (`docs/features/`); read the page before changing that feat
   shift by a pixel unnoticed. Mechanism's numbers are written out
   by its `Readout`, not `String(format:)`; a Scene type's text for commands stays in the App
   (`Cutaway.text`).
-- Dates run from 4713 BC to the end of AD 999,999 (`CalendarDate.latestYear`, `Viewer.earliest`,
-  `Viewer.latest`); a run's moments are on the millisecond and a crank's on `Crank.momentGrid`.
+- Dates run from 4713 BC to the end of AD 999,999 (`CalendarDate.latestYear`, `ShownDates`, held by the Mac's
+  window and the web viewer alike); a run's moments are on the millisecond and a crank's on `Crank.momentGrid`.
   A new way of moving the date keeps its moments in range and on a fixed grid: Mechanism's
   128-bit fractions trap on overflow, and a moment ~10⁵ times finer than the crank's grid is the
   finest tested (`FractionTests/fineMomentsAtTheEndOfTheRangeDontOverflow`,

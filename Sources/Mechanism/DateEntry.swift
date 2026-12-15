@@ -1,26 +1,28 @@
-import Mechanism
-
 /// A date as a person types it into the window's date field or the `date` command: the
 /// command-line form (`-204-05-12`, `2026-12-06T18:30`), or as historians write it, with the era
 /// and the month's name: `205 BC May 12`, `205 BC May 12 13:21`, `May 12 205 BC`, `AD 2026 Dec 6`.
 /// A year without an era is AD in the historians' form. Years before 1582 October 15 are Julian
 /// calendar years, as everywhere in the app; 1 BC is year 0 (`CalendarDate`).
-enum DateEntry {
-    static let example = "-204-05-12, 205 BC May 12 13:21 or 2026-12-06T18:30 (UT)"
+public enum DateEntry {
+    public static let example = "-204-05-12, 205 BC May 12 13:21 or 2026-12-06T18:30 (UT)"
 
     /// The date typed, or nil if it isn't one.
-    static func parse(_ text: String) -> CalendarDate? {
-        let trimmed = text.trimmingCharacters(in: .whitespaces)
+    public static func parse(_ text: String) -> CalendarDate? {
+        // Spaces and tabs off both ends, as Foundation's `.whitespaces` trims: not newlines.
+        let blank: (Character) -> Bool = { $0.isWhitespace && !$0.isNewline }
+        let trimmed = String(text.drop(while: blank).reversed().drop(while: blank).reversed())
         if let date = CalendarDate(trimmed) { return date }
         return historical(trimmed)
     }
 
     /// `205 BC May 12 13:21:00`, `AD 2026 Dec 6 18:30:00`: the historians' form, which `parse`
     /// reads back. The date field shows it.
-    static func text(_ date: CalendarDate) -> String {
-        let month = months[date.month - 1].prefix(3).capitalized
+    public static func text(_ date: CalendarDate) -> String {
+        let name = months[date.month - 1]
+        let month = name.prefix(1).uppercased() + name.dropFirst().prefix(2)
         let year = date.year <= 0 ? "\(1 - date.year) BC" : "AD \(date.year)"
-        return "\(year) \(month) \(date.day) " + String(format: "%02d:%02d:%02d", date.hour, date.minute, date.second)
+        // The time as `description` ends: hh:mm:ss.
+        return "\(year) \(month) \(date.day) " + date.description.suffix(8)
     }
 
     /// Digits only: `Int` alone would read "+5" as 5.

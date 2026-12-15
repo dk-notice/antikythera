@@ -85,7 +85,7 @@ becoming its last (31 January + 1 month is 28 or 29 February, `CalendarDate.addi
 The date field shows the moment in historians' form, `205 BC May 12 13:21:00`, and reads that or
 the command-line form; it also takes `May 12 205 BC`, `BCE`/`CE`, and month names cut to three
 letters (`DateEntry`). Dates run from 4713 BC January 1 to AD 999,999 December 31 23:59:59
-(`Viewer.earliest`, `Viewer.latest`): a step or crank past either end is refused, and a run stops
+(`ShownDates`): a step or crank past either end is refused, and a run stops
 there. Far past the latest year the gear trains' 128-bit arithmetic would overflow.
 
 ### The Settings panel

@@ -12,38 +12,20 @@ struct Running: Equatable {
     /// Days of the mechanism's time per second of ours; negative runs backwards.
     let daysPerSecond: Fraction
 
-    /// The fastest speed allowed either way: ten years a second, so a frame at 120 frames a second
-    /// still moves b1 by less than a third of a turn and the gears can be followed.
-    static let fastest = Fraction(36_525, 10)  // chosen: not published (step 8a)
-
-    /// The speeds the window's control bar offers, slowest first, with their names.
-    static let presets: [(name: String, daysPerSecond: Fraction)] = [
-        ("1 hour a second", Fraction(1, 24)),
-        ("1 day a second", Fraction(1)),
-        ("1 week a second", Fraction(7)),
-        ("30 days a second", Fraction(30)),
-        ("1 year a second (b1 turns once a second)", Fraction(1461, 4)),
-    ]
-
-    /// The moment the run has reached at `instant`, timed to the millisecond of our time and
-    /// rounded to the nearest millisecond of the mechanism's. Rounding once here, from the start,
-    /// adds nothing up; it keeps every moment a run shows on one grid, so its denominator can't
-    /// grow from run to run (a speed such as 1/9999999967 would otherwise carry into the next
-    /// run's start) until Mechanism's 128-bit fractions overflow.
+    /// The moment the run has reached at `instant`, timed to the millisecond of our time
+    /// (`Run.moment` says how it is rounded).
     func moment(at instant: ContinuousClock.Instant) -> Moment {
         let elapsed = startedAt.duration(to: instant).components
         let milliseconds = Int128(elapsed.seconds) * 1000 + Int128(elapsed.attoseconds / 1_000_000_000_000_000)
-        let reached = from.julianDay + daysPerSecond * Fraction(milliseconds, 1000)
-        let perDay: Int128 = 86_400_000
-        return Moment(julianDay: Fraction((reached * Fraction(perDay) + Fraction(1, 2)).floor, perDay))
+        return Run.moment(from: from, daysPerSecond: daysPerSecond, milliseconds: milliseconds)
     }
 
     /// A speed as typed: a whole number, a decimal (`0.5`) or a fraction (`1/24`), in days a
-    /// second, not zero and at most `fastest` either way. Nil otherwise. Decimals are read exactly,
+    /// second, not zero and at most `Run.fastest` either way. Nil otherwise. Decimals are read exactly,
     /// not through floating point.
     static func speed(_ text: String) -> Fraction? {
         guard let value = ControlCommand.exactNumber(text), value != Fraction(0),
-              !(Running.fastest < value), !(value < -Running.fastest) else { return nil }
+              !(Run.fastest < value), !(value < -Run.fastest) else { return nil }
         return value
     }
 

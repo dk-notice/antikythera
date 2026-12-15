@@ -92,15 +92,94 @@ public func wcParts(_ date: UnsafeRawPointer?, _ dateLength: Int32, _ codes: Uns
                     _ plates: Int32, _ restored: Int32, _ lettering: Int32, _ age: Int32) -> Int32 {
     answering {
         let (moment, options) = try momentAndOptions(date, dateLength, codes, codeCount)
-        guard let shown = OptionCodes.plates(plates) else { throw Refusal("no plate has bit \(plates)") }
-        guard restored == 0 || restored == 1 else { throw Refusal("restored letters need 0 or 1, not \(restored)") }
-        guard lettering == 0 || lettering == 1 else { throw Refusal("lettering needs 0 (Greek) or 1 (English), not \(lettering)") }
-        guard let aged = OptionCodes.age(age) else { throw Refusal("the age needs 0 to \(Age.allCases.count - 1), not \(age)") }
-        try MainActor.assumeIsolated {
-            let parts = try Built.needed().parts(at: moment, plates: shown, options: options, restored: restored == 1,
-                                                 lettering: lettering == 1 ? .english : .greek)
-            Handoff.answer(bytes: PartWords.answer(of: parts, age: aged))
-        }
+        try answerParts(at: moment, options: options, plates, restored, lettering, age)
+    }
+}
+
+/// The same at the moment shown (`wc_show` and the moves after it).
+@_expose(wasm, "wc_shown_parts")
+@_cdecl("wc_shown_parts")
+public func wcShownParts(_ codes: UnsafeRawPointer?, _ codeCount: Int32, _ plates: Int32, _ restored: Int32,
+                         _ lettering: Int32, _ age: Int32) -> Int32 {
+    answering {
+        let moment = Shown.moment.moment
+        try answerParts(at: moment, options: try options(codes, codeCount, at: moment), plates, restored, lettering, age)
+    }
+}
+
+// The moment shown, and the moves that change it (`ShownMoment`). Each answers, or refuses
+// leaving the moment as it was, with the moment's text (`ShownMoment.text`).
+
+/// A date as typed in the date field.
+@_expose(wasm, "wc_show")
+@_cdecl("wc_show")
+public func wcShow(_ date: UnsafeRawPointer?, _ dateLength: Int32) -> Int32 {
+    moving { shown throws(Refusal) in
+        guard dateLength <= 64 else { throw Refusal("a date is at most 64 bytes, not \(dateLength)") }
+        try shown.show(Handoff.text(at: date, length: dateLength))
+    }
+}
+
+/// `count` days (`unit` 0), months (1) or years (2), back when negative.
+@_expose(wasm, "wc_step")
+@_cdecl("wc_step")
+public func wcStep(_ count: Int32, _ unit: Int32) -> Int32 {
+    moving { shown throws(Refusal) in try shown.step(count: count, unit: unit) }
+}
+
+/// The crank turned `numerator`/`denominator` times.
+@_expose(wasm, "wc_crank")
+@_cdecl("wc_crank")
+public func wcCrank(_ numerator: Int32, _ denominator: Int32) -> Int32 {
+    moving { shown throws(Refusal) in try shown.crank(numerator: numerator, denominator: denominator) }
+}
+
+@_expose(wasm, "wc_epoch")
+@_cdecl("wc_epoch")
+public func wcEpoch() -> Int32 {
+    moving { shown in shown.epoch() }
+}
+
+/// The page's clock, in milliseconds since 1970 (`Date.now()`).
+@_expose(wasm, "wc_now")
+@_cdecl("wc_now")
+public func wcNow(_ unixMilliseconds: Double) -> Int32 {
+    moving { shown throws(Refusal) in try shown.now(unixMilliseconds: unixMilliseconds) }
+}
+
+/// Starts a run from the moment shown.
+@_expose(wasm, "wc_run_start")
+@_cdecl("wc_run_start")
+public func wcRunStart() -> Int32 {
+    moving { shown in shown.startRun() }
+}
+
+/// Where the run has got to `milliseconds` after `wc_run_start`, at `numerator`/`denominator`
+/// days a second; the text's last line says whether it stopped at an end.
+@_expose(wasm, "wc_run")
+@_cdecl("wc_run")
+public func wcRun(_ milliseconds: Double, _ numerator: Int32, _ denominator: Int32) -> Int32 {
+    answering {
+        let stopped = try Shown.moment.run(milliseconds: milliseconds, numerator: numerator, denominator: denominator)
+        Handoff.answer(Shown.moment.text(stopped: stopped))
+    }
+}
+
+/// The moment shown, unmoved.
+@_expose(wasm, "wc_shown")
+@_cdecl("wc_shown")
+public func wcShown() -> Int32 {
+    moving { _ in }
+}
+
+/// The speeds the bar offers (`Run.presets`), one a line: name, then days a second as a
+/// numerator and denominator, tab-separated.
+@_expose(wasm, "wc_speeds")
+@_cdecl("wc_speeds")
+public func wcSpeeds() -> Int32 {
+    answering {
+        Handoff.answer(Run.presets.map { "\($0.name)\t\($0.daysPerSecond.numerator)\t\($0.daysPerSecond.denominator)" }
+            .joined(separator: "\n"))
     }
 }
 
@@ -140,18 +219,51 @@ private func answering(_ body: () throws -> Void) -> Int32 {
     }
 }
 
+/// The moment shown, kept between calls. Plain data on the page's one thread, as
+/// `Handoff.answer` is, so it needs no actor.
+private enum Shown {
+    nonisolated(unsafe) static var moment = ShownMoment()
+}
+
+/// Runs a move on the moment shown; answers with its text, or refuses leaving it as it was.
+private func moving(_ move: (inout ShownMoment) throws(Refusal) -> Void) -> Int32 {
+    answering {
+        var shown = Shown.moment
+        try move(&shown)
+        Shown.moment = shown
+        Handoff.answer(shown.text())
+    }
+}
+
+private func answerParts(at moment: Moment, options: ReconstructionOptions, _ plates: Int32, _ restored: Int32,
+                         _ lettering: Int32, _ age: Int32) throws {
+    guard let shown = OptionCodes.plates(plates) else { throw Refusal("no plate has bit \(plates)") }
+    guard restored == 0 || restored == 1 else { throw Refusal("restored letters need 0 or 1, not \(restored)") }
+    guard lettering == 0 || lettering == 1 else { throw Refusal("lettering needs 0 (Greek) or 1 (English), not \(lettering)") }
+    guard let aged = OptionCodes.age(age) else { throw Refusal("the age needs 0 to \(Age.allCases.count - 1), not \(age)") }
+    try MainActor.assumeIsolated {
+        let parts = try Built.needed().parts(at: moment, plates: shown, options: options, restored: restored == 1,
+                                             lettering: lettering == 1 ? .english : .greek)
+        Handoff.answer(bytes: PartWords.answer(of: parts, age: aged))
+    }
+}
+
+private func options(_ codes: UnsafeRawPointer?, _ codeCount: Int32, at moment: Moment) throws(Refusal) -> ReconstructionOptions {
+    guard codeCount == OptionCodes.count else {
+        throw Refusal("options need \(OptionCodes.count) numbers, not \(codeCount)")
+    }
+    return try OptionCodes.options(Handoff.numbers(at: codes, count: codeCount), at: moment).get()
+}
+
 private func momentAndOptions(_ date: UnsafeRawPointer?, _ dateLength: Int32, _ codes: UnsafeRawPointer?,
                               _ codeCount: Int32) throws(Refusal) -> (Moment, ReconstructionOptions) {
     // Checked before anything is read: a wild length from JavaScript would otherwise read
     // past the memory, a trap that leaves the core unusable (fresh-eyes review, step 74).
     guard dateLength <= 64 else { throw Refusal("a date is at most 64 bytes, not \(dateLength)") }
-    guard codeCount == OptionCodes.count else {
-        throw Refusal("options need \(OptionCodes.count) numbers, not \(codeCount)")
-    }
     let text = Handoff.text(at: date, length: dateLength)
     guard let calendarDate = CalendarDate(text) else {
         throw Refusal("not a date: \(text) (e.g. -204-05-12, 2026-12-06T18:30)")
     }
     let moment = calendarDate.moment
-    return (moment, try OptionCodes.options(Handoff.numbers(at: codes, count: codeCount), at: moment).get())
+    return (moment, try options(codes, codeCount, at: moment))
 }

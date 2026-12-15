@@ -94,6 +94,10 @@ public enum Crank {
         return moment.adding(days: Fraction(steps, momentGrid))
     }
 
+    /// The most turns one move of the crank takes either way, about 21,500 years: far enough for
+    /// any date shown, short of the 128-bit arithmetic's limits.
+    public static let maximumTurns = Fraction(100_000)  // chosen: not published
+
     /// The grid a crank's shift is rounded to: a millisecond (the grid a run's moments are on),
     /// split again by 223, the denominator of `daysPerTurn`. Whole and quarter turns, decimals to
     /// five places and the knob's 720ths land on it exactly, and every date, run and crank leaves

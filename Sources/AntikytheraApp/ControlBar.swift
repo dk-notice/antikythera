@@ -106,12 +106,12 @@ struct ControlBar: View {
         }
     }
 
-    /// The speed, picked from `Running.presets`: picking one runs at it, keeping the direction of
+    /// The speed, picked from `Run.presets`: picking one runs at it, keeping the direction of
     /// the last run.
     private var speedMenu: some View {
-        let name = Running.presets.first { $0.daysPerSecond == magnitude }?.name ?? "\(magnitude) days a second"
+        let name = Run.presets.first { $0.daysPerSecond == magnitude }?.name ?? "\(magnitude) days a second"
         return Menu(name) {
-            ForEach(Running.presets, id: \.name) { preset in
+            ForEach(Run.presets, id: \.name) { preset in
                 Button(preset.name) {
                     let backwards = viewer.speed < Fraction(0)
                     run(.run(daysPerSecond: backwards ? -preset.daysPerSecond : preset.daysPerSecond))
