@@ -7,7 +7,7 @@ The mechanism was driven by hand through an axle out of its right-hand side. On 
 and fluted knob pinned on the axle's end, all turning with the date. The knob is wood by default, bronze as a
 setting. You turn it with a knob on the control bar or the
 `crank` command: one turn moves the date 48/223 of b1's 365¼-day turn, 17532/223 days, about
-78.6.
+78.6, so 223 turns are exactly 48 years.
 
 ![The crank from the right side](crank.png)
 
@@ -90,23 +90,19 @@ overflow.
 
 ## Files
 
-- `Sources/Mechanism/Crank.swift`: a1, its turns, the date per turn, the parts' places and sizes
-- `Sources/Scene/CrankParts.swift`: a1, the axle, the knob and its pin placed for a moment
-- `Sources/Geometry/TurnedShape.swift`: a profile spun round its axis, the knob's mesh
-- `Sources/AntikytheraApp/CrankKnob.swift`: the bar's knob
-- `Sources/Geometry/CrownGearShape.swift`: the crown gear's mesh
+a1, its turns, the date per turn and the parts' places and sizes are `Crank`, in Mechanism.
+Shaped, in Geometry, by `CrownGearShape` (a1) and `TurnedShape` (the knob, a profile spun round
+its axis); placed for a moment by `CrankParts`, in Scene. The control bar's knob is `CrankKnob`,
+in App.
 
-- Tests: `TurnedShapeTests` (the knob's mesh closed, facing out, at its sizes, and its flutes
-  where they are cut),
-  `CaseTests/crankTurnsInAHoleInTheRightWall` (the knob clear of the wall and within the box's
-  depth, the axle through the pin and ending inside the neck), `CrankTests` (a1's 223/48 turns and 17532/223 days a turn, exactly; a1's tips mid-gap of
-  b1's where they meet; a1 clear of everything on b1's front and below the Circular Plate),
-  `CrankMeshTests` (a1's drawn mesh, placed as the window places it, its tips in b1's gaps; the
-  the knob's material following the setting, its mesh and place the same in both),
-  `CrankKnobTests` (a whole circle dragged sends exactly one turn),
-  `ControlChannelTests/crankAndSideView` (`crank` over the socket, 223 turns being exactly 48
-  years; odd fractions staying on the crank's grid; `view side`), `LaunchOptionsTests`
-  (`--view side`), `ReferenceImageTests` (the stored frames, with the crank at their edge).
+Tests: `CrankTests` (a1's 223/48 turns and 17532/223 days a turn, exactly; a1's tips in b1's
+gaps; a1 clear of everything on b1's front and below the Circular Plate), `CrankMeshTests` (the
+drawn mesh, placed as the window places it; the knob's material following the setting),
+`TurnedShapeTests` (the knob's mesh and its flutes), `CaseTests` (the crank through its hole in
+the right wall, the knob within the box's depth), `CrankKnobTests` (a whole circle dragged sends
+exactly one turn), `ControlChannelTests` (`crank`, odd fractions on the crank's grid,
+`view side`), `LaunchOptionsTests` (`--view side`), `ReferenceImageTests` (the stored frames, the
+crank at their edge).
 
 ## Known limits
 

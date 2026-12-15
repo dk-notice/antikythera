@@ -115,22 +115,18 @@ Plate and its ring, so from either face the plate or the ring covers them: hide 
 
 ## Files
 
-- `Sources/Mechanism/Trains.swift`: the outputs, each train's parts in order, their turns, and
-  which trains are hypothetical.
-- `Sources/AntikytheraApp/TrainListing.swift`: the `--train` text, its rows (which the flat
-  drawing reuses) and the labels.
-- `Sources/Scene/MechanismScene.swift`, `Sources/AntikytheraApp/Viewer.swift`, `Sources/AntikytheraApp/ControlCommand.swift`,
-  `Sources/AntikytheraApp/LaunchOptions.swift`, `Sources/AntikytheraApp/AntikytheraMain.swift`, `Sources/AntikytheraApp/Movie.swift`, `Sources/AntikytheraApp/SavedSettings.swift` (the train
-  not kept), `Sources/AntikytheraApp/SettingsPanel.swift` (`TrainPicker`), `Sources/AntikytheraApp/AntikytheraApp.swift` (View →
-  Show Train).
+The outputs, each train's parts in order, their turns and which trains are hypothetical are
+`Trains`, in Mechanism (`Trains.drawn` for what is drawn with a train). `MechanismScene`, in
+Scene, keeps only those parts. In App, `TrainListing` writes the `--train` text, its rows (which
+the flat drawing reuses) and the labels; `TrainPicker` is the Settings panel's group; `Viewer`,
+`ControlCommand`, `LaunchOptions`, `Movie` and `AntikytheraApp` carry the train to the window,
+the commands, the pictures and movies and View → Show Train.
 
-- Tests: `TrainsTests` (`endsAtTheRateTheModelGives`: each output's turns, link by link, at the
-  model's rate; `startsAtTheCrankAndFollowsTheDrives`, `carriersAreInTheTrain`,
-  `bearingsAndFixedHoldersAreLeftOut`, `crankAndPhaseSphereTurnAboutTheirOwnAxles`,
-  `dependsOnTheOptions`, `hypotheticalTrains`), `OneTrainTests` (`eachTrainDrawsExactlyItsParts`
-  with every set in `OneTrainTests.optionSets`, `nothingInATrainFloats`, `trainCommand`,
-  `renderDrawsTheTrainAskedFor`, `launchOptions`, `printsEachPartOfTheTrain`,
-  `trainIsNotKeptBetweenLaunches`).
+Tests: `TrainsTests` (each output's turns, link by link, ending at the model's rate; the crank
+first and the drives followed; carriers in, bearings and fixed holders out; hypothetical trains;
+the options' effect), `OneTrainTests` (each train drawing exactly its parts under every option
+set, nothing floating, the command, `--render`, `--train`'s text, the train not kept between
+launches).
 
 ## Known limits
 

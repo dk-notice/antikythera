@@ -139,6 +139,9 @@ The upper block's lines run from 7 mm to 52 mm below b1's center, the lower's fr
 height above its middle (`BackPlateInscription.barHeight`), as the Front Cover's numerals had
 them until step 29 took their bars away: at the usual 0.82 and the upper
 block's 2.47 mm, line 18's bar over Θ stood 0.26 mm under line 17 and read as underlining it.
+The bar's proportions are written twice, in Mechanism (`BackPlateInscription.barTop(ofLine:)`,
+for the dials' clearance) and in Geometry (`LetteringShape.bar(over:)`, for the mesh); a test,
+`theDialsClearanceBandReachesTheBarsTops`, keeps the two together.
 
 **Drawing.** `BackPlateInscription.lettering()` gives one `Lettering` per letter, read from the
 back; the scene engraves them like the dials' inscriptions (`LetteringShape`, `Material.engraving`)
@@ -160,33 +163,20 @@ first time that language is drawn ([english-lettering.md](english-lettering.md))
 
 ## Files
 
-- `Sources/Mechanism/BackPlateInscription.swift`: the text, the sizes, where each line goes;
-  the English (step 27i)
-- `Sources/Mechanism/LetteringLanguage.swift`: `EnglishLettering.typed`, reading a translation's
-  brackets; `EnglishLettering.fitted` and `squeezeFloor`, fitting a line to its room, shared with
-  the other long inscriptions (step 27j)
-- `Sources/Geometry/LetteringShape.swift`: `inkExtent`, the font's measure an English line is
-  fitted by
-- `Sources/Mechanism/InscriptionLetter.swift`: reading a typed line into letters' places, shared
-  with the Back Cover Inscription ([back-cover-inscription.md](back-cover-inscription.md)), the
-  Front Cover Inscription and the Parapegma Inscription
-- `Sources/Scene/MechanismScene.swift`: the engraved letters on the back plate, in
-  each language
-- `Sources/AntikytheraApp/LayoutDrawing.swift`: the letters in the `--layout` drawing
-- `Sources/Mechanism/Connections.swift`: the part's entry
+The text, its sizes, where each line goes and the English are `BackPlateInscription`, in
+Mechanism; it reads its typed lines through `InscriptionLetter`, shared with the other three long
+inscriptions, and its English through `EnglishLettering` (reading the brackets, and fitting a line
+to its room, shared with the Back Cover, Front Cover and Parapegma since step 27j). The part's
+entry is in `Connections`. `LetteringShape`, in Geometry, shapes the letters and measures an
+English line's ink; `MechanismScene`, in Scene, engraves them on the back plate in each language;
+`LayoutDrawing`, in App, writes them into the `--layout` drawing.
 
-- Tests: `BackPlateInscriptionTests` (each line's surviving letters against IJ2019, the index
-  rows against IAM2016, typed again in the test; each letter in its place;
-  `indexRowsNameSolarGlyphsTheDialDraws`; letters and bars on the plate clear of the dials and
-  not touching, in Greek and English; the English lines' starts and readability;
-  `barsSitOverTheirOwnLetters`; the fitted spacing; `linesStandWhereTheDrawingPutsThem`;
-  `theDialsClearanceBandReachesTheBarsTops`, which keeps Mechanism's `barTop` and Geometry's
-  `LetteringShape.bar(over:)`, two copies of the bar's proportions, together),
-  `EnglishLetteringTests/bracketsMarkTheRestoredLetters` and
-  `backPlateLinesHaveIJ2019sTranslation`, `LetteringFontTests/englishLettersComeFromTheFontAsTheyAre`,
-  `CutawayTests/everyDrawnMeshIsClosed` (both languages' labels),
-  `LayoutDrawingTests/drawingShowsEveryAxisCellAndPointer`, `ReferenceImageTests`
-  (`back-quarter-year`).
+Tests: `BackPlateInscriptionTests` (the letters against IJ2019 and the index rows against
+IAM2016, typed again in the test; each letter in its place, the lines where the drawing puts
+them; letters and bars clear of the dials and not touching, in both languages; the index rows
+naming solar glyphs the dial draws), `EnglishLetteringTests` (the brackets and IJ2019's
+translation), `LetteringFontTests`, `CutawayTests` (both languages' meshes closed),
+`LayoutDrawingTests`, `ReferenceImageTests` (`back-quarter-year`).
 
 ## Known limits
 

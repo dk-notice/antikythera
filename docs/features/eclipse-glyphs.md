@@ -77,23 +77,22 @@ eclipse type. The tests convert to UT by UT = TD − ΔT. The script was run onc
 committed; the tests never use the network. F2014's two synchronizing eclipses, the lunar one of
 208 BC February 16, 19:14 UT and the solar one of 207 BC July 17, 15:50 UT [F2014-SI Table S6],
 fall in cells 184 (a lunar glyph) and 201 (a solar glyph).
+In the first cycle every glyph but cell 125's is within a day of an eclipse in the canon, and
+every umbral lunar eclipse falls in a lunar glyph's cell.
 
 ## Files
 
-- `Sources/Mechanism/EclipseGlyphs.swift`: the rule, the 51 glyphs (`EclipseGlyphs.all`), and
-  each glyph's full and new moon in a given Saros cycle, faithful or re-anchored
-- `Sources/Mechanism/Readout.swift`: the two `saros glyph` lines of `--readout`, and
-  `--glyphs`; `LaunchOptions.swift` parses `--glyphs`
-- `scripts/fetch-eclipses.py` and `Tests/MechanismTests/Data/nasa-eclipses.csv`: NASA's canon
-  for 210–149 BC
+The rule, the 51 glyphs and each glyph's full and new moon in a given Saros cycle, faithful or
+re-anchored, are `EclipseGlyphs`, in Mechanism; `Readout`, in Mechanism, writes the two
+`saros glyph` lines and `--glyphs`, which `LaunchOptions`, in App, parses. NASA's canon for
+210–149 BC is `Tests/MechanismTests/Data/nasa-eclipses.csv`, written by
+`scripts/fetch-eclipses.py`.
 
-- Tests: `EclipseGlyphsTests` (the rule gives F2014's full table cell by cell [F2014-SI
-  Fig. S10] and every surviving glyph and index letter [F2014-SI Table S2]; each glyph's full and
-  new moon exactly where the Saros pointer says, faithful and re-anchored), `EclipseRecordTests`
-  (the first cycle's glyphs against NASA's canon within a day, but cell 125; every umbral lunar
-  eclipse of that cycle in a lunar glyph's cell; the canon covering the cycle; the synchronizing
-  eclipses in their cells), `ReadoutTests` (the glyph lines, `--glyphs`), `LaunchOptionsTests`
-  (`--glyphs` and the options it refuses).
+Tests: `EclipseGlyphsTests` (the rule against F2014's full table [F2014-SI Fig. S10] and every
+surviving glyph and index letter [F2014-SI Table S2]; each glyph's dates where the Saros pointer
+says, faithful and re-anchored), `EclipseRecordTests` (the first cycle against NASA's canon, cell
+125 the one miss), `ReadoutTests` (the glyph lines, `--glyphs`), `LaunchOptionsTests` (`--glyphs`
+and the options it refuses).
 
 ## Known limits
 

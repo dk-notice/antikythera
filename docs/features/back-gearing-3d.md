@@ -9,7 +9,7 @@ Moon's longitude to the front. Meshing gears' teeth sit in each
 other's gaps at every date. Each axis has a shaft (b's is the central arbor, drawn with the front's parts). The back plate and the front plates can be
 shown or hidden, so the gearing behind them can be seen. Hypothetical gears (no physical
 evidence) and the three lost gears the surviving trains force (m3, n1, n3, class reconstructed in
-`Evidence.swift`) are drawn in a paler bronze (`EvidenceView.swift`), and the window's corner label says so.
+`Evidence`) are drawn in a paler bronze (`EvidenceView`), and the window's corner label says so.
 
 ![The mechanism from the back, 92 days after the epoch](back-gearing-3d.png)
 
@@ -136,28 +136,23 @@ Main Plate ([frame.md](frame.md)), the front's ring display, the case, the Earth
 
 ## Files
 
-- `Sources/Mechanism/LunarTable.swift` (the Moon's uneven train), `BackGearAngles.swift`; `BackLayout.swift` (depths, shafts);
-  `FrontLayout.swift` (the front plates' place); `GearSpec.swift` (n1's tip)
-- `Sources/Geometry/GearShape.swift` (`SpokeLayout.ring`: e4 and the other rings; k2's slot), `PlateShape.swift`,
-  `ShaftShape.swift`
-- `Sources/Scene/MechanismScene.swift`, `Sources/AntikytheraApp/Viewer.swift`, `Sources/AntikytheraApp/ControlCommand.swift`,
-  `Sources/AntikytheraApp/LaunchOptions.swift`, `Sources/AntikytheraApp/AntikytheraApp.swift` (View → Plates, the label)
-- `Sources/Scene/Plate.swift`, `EvidenceView.swift` (the label's text)
-- `Sources/Scene/Material.swift` (`paleBronze`)
+In Mechanism: each gear's angle is `BackGearAngles`, the Moon's uneven train and what holds the
+table's parts `LunarTable`, the depths and shafts `BackLayout`, the front plates' place
+`FrontLayout`, and the gears' sizes (n1's cut-back tips among them) `GearSpec`. Shaped, in
+Geometry, by `GearShape` (teeth, k2's slot, and `SpokeLayout`'s rings such as e4), `PlateShape`
+and `ShaftShape`. Placed for a moment by `MechanismScene`, in Scene; Scene also holds `Plate`
+(the plates setting), `EvidenceView` (the corner label's text) and `Material` (`paleBronze`).
+View → Plates, `--plates` and the `plates` command are in App (`Viewer`, `LaunchOptions`,
+`ControlCommand`, `AntikytheraApp`).
 
-- Tests: `BackGearMeshTests` (meshing teeth never cross, the uneven train's meshes included,
-  from 500 BC to AD 2097; `tableGearsHitNothing`, `tableGearsStandBesideTheGearsTheyMesh`,
-  `tableFixingsHitNothing` for k1, k2, the pin, the bridge and the lug;
-  `theBlockBesideK1HitsNothing` (the block clear of k1 and e5 inside e4's ring, its peg clear of k2, the bridge and other axes' gears);
-  `k2AndItsClosingPieceMakeAWholeGear`;
-  `onlyB1HasSpokesAndOnlyTheRingsAreOpen`), `LunarTableTests` (`pinStaysInItsSlot`,
-  `b3FollowsTheMoonsLongitude`, e6's swing, `tableMeshesStandLoose`,
-  `atTheEpochThePinPointsAwayFromK2`, `theStudsStepStandsOnItsBase`, e1 and b3 with e6), `BackLayoutTests`
-  (`gearsThatShareDepthAreApartUnlessTheyMesh`, `gearsStandAtTheirDepthsOnTheCT`,
-  `frontPlatesStandInFrontOfThePillars`), `ReadoutTests` (the `moon train` line),
-  `ControlChannelTests/platesCommandShowsAndHidesThePlates`,
-  `LaunchOptionsTests/allPlatesAreShownUnlessListed` and `refusesWhatItCantDo`,
-  `ReferenceImageTests` (front and back on 205 BC August 12, 13:21 UT).
+Tests: `BackGearMeshTests` (meshing teeth never cross from 500 BC to AD 2097, the uneven train's
+included; the table's gears, fixings and the block beside k1 hitting nothing; k2 and its closing
+piece a whole gear; only b1 spoked and only the rings open), `LunarTableTests` (the pin in its
+slot, b3 following the Moon's longitude, the table's meshes loose, the stud's step),
+`BackLayoutTests` (depths on the CT, gears sharing a depth apart unless they mesh, the front
+plates in front of the pillars), `ReadoutTests` (the `moon train` line), `ControlChannelTests`
+and `LaunchOptionsTests` (the plates setting), `ReferenceImageTests` (front and back on 205 BC
+August 12, 13:21 UT).
 
 ## Known limits
 
