@@ -30,9 +30,8 @@ struct ShownMoment {
     /// Forward (`count` > 0) or back by days, months or years (`unit` 0, 1 or 2), as the Mac's
     /// `step` command: months and years keep the day of the month and the time.
     mutating func step(count: Int32, unit: Int32) throws(Refusal) {
-        // The Mac's `step` command's limit.
-        guard count != 0, (-100_000...100_000).contains(count) else {
-            throw Refusal("a step needs 1 to 100000 either way, not \(count)")
+        guard count != 0, (-CalendarDate.maximumStep...CalendarDate.maximumStep).contains(Int(count)) else {
+            throw Refusal("a step needs 1 to \(CalendarDate.maximumStep) either way, not \(count)")
         }
         switch unit {
         case 0:

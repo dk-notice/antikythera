@@ -170,7 +170,7 @@ enum ControlCommand: Equatable {
         case "step":
             let words = argument.split(separator: " ")
             // "1 days" reads as well as "1 day".
-            guard words.count == 2, let count = Int(words[0]), (-100_000...100_000).contains(count), count != 0,
+            guard words.count == 2, let count = Int(words[0]), (-CalendarDate.maximumStep...CalendarDate.maximumStep).contains(count), count != 0,
                   let unit = StepUnit(rawValue: words[1].hasSuffix("s") ? String(words[1].dropLast()) : String(words[1]))
             else {
                 return .failure(CommandError("step needs a whole number (not 0) and day, month or year, e.g. step -1 month"))

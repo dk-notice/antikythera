@@ -139,7 +139,7 @@ permission; computer use is the last resort.
 4. **The web page:** `Web/renderer/check.py` draws the check's cases in Chrome without a window
    and leaves each picture beside the Mac's in `Web/renderer/.check/`. To look at the page
    itself, serve `Web/` on loopback and open it in the desktop app's built-in browser
-   ([web-renderer.md](features/web-renderer.md#how-to-use-it)).
+   ([web-viewer.md](features/web-viewer.md#how-to-use-it)).
 
 What Claude can't check: how the controls feel (dragging the crank knob, orbiting, panning), and whether the
 look is right to the eye. List those for the owner to try by hand.

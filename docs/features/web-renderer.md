@@ -3,8 +3,8 @@
 ## What it does
 
 Draws the mechanism in a web browser the way the Mac app draws it. The Mac's Metal renderer is
-ported by hand to WebGPU and its shading language, WGSL, with no libraries. A page shows the
-front at a typed date, lit by the same photographed studio, with the same materials, finishes,
+ported by hand to WebGPU and its shading language, WGSL, with no libraries. The web viewer's
+mechanism is lit by the same photographed studio, with the same materials, finishes,
 bronze age, ambient occlusion and shadows as the Mac app ([lighting.md](lighting.md)). The
 viewer around it, its bar and camera, is [web-viewer.md](web-viewer.md).
 
@@ -35,17 +35,9 @@ averages 8 slightly shifted passes, and the web draws one, as the Mac's window d
 
 ## How to use it
 
-Build the core once (`Web/core/build.sh`; toolchain: [howto.md](../howto.md#webassembly-toolchain)),
-then serve `Web/` on this Mac only and open it in a browser with WebGPU (checked in Chrome):
-
-```
-python3 -m http.server 8765 --bind 127.0.0.1 --directory Web
-```
-
-`http://127.0.0.1:8765/` loads the core, builds the scene and draws the front at the epoch, in used
-bronze, the Mac app's default. Type a
-date in the app's form (`-204-05-12`, `2026-12-14T18:30`) and press Show. Stop the server when
-done. A browser without WebGPU, or with it turned off, shows a sentence saying so instead.
+The page that uses it is the web viewer: how to serve and open it is in
+[web-viewer.md](web-viewer.md#how-to-use-it). It draws in used bronze, the Mac app's default. A
+browser without WebGPU, or with it turned off, shows a sentence saying so instead.
 
 To compare with the Mac, run `Web/renderer/check.py` (below).
 

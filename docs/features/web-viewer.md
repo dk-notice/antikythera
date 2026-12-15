@@ -23,7 +23,8 @@ in Chrome):
 python3 -m http.server 8765 --bind 127.0.0.1 --directory Web
 ```
 
-It says "Downloading…", then "Building the mechanism…", and opens at now, as the Mac window does.
+It says "Downloading the mechanism and the studio light…", then "Building the mechanism…", and
+opens at now, as the Mac window does.
 Stop the server when done.
 
 | To | Do |
@@ -31,7 +32,7 @@ Stop the server when done.
 | Type a date | Click the date field, type `-204-05-12`, `205 BC May 12 13:21` or `2026-12-06T18:30` (UT), press Return. Refused, it's outlined red; Escape or clicking away puts the shown date back |
 | Step | − Year, − Month, − Day, Day +, Month +, Year +; or ←/→ a day, ⇧←/⇧→ a month |
 | Turn the crank | Drag round the knob on the bar, clockwise to go forward: one turn is 78.6 days. With the knob focused (Tab), ←/→ or ↑/↓ turn it a quarter |
-| Run | ▶ and ◀ run forwards and backwards, ❚❚ stops, space runs or stops; the menu picks the speed, from 1 hour to 1 year a second, keeping the direction |
+| Run | ▶ and ◀ run forwards and backwards, ❚❚ stops, space runs or stops; picking a speed in the menu, from 1 hour to 1 year a second, runs at it, keeping the direction |
 | Look | Front, Back, Side; drag to orbit; shift-drag or right-drag to pan; scroll or pinch to zoom. On a touch screen one finger orbits, two pinch and pan |
 
 A step, crank or date past 4713 BC or AD 999,999 is refused and the date stays; a run stops at
@@ -65,8 +66,8 @@ either end.
 ## Files
 
 - The page, `Web/index.html`; the camera, `Web/renderer/camera.js`; the core's moves in
-  `core.js` (`show`, `step`, `crank`, `epoch`, `now`, `runStart`, `runTo`, `speeds`,
-  `shownParts`).
+  `core.js` (`show`, `step`, `crank`, `epoch`, `now`, `shown`, `runStart`, `runTo`,
+  `speeds`, `shownParts`).
 - `ShownMoment` and its exports, in WebCore; `DateEntry`, `ShownDates` and `Run`, in Mechanism,
   shared with the Mac's window.
 - Tests: `ShownMomentTests` (each move lands where the Mac's command does; refusals leave the

@@ -70,8 +70,8 @@
         </div>
         <div class="divider"></div>
         <svg id="crank" viewBox="0 0 26 26" role="slider" tabindex="0" aria-label="Crank"
-             aria-valuemin="0" aria-valuemax="360"
-             title="The crank: drag round it, clockwise to go forward; one turn is about 78.6 days">
+             aria-valuemin="0" aria-valuemax="360">
+            <title>The crank: drag round it, clockwise to go forward; one turn is about 78.6 days</title>
             <circle cx="13" cy="13" r="12.5" fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.55)"/>
             <g id="crank-grip">
                 <rect x="11.5" y="4" width="3" height="18" rx="1.5" fill="rgba(255,255,255,.55)"/>
@@ -89,7 +89,7 @@
     </div>
 </div>
 <script type="module">
-import { loadCore } from './core/core.js';
+import { loadCore, CoreError } from './core/core.js';
 import { Renderer, NoWebGPU } from './renderer/renderer.js';
 import { orbit, dragged, panned, zoomed, cameraOf } from './renderer/camera.js';
 
@@ -167,7 +167,12 @@ function moved(answer) {
 // stays as it was. A run carries on from the new date at the same speed, as on the Mac.
 function move(change) {
     let answer;
-    try { answer = change(); } catch { return false; }
+    try { answer = change(); }
+    catch (error) {
+        // A refusal leaves the date; anything else (a trap ends the core) is said on the page.
+        if (!(error instanceof CoreError)) say(`Failed: ${error.message}`, true);
+        return false;
+    }
     if (running) { core.runStart(); running.startedAt = performance.now(); }
     moved(answer);
     return true;
@@ -244,7 +249,9 @@ $('bar').addEventListener('click', event => {
 // --- Keys: ←/→ a day, ⇧←/⇧→ a month, space runs or stops; not while typing in the date field.
 
 window.addEventListener('keydown', event => {
-    if (!shown || event.target === dateField || event.metaKey || event.ctrlKey || event.altKey) return;
+    // A focused menu or button has its own use for these keys.
+    if (!shown || event.target === dateField || event.target.closest('select, button') || event.metaKey || event.ctrlKey
+        || event.altKey) return;
     const unit = event.shiftKey ? 'month' : 'day';
     if (event.key === 'ArrowLeft') move(() => core.step(-1, unit));
     else if (event.key === 'ArrowRight') move(() => core.step(1, unit));
@@ -392,12 +399,14 @@ try {
     context.configure({ device: renderer.device, format, viewFormats: [format + '-srgb'], alphaMode: 'opaque' });
     speeds = core.speeds();
     for (const preset of speeds) $('speed').add(new Option(preset.name));
-    speed = { numerator: speeds[1].numerator, denominator: speeds[1].denominator };
-    $('speed').selectedIndex = 1;
+    // 1 day a second, as the Mac's `Viewer.speed` starts.
+    const daily = speeds.findIndex(s => s.numerator === 1 && s.denominator === 1);
+    speed = { numerator: 1, denominator: 1 };
+    $('speed').selectedIndex = daily;
     updateRunButtons();
     // The Mac window opens at now (`LaunchOptions.moment`).
-    moved(core.now());
     say('');
+    moved(core.now());
     $('bottom').hidden = false;
 } catch (error) {
     say(error instanceof NoWebGPU ? error.message : `Failed: ${error.message}`, true);
