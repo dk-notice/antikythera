@@ -4,7 +4,7 @@
 # (CLAUDE.md, "Testing in this project"). See docs/features/ci-and-site.md.
 #
 # Outside code it runs, on GitHub's machines only: Apple's official Swift image, swift.org's
-# Swift SDK for WebAssembly (checked by its checksum), Ubuntu's Node, and GitHub's own actions,
+# Swift SDK for WebAssembly (checked by its checksum), and GitHub's own actions (Node among them),
 # each pinned to a commit.
 name: CI
 
@@ -68,8 +68,10 @@ jobs:
           swift sdk install \
             https://download.swift.org/swift-6.4.2-release/wasm-sdk/swift-6.4.2-RELEASE/swift-6.4.2-RELEASE_wasm.artifactbundle.tar.gz \
             --checksum 83baca83553f8c443cda7b84800912e6e709c3acd2e7ebf277794ca5836c0da5
-      - name: Install Node
-        run: apt-get update -q && apt-get install -y -q --no-install-recommends nodejs
+      # Ubuntu's own Node (18) reads core.js as CommonJS; 22 and later see that it is a module.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
       - name: Build the core
         run: Web/core/build.sh
       - name: Check the core

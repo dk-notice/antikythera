@@ -243,7 +243,7 @@ packages, so there is nothing for a dependency audit.
   2026-12-14): the file ships with the site and never comes from a user.
 - **The Linux CI and GitHub Pages** (step 76b; `.github/workflows/ci.yml`): runs on GitHub's
   machines only, with Apple's official Swift image, swift.org's WebAssembly SDK checked by its
-  checksum, Ubuntu's Node and GitHub's own actions pinned to a commit; no secret stored, and
+  checksum, and GitHub's own actions pinned to a commit (Node among them); no secret stored, and
   only the deploy job may write to Pages (in the step-76b plan the owner approved, 2026-12-14).
   The published site is `Web/`'s files as they run locally.
 - **URL parameters on the web** (step 77): a shared link's settings are input someone else
