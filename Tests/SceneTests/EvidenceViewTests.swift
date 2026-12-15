@@ -45,7 +45,9 @@ import Scene
         let shown = EvidenceView(hidesHypothetical: true).items(parts)
         #expect(shown.count == parts.filter { $0.evidence != .hypothetical }.count)
         #expect(shown.count < parts.count)
-        #expect(EvidenceView(colors: .marked).items(parts).map(\.material) == parts.map(\.item.material))
+        // Mark Hypothetical is the plain look but for hypothetical parts in colors of their own
+        // (owner, 2026-12-15): `everyPartTakesItsClassColor`.
+        #expect(EvidenceView(colors: .marked).items(parts).map(\.material) == parts.map { EvidenceView.marked($0.item.material, $0.evidence) })
     }
 
     /// Hidden, Mark Hypothetical still draws pale parts, all inferred and none gray, unlike Bronze:
@@ -92,10 +94,7 @@ import Scene
                 continue
             }
             let metal: [Material] = [.bronze, .paleBronze, .darkBronze, .darkPaleBronze, .iron, .paleIron]
-            guard metal.contains(part.item.material) else {
-                #expect(item.material == part.item.material)  // stones, spheres keep their own
-                continue
-            }
+            guard metal.contains(part.item.material) else { continue }  // stones, spheres: `everyPartTakesItsClassColor`
             let dark = part.item.material == .darkBronze || part.item.material == .darkPaleBronze
             let expected: Material = switch part.evidence {
             case .survives: dark ? .darkBronze : .bronze
@@ -109,6 +108,31 @@ import Scene
         #expect(zip(parts, tinted).contains { $0.name == "case" && $1.material == .wood })
         #expect(zip(parts, tinted).contains { $0.name == "Back Plate Inscription, restored" && $1.material == .darkBlueSteel })
         #expect(zip(parts, tinted).contains { $0.name == "Back Plate Inscription" && $1.material == .engraving })
+    }
+
+    /// One rule through the whole mechanism (owner, 2026-12-15): By Evidence draws every part in
+    /// its class's colors, with no part keeping a color of its own (the case's surviving wood and
+    /// surviving engraving are bronze's class); Mark Hypothetical draws every hypothetical part pale
+    /// but its engraving, and keeps the stones, the golden Sun and the phase sphere in their own
+    /// colors in Bronze. The phase sphere's halves stay two shades, so the phase still reads.
+    @Test func everyPartTakesItsClassColor() throws {
+        let parts = try Self.parts()
+        let colors: [Evidence: [Material]] = [.survives: [.bronze, .darkBronze, .wood, .engraving],
+                                              .reconstructed: [.blueSteel, .darkBlueSteel],
+                                              .hypothetical: [.paleBronze, .darkPaleBronze]]
+        for (part, item) in zip(parts, EvidenceView(colors: .evidence).items(parts)) {
+            #expect(colors[part.evidence]!.contains(item.material), "\(part.name) by evidence")
+        }
+        let pale: [Material] = [.paleBronze, .darkPaleBronze, .paleIron, .paleEngraving, .engraving]
+        for (part, item) in zip(parts, EvidenceView(colors: .marked).items(parts)) where part.evidence == .hypothetical {
+            #expect(pale.contains(item.material), "\(part.name) marked")
+        }
+        let sphere = zip(parts, EvidenceView(colors: .evidence).items(parts)).filter { $0.0.name == "Moon phase sphere" }.map(\.1.material)
+        #expect(sphere.contains(.blueSteel) && sphere.contains(.darkBlueSteel) && sphere.allSatisfy { $0 == .blueSteel || $0 == .darkBlueSteel })
+        let bronze = EvidenceView(colors: .bronze).items(parts).map(\.material)
+        for material in [Material.gold, .silver, .phaseDark, .turquoise, .lapisLazuli, .redOnyx, .whiteCrystal, .obsidian, .turnedWood] {
+            #expect(bronze.contains(material), "Bronze keeps its own colors")
+        }
     }
 
     /// The Bronze look: every pale metal takes bronze's shade, light or dark, the pale engraving
