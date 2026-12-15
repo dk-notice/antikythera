@@ -118,8 +118,9 @@ drawing without shadows or without occlusion on every front and back case, but n
 - No cut, so no cutaway (step 78). Occlusion and shadows are always on (step 77 brings the
   switches).
 - The three shadow maps take 192 MB of GPU memory, made at load and kept, where the Mac lets
-  them go when Shadows is turned off. A device short of memory fails at load. Desktop first;
-  phones untried.
+  them go when Shadows is turned off. A device short of memory fails at load, unless the page
+  is opened with `?shadows=off` ([web-viewer.md](web-viewer.md#measuring-its-speed)), which never
+  makes them. Desktop first; phones untried.
 - One pass and no history, as the Mac's window: a line thinner than a pixel, such as the
   engraved dividers between the back dials' cells at 960 × 600, breaks into dots where the
   Mac's 8-pass still shows a faint line. The Mac's window draws one pass too, so it should break
