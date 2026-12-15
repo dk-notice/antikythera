@@ -15,8 +15,8 @@ export const DEFAULT_PLATES = plateBits(['front', 'back', 'circular', 'display',
 // says what each number means).
 export const STANDARD_OPTIONS = [0, 0, 0, 365, 0, 1, 0, 0];
 export const EVIDENCE = ['survives', 'reconstructed', 'hypothetical'];
-// The bronze's ages, by code (`Age.allCases` in Sources/Scene/Age.swift); the window's default
-// is lightly toned (`LaunchOptions.age`).
+// The bronze's ages, by code (`Age.allCases` in Sources/Scene/Age.swift). The app's default is
+// used (`LaunchOptions.age`; owner, 2026-12-13), and so is `parts`'.
 export const AGES = ['polished', 'toned', 'used'];
 // Words a part takes in wc_parts's answer (`PartWords.stride`).
 const PART_STRIDE = 32 + 9 * 4;
@@ -94,7 +94,7 @@ class Core {
     // the scene's mesh count after drawing them (`meshCount()`), and `leftOff` every piece of
     // lettering the scene couldn't build, on every call, not only the one that found it.
     parts(date, { options = STANDARD_OPTIONS, plates = DEFAULT_PLATES, restored = false, english = false,
-                  age = 'toned' } = {}) {
+                  age = 'used' } = {}) {
         const ageCode = AGES.indexOf(age);
         if (ageCode < 0) throw new CoreError(`no age ${age}: ${AGES.join(', ')}`);
         this.#withInputs(date, options, (d, dl, o, ol) =>
@@ -107,7 +107,8 @@ class Core {
         if (length < wordBytes) this.#expectLength(length, wordBytes, 'the parts');
         const all = new Float32Array(this.#copy(4, count * PART_STRIDE * 4));
         const ints = new Int32Array(all.buffer);
-        const names = new TextDecoder().decode(this.#copy(wordBytes, length - wordBytes)).split('\n');
+        // No parts, no names: an empty text is not one empty name.
+        const names = count ? new TextDecoder().decode(this.#copy(wordBytes, length - wordBytes)).split('\n') : [];
         if (names.length !== count) throw new CoreError(`${count} parts but ${names.length} names: core.js and PartWords disagree`);
         const parts = [];
         for (let i = 0; i < count; i++) {

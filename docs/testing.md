@@ -145,8 +145,8 @@ doesn't cover, so a change there is checked another way.
 
 - **Guards:** each option's number reaches its own option, and a number out of range, too many or
   too few is refused (`OptionCodesTests`).
-- **Doesn't guard:** what crosses to JavaScript, which `Web/core/check.sh` checks by hand (above),
-  nor the age's code beyond its range.
+- **Doesn't guard:** what crosses to JavaScript, which `Web/core/check.sh` checks by hand (above);
+  `core.js`'s names for the ages are checked only by the renderer's pictures.
 
 ### The app as a user drives it (AppTests)
 

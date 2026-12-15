@@ -1,7 +1,7 @@
 // Drawing meshes for the web (step 75a): a port of Sources/Renderer/Shaders.metal's studio-lit
 // path, MeshShading.h and Finishes.h, kept in the same order and with the same names, so a
 // change to one is easy to carry to the other. The comments that explain *why* are in the Metal
-// files; here only what differs is said. mapping.wgsl is put in front of this file by renderer.js.
+// files; here only what differs is said, and which numbers were chosen, not published. mapping.wgsl is put in front of this file by renderer.js.
 //
 // Not yet ported: the ambient occlusion and the shadow maps (step 75b), and the cut (the cutaway
 // view, step 78). Without them the Mac draws exactly this: `occludedLight` with both shares 1
@@ -218,13 +218,14 @@ fn latewood(p: vec3f, axis: vec3f, ringSpacing: f32, offset: f32, pixel: f32, se
     let along = dot(q, axis);
     let warp = 2.5 * ringSpacing * (valueNoise(across * 0.08 + axis * (along * 0.01), seed) - 0.5);
     let ring = (length(across) + warp) / ringSpacing;
-    let band = smoothstep(0.55, 0.85, ring - floor(ring));
+    let band = smoothstep(0.55, 0.85, ring - floor(ring));  // chosen: latewood, a third of a ring
     return band * shown(ringSpacing, pixel);
 }
 
 fn wearSurface(s: ptr<function, Surface>, objectPosition: vec3f, objectNormal: vec3f, pixel: f32) {
     let seed = draw.finishSeed ^ 0x2545f491u;
     let q = slanted(objectPosition);
+    // chosen (step 63): blotches 5 and 1.5 mm across, ±12 %; edges rubbed 35 to 75 % bright
     let blotch = ((valueNoise(q / 5.0, seed) - 0.5) * shown(5.0, pixel)
                   + 0.5 * (valueNoise(q / 1.5, seed ^ 0x1b873593u) - 0.5) * shown(1.5, pixel)) / 1.5;
     (*s).baseColor = saturate((*s).baseColor * (1 + 0.24 * blotch));
@@ -265,6 +266,7 @@ fn finishedSurface(worldNormal: vec3f, objectPosition: vec3f, objectNormal: vec3
     var anisotropy = 0.0;
     var tilt = vec2f(0);
 
+    // chosen: ±3 % brightness, ±0.03 roughness, part by part
     let own = cellRandom(vec3i(3, 1, 4), seed);
     if (draw.metallic > 0.5) {
         s.baseColor = saturate(s.baseColor * (0.97 + 0.06 * own.x));
@@ -276,42 +278,42 @@ fn finishedSurface(worldNormal: vec3f, objectPosition: vec3f, objectNormal: vec3
             let scraped = draw.finish == FINISH_SCRAPED_SHEET;
             if (face) {
                 let faceSeed = select(seed ^ 0x5bd1e995u, seed, on.z > 0);
-                let dentSpacing = 6.0;
-                let dentDepth = select(0.005, 0.012, scraped);
+                let dentSpacing = 6.0;  // chosen: mm between blows
+                let dentDepth = select(0.005, 0.012, scraped);  // chosen: radians at a dish's rim
                 tilt = dentTilt(objectPosition.xy, dentSpacing, dentDepth, faceSeed) * shown(dentSpacing, pixel);
                 if (scraped) {
                     grooves = vec3f(scrapeStrokes(faceSeed), 0);
-                    anisotropy = 0.15;
+                    anisotropy = 0.15;  // chosen (step 62)
                 }
             } else if (side) {
                 let slant = valueNoise(objectPosition / 2.0, seed) - 0.5;
                 grooves = normalize(vec3f(0, 0, 1) + 0.7 * slant * turning);
-                anisotropy = 0.35;
+                anisotropy = 0.35;  // chosen (step 62)
             }
         }
         case FINISH_TURNED: {
             if (side) {
                 grooves = turning;
-                anisotropy = 0.45;
-                let ring = valueNoise(vec3f(objectPosition.z / 0.3, 0.5, 0.5), seed);
+                anisotropy = 0.45;  // chosen (step 62)
+                let ring = valueNoise(vec3f(objectPosition.z / 0.3, 0.5, 0.5), seed);  // chosen: rings 0.3 mm apart
                 s.roughness += 0.12 * (ring - 0.5) * shown(0.3, pixel);
             } else if (face) {
                 let r = length(objectPosition.xy);
                 grooves = select(vec3f(1, 0, 0), vec3f(-objectPosition.y, objectPosition.x, 0) / r, r > 0);
-                anisotropy = 0.45 * smoothstep(0.0, 0.3, r);
+                anisotropy = 0.45 * smoothstep(0.0, 0.3, r);  // chosen (step 62)
             }
         }
         case FINISH_FILED: {
             if (side) {
                 grooves = vec3f(0, 0, 1);
-                anisotropy = 0.5;
+                anisotropy = 0.5;  // chosen (step 62)
             }
         }
         case FINISH_WOOD, FINISH_TURNED_WOOD: {
             let knob = draw.finish == FINISH_TURNED_WOOD;
             var axis = select(vec3f(1, 0, 0), vec3f(0, 1, 0), abs(on.x) > 0.7);
             if (knob) { axis = vec3f(0, 0, 1); }
-            var nearest = 0.5;
+            var nearest = 0.5;  // chosen: mm a point may lie outside a board
             for (var i = 0u; i < min(draw.boardCount, 4u); i++) {
                 let outside = max(draw.boardMin[i] - objectPosition, objectPosition - draw.boardMax[i]);
                 let away = max(outside.x, max(outside.y, outside.z));
@@ -321,20 +323,20 @@ fn finishedSurface(worldNormal: vec3f, objectPosition: vec3f, objectNormal: vec3
                     seed = draw.finishSeed ^ (0x27d4eb2du * (i + 1u));
                 }
             }
-            let spacing = select(1.8, 0.6, knob);
+            let spacing = select(1.8, 0.6, knob);  // chosen: mm between rings
             let late = latewood(objectPosition, axis, spacing, select(120.0, 4.0, knob), pixel, seed);
-            let darker = select(0.30, 0.12, knob);
+            let darker = select(0.30, 0.12, knob);  // chosen
             let q = objectPosition;
             let across = q - axis * dot(q, axis);
             let streak = valueNoise(vec3f(across / 0.25 + dot(q, axis) * axis / 15), seed ^ 0xabcdu);
             let streaks = select(0.10, 0.03, knob) * (streak - 0.5) * shown(0.25, pixel);
             s.baseColor = saturate(s.baseColor * (1 - darker * late + streaks));
-            s.roughness = draw.roughness - 0.15 - 0.05 * late;
+            s.roughness = draw.roughness - 0.15 - 0.05 * late;  // chosen (step 62)
         }
         case FINISH_LAPIS: {
-            let fleck = fleckNear(objectPosition, 0.7, 0.12, seed);
+            let fleck = fleckNear(objectPosition, 0.7, 0.12, seed);  // chosen: 0.25 mm flecks 0.7 mm apart
             let tone = valueNoise(objectPosition / 0.8, seed ^ 0x1234u);
-            s.baseColor = saturate(s.baseColor * (0.85 + 0.3 * tone));
+            s.baseColor = saturate(s.baseColor * (0.85 + 0.3 * tone));  // chosen: ±15 %
             let gold = fleck * shown(0.25, pixel);
             s.baseColor = mix(s.baseColor, vec3f(1.0, 0.56, 0.11), vec3f(gold));
             s.metallic = mix(s.metallic, 1.0, gold);
@@ -345,8 +347,8 @@ fn finishedSurface(worldNormal: vec3f, objectPosition: vec3f, objectNormal: vec3
                        + 0.5 * valueNoise(slanted(slanted(objectPosition)) / 0.25, seed ^ 0x51ed27u)) / 1.5;
             let vein = abs(web - 0.5);
             let tone = valueNoise(objectPosition / 1.0, seed ^ 0x1234u);
-            s.baseColor = saturate(s.baseColor * (0.9 + 0.2 * tone));
-            let matrix = (1 - smoothstep(0.02, 0.05, vein)) * shown(0.3, pixel);
+            s.baseColor = saturate(s.baseColor * (0.9 + 0.2 * tone));  // chosen: ±10 %
+            let matrix = (1 - smoothstep(0.02, 0.05, vein)) * shown(0.3, pixel);  // chosen: vein width
             s.baseColor = mix(s.baseColor, vec3f(0.07, 0.04, 0.02), vec3f(matrix));
             s.roughness = mix(s.roughness, 0.5, matrix);
         }

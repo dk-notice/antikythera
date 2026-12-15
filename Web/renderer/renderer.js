@@ -136,6 +136,7 @@ export class Renderer {
             compute: { module: this.modules.environment, entryPoint: 'integrateDFG' } });
         const encoder = device.createCommandEncoder();
         const pass = encoder.beginComputePass();
+        const used = [source];  // destroyed once the GPU is done with them
         pass.setPipeline(prefilter);
         for (let level = 0; level < PREFILTERED_LEVELS; level++) {
             const parameters = new DataView(new ArrayBuffer(16));
@@ -144,6 +145,7 @@ export class Renderer {
             parameters.setFloat32(PREFILTER.sourceTexelSolidAngle, 4 * Math.PI / (image.width * image.height), true);
             const buffer = device.createBuffer({ size: 16, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
             device.queue.writeBuffer(buffer, 0, parameters.buffer);
+            used.push(buffer);
             pass.setBindGroup(0, device.createBindGroup({ layout: prefilter.getBindGroupLayout(0), entries: [
                 { binding: 0, resource: source.createView() },
                 { binding: 1, resource: this.prefiltered.createView({ baseMipLevel: level, mipLevelCount: 1 }) },
@@ -155,6 +157,7 @@ export class Renderer {
         }
         const samples = device.createBuffer({ size: 16, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
         device.queue.writeBuffer(samples, 0, new Uint32Array([DFG_SAMPLES, 0, 0, 0]));
+        used.push(samples);
         pass.setPipeline(integrate);
         pass.setBindGroup(0, device.createBindGroup({ layout: integrate.getBindGroupLayout(0), entries: [
             { binding: 0, resource: this.dfg.createView() },
@@ -164,7 +167,7 @@ export class Renderer {
         pass.end();
         device.queue.submit([encoder.finish()]);
         await device.queue.onSubmittedWorkDone();
-        source.destroy();
+        used.forEach(resource => resource.destroy());
 
         this.frameGroup = device.createBindGroup({ layout: this.frameLayout, entries: [
             { binding: 0, resource: { buffer: this.frameBuffer } },

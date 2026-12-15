@@ -19,6 +19,7 @@ import base64
 import http.server
 import json
 import os
+import select
 import subprocess
 import sys
 import tempfile
@@ -84,12 +85,14 @@ class DevTools:
         def descriptors():
             os.dup2(to_chrome_read, 3)
             os.dup2(from_chrome_write, 4)
+            # Nothing else of ours goes to Chrome (the server's socket, say).
+            os.closerange(5, os.sysconf("SC_OPEN_MAX"))
 
         self.process = subprocess.Popen(
             [CHROME, "--headless=new", "--enable-unsafe-webgpu", "--remote-debugging-pipe", f"--user-data-dir={profile}",
              "--no-first-run", url],
-            # Python closes every descriptor but those kept after `preexec_fn` runs, which would
-            # close 3 and 4 again; nothing else of ours is open to leak.
+            # Python closes descriptors after `preexec_fn` runs, which would close 3 and 4
+            # again, so `descriptors` closes the rest itself.
             close_fds=False, preexec_fn=descriptors,
             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         os.close(to_chrome_read)
@@ -102,9 +105,15 @@ class DevTools:
         message = {"id": self.next_id, "method": method, "params": params}
         if session:
             message["sessionId"] = session
-        os.write(self.to_chrome, json.dumps(message).encode() + b"\0")
+        try:
+            os.write(self.to_chrome, json.dumps(message).encode() + b"\0")
+        except BrokenPipeError:
+            sys.exit("Chrome closed the pipe")
+        deadline = time.monotonic() + 300
         while True:
             while b"\0" not in self.pending:
+                if not select.select([self.from_chrome], [], [], max(deadline - time.monotonic(), 0))[0]:
+                    sys.exit(f"Chrome didn't answer {method} within 5 minutes")
                 chunk = os.read(self.from_chrome, 1 << 20)
                 if not chunk:
                     sys.exit("Chrome closed the pipe")
@@ -117,10 +126,14 @@ class DevTools:
                 return reply["result"]
 
     def close(self):
+        """Asks Chrome to quit, and stops it if it can't or won't, without hiding why the check
+        ended (a Chrome already gone can't be asked)."""
         try:
-            self.call("Browser.close")
-        finally:
+            os.write(self.to_chrome, json.dumps({"id": 0, "method": "Browser.close"}).encode() + b"\0")
             self.process.wait(timeout=30)
+        except (OSError, subprocess.TimeoutExpired):
+            self.process.kill()
+            self.process.wait()
 
 
 def chrome(url):

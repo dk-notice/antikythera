@@ -112,7 +112,7 @@ readout, the number of parts and meshes, and how long the scene took to build.
   In Node, building the scene takes about 0.16 s and writing the manifest about 1.5 s. In the
   in-app browser, fetching and compiling the file from this Mac took 0.03 s and building the scene
   0.17 s. 3.24 MB is about 1 s to download at 25 Mbit/s. The studio light
-  (`studio_small_09_2k.hdr`, 4.6 MB gzipped) adds about 1.5 s when step 75 loads it.
+  (`studio_small_09_2k.hdr`, 4.6 MB gzipped) adds about 1.5 s at that speed when the renderer's page loads it ([web-renderer.md](web-renderer.md)).
 
 ## Files
 
@@ -162,7 +162,7 @@ readout, the number of parts and meshes, and how long the scene took to build.
   the repository is loaded.
 - **The check runs in Node, not headless Chrome** (recommended, owner OK'd, 2026-12-14): already
   installed, no npm packages, the same JavaScript engine, and the Linux CI can run it as it is.
-  Chrome matters once something is drawn (step 75).
+  Chrome matters once something is drawn: the renderer's `check.py` drives it ([web-renderer.md](web-renderer.md)).
 - **The check outside `scripts/test.sh`** (recommended, owner OK'd, 2026-12-14): it needs the
   separate toolchain and a slow release build. It is run before merging a change to the portable
   modules, and by CI from step 76.

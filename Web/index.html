@@ -60,6 +60,7 @@ function draw() {
 
 document.getElementById('form').addEventListener('submit', event => {
     event.preventDefault();
+    if (!core || !context) return say('Still loading…');
     try { show(document.getElementById('date').value.trim()); }
     catch (error) { say(`Refused: ${error.message}`, true); }
 });

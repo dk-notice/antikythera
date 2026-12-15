@@ -32,7 +32,8 @@ then serve `Web/` on this Mac only and open it in a browser with WebGPU (checked
 python3 -m http.server 8765 --bind 127.0.0.1 --directory Web
 ```
 
-`http://127.0.0.1:8765/` loads the core, builds the scene and draws the front at the epoch. Type a
+`http://127.0.0.1:8765/` loads the core, builds the scene and draws the front at the epoch, in used
+bronze, the Mac app's default. Type a
 date in the app's form (`-204-05-12`, `2026-12-14T18:30`) and press Show. Stop the server when
 done. A browser without WebGPU, or with it turned off, shows a sentence saying so instead.
 
