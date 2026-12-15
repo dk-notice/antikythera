@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-14 (step 76c: Scene tests on Linux; step 77 next)
+Updated: 2026-12-15 (the web interface agreed; step 76d next)
 
 Last workflow retro: 2026-12-14.
 
@@ -28,9 +28,8 @@ Keeping it short without losing anything:
 ## Now
 
 - Batch 11, the web version: 75a to 76c done ([ci-and-site.md](docs/features/ci-and-site.md)).
-  Next: 77, Settings caught up (`docs/plan.md`).
-- Open, not yet agreed (2026-12-15): the web UI shell's design, a proposed step 76d, to settle
-  before 77 (`docs/plan.md`, Batch 11).
+- The web interface agreed (2026-12-15): next 76d, a Safari and iPhone check, then 76e, 77,
+  78, 78b (`docs/plan.md`).
 - Fragment A's CT readings and pictures: `reference/PAK2018-CT/`, outside git ([ASSETS.md](ASSETS.md)).
 
 ## Decisions that steer future work
@@ -58,6 +57,7 @@ Only what a step in any area must respect, one line each, with who decided and w
   [window-and-commands.md](docs/features/window-and-commands.md#pure-2021-and-the-alternatives)
   (`ReconstructionOptionsTests`). So the Dragon Hand is fitted by default, labeled hypothetical,
   and exact planet calibration is an idealization among the alternatives.
+  Except the web's first open: re-anchored (2026-12-15, `docs/plan.md`).
 - Reference set (owner, 2026-12-10; seven ranks since 2026-12-11, recommended, owner OK'd, as
   a side session reported it): a part's shape, size or place comes from F2021 and its
   supplement in words and numbers; else the modern papers 2021 relies on for it, Wright's 2005

@@ -6,6 +6,12 @@ comment. They are done together in a `/light-step` session. An entry says what w
 commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md](ideas.md).
 <!-- template:end intro -->
 
+- **By Evidence's blue too loud** (owner, 2026-12-15): the reconstructed parts' blue steel
+  (`Material.blueSteel`, `darkBlueSteel`) is loud and fights the planets' blue stones. Try a
+  muted gunmetal slate, shown to the owner as two or three renders side by side, kept clearly
+  apart from the iron pins and the dark engraving; then the legend's "Blue" and the evidence
+  view's page and reference pictures follow, in both apps. A look change, which the design
+  lock allows.
 - **`ControlChannelTests`' fixed 200 ms sleep** (2026-12-10, outside review; left in the light
   session of 2026-12-13): it waits for the reply to a client that hung up to be written, so a
   SIGPIPE would fail the test. Nothing signals that write, so replacing the sleep needs a hook

@@ -6,7 +6,7 @@ is on its page in `docs/features/`; what a step did and how it was checked is in
 (`git log --grep "Step 7c"`).
 
 **Status:** batches 1 to 10 done, `v1.0.1` released. Batch 11, the web version: steps 75a, 75b,
-76a, 76b and 76c done, the viewer published; next, 77 (re-read with the owner on 2026-12-14). The
+76a, 76b and 76c done, the viewer published; next, 76d (the web interface agreed with the owner on 2026-12-15). The
 design is locked from step 53 on (owner, 2026-12-12): no later step changes a part's shape,
 size or place ([design-lock.md](features/design-lock.md)).
 
@@ -94,15 +94,55 @@ lines and the stale comments: recommended, owner OK'd, 2026-12-14):
 
 ### Batch 11 (v1.1) — The web version
 
-- Open, not yet agreed (2026-12-15): the web UI shell's design, before 77 and 78. Proposed: a
-  new step 76d (the shell: a full-window view, a time bar, a plain-English readings placard,
-  one panel that is a side drawer on desktop and a bottom sheet on phones, every control sending
-  the Mac's command strings), with 77, 78 and 80 filling that panel. Peel-back as presets of the
-  plate list, its order following the face in view. Open questions: panel contents exported by
-  WebCore so both apps share the wording; clicking a part for its sources (declined 2026-12-08);
-  framing fixed on the Mac too; a Safari blur and pixel-density check first; an Explore/Study
-  switch; a scroll-driven story beside the viewer (parked idea or front door). Mock-up (private):
-  https://claude.ai/artifact/K5GCoWMAKF7anA4ieToqUn. Settle these with the owner before 77.
+The web interface (agreed 2026-12-15; recommended, owner OK'd, except where marked "owner"),
+which 76e builds and 77, 78 and 78b fill, so no step writes throwaway HTML or CSS:
+
+- A museum instrument, not a web page: the mechanism full-window on a dark ground, with quiet
+  floating controls and no page chrome. Plain HTML, CSS and JavaScript, no libraries.
+- No modal dialogs. Settings and Views open as a drawer on the right on desktop and a
+  half-height bottom sheet on a portrait phone. A drawer never blocks the mechanism: it stays
+  open while the visitor turns the model, and closes with its ×, Escape or its word pressed
+  again. Only the small popovers (Moments, the date) close on a click outside.
+- Words, not icons: every button is a plain word (Views, Settings, Moments, Explode, Front,
+  Back, Greek, English, Live); only play, pause, close and chevrons are bare symbols. The
+  same vocabulary as the Mac: "Colors" becomes "Evidence" and "Labels" "Part stamps" in
+  both apps (the commands keep their names).
+- Desktop: top left, the title, a line saying how the dials are set (today's sky, or the
+  2021 model's drift from 205 BC), and, only while in use, a pill for the one train shown
+  (with its ×) and the evidence legend. Top right, Views and Settings (Guide joins them in
+  step 80, not before: no dead button). Bottom left, Front/Back, Explode and Greek/English
+  (no Side button: the visitor orbits to it). Bottom center, a time bar that folds away:
+  Live, the date (opening the date popover), Play/Pause, the crank (desktop only, its handle
+  redrawn), the speed slider and Moments. Bottom right, a readings card that folds to a pill.
+- Phone, portrait: Settings at top right; a two-line readings strip with Live above a dock of
+  four words, at least 44 px tall (Front/Back, Time, Views, and Guide from step 80). Time opens a
+  low sheet with Play, the speed slider, the date and a strip of Moments.
+- Time: Live means following the clock, nothing else. The date popover has steppers and typing
+  for year, month and day, BC/AD, Today and 205 BC; the − Year … Year + buttons move into
+  it, and the arrow keys still step the date. No lunar-cycle slider. The speed slider stops
+  at 1 day, 1 week, 30 days and 1 year a second each way, Paused in the middle (owner:
+  no 1-hour stop); Play starts at 1 week a second.
+- First open: today, live, re-anchored to today's sky, on the web only (the Mac keeps
+  Faithful until decided at 79). A visitor who never changes it is re-anchored to the day of
+  each visit; one who picks Faithful keeps it. The command line, `--render` and the tests stay
+  Faithful (Pure 2021). The default camera fits the whole case at a gentle three-quarter
+  angle. Age stays Used and Finishes on, with no switch on the web.
+- Peel-back as presets of the plate list (whole, no case, gears), its order following the face
+  in view; the plates one by one under them, folded.
+
+- **76d — Safari and iPhone check:** before the shell, measure the viewer's frame rate in
+  Safari on the Mac and on an iPhone, with shadows off, the pixel density capped, and a
+  frosted-glass blur (`backdrop-filter`) over the canvas, through URL settings for testing
+  only. Its result decides whether the shell's panels blur or are plain dark glass, and
+  whether phones start with shadows off. A measured result, written in
+  [web-viewer.md](features/web-viewer.md).
+- **76e — The web interface's shell:** the layout above, with Front/Back, Greek/English,
+  Explode, the time bar, the date popover, Live, the crank and the readings card, every
+  control sending the Mac's command strings. The readings card reads fields from WebCore
+  (Moon phase, Sun and sign, Metonic year and Games, Saros), worded once in Mechanism so the
+  Mac can share them, not parsed from the readout's text; b1's angle only when switched on in
+  Settings. The drawers open empty of settings until 77 and 78 fill them.
+  To settle: whether the drawers' wording comes from WebCore too, so both apps share it.
 - **77 — Settings caught up:** the Settings panel and every reconstruction option, Re-anchor and
   the rest of the commands. Re-anchor needs the App's `Anchoring` (ModernSky's sky turned into
   Mechanism's options) where WebCore can call it: WebCore may import ModernSky since step 73;
@@ -111,13 +151,36 @@ lines and the stale comments: recommended, owner OK'd, 2026-12-14):
   With the Occlusion and Shadows switches, the shadow maps' 192 MB let go while Shadows is off,
   as the Mac does (step 75b makes them at load and keeps them). Settings kept in localStorage as `SavedSettings` keeps them on the
   Mac, with Restore Defaults; shareable URL parameters override them for that visit, as
-  command-line options do on the Mac (`CLAUDE.md`, "Exposure").
+  command-line options do on the Mac (`CLAUDE.md`, "Exposure"). In the Settings drawer, in
+  this order: the alternatives, each with one plain line (the Sun-distance field only while
+  Carman & Di Cocco is picked); Display (Shadows, Occlusion); then, folded, Calibration and
+  resets (Faithful or Re-anchored, Re-anchor to Date Shown, planet calibration, pointer reset
+  and leap step as two Automatic/By hand choices with the reset control, b1's angle). At the
+  foot, Copy Link, Restore Defaults and About and credits, opened in place: the inscription
+  translations' CC BY 4.0 and CC BY-NC 4.0 require their credit on the web too. The
+  re-anchored first open above lands here.
 - **78 — Views caught up:** plates, evidence, one train, exploded, cutaway and labels (the
   cutaway with the cut's shader, `meshCutFragment`, which step 75a left unported). Video
-  stays Mac-only (`docs/ideas.md`).
+  stays Mac-only (`docs/ideas.md`). In the Views drawer: Explode, going all the way apart and
+  turning the camera about 35° off a straight-on face so the layers read, its slider shown only
+  while exploded; Dial text; Layers (the presets, then the plates, the Moon phase cylinder
+  among them); Evidence (Bronze, Mark Hypothetical, By Evidence, Hide hypothetical parts, and the
+  legend: Survives, Reconstructed, Hypothetical); Cutaway (its Facing slider only while cut);
+  One train; Part stamps, with a line saying they are engraved on the metal. The renames above
+  in both apps. Camera moves are short eases in JavaScript; `--render` and the control channel
+  go straight to where they end.
+- **78b — Moments:** a popover of dates that set the date, the calibration and the face in
+  view: Today; the next full moon, new moon, lunar eclipse and solar eclipse, each "by the
+  mechanism" (found by stepping its own Moon phase and Saros glyphs forward in Mechanism, so the
+  Mac can use it, with no eclipse table shipped); the 205 BC epoch; an Olympic Games year;
+  Mars turning retrograde, running at 1 week a second; the Moon's fast and slow motion, with
+  the gears uncovered, at 1 day a second. Pick a date at the foot opens the date popover. The
+  rising of Sirius waits for step 80's readout of the index letters.
 - **79 — Batch-end checks and v1.1:** the two tracks written into `CLAUDE.md`'s project
   sections and `docs/howto.md` (not into `/next-step`, which comes from the template). The outside
   review of Scene, WebCore and `Web/`, put off at 75a (owner, 2026-12-14), offered again here.
+  The owner decides, after using the web version, which of its choices the Mac takes up: the
+  re-anchored first open, the default framing, the layout.
 
 ## Later batches
 
@@ -136,6 +199,8 @@ ideas: screen callouts, and reading a cover on its own (`docs/ideas.md`).
     the view to its side, and shows a short plain paragraph with the dial's live reading from
     `--readout`. The spotlight builds on step 17's train selection rather than doing it again.
   - The cards' text is data: one Markdown file the app loads, readable on GitHub.
+  - The Guide button joins the web viewer's top right and the phone's dock (76e), and the
+    rising of Sirius joins the Moments (78b) once the index letters are read.
   - Commands `guide <dial>|off` (the reply gives the card) and `--guide <dial>` for `--render`
     and `--video`. Clicking a part to open a card: not wanted (owner, 2026-12-08).
   - Models: Skoulatos & Brandl's digital model, the help menus the owner liked in

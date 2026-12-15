@@ -92,6 +92,9 @@ worth keeping goes in the feature page's "Decisions".
 - Education piece: story, timeline, fun facts and images for lay readers. Sourced outline in
   docs/education/antikythera-education-outline.md (unverified; see its Status). Not scheduled;
   its outline can feed step 80's cards (owner, 2026-12-07).
+- A scroll-driven story beside the web viewer, as a front door to it, and an Explore/Study
+  switch between a visitor's and a student's set of controls (raised in the web interface's
+  design, 2026-12-15; not taken up then).
 
 ## Tools
 
