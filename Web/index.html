@@ -119,6 +119,9 @@
         #date-popover { bottom: 70px; }
     }
 
+    /* A window too narrow for the whole bar at its fixed widths: a shorter slider. */
+    @media (max-width: 700px) { #speed { width: 60px; } }
+
     /* A portrait phone: Settings top right, a two-line readings strip with Live, and a dock of
        words; Time opens a low sheet, and the drawers become half-height sheets. */
     @media (orientation: portrait) and (max-width: 600px) {
@@ -325,7 +328,8 @@ function say(text, problem = false) {
 const SPEEDS = [null, { numerator: 1, denominator: 1, name: '1 day/s' }, { numerator: 7, denominator: 1, name: '1 week/s' },
                 { numerator: 30, denominator: 1, name: '30 days/s' }, { numerator: 1461, denominator: 4, name: '1 year/s' }];
 const LIVE = { numerator: 1, denominator: 86400 };
-// What Play runs at: the slider's last stop, 1 week a second at first.
+// What Play runs at: the slider's last stop, signed by its direction, 1 week a second forward at
+// first.
 let playStop = 2;
 
 // "7", "-1/24": a whole number or a fraction of whole numbers, as `run` and `crank` take them.
@@ -559,10 +563,15 @@ function showReadings() {
         + (showB1 ? ` · b1 ${r.b1}` : '');
 }
 
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
 // The popover's year, month and day typed: the date they make, at the time shown.
 function typedParts(changed) {
     const date = dateParts(shown.field);
-    const year = $('year').value.trim(), month = $('month').value.trim(), day = $('day').value.trim();
+    const year = $('year').value.trim(), day = $('day').value.trim();
+    // A month typed as its number, 1 to 12, becomes its name, the form the date reads.
+    const typedMonth = $('month').value.trim();
+    const month = /^\d+$/.test(typedMonth) && MONTHS[Number(typedMonth) - 1] || typedMonth;
     const era = all('[data-era]').find(b => b.getAttribute('aria-pressed') === 'true')?.dataset.era ?? date.era;
     if (!perform(`date ${year} ${era} ${month} ${day} ${date.time}`)) changed.classList.add('refused');
 }
@@ -582,7 +591,8 @@ function stopRunning() {
 }
 
 function play() {
-    perform(`run ${SPEEDS[playStop].numerator}/${SPEEDS[playStop].denominator}`);
+    const speed = SPEEDS[Math.abs(playStop)];
+    perform(`run ${Math.sign(playStop) * speed.numerator}/${speed.denominator}`);
 }
 
 // The controls as the state stands: pressed buttons, Play or Pause, the slider.
@@ -622,8 +632,8 @@ $('play').addEventListener('click', () => running ? perform('stop') : play());
 $('speed').addEventListener('input', event => {
     const stop = Number(event.target.value);
     if (stop === 0) { perform('stop'); return; }
-    playStop = Math.abs(stop);
-    const speed = SPEEDS[playStop];
+    playStop = stop;
+    const speed = SPEEDS[Math.abs(stop)];
     perform(`run ${Math.sign(stop) * speed.numerator}/${speed.denominator}`);
 });
 for (const button of all('[data-step]')) button.addEventListener('click', () => perform(`step ${button.dataset.step}`));

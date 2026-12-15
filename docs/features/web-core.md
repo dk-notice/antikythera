@@ -65,7 +65,7 @@ core.wasm: 11.9 MB, 3.24 MB gzipped, limit 10 MB         same
   wrong number of options, an age past the last, and lengths that would read past the memory.
 - **The moment shown:** a typed date, a crank turn, a year's step, the epoch and a run land
   where the Mac's commands do (`crank 1` at the epoch: -0204-07-30 04:12:07), a refused crank
-  leaves the date, the speeds are the bar's, and the parts there are those `parts` gives for the
+  leaves the date, the speeds are `Run.presets`, and the parts there are those `parts` gives for the
   same date.
 - **Lettering:** none left off (below).
 - **Size:** fails above 10 MB gzipped.

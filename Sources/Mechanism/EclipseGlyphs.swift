@@ -111,6 +111,13 @@ public enum EclipseGlyphs {
         all.first { $0.cell > cell } ?? all[0]
     }
 
+    /// The next glyph the pointer reaches from `cell` at `moment`, and the Saros cycle it falls
+    /// in: this one, or past cell 223 the next. The readout and the readings card both use it.
+    public static func next(after cell: Int, at moment: Moment, options: ReconstructionOptions = .standard) -> (glyph: Glyph, cycle: Int) {
+        let glyph = glyph(after: cell)
+        return (glyph, cycle(at: moment, options: options) + (glyph.cell > cell ? 0 : 1))
+    }
+
     // MARK: The dates a glyph predicts
 
     /// One synodic month as the dial runs: 19 years of 365¼ days over 235 months [F2008-SI].

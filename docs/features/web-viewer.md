@@ -20,7 +20,8 @@ default look: all bronze, the inscriptions' restored letters drawn
   year and month, the Games year and festivals, the Saros cell and the next eclipse glyph's
   date, and b1's angle when switched on in Settings. ⌄ folds it to a pill.
 
-On a portrait phone (under 600 px wide): Settings at top right; a two-line readings strip with
+Below 1240 px wide, the bottom-left controls and the readings card step up above the time bar.
+On a portrait window 600 px wide or less (a phone): Settings at top right; a two-line readings strip with
 Live; a dock of Front/Back, Time and Views, each at least 44 px tall. Time opens the time bar as
 a low sheet (no crank: dragging a small knob on a phone isn't usable); the drawers open as
 half-height sheets.
@@ -48,9 +49,9 @@ opens at now, Live. Stop the server when done.
 | To | Do |
 |---|---|
 | Follow the clock | Live (on by default; the red dot shows it). Any other move of the date ends it |
-| Pick a date | Click the date: year, month and day each with − and + or typed (Return), BC or AD, Today, 205 BC, or type a whole date in the field below them (`-204-05-12`, `205 BC May 12 13:21`, `2026-12-06T18:30`, UT). Refused, the field is outlined red. A click outside or Escape closes it |
+| Pick a date | Click the date: year, month (its name or number) and day each with − and + or typed (Return), BC or AD, Today, 205 BC, or type a whole date in the field below them (`-204-05-12`, `205 BC May 12 13:21`, `2026-12-06T18:30`, UT). Refused, the field is outlined red. A click outside or Escape closes it (twice while typing in a field: the first leaves the field) |
 | Step | ←/→ a day, ⇧←/⇧→ a month; or the popover's − and + |
-| Run | Play/Pause or space; the slider picks the speed, 1 day, 1 week, 30 days or 1 year a second either way, Paused in the middle. Play starts at 1 week a second, or the last speed picked |
+| Run | Play/Pause or space; the slider picks the speed, 1 day, 1 week, 30 days or 1 year a second either way, Paused in the middle. Play starts at 1 week a second forward, or the last speed picked, in its direction. A run at another speed (`run 1/24` from the console) leaves the slider in the middle, reading "Running" |
 | Turn the crank | Drag round the knob, clockwise to go forward: one turn is 78.6 days. Focused (Tab), ←/→ or ↑/↓ turn it a quarter |
 | Look | Front or Back (a portrait window steps back so the face's width fits); drag to orbit; shift-drag or right-drag to pan; scroll or pinch to zoom. On a touch screen one finger orbits, two pinch and pan |
 | Pull it apart | Explode, here or in Views: the layers ease apart along b1's axis over a second, and back |
@@ -120,10 +121,11 @@ window (4080 × 2316). The iPhone: an iPhone 18 Pro on battery, Low Power Mode o
 
 ## How it works
 
-- **Every control sends a command.** Each button, key and drag calls the page's `perform` with
-  the Mac's command words (`ControlCommand`): `date`, `step 1 day`, `now`, `epoch`,
+- **Every move sends a command.** Each control that moves the date, runs, turns the view,
+  explodes or changes the lettering calls the page's `perform` with the Mac's command words (`ControlCommand`): `date`, `step 1 day`, `now`, `epoch`,
   `run 7`, `run 1461/4`, `stop`, `crank 5/720`, `view back`, `explode 1`, `lettering english`.
-  Live is `now`, then a run at 1/86400 days a second. So what a click does is what a typed
+  Live is the core's now, then a run at 1/86400 days a second (no Mac command: step 79 decides).
+  The drawers, the folds and Settings' b1 switch only change the page. So what a click does is what a typed
   command or step 77's links will do. `window.viewer.perform` runs one from the browser's console.
 - **The date lives in the core.** WebCore's `ShownMoment` holds the moment shown as an exact
   fraction, and every move goes through it, using the same Mechanism calls as the Mac's

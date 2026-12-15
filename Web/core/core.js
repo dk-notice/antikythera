@@ -152,7 +152,7 @@ class Core {
     runTo(milliseconds, speed) {
         return this.#shown(this.x.wc_run(milliseconds, whole32(speed.numerator, 'a speed'), whole32(speed.denominator, 'a speed')));
     }
-    // The speeds the bar offers (`Run.presets`): [{ name, numerator, denominator }], slowest first.
+    // The Mac's speeds (`Run.presets`): [{ name, numerator, denominator }], slowest first.
     speeds() {
         return this.#text(this.x.wc_speeds()).split('\n').map(line => {
             const [name, numerator, denominator] = line.split('\t');

@@ -38,9 +38,7 @@ public struct Readings: Sendable, Equatable {
         if dials.sarosStop != nil {
             nextEclipse = "None until the pointer is reset"
         } else {
-            let cell = dials.sarosCellNumber
-            let glyph = EclipseGlyphs.glyph(after: cell)
-            let cycle = EclipseGlyphs.cycle(at: moment, options: options) + (glyph.cell > cell ? 0 : 1)
+            let (glyph, cycle) = EclipseGlyphs.next(after: dials.sarosCellNumber, at: moment, options: options)
             nextEclipse = [
                 glyph.isLunar ? "Lunar, \(Self.day(EclipseGlyphs.fullMoon(inCell: glyph.cell, cycle: cycle, options: options)))" : nil,
                 glyph.isSolar ? "Solar, \(Self.day(EclipseGlyphs.newMoon(inCell: glyph.cell, cycle: cycle, options: options)))" : nil,
