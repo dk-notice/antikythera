@@ -17,6 +17,10 @@ struct FloatingPanels: View {
     /// a fold survives the panels stepping up or down as the window is resized.
     @State private var barFolded = false
     @State private var readingsFolded = false
+    /// The drawers' folds, kept here so a drawer closed and opened again shows them as left.
+    @State private var platesOpen = false
+    @State private var calibrationOpen = false
+    @State private var aboutOpen = false
 
     var body: some View {
         VStack(spacing: Self.gap) {
@@ -43,8 +47,8 @@ struct FloatingPanels: View {
                     bottomRow
                 }
                 switch viewer.drawer {
-                case .views: ViewsDrawer(viewer: viewer)
-                case .settings: SettingsDrawer(viewer: viewer)
+                case .views: ViewsDrawer(viewer: viewer, showsPlates: $platesOpen)
+                case .settings: SettingsDrawer(viewer: viewer, showsCalibration: $calibrationOpen, showsAbout: $aboutOpen)
                 case nil: EmptyView()
                 }
             }

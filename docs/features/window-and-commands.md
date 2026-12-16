@@ -363,6 +363,8 @@ and orbits about the point panned to.
   (`--views`, `--settings`, `--no-bar`) and in the window; `capture` shows neither, nor any
   floating panel, and the folds are not kept between launches.
 - The web's Copy Link has no place on the Mac, which has no address to share.
+- In a window too narrow for the stepped-up bottom row beside an open drawer (under about 950
+  points), the time bar runs under the drawer.
 - With the manual pointer reset saved, `--last-reset <date>` on its own is refused: the command
   line is checked alone first, so it still needs `--pointer-reset manual` (`--last-leap-step` the
   same, and `--sun-distance` with Carman & Di Cocco saved still needs `--moon-phase

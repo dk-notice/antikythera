@@ -7,8 +7,9 @@ import SwiftUI
 /// `ControlCommand` through `Viewer.perform`, as the control channel does.
 struct ViewsDrawer: View {
     let viewer: Viewer
-    /// Whether "Plates one by one" is open: closed at each launch, as on the web.
-    @State private var showsPlates = false
+    /// Whether "Plates one by one" is open: closed at each launch, as on the web, and kept by
+    /// `FloatingPanels` so it stays as left when the drawer closes.
+    @Binding var showsPlates: Bool
 
     var body: some View {
         DrawerPanel(drawer: .views, viewer: viewer) {

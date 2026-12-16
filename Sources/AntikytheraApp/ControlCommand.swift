@@ -48,6 +48,7 @@ import Renderer
 ///     shadows on|off       parts cast shadows from the studio's three brightest lights (`ShadowMaps`); off for a slow Mac
 ///     finishes on|off      each part drawn with the marks of how it was made (`Finish`); off for a slow Mac
 ///     age polished|toned|used  how old the bronze looks (`Age`)
+///     b1 on|off            b1's angle on the window's readings card (step 79d)
 ///     train <output>|all   draw only one output's train, from the crank to its pointer or ring
 ///                          (`Trains`): sun, date, moon, nodes, mercury, venus, mars, jupiter,
 ///                          saturn, metonic, saros, exeligmos, games, callippic; all draws every part

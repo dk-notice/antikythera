@@ -159,7 +159,7 @@ default (Pure 2021).
 - **The Date pointer and the ring move together by whole holes:** the Egyptian date stays exact
   and the peg stays in a hole, at the cost of up to half a degree on the mean Sun (step 8d).
 - **k1 by whole teeth, exactly:** so the Moon's train stays meshed (step 8d).
-- **The panel anchors to the date shown,** with a button to anchor again, rather than a date field
+- **The Settings drawer anchors to the date shown,** with a button to anchor again, rather than a date field
   of its own; the bar's date controls pick the date (step 8d).
 - Re-anchoring reaches Mechanism only as numbers in `ReconstructionOptions.time` (`Reanchor`):
   shifts in days, the Date pointer and ring by whole holes (`dateHoles`), the planets by their

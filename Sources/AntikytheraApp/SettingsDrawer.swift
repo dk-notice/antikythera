@@ -16,9 +16,10 @@ struct SettingsDrawer: View {
     @State private var distanceText = ""
     @State private var distanceRefused = false
     @FocusState private var editingDistance: Bool
-    /// Whether "Calibration and resets" is open: closed at each launch, as on the web.
-    @State private var showsCalibration = false
-    @State private var showsAbout = false
+    /// Whether "Calibration and resets" and "About and credits" are open: closed at each launch, as
+    /// on the web, and kept by `FloatingPanels` so they stay as left when the drawer closes.
+    @Binding var showsCalibration: Bool
+    @Binding var showsAbout: Bool
 
     /// The web's two groups (`Web/index.html`'s `MACHINE` and `CALIBRATION`): what the machine is,
     /// and how it was set. Every `Setting` is in one (`SettingsDrawerTests`).
@@ -52,7 +53,9 @@ struct SettingsDrawer: View {
             DisclosureGroup(isExpanded: $showsAbout) {
                 VStack(alignment: .leading, spacing: 8) {
                     // Mechanism's credits, as the web's About shows them, links clickable.
-                    Text(LocalizedStringKey(AboutPanel.creditsMarkdown)).fixedSize(horizontal: false, vertical: true)
+                    // Read as Markdown, not as a localization key: the credits' links hold `%20`.
+                    Text((try? AttributedString(markdown: AboutPanel.creditsMarkdown)) ?? AttributedString(AboutPanel.creditsMarkdown))
+                        .fixedSize(horizontal: false, vertical: true)
                     Text(AboutPanel.copyright).foregroundStyle(.secondary)
                     Button("About Antikythera") { run(.about) }
                 }

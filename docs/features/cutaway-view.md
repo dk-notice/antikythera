@@ -25,8 +25,8 @@ with the date under the cut.
 ## How to use it
 
 - In the window: View → Cutaway (⌥⌘K) eases the cut open, or closed, over a second; it reopens
-  the last kind and angle (half, facing 90°, at first). The Settings
-  panel's **Cutaway** group picks None, Half or Quarter, and **Facing** turns the cut in 15°
+  the last kind and angle (half, facing 90°, at first). The Views
+  drawer's **Cutaway** picks None, Half or Quarter, and **Facing** turns the cut in 15°
   steps. The window opens with nothing cut at each launch.
 - Over the control channel: `scripts/control.sh cutaway half`, `cutaway quarter 45`,
   `cutaway half 300 0.5`, `cutaway off`. The angle is the middle of the removed wedge, in degrees

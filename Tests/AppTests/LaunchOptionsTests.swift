@@ -252,22 +252,26 @@ import Mechanism
 
     /// `--run`, `--settings` and `--no-bar` are for the window only. `--date` takes only the command-line
     /// form: given at launch, the historians' form stopped the window opening (step 8a).
-    @Test func runIsForTheWindowAndDateTakesThePlainForm() throws {
-        #expect(parse("--run -1/24")?.run == Fraction(-1, 24))
-        #expect(parse("--run 0") == nil)
-        #expect(parse("--readout --run 1") == nil)
-        #expect(parse("--render out.png --run 1") == nil)
-        #expect(parse("--settings")?.drawer == .settings)
+    /// A drawer open at launch and b1's angle on the readings card are the window's alone (step 79d).
+    @Test func drawersAndB1AreForTheWindowOnly() throws {
         #expect(parse("--views")?.drawer == .views)
         #expect(parse("")?.drawer == nil)
         #expect(parse("--views --settings") == nil)
-        #expect(parse("--readout --settings") == nil)
         #expect(parse("--render x.png --views") == nil)
         #expect(parse("--b1 on")?.b1 == true)
         #expect(parse("")?.b1 == false)
         #expect(parse("--b1 maybe") == nil)
         #expect(parse("--render x.png --b1 on") == nil)
         #expect(parse("--video x.mp4 --from -204-05-12 --to -204-06-12 --b1 on") == nil)
+    }
+
+    @Test func runIsForTheWindowAndDateTakesThePlainForm() throws {
+        #expect(parse("--run -1/24")?.run == Fraction(-1, 24))
+        #expect(parse("--run 0") == nil)
+        #expect(parse("--readout --run 1") == nil)
+        #expect(parse("--render out.png --run 1") == nil)
+        #expect(parse("--settings")?.drawer == .settings)
+        #expect(parse("--readout --settings") == nil)
         #expect(parse("")?.bar == true)
         #expect(parse("--no-bar")?.bar == false)
         #expect(parse("--render x.png --no-bar") == nil)

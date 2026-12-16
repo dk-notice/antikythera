@@ -91,7 +91,7 @@ The window has the web version's panels. At the top left, how the dials are set 
 key; at the bottom left, the face (Front, Back, the Side where the crank comes out, or ¾ for the
 whole case at an angle), Explode, and Greek or English on the dials; at the bottom right, the
 readings card (the Moon's phase, the Sun's sign, the Metonic, Games and Saros dials, the next
-eclipse, b1's angle). The time bar along the bottom follows the clock (Live); steps the date a
+eclipse, and b1's angle if switched on in Settings). The time bar along the bottom follows the clock (Live); steps the date a
 day, a month or a year either way; takes a typed date (`205 BC May 12 13:21` or
 `-204-05-12T13:21`); jumps to a moment worth seeing (Moments, below); turns the crank (drag
 round its knob: a turn is 78.6 days); and plays or pauses, its slider running the mechanism on,

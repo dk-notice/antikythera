@@ -225,7 +225,7 @@ are "Saros fiducial marks, reconstructed" [J2020 §2] (step 37).
   hypothetical parts hidden the rod goes, and q1 and the sphere are left held by nothing; under
   Carman & Di Cocco's gearing their gears go too, and nothing drawn turns q1. The Moon pointer and the phase sphere are classed reconstructed: the pointer's part
   of the cylinder is missing [F2021-SI p.9] and the sphere has fallen out [W2006 p.327].
-- Not verified by a test: the View menu's and the panel's items (checked by hand).
+- Not verified by a test: the View menu's and the Views drawer's items (checked by hand).
 - No part's class is checked against the fragments themselves: the classes come from the
   sources cited in `Evidence`, not from the CT scans.
 
