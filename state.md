@@ -51,8 +51,7 @@ Only what a step in any area must respect, one line each, with who decided and w
   whole-tooth steps, exact as a setting;
   sky tests two-sided wherever the error band is sourced; the case in Part 2.
 - Pure 2021 (owner, 2026-12-08): every default is the model of Freeth et al. 2021 and its
-  supplement; every other choice is an alternative, labeled so in the Settings drawer (grouped as the
-  web's since step 79d, recommended, owner OK'd, 2026-12-15), and listed with its source in
+  supplement; every other choice is an alternative, labeled so in the Settings drawer, and listed with its source in
   [window-and-commands.md](docs/features/window-and-commands.md#pure-2021-and-the-alternatives)
   (`ReconstructionOptionsTests`). So the Dragon Hand is fitted by default, labeled hypothetical,
   and exact planet calibration is an idealization among the alternatives.
@@ -179,7 +178,7 @@ its page's Decisions (`docs/features/`); read the page before changing that feat
   gets a line in `ReconstructionCredit.departures`.
 - Every reconstruction switch is a field of `ReconstructionOptions`, passed in with the moment
   (`PointerResetTests`, `CalendarRingTests`, `MoonPhaseTests`), with a group in the Settings
-  drawer (`SettingsDrawerTests`, placed in `SettingsDrawer.machine` or `.calibration`); a new option that changes which parts are drawn goes in
+  drawer (`SettingsDrawerTests`); a new option that changes which parts are drawn goes in
   `PartLabels.optionSets`, so the label tests cover it.
   The web needs it too ([web-viewer.md](docs/features/web-viewer.md#decisions)).
 - The window keeps every drawer choice between launches (`SavedSettings`, kept as the
