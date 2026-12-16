@@ -76,10 +76,10 @@ What comes next: [the plan](docs/plan.md).
   predicts.
 - **The reconstruction's open questions as settings:** the defaults are the 2021 model of Freeth
   et al. ([the list of alternatives](docs/features/window-and-commands.md#pure-2021-and-the-alternatives)),
-  and the alternatives sit in their own section of the Settings panel: the 354-day lunar calendar ring instead of
+  and the alternatives are choices in the Settings drawer: the 354-day lunar calendar ring instead of
   the 365-day one, Carman & Di Cocco's Moon phase gearing, the Moon phase cylinder as it survives in Fragment C, the planets' calibration, and the dials
   running on from 205 BC (drifting as the real machine would) or re-anchored to the sky on a date
-  you pick. The 2021 model's own settings come first: the Dragon Hand (fitted by default), and whether
+  you pick. Beside them are the 2021 model's own: the Dragon Hand (fitted by default), and whether
   the spiral pointers and the calendar ring are reset automatically or by hand, as on the original.
 - **Checked against the real sky:** the Sun, Moon and planets against NASA JPL's ephemeris, and
   the eclipse glyphs against NASA's eclipse canon, each wrong by exactly the mechanism's known
@@ -91,7 +91,7 @@ The window has the web version's panels. At the top left, how the dials are set 
 key; at the bottom left, the face (Front, Back, the Side where the crank comes out, or ¾ for the
 whole case at an angle), Explode, and Greek or English on the dials; at the bottom right, the
 readings card (the Moon's phase, the Sun's sign, the Metonic, Games and Saros dials, the next
-eclipse, b1's angle). The time bar along the bottom follows the clock (Live); steps the date a
+eclipse, and b1's angle if switched on in Settings). The time bar along the bottom follows the clock (Live); steps the date a
 day, a month or a year either way; takes a typed date (`205 BC May 12 13:21` or
 `-204-05-12T13:21`); jumps to a moment worth seeing (Moments, below); turns the crank (drag
 round its knob: a turn is 78.6 days); and plays or pauses, its slider running the mechanism on,
@@ -104,17 +104,18 @@ whole case; drag to orbit, shift-drag or right-drag to pan, scroll or pinch to z
   retrograde, and the Moon's fast and slow motion, each found by running the mechanism forward
   and shown from the face it is seen on.
 
-- **Settings:** the Settings button at the top right, or View → Show Settings (⌃⌘I), opens a panel in two
-  tabs. View: Evidence and hiding the hypothetical parts, the plates, one train shown alone,
-  Part stamps, the lettering, the light (ambient occlusion, shadows, finishes and the bronze's
-  age), the exploded view and the cutaway. Mechanism: every reconstruction option (the leap step, the
-  spiral pointers' reset, the Dragon Hand and the crank knob, the 2021 model's; then, under
-  Alternative reconstructions, closed at first, the calendar ring, the Moon phase gearing, the
-  Moon phase cylinder, the planets' calibration and faithful or re-anchored time), each labeled
-  hypothetical or a correction where it is one. The window keeps the reconstruction options, the
-  Evidence look and hiding the hypothetical parts, the Part stamps, the lettering, the light settings and
-  the plates for the next launch (the train, the exploded
-  view and the cutaway open fresh); Restore Defaults puts them back.
+- **Views and Settings:** the buttons at the top right (or View → Show Views, ⌃⌘V, and Show
+  Settings, ⌃⌘I) open the web's two drawers down the window's right side, floating over the
+  mechanism, which still turns beside them. Views: Explode, the dial text, the Layers presets
+  (Whole, No case, Gears) and the plates one by one, the evidence look and hiding the
+  hypothetical parts, the cutaway, one train shown alone, Part stamps, and the Mac's finishes and
+  bronze age. Settings: every reconstruction option (the calendar ring, the Moon phase gearing and
+  cylinder, the Dragon Hand and the crank knob), each labeled 2021 model, hypothetical or a
+  correction; shadows and ambient occlusion; then, folded, the time (faithful or re-anchored), the
+  planets' calibration, the spiral pointers' reset, the leap step and b1's angle on the readings
+  card; About and credits. Export Video, beside them, writes a movie. The window keeps the
+  reconstruction options and the view and display choices for the next launch (the train, the
+  exploded view and the cutaway open fresh); Restore Defaults puts them back.
 - **Mechanism menu:** Now, Epoch, a day, month or year back or forward, Run or Stop. With the
   spiral pointers' reset or the calendar ring's leap step set to manual, Mechanism → Reset Spiral
   Pointers (⇧⌘R) and Mechanism → Step Calendar Ring do what the original's user did; the top

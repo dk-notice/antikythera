@@ -30,7 +30,7 @@ Parapegma's lines) stay Greek in both settings, as the editions' translations pr
 
 ## How to use it
 
-Settings panel → Lettering → Greek or English; or View → English Lettering. The choice is kept
+Views → Dial text → Greek or English, or the same buttons at the bottom left; or View → English Lettering. The choice is kept
 for the next launch. Without the window:
 
 ```
@@ -126,7 +126,7 @@ measured 2026-12-13).
   `FrontScalesShape` (the front scales in either language).
 - In Scene: `FrontDial`, `MechanismScene` and `FrontGearTrains`, which build both languages'
   meshes.
-- The switch: `Viewer`, `ControlCommand`, `LaunchOptions`, `SavedSettings`, `SettingsPanel`, the
+- The switch: `Viewer`, `ControlCommand`, `LaunchOptions`, `SavedSettings`, `ViewButtons` and `ViewsDrawer`, the
   View menu, `Movie`, in App.
 - Tests: `EnglishLetteringTests` (month names spelled across their lines, lost letters carried
   letter for letter, each dial against the edition's translation, the corrected misprints, a
@@ -154,7 +154,7 @@ measured 2026-12-13).
 - The layout drawings (`--layout`) are Greek only.
 - The first switch to English, or the first time a cover or the labels are shown, pauses while
   that lettering is built (not measured on its own).
-- The Settings panel's segmented control and the View menu item work (the owner, 2026-12-15).
+- The bottom-left Greek and English buttons and the View menu item work (the owner, 2026-12-15).
   Not verified: whether the English reads well at a normal viewing distance.
 - Not verified by eye: the Back Cover's Part I in English, mostly behind the gearing in renders
   (a cutaway cuts the cover too). Its lines are placed by the same code as Part II's, which reads

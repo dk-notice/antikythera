@@ -22,7 +22,7 @@ On 2026 December 7, 12:00 UT, from `--readout`:
 
 ## How to use it
 
-In the window, open Settings (⌃⌘I), open **Alternative reconstructions**, and pick
+In the window, open Settings (⌃⌘I), open **Calibration and resets**, and pick
 **Re-anchored (modern sky)** under **Time**. The dials are set to
 the sky on the date shown. **Re-anchor to Date Shown** sets them again on whatever date the bar
 now shows. **Faithful (2021 model)** goes back. From the command line and a script:
@@ -30,7 +30,7 @@ now shows. **Faithful (2021 model)** goes back. From the command line and a scri
 ```
 .build/release/Antikythera --readout --date 2026-12-07T12:00 --anchor 2026-12-07T12:00
 .build/release/Antikythera --render now.png --anchor 2026-12-07 --date 2026-12-07
-.build/release/Antikythera --anchor 2026-12-07 --settings   # the window, re-anchored
+.build/release/Antikythera --anchor 2026-12-07 --settings   # the window, re-anchored, its Settings drawer open
 scripts/control.sh anchor 2026-12-07T12:00     # "anchor re-anchored to … (Date pointer and calendar ring 17 holes on)"
 scripts/control.sh anchor faithful
 ```
@@ -98,8 +98,8 @@ default (Pure 2021).
   `EclipseGlyphs`, `Moon`, `Sun`, `DragonHand`, `CalendarRing`, `LunarRing`, `FrontDials`,
   `LunarTable`, `Planet`); the readout's `time:` line in `Readout`.
 - In ModernSky: `DeltaT`, `SunAndMoon`, `PlanetOrbits`, `SkyMotion`.
-- In App: `Anchoring` (ModernSky's numbers handed to Mechanism), the Time group in
-  `SettingsPanel` (its words, Mechanism's `Setting`), `ControlCommand` (`anchor`), `LaunchOptions` (`--anchor`).
+- In App: `Anchoring` (ModernSky's numbers handed to Mechanism), the Time section in
+  `SettingsDrawer` (its words, Mechanism's `Setting`), `ControlCommand` (`anchor`), `LaunchOptions` (`--anchor`).
 - In WebCore: a copy of `Anchoring`, and the `anchor` command in `ShownSettings`, held to the
   App's by `Web/core/readouts.txt`'s re-anchored cases ([web-core.md](web-core.md)).
 - `Tests/MechanismTests/Data/jpl-sun-moon-modern.csv`: JPL's Sun and Moon for AD 1950–2004,
@@ -110,8 +110,8 @@ default (Pure 2021).
   on 1977 May 19 against JPL, two-sided), re-anchored runs in `EclipseGlyphsTests`,
   `FrontGearingTests` and `PlanetRingSkyTests`, `AppReadoutTests` (each of ModernSky's numbers
   reaching its field, the re-anchored glyph dates on real full and new moons),
-  `ControlChannelTests`, `LaunchOptionsTests`, `SettingsPanelTests` (the commands, options and
-  Time group).
+  `ControlChannelTests`, `LaunchOptionsTests`, `SettingsDrawerTests` (the commands, options and
+  Time section).
 
 ## Known limits
 
@@ -124,7 +124,7 @@ default (Pure 2021).
   places rather than JPL's; nothing else moves.
 - **Anchor dates.** Only 3000 BC to AD 3000 (Mechanism's `Reanchor.years`, shared by both apps), where Standish's elements hold;
   anything else is refused by `--anchor` and the `anchor` command. While the date shown is
-  outside, the Settings panel (and the web's drawer) grays out the Time choice (when faithful)
+  outside, the Settings drawer, on both, grays out the Time choice (when faithful)
   or Re-anchor to Date Shown (when re-anchored), with a note.
   Before 500 BC ΔT falls back to a long-term parabola.
 - **Glyphs.** The eclipse glyphs are engraved for the Saros cycles after 205 BC. Re-anchored, the
@@ -139,7 +139,7 @@ default (Pure 2021).
   real apogee is near 103° today.
 - Not verified against JPL: anchor dates outside its two windows (205–150 BC, AD 1950–2004),
   which rest on ModernSky's published accuracy.
-- No test covers the Settings panel graying out the Time choices outside 3000 BC to AD 3000
+- No test covers the Settings drawer graying out the Time choices outside 3000 BC to AD 3000
   (SwiftUI); the command it would send is refused (`ControlChannelTests`).
 
 ## Decisions
@@ -159,7 +159,7 @@ default (Pure 2021).
 - **The Date pointer and the ring move together by whole holes:** the Egyptian date stays exact
   and the peg stays in a hole, at the cost of up to half a degree on the mean Sun (step 8d).
 - **k1 by whole teeth, exactly:** so the Moon's train stays meshed (step 8d).
-- **The panel anchors to the date shown,** with a button to anchor again, rather than a date field
+- **The Settings drawer anchors to the date shown,** with a button to anchor again, rather than a date field
   of its own; the bar's date controls pick the date (step 8d).
 - Re-anchoring reaches Mechanism only as numbers in `ReconstructionOptions.time` (`Reanchor`):
   shifts in days, the Date pointer and ring by whole holes (`dateHoles`), the planets by their

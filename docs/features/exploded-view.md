@@ -25,8 +25,8 @@ keep turning with the date while apart.
 ## How to use it
 
 - In the window: View → Exploded View (⌥⌘X) eases the parts apart, or back together, over a
-  second. The Settings panel's **Exploded view** slider sets any amount between Assembled and
-  Exploded. The window opens assembled at each launch. Coming apart from a face seen straight
+  second. The Views drawer's Explode, while apart, has an **Apart** slider from 0.1 to fully apart, as
+  the web's. The window opens assembled at each launch. Coming apart from a face seen straight
   on, the camera turns 35° towards the crank's side so the layers read, in the window and on the
   web ([window-and-commands.md](window-and-commands.md#how-to-use-it)); `--render` and `--video`
   keep the camera they are given.
@@ -135,7 +135,7 @@ below), after the train and the evidence view have chosen them, never from fixed
 - In App: the `explode` command and the easing in `Viewer`, read by `ControlCommand`,
   `LaunchOptions` and `AntikytheraMain`; the amount's text and a movie's ramp in `Ramp`, shared
   with the cutaway ([cutaway-view.md](cutaway-view.md)), and `Movie`; the menu item in
-  `AntikytheraApp` and the slider in `SettingsPanel`; `SavedSettings` keeps none of it.
+  `AntikytheraApp` and the slider in `ViewsDrawer`; `SavedSettings` keeps none of it.
 
 - Tests: `ExplodedViewTests`, for the whole machine and every train, with each option set:
   assembled at 0 and halfway at 0.5; fully apart, every layer clear and in order and every

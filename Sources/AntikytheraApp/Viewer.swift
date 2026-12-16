@@ -28,6 +28,9 @@ final class Viewer {
     var shadows = true
     /// Whether each part is drawn with the marks of how it was made (`Finish`, step 62).
     var finishes = true
+    /// Whether the readings card shows b1's angle (`b1`, step 79d): off by default, as on the web
+    /// (recommended, owner OK'd, 2026-12-15).
+    var showsB1 = false
     /// How old the bronze looks (`Age`, step 63).
     var age = Age.used
     /// The one output whose train alone is drawn (`Trains`, step 17); nil draws every part. Not
@@ -57,13 +60,13 @@ final class Viewer {
     /// Whether the window follows the clock (`live`): running a second a second from now. Any
     /// other move of the date, a run or a stop ends it, as the web's Live (step 79c).
     private(set) var live = false
-    /// Whether the window shows its Settings panel. Only how the window looks, not what it shows,
-    /// so not a command: every setting in the panel is one.
-    var settingsShown = false
+    /// The drawer open at the window's right, if any (`Drawer`, step 79d). Only how the window
+    /// looks, not what it shows, so not a command: every control in the drawers is one.
+    var drawer: Drawer?
     /// Whether the window shows its control bar (View → Hide Control Bar, `--no-bar`); as
-    /// `settingsShown`, not a command, and not remembered between launches.
+    /// `drawer`, not a command, and not remembered between launches.
     var barShown = true
-    /// Whether the window shows File → Export Video's sheet; as `settingsShown`, not a command.
+    /// Whether the window shows File → Export Video's sheet; as `drawer`, not a command.
     var videoSheetShown = false
     /// The movie being written or last written (`video`); nil before the first.
     var video: VideoExport?
@@ -325,6 +328,9 @@ final class Viewer {
         case .age(let age):
             self.age = age
             return "age \(age.rawValue)"
+        case .b1(let on):
+            showsB1 = on
+            return "b1 \(on ? "on" : "off")"
         case .train(let output):
             if let output, !output.isFitted(options) { throw CommandError("the nodes' train needs the Dragon Hand fitted: dragon-hand on") }
             train = output
@@ -411,6 +417,7 @@ final class Viewer {
             shadows = true
             finishes = true
             age = .used
+            showsB1 = false
             plates = Plate.shownByDefault
             train = nil
             parts = .all
@@ -439,6 +446,12 @@ final class Viewer {
             AboutPanel.showIfRunning()
             return AboutPanel.text
         }
+    }
+
+    /// Opens a drawer, or closes it if it is the one open: the top-right buttons and View → Show
+    /// Views or Show Settings. Opening one closes the other, as on the web.
+    func toggle(_ drawer: Drawer) {
+        self.drawer = self.drawer == drawer ? nil : drawer
     }
 
     /// A line of the Moments list as the date shown and the settings stand.

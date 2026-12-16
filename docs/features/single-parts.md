@@ -62,7 +62,7 @@ Hiding a part doesn't change the date, the gearing or any reading: the part is o
 
 ## Known limits
 
-- Not in the window's menus or Settings panel: only the control channel, `--render` and `--video`.
+- Not in the window's menus or drawers: only the control channel, `--render` and `--video`.
 - The flat drawings (`--layout`) and the printed lists (`--connections`, `--train`) don't take
   it: `--parts` is refused with anything but `--render` and `--video`.
 - A part is hidden whole, by name: one of several pieces sharing a name can't be hidden alone.

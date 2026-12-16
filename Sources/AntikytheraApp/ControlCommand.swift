@@ -48,6 +48,7 @@ import Renderer
 ///     shadows on|off       parts cast shadows from the studio's three brightest lights (`ShadowMaps`); off for a slow Mac
 ///     finishes on|off      each part drawn with the marks of how it was made (`Finish`); off for a slow Mac
 ///     age polished|toned|used  how old the bronze looks (`Age`)
+///     b1 on|off            b1's angle on the window's readings card (step 79d)
 ///     train <output>|all   draw only one output's train, from the crank to its pointer or ring
 ///                          (`Trains`): sun, date, moon, nodes, mercury, venus, mars, jupiter,
 ///                          saturn, metonic, saros, exeligmos, games, callippic; all draws every part
@@ -87,7 +88,7 @@ import Renderer
 ///                          (`ReconstructionOptions.KnobMaterial`)
 ///     anchor faithful|<date>   run the gearing on from the epoch, or re-anchor the dials: set
 ///                          up again to the sky on that date (`Reanchor`)
-///     defaults             every setting in the Settings panel back to its default, and the
+///     defaults             every setting in the drawers back to its default, and the
 ///                          saved settings forgotten (`SavedSettings`)
 ///     video <path> from <date> to <date> [seconds <n>] [fps <n>] [format h264|hevc|prores|png]
 ///                          [size <w>x<h>] [view front|back|side|three-quarter] [orbit <turns>] [caption on|off]
@@ -132,6 +133,8 @@ enum ControlCommand: Equatable {
     case finishes(Bool)
     /// How old the bronze looks (step 63).
     case age(Age)
+    /// True: the readings card shows b1's angle (step 79d), as the web's Settings switch.
+    case b1(Bool)
     /// Nil: every part.
     case train(Trains.Output?)
     case parts(PartFilter)
@@ -168,7 +171,7 @@ enum ControlCommand: Equatable {
         case day, month, year
     }
 
-    static let usage = "commands: date <date>, step <n> day|month|year, now, live, epoch, run <days a second>, stop, crank <turns>, moment <name>, moments, jump <name>, view front|back|side|three-quarter, camera <yaw°> <pitch°> <distance mm> [<x> <y> <z> mm], plates \(Plate.usageList), colors bronze|marked|evidence, hypothetical shown|hidden, labels on|off, lettering greek|english, occlusion on|off, shadows on|off, finishes on|off, age polished|toned|used, train <output>|all, parts all|only <names>|hide <names>, explode <0 to 1>, cutaway off|half|quarter [<angle°> [<0 to 1>]], capture <absolute path.png>, readout, pointer-reset auto|manual, reset, leap-step auto|manual, step-ring, moon-phase differential|carman-di-cocco [<sun distance>], calendar-ring 365|354, planet-calibration whole-tooth|exact, dragon-hand on|off, moon-cylinder 2021|wright, knob wood|bronze, anchor faithful|<date>, defaults, video <absolute path> from <date> to <date> [seconds <n>] [fps <n>] [format h264|hevc|prores|png] [size <w>x<h>] [view front|back|side|three-quarter] [orbit <turns>] [caption on|off] [credit on|off] [explode <amount>|<from>:<to>] [cutaway half|quarter [<angle°>]] [cut-open <amount>|<from>:<to>], video status, video cancel, about"
+    static let usage = "commands: date <date>, step <n> day|month|year, now, live, epoch, run <days a second>, stop, crank <turns>, moment <name>, moments, jump <name>, view front|back|side|three-quarter, camera <yaw°> <pitch°> <distance mm> [<x> <y> <z> mm], plates \(Plate.usageList), colors bronze|marked|evidence, hypothetical shown|hidden, labels on|off, lettering greek|english, occlusion on|off, shadows on|off, finishes on|off, age polished|toned|used, b1 on|off, train <output>|all, parts all|only <names>|hide <names>, explode <0 to 1>, cutaway off|half|quarter [<angle°> [<0 to 1>]], capture <absolute path.png>, readout, pointer-reset auto|manual, reset, leap-step auto|manual, step-ring, moon-phase differential|carman-di-cocco [<sun distance>], calendar-ring 365|354, planet-calibration whole-tooth|exact, dragon-hand on|off, moon-cylinder 2021|wright, knob wood|bronze, anchor faithful|<date>, defaults, video <absolute path> from <date> to <date> [seconds <n>] [fps <n>] [format h264|hevc|prores|png] [size <w>x<h>] [view front|back|side|three-quarter] [orbit <turns>] [caption on|off] [credit on|off] [explode <amount>|<from>:<to>] [cutaway half|quarter [<angle°>]] [cut-open <amount>|<from>:<to>], video status, video cancel, about"
 
     /// The command a line asks for, or why it can't be run.
     static func parse(_ line: String) -> Result<ControlCommand, CommandError> {
@@ -274,6 +277,11 @@ enum ControlCommand: Equatable {
                 return .failure(CommandError("finishes needs on or off"))
             }
             return .success(.finishes(on))
+        case "b1":
+            guard let on = LaunchOptions.onOff(argument) else {
+                return .failure(CommandError("b1 needs on or off"))
+            }
+            return .success(.b1(on))
         case "age":
             guard let age = Age(rawValue: argument) else {
                 return .failure(CommandError("age needs polished, toned or used"))

@@ -40,8 +40,8 @@ moon phase gearing: Carman & Di Cocco pin-and-slot, Sun 19 Moon distances away (
 ```
 
 `--sun-distance <n>` sets how many times farther the Sun is than the Moon, a whole number from 2
-to 1000 (19, Aristarchus's, if not given). In the window, the Settings panel's Moon phase gearing group switches it
-([window-and-commands.md](window-and-commands.md#the-settings-panel)); over the control channel: `scripts/control.sh moon-phase
+to 1000 (19, Aristarchus's, if not given). In the window, the Settings drawer's Moon phase gearing switches it
+([window-and-commands.md](window-and-commands.md#the-drawers)); over the control channel: `scripts/control.sh moon-phase
 carman-di-cocco 12`, `scripts/control.sh moon-phase differential`; the replies are
 `moon-phase Carman & Di Cocco pin-and-slot, Sun 12 Moon distances away (hypothetical)` and
 `moon-phase 2021 differential`.

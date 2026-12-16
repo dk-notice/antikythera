@@ -25,8 +25,8 @@ with the date under the cut.
 ## How to use it
 
 - In the window: View → Cutaway (⌥⌘K) eases the cut open, or closed, over a second; it reopens
-  the last kind and angle (half, facing 90°, at first). The Settings
-  panel's **Cutaway** group picks None, Half or Quarter, and **Facing** turns the cut in 15°
+  the last kind and angle (half, facing 90°, at first). The Views
+  drawer's **Cutaway** picks None, Half or Quarter, and **Facing** turns the cut in 15°
   steps. The window opens with nothing cut at each launch.
 - Over the control channel: `scripts/control.sh cutaway half`, `cutaway quarter 45`,
   `cutaway half 300 0.5`, `cutaway off`. The angle is the middle of the removed wedge, in degrees
@@ -94,8 +94,8 @@ little is cut.
   function `meshCutFragment`, with the cut in `RenderScene`, in Renderer.
 - In App: the `cutaway` command and the easing in `Viewer`, read by `ControlCommand`,
   `LaunchOptions` and `AntikytheraMain`; written as text by `Cutaway.text`; a movie's ramp in
-  `Movie` and `Ramp`; the menu item in `AntikytheraApp` and the panel's group in
-  `SettingsPanel`; `SavedSettings` keeps none of it.
+  `Movie` and `Ramp`; the menu item in `AntikytheraApp` and the Views drawer's section in
+  `ViewsDrawer`; `SavedSettings` keeps none of it.
 - On the web: `CutWords`, in WebCore; the WGSL twins in `mesh.wgsl` and `shadow-maps.wgsl`; the
   drawer's section in `Web/index.html`.
 
@@ -115,7 +115,7 @@ little is cut.
   change (one train, the evidence view's hidden parts); two neighbors can still get similar
   angles.
 - From exactly along the cut plane the cut faces are edge-on and hard to see.
-- No test covers the window's menu item and Settings panel controls, nor the look of the easing
+- No test covers the window's menu item and Views drawer controls, nor the look of the easing
   and hatching; they were checked once by hand (owner, 2026-12-08). The web's drawer likewise,
   in the in-app browser at desktop and phone sizes (step 78c).
 

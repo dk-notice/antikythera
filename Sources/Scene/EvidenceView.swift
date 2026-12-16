@@ -18,7 +18,7 @@ public struct EvidenceView: Equatable, Sendable {
         /// hypothetical pale; the restored letters drawn, blue.
         case evidence
 
-        /// The name in the View menu and the Settings panel.
+        /// The name in the View menu and the Views drawer.
         public var label: String {
             switch self {
             case .bronze: "Bronze"

@@ -51,8 +51,8 @@ scripts/control.sh leap-step auto
 The replies: `leap-step manual, last set -0204-05-12 13:21:00 UT`, `calendar ring set right at
 -0194-09-01 00:00:00 UT`, `leap-step automatic`, and in automatic `leap step is automatic: the
 ring steps by itself`. Mechanism → Step Calendar Ring does what `step-ring` does, and an orange line
-at the top left says how many days the ring is off. The Settings panel's Leap step group switches
-it too ([window-and-commands.md](window-and-commands.md#the-settings-panel)).
+at the top left says how many days the ring is off. The Settings drawer's Leap step, under Calibration and resets, switches
+it too ([window-and-commands.md](window-and-commands.md#the-drawers)).
 
 ## How it works
 
@@ -106,7 +106,7 @@ begins on the plate, in day marks clockwise from 12 o'clock (365 to the turn).
 - In Mechanism: `Sun`, with the eccentre geometry it shares with the Moon in `PinAndSlot`;
   `EgyptianCalendar`, `CalendarRing`, `Epoch` (the start of Metonic year 1), the setting in
   `ReconstructionOptions`, the readout's lines in `Readout`. In App: the setting taken by
-  `LaunchOptions`, `ControlCommand`, `Viewer` and `SettingsPanel`; the menu item and the orange
+  `LaunchOptions`, `ControlCommand`, `Viewer` and `SettingsDrawer`; the menu item and the orange
   line in `AntikytheraApp`.
 - JPL's Sun: `scripts/fetch-sky.py` writes `Tests/MechanismTests/Data/jpl-sun-moon.csv`.
 - Tests: `SunTests` (the pin gear still, the follower's swing), `SkyTests` (against JPL's Sun for

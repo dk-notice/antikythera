@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-16 (step 79c done)
+Updated: 2026-12-16 (step 79d done)
 
 Last workflow retro: 2026-12-14.
 
@@ -27,8 +27,9 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Batch 12 (Explained) under way: 79b and 79c done (the web's Moments, camera, corners, time
-  bar and readings card on the Mac). Next: 79d, the Views and Settings drawers.
+- Batch 12 (Explained) under way: 79b, 79c and 79d done (the web's layout on the Mac: Moments,
+  camera, corners, time bar, readings card, and the Views and Settings drawers). Next: 80, guide
+  mode.
 
 ## Decisions that steer future work
 
@@ -50,8 +51,7 @@ Only what a step in any area must respect, one line each, with who decided and w
   whole-tooth steps, exact as a setting;
   sky tests two-sided wherever the error band is sourced; the case in Part 2.
 - Pure 2021 (owner, 2026-12-08): every default is the model of Freeth et al. 2021 and its
-  supplement; every other choice is an alternative, under "Alternative reconstructions" in the
-  Settings panel, closed by default, and listed with its source in
+  supplement; every other choice is an alternative, labeled so in the Settings drawer, and listed with its source in
   [window-and-commands.md](docs/features/window-and-commands.md#pure-2021-and-the-alternatives)
   (`ReconstructionOptionsTests`). So the Dragon Hand is fitted by default, labeled hypothetical,
   and exact planet calibration is an idealization among the alternatives.
@@ -178,10 +178,10 @@ its page's Decisions (`docs/features/`); read the page before changing that feat
   gets a line in `ReconstructionCredit.departures`.
 - Every reconstruction switch is a field of `ReconstructionOptions`, passed in with the moment
   (`PointerResetTests`, `CalendarRingTests`, `MoonPhaseTests`), with a group in the Settings
-  panel (`SettingsPanelTests`); a new option that changes which parts are drawn goes in
+  drawer (`SettingsDrawerTests`); a new option that changes which parts are drawn goes in
   `PartLabels.optionSets`, so the label tests cover it.
   The web needs it too ([web-viewer.md](docs/features/web-viewer.md#decisions)).
-- The window keeps every Settings panel choice between launches (`SavedSettings`, kept as the
+- The window keeps every drawer choice between launches (`SavedSettings`, kept as the
   command-line option and value); a new setting gets a line in `SavedSettings.remember` and
   `SavedSettings.options`, and a command in
   `SavedSettingsTests/everySettingComesBackAtTheNextLaunch` (nothing fails without it). A new

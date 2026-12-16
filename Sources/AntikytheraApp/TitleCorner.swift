@@ -68,9 +68,9 @@ struct TitleCorner: View {
     }
 }
 
-/// By Evidence's key: the three classes' colors, the web's swatches (the classes' metals as the
+/// By Evidence's key, under the title and in the Views drawer: the three classes' colors, the web's swatches (the classes' metals as the
 /// studio light shows them, by eye: `Web/index.html`'s `.swatch`).
-private struct EvidenceKey: View {
+struct EvidenceKey: View {
     let hidesHypothetical: Bool
 
     var body: some View {

@@ -72,7 +72,7 @@ public enum Plate: String, CaseIterable, Comparable, Sendable {
         }
     }
 
-    /// Its name in the View menu and the Settings panel.
+    /// Its name in the View menu and the Views drawer.
     public var label: String {
         switch self {
         case .front: "Front plate"

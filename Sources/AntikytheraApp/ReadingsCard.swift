@@ -2,9 +2,8 @@ import Mechanism
 import SwiftUI
 
 /// The window's bottom right, as the web viewer's (step 79c): what the dials read, in
-/// Mechanism's `Readings` words, so both show the same text. ⌄ folds it to a pill. b1's angle is
-/// always shown here, as the Mac's corner label showed it; the web shows it only when switched
-/// on in Settings, a switch the Mac's Settings takes up in step 79d.
+/// Mechanism's `Readings` words, so both show the same text. ⌄ folds it to a pill. b1's angle
+/// only when switched on (`b1`, Settings → Calibration and resets), as on the web (step 79d).
 struct ReadingsCard: View {
     let viewer: Viewer
     /// Folded to a pill (`FloatingPanels` keeps it).
@@ -44,7 +43,7 @@ struct ReadingsCard: View {
                 row("Games", readings.games)
                 row("Saros", readings.saros)
                 row("Next eclipse", readings.nextEclipse)
-                row("b1", readings.b1)
+                if viewer.showsB1 { row("b1", readings.b1) }
             }
         }
         .frame(width: 266)

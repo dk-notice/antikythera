@@ -29,3 +29,7 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
   of history ("in the project this workflow came from…", "cost 57% less…"). The block is
   shared, so `scripts/check-docs.py` refuses an edit here: the fix goes to the template, with
   the owner's OK, and comes back with `/update-from-template`.
+- **`Setting.alternativesNote` no longer shown** (step 79d review, 2026-12-15): since the Mac's
+  Settings drawer took the web's order, neither app shows the line once under "Alternative
+  reconstructions"; WebCore's `ShownSettings` still hands it out. Remove both (and run
+  `Web/core/check.sh`).

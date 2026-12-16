@@ -21,7 +21,7 @@ wanted").
 
 ## How to use it
 
-**View → Age**, or the Settings panel's Light group. The choice is kept between launches.
+**View → Age**, or the Views drawer's Finish and age. The choice is kept between launches.
 
 ```
 .build/release/Antikythera --render used.png --view back --age used
@@ -65,7 +65,7 @@ record names it.
   `RenderScene.age`, and the swap and the worn flag in `FrameRenderer`, in the Renderer, whose
   finishes shader works out the wear (`wearSurface`) and darkens the recesses.
 - The switch: `LaunchOptions`, `ControlCommand` and `Viewer`, `SavedSettings`, the View menu and
-  `SettingsPanel`, `ExportRecord`, `Movie`, in App.
+  `ViewsDrawer`, `ExportRecord`, `Movie`, in App.
 - Tests: `AgeTests` (each age's color, Used's wear), `AgeColorTests` (only plain bronze ages);
   the switch in `ControlChannelTests`, `LaunchOptionsTests`, `SavedSettingsTests`,
   `ExportCreditTests`.

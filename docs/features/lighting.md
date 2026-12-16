@@ -40,7 +40,7 @@ The front at the epoch (`--render … --view front --date -204-05-12 --shadows o
 Ambient occlusion and shadows are both on by default. To turn either off (on a Mac where the
 window stutters):
 
-- View → Ambient Occlusion or View → Shadows, or the Settings panel's View tab, "Light";
+- View → Ambient Occlusion or View → Shadows, or the Settings drawer's Display;
 - `--occlusion off` or `--shadows off` for the window, `--render` and `--video`;
 - `scripts/control.sh occlusion off` or `scripts/control.sh shadows off` for a running window.
 
@@ -115,7 +115,7 @@ one slice a pass, and comparison samplers.
   studio image is (`StudioEnvironment`); `Supersampling`; the passes in
   `FrameRenderer.renderFrame`; the switches `RenderScene.occlusion` and `RenderScene.shadows`.
 - The switches, in App: `LaunchOptions`, `ControlCommand` and `Viewer`, the View menu and
-  `SettingsPanel`'s Light group, `SavedSettings`, `ExportRecord`; the passes for `--render` in
+  `SettingsDrawer`'s Display, `SavedSettings`, `ExportRecord`; the passes for `--render` in
   `AntikytheraMain` and for movies in `Movie`.
 - Tests: `AmbientOcclusionTests` (gaps darkened, a wall's foot on a made-up block and plate,
   slanted reflections, the cut, off, supersampling's brightness; drawn without shadows),

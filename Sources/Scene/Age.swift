@@ -15,7 +15,7 @@ public enum Age: String, Sendable, CaseIterable {
     /// little blotchy, its edges and teeth rubbed bright, its recesses darker.
     case used
 
-    /// The name shown in the menu and the Settings panel.
+    /// The name shown in the menu and the Views drawer.
     public var title: String {
         switch self {
         case .polished: "Freshly Polished"

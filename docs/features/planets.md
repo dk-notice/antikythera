@@ -50,8 +50,8 @@ Mars, Jupiter, Saturn and Venus bunched 38° to 45° past the Sun.*
 `--planet-calibration whole-tooth|exact` (whole-tooth by default) and `--dragon-hand on|off` (on
 by default, as in the 2021 model) work with the window, `--render`, `--video` and `--readout`; `--glyphs` and `--layout` refuse
 `--planet-calibration`, and `--dragon-hand` too, except `--layout --train`, which takes it (as do
-`--train` and `--connections`, as it changes which parts there are). In the window, the Settings panel switches both
-([window-and-commands.md](window-and-commands.md#the-settings-panel)). Over the control channel:
+`--train` and `--connections`, as it changes which parts there are). In the window, the Settings drawer switches both
+([window-and-commands.md](window-and-commands.md#the-drawers)). Over the control channel:
 
 ```
 scripts/control.sh planet-calibration exact   # reply: planet-calibration at the epoch, pin gears exactly
@@ -190,7 +190,7 @@ So on 7 December 2026, calibrated exactly, the rings read 7° (Mercury) to 32° 
 - **Calibrated at the epoch to JPL's sky,** pin gears to the nearest whole tooth by default, exact
   as a setting (owner, 2026-12-06). F2021 says only that each planet was set to the sky on a chosen
   date; whole teeth are what its gearing allows, so whole-tooth is the pure-2021 default and exact
-  an idealization, under Alternative reconstructions (owner, 2026-12-08). The step is one tooth of the pin gear (chosen): in FJ2012's
+  an idealization, among the alternatives (owner, 2026-12-08). The step is one tooth of the pin gear (chosen): in FJ2012's
   trains the pin gear meshes the fixed gear, so FJ2012 §3.9 steps by the fixed gear's teeth (Mars
   360°/79), but in the 2021 trains it meshes an idler, and re-meshing it there moves it a tooth of
   its own. Counted from conjunction, where the pin lies on the line through the pin gear's axis:

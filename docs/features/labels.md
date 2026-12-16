@@ -49,7 +49,7 @@ a few millimeters of face with the pointer passing through them, have no label.
 
 ## How to use it
 
-- In the window: View → Part Stamps (⌥⌘L), or the Settings panel's Part stamps group (the
+- In the window: View → Part Stamps (⌥⌘L), or the Views drawer's Part stamps (the
   command is still `labels`). In the
   web viewer: Views → Part stamps ([web-viewer.md](web-viewer.md)). Kept between
   launches. Zoom in to read the gears': their letters are 0.6 to 1 mm tall; the plates' are up to
@@ -131,7 +131,7 @@ shade of its part's tint.
 - Drawing: `GearLabels` (each gear's face, the darker material) and `PartLabels` (what stands on
   and in front of each plate's face), in Scene; `ScenePart.label`, `MechanismScene.labeled`.
 - The switch: `LaunchOptions`, `AntikytheraMain` and `Movie`, `ControlCommand` and `Viewer`,
-  `SavedSettings`, `SettingsPanel`, the View menu, in App.
+  `SavedSettings`, `ViewsDrawer`, the View menu, in App.
 - Tests: `GearLabelTextTests` (the text from the model's data), `GearLabelTests` (every gear
   labeled on each face, on its own metal and inside no other part, plates' and brackets' labels
   too, with every option set; labels going with their gears in one train, evidence, exploded and

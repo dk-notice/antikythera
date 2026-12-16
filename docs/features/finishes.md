@@ -23,7 +23,7 @@ less polished than the next (up to 3 % and 0.03 roughness), as no two sheets cam
 
 ## How to use it
 
-On by default. **View → Finishes**, or the Settings panel's Light group, turns them off; the
+On by default. **View → Finishes**, or the Views drawer's Finish and age, turns them off; the
 choice is kept between launches.
 
 ```
@@ -80,7 +80,7 @@ names it.
 - The marks, in the Renderer's finishes shader (`finishedSurface`), lit by the main shader with
   the part-frame position passed in `DrawUniforms`; `RenderScene.finishes` and `FrameRenderer`.
 - The switch: `LaunchOptions`, `ControlCommand` and `Viewer`, `SavedSettings`, the View menu and
-  `SettingsPanel`, `ExportRecord`, `Movie`, in App.
+  `ViewsDrawer`, `ExportRecord`, `Movie`, in App.
 - Tests: `FinishTests` (who gets what, one grain per board, the boards covering
   every face of their part without overlapping, flush plates scraped together, marks
   moving with their parts and faint in a whole view), `ReferenceImageTests` (the stored pictures,
