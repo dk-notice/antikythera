@@ -58,7 +58,7 @@ public struct GuideText: Sendable, Equatable {
     }
 
     /// The whole card as the `guide` command replies and the panel shows it: title, paragraphs,
-    /// then the live reading, one line each.
+    /// any note for the settings (`GuideCard.note`), then the live reading, one line each.
     public func card(_ card: GuideCard, at moment: Moment, options: ReconstructionOptions = .standard) -> String {
         [card.label, text(of: card), card.note(options: options) ?? "", card.reading(at: moment, options: options).joined(separator: "\n")].filter { !$0.isEmpty }.joined(separator: "\n\n")
     }
