@@ -12,7 +12,7 @@ import Renderer
     /// `guide saros` spotlights the Saros dial, opens the Guide drawer, turns the view to the back,
     /// and replies with the card and its reading; `guide off` draws the machine as before, frame
     /// for frame. Closing the drawer turns the guide off; `defaults` does too; an unknown card is
-    /// refused.
+    /// refused. While apart, the face is seen at Explode's angle.
     @Test func guideCommand() throws {
         let (renderer, scene) = try SharedScene.get()
         let viewer = Viewer(renderer: renderer, scene: scene, moment: Epoch.moment, view: .back)
@@ -33,6 +33,10 @@ import Renderer
         #expect(viewer.camera == OrbitCamera(.front))
         viewer.show(nil)
         #expect(viewer.guide == nil && viewer.drawer == nil)
+        // Apart, a card turns to its face at Explode's angle, so the layers still read.
+        _ = try run("explode 1")
+        _ = try run("guide saros")
+        #expect(viewer.camera == OrbitCamera(.back).angledFromFace())
         _ = try run("guide help")
         _ = try run("defaults")
         #expect(viewer.guide == nil)
