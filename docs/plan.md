@@ -39,7 +39,7 @@ Part 1 (steps 0–9b) built a first working version; Part 2 improves it in batch
   public release: the whole machine, frame, case and inscriptions included (owner, 2026-12-08).
 - **Order** (owner, 2026-12-08, revised 2026-12-10, 2026-12-12, 2026-12-13 and 2026-12-14): ship
   early; show how the parts work together; finish the machine; lock the design; materials and
-  light; the release; then the portable core and the web version, Explained, the fragments' scans, Film and the real sky. Why:
+  light; the release; then the portable core and the web version, Explained, the fragments' scans, the guided tour and the eclipse times. Why:
   - the release pipeline was the riskiest unknown, and every batch ships through it;
   - the frame moved every depth on the back, so what depends on where parts sit (the scans, the
     lighting, the guide's spotlights) comes after it;
@@ -47,8 +47,8 @@ Part 1 (steps 0–9b) built a first working version; Part 2 improves it in batch
     version exist (owner, 2026-12-12);
   - materials and light came before the release, so it and the web version start from the
     finished look (owner, 2026-12-13);
-  - guide mode describes dials the inscriptions batch drew; the guided tour needs the keyframed
-    camera.
+  - guide mode describes dials the inscriptions batch drew; the guided tour plays guide mode's
+    cards.
 
 ## Later batches
 
@@ -70,13 +70,6 @@ cover on its own goes to a light session (`docs/tweaks.md`).
   & Yan's models [BRU2020 Fig. 14], from the same tooth counts as the model, in a panel and as an
   SVG from the command line. Builds on step 18's single-train layout and step 17's text rather
   than doing them again.
-- **82 — See-through parts** (owner asked, 2026-12-08; planned, owner, 2026-12-10): the renderer
-  drawing parts translucent, so a spotlit dial (step 80) or one train shows with the rest ghosted
-  round it, and the exploded and cutaway views can keep their context. See-through materials
-  drawn after the solid ones; weighted blended order-independent transparency (McGuire & Bavoil
-  2013) where they overlap; the coverage kept in alpha for smooth edges, apart from a part's own
-  see-through amount. On both versions. Estimated at about one session. The ray tracer (not
-  scheduled) would need its own.
 - **83 — Batch-end checks and v1.2.**
 
 ### Batch 13 (v1.3) — The fragments' scans
@@ -94,59 +87,34 @@ proposal (`CLAUDE.md`, "Exposure").
   on the part's feature page, unless the owner dates it a blatant error (step 53).
 - **85 — Batch-end checks and v1.3.**
 
-### Batch 14 (v1.4) — Film
+### Batch 14 (v1.4) — The guided tour
 
-Video files are Mac only: the web version gets none unless asked (owner, 2026-12-10;
-`docs/ideas.md`). The timeline and the guided tour run in both versions; the tour is here, not
-in Explained, as it is built on step 86 (owner, 2026-12-10).
+One step before its checks, as batch 13. The keyframed camera and date timeline it was to be
+built on (step 86) were dropped (owner, 2026-12-16), so the tour plays guide mode instead and
+writes no movie.
 
-- **86 — A keyframed camera and date timeline** for videos, like Foldscape's timeline (today's
-  videos have a fixed or orbiting camera).
-- **87 — The guided tour:** on step 86's timeline, the camera moving to each of step 80's
-  spotlit dials and the date run to show it working, also written as a movie (owner,
-  2026-12-08).
+- **87 — The guided tour:** guide mode playing itself: the camera easing to each of step 80's
+  spotlit dials in turn and the date run to show it working, in both versions; no movie file
+  (owner, 2026-12-16, when step 86 was dropped).
 - **88 — Batch-end checks and v1.4.**
 
-### Batch 15 (v1.5) — The real sky
+### Batch 15 (v1.5) — Eclipse times
 
-- **89 — True-sky overlay** (owner's request, 2026-12-06; owner, 2026-12-10: wanted): ghost
-  markers on the front rings for where the Sun, Moon and planets really were, beside the
-  machine's pointers, labeled modern, and optionally the real eclipses beside the Saros glyphs,
-  so the machine's errors show as it runs. On both versions.
-  - `ModernSky` only, which Mechanism may not import. From its formulas (Standish's planets,
-    good to under 0.3° over 3000 BC to AD 3000 [S1992]) plus the Sun's and Moon's main periodic
-    terms [M1998 ch.25, ch.47], not VSOP87 or ELP: the machine's errors are whole degrees.
-    Before about 500 BC the uncertainty in Earth's rotation (ΔT) blurs the Moon by a fraction of
-    a degree.
-  - With it, the machine's error in numbers (owner, 2026-12-10): each body's signed difference,
-    machine minus sky, in degrees ("Sun +0.6°, Moon −1.9°"), labeled modern, beside the markers
-    and on the command line (`--readout` with the overlay's option); none outside 3000 BC–AD
-    3000, as with Re-anchor (`Anchoring`). Tested within the error bands the sky tests already
-    use.
 - **90 — Eclipse glyph times by the ZigZag Model** [F2014; F2014-SI, in hand], tested to about
   2.5 h rms. Under the design lock the hours go in the readout and labels.
   To settle: drawing them on the glyphs changes locked markings, so it needs the owner's OK at
   this step's proposal.
-- **91 — Modern aids for the viewer's location** (owner, 2026-12-07); needs 89 (the modern sky)
-  and 90 (glyph hours). A city-level location, typed in or from macOS Location Services, never
-  stored in the repository (it is public). It drives clearly labeled modern aids, not the
-  machine: the gearing computes geocentric directions, so no dial or pointer changes with place.
-  - Taken: dates and times in the local time zone (cheap); the glyph hours for the viewer's
-    longitude (modest); which predicted lunar eclipses were visible there, the Moon above the
-    horizon (needs more of `ModernSky`); the Parapegma's star dates for the viewer's latitude.
-  - Not taken: solar eclipse visibility (narrow tracks; only 210–149 BC is committed); making
-    the machine itself "work for" a place (its calendar and games are Greek customs, and
-    recomputing them would make it a modern planetarium).
 - **92 — Batch-end checks and v1.5.**
 
 ## Not scheduled
 
-- Ray tracing from Lepine, as a Mac-only extra (owner, 2026-12-10: moved out of Real light, since
-  WebGPU has none): bronze reflecting bronze, the stones' sparkle; it would honor the cutaway
-  defined in step 19b.
 - The education piece: writing, not the app.
-- Switchable reconstructions and the uneven zodiac: not wanted, as they add parts and markings
-  to the locked design (owner, 2026-12-12).
+
+Dropped at the plan review (owner, 2026-12-16), not to be planned again without a new reason:
+see-through parts (step 82), the keyframed camera and date timeline (86), the true-sky overlay
+(89), modern aids for the viewer's location (91) and ray tracing; and the parked ideas of
+restored index letters on the zodiac, more of the engraver's letter forms, reversed-Z depth and
+video export on the web.
 
 ## Finished batches
 

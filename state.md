@@ -291,7 +291,7 @@ Changes to how we work that aren't specific to this project, to copy back into
 | `docs/ideas.md`, `docs/bugs.md`, `docs/tweaks.md` | Parked ideas, known bugs, tiny changes |
 | `ASSETS.md` | Outside material, its license, where the papers in `reference/` come from, and reading them |
 | `CHANGELOG.md` | What each version adds; its section is the release's notes |
-| Sister projects | Lepine (`dk-notice/lepine`, beside this project): the renderer's source, and for anything more of it (ray tracing). Foldscape (`dk-notice/foldscape`): the model for video |
+| Sister projects | Lepine (`dk-notice/lepine`, beside this project): the renderer's source. Foldscape (`dk-notice/foldscape`): the model for video |
 
 ## Machine setup
 

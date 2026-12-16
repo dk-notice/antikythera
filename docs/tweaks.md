@@ -39,3 +39,6 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
 - **Fragment D's letters fade on the Planets card** (2026-12-15, the guide spotlight fix): the
   card lights the D-plate, so its letters fade into it by the rule for markings; the owner hasn't
   said whether they should stay lit instead (one line in `GuideCard.lit`).
+- **`Spotlight.swift`'s comment names step 82** (2026-12-16, the plan review): its doc comment
+  says see-through is step 82's; that step was dropped (owner, 2026-12-16). Reword it as the
+  feature pages were.

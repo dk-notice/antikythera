@@ -136,8 +136,8 @@ launches).
   bar, its fork; with k2, the bridge over k2, its lug, e4's ring and the piece that closed k2's
   slot; with d1, the bridge over d1 (support and top); with e3, the block beside k1 and its peg;
   with each superior planet's stud, the pin across its end.
-- Parts not in the train are hidden, not dimmed: the renderer draws nothing see-through. A ghosted
-  look is step 82 in [plan.md](../plan.md).
+- Parts not in the train are hidden, not dimmed: the renderer draws nothing see-through (dropped
+  from the plan, owner, 2026-12-16).
 - A back pointer is shown without its dial's scale: the back scales are one part on the back plate,
   which no train carries. The same holds for the front dial's scales.
 - From the front, a planet's ring (and from either face, the Circular Plate) covers its gears; hide

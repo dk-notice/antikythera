@@ -35,13 +35,6 @@ worth keeping goes in the feature page's "Decisions".
     the lower back dial, though "the remains of these parts do not extend far enough to provide
     firm evidence" [W2005a]; the model holds only f by the back plate (owner, 2026-12-10). Not
     a request to reopen.
-- **Restored index letters on the zodiac** (owner, 2026-12-10: parked, probably not wanted; from
-  a review of the markings): only the 13 letters surviving on Fragment C are drawn. IAM2016 (§3,
-  on the dates of the star events) says the Parapegma keeps complete degree numbers for five
-  events in Aries, Taurus and Gemini (PP1 col. ii); a letter stands at its degree, so those
-  could be drawn on the zodiac as restored. Not checked: whether each of those lines also keeps
-  its index letter.
-
 ## Look
 
 - **Front and back side by side** (owner, 2026-12-10: parked; asked at the web batches'
@@ -69,25 +62,6 @@ worth keeping goes in the feature page's "Decisions".
   ([labels.md](features/labels.md)), whose letters are 0.6 to 1 mm (up to 3 mm on the plates). With about 70 gears they would
   crowd the view, so best for one train, or the parts near the pointer. The renderer has no 2D
   overlay yet; text drawn over the frame as the date caption is (`DateCaption`) is one way.
-- **Ray tracing** (not scheduled, Mac only: `docs/plan.md`, owner, 2026-12-10)**,** as in Lepine: bronze reflecting bronze, the stones' sparkle. The only way to get it: a reflection capture from the mechanism's center was planned for step 59 and dropped (owner, 2026-12-13), since from there it sees only the inside of b1 and the plates.
-- **More of the engraver's letter forms** (step 27c): IAM2016 §2.4 notes the Front Cover's two
-  forms of Ξ (three strokes, or three crossed by a vertical, used for numerals and on the
-  zodiac), sigmas with diverging or parallel strokes, small raised omicrons, imitation serifs, and
-  a likely cursive omega in the Back Plate Inscription's line 4 (typed Ω by the edition). Drawing
-  them would mean typing which form stands where, letter by letter, beyond the editions' text
-  ([lettering.md](features/lettering.md)).
-
-- **Reversed-Z depth, or a nearer near plane** (Gemini review, 2026-12-13): with near 1 mm and
-  far 5000 mm (`OrbitCamera.swift`) one depth step is 0.05 mm, the engravings' relief, at
-  916 mm, and 0.09 mm at the farthest zoom (1200 mm), where a pixel is about 0.4 mm and the
-  lines are already below a pixel. No z-fighting seen. Reversed-Z works in WebGPU too; worth it
-  only if something flickers far out.
-
-## Video
-
-- **Video export in the web version** (owner, 2026-12-10: not now): movies made in the browser,
-  with its own video encoder (WebCodecs); the Film batch stays Mac-only until asked.
-
 ## Outreach and education
 
 - Education piece: story, timeline, fun facts and images for lay readers. Sourced outline in

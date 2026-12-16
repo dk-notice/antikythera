@@ -465,7 +465,7 @@ and orbits about the point panned to.
   the hand resets); the drawers split the same way since step 79d. The Mechanism menu gives the steps and Run no keys, so the date field keeps
   its arrows.
 - Lepine's studio-lit drawing, its ambient occlusion and its shadow maps are adapted; its ray tracing and depth of
-  field are not (owner, 2026-12-06; ray tracing under "Not scheduled" in `docs/plan.md`).
+  field are not (owner, 2026-12-06; ray tracing dropped from the plan, owner, 2026-12-16).
 - Edges smoothed by 4× multisampling rather than Lepine's temporal antialiasing: it needs no
   history between frames, so a window frame and `capture` are drawn the same way (step 1); a
   still averages 8 shifted passes on top (step 59).
