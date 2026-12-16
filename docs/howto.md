@@ -461,6 +461,13 @@ result (`same` for each check); the Linux CI runs it on every push. A new settin
 Settings drawer also gets its link name in that file's `SETTINGS`
 ([web-viewer.md](features/web-viewer.md#decisions)).
 
+### Checking the assembled site
+
+After changing a script in `Web/`, `Web/index.html` or `Web/assemble-site.sh`, run
+`Web/assemble-site.sh build/site` and then `node Web/check-site.mjs build/site`: every script,
+the page's own included, parses, and every module it imports is in the site. The Linux CI runs
+it on every push before publishing; it doesn't compile the shaders ("Checking the web renderer").
+
 ### Checking the web renderer
 
 Before merging a change to the web renderer, to the Metal shaders it copies, or to what WebCore

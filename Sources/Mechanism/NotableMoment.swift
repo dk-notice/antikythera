@@ -42,7 +42,12 @@ public enum NotableMoment: String, CaseIterable, Sendable {
     /// Nil when there is none before the latest date shown, or when the Saros pointer, left to
     /// be reset by hand, will be standing stopped at its slot's end when the eclipse comes.
     public func next(after moment: Moment, options: ReconstructionOptions = .standard) -> Moment? {
-        guard let event = event(after: moment, options: options) else { return nil }
+        event(after: moment, options: options).flatMap { shown(for: $0, after: moment) }
+    }
+
+    /// The moment to show for `event`, found after `moment`, as `next(after:)` gives it: for a
+    /// list that names the event's own day without searching twice.
+    public func shown(for event: Moment, after moment: Moment) -> Moment? {
         let early = event.adding(days: Fraction(-lead))
         let shown = moment < early ? early : event
         return ShownDates.problem(with: shown) == nil ? shown : nil

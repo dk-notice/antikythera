@@ -23,6 +23,7 @@ The web version, and the Mac's looks and words brought in line with it. New sinc
 - The View menu's and Settings panel's Colors are now Evidence, and Labels Part Stamps, as on
   the web; the commands and options keep their names.
 
+## v1.0.1
 
 The same mechanism, with its core made ready for a web version. New since v1.0:
 

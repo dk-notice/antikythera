@@ -396,9 +396,9 @@ window (4080 × 2316). The iPhone: an iPhone 18 Pro on battery, Low Power Mode o
 - **Found by the mechanism, in Mechanism** (in the step-78b plan the owner approved, 2026-12-15): no eclipse table or
   ephemeris ships, and the Mac can use the same search; no Mac command or menu yet;
   the Mac takes it up in a later step (owner, 2026-12-15).
-- **The eclipse moments count the glyph in the current cell** while its full or new moon is
-  still to come (step 78b): skipping it, as the readings card does, would send "next lunar
-  eclipse" past one a week away.
+- **The eclipse moments and the readings card count the glyph in the current cell** while its
+  full or new moon is still to come (step 78b; the card since step 79): skipping it would send
+  "next lunar eclipse" past one a week away (`ReadingsTests`).
 - **Nothing a moment changes is kept** (step 78b): the Moon's motion takes the back plate off and
   205 BC sets Faithful, but a jump is not a choice, so the next visit opens as the visitor left
   their own settings.

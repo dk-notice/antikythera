@@ -24,7 +24,7 @@ import Testing
 
     /// 2026 Dec 20, faithful: the pointer stands in cell 161 already, whose lunar glyph's full
     /// moon, Dec 31, is still ahead, so the card names it, as Moments' next lunar eclipse does;
-    /// on 2027 Jan 5, still in cell 161 but past that day, it names the glyph after.
+    /// on 2027 Jan 5, still in cell 161 but past that day, it names the glyph after, in cell 166.
     @Test func namesTheGlyphThePointerStandsInUntilItsDay() throws {
         let before = try #require(CalendarDate("2026-12-20")).moment
         #expect(Readings(at: before).saros == "Cell 161 of 223")
@@ -32,13 +32,8 @@ import Testing
         #expect(NotableMoment.lunarEclipse.next(after: before).map { Readings.day($0) } == "AD 2026 Dec 31")
         let after = try #require(CalendarDate("2027-01-05")).moment
         #expect(Readings(at: after).saros == "Cell 161 of 223")
-        let (glyph, cycle) = EclipseGlyphs.next(after: 161, at: after)
-        #expect(glyph.cell != 161)
-        let expected = [
-            glyph.isLunar ? "Lunar, \(Readings.day(EclipseGlyphs.fullMoon(inCell: glyph.cell, cycle: cycle)))" : nil,
-            glyph.isSolar ? "Solar, \(Readings.day(EclipseGlyphs.newMoon(inCell: glyph.cell, cycle: cycle)))" : nil,
-        ].compactMap { $0 }.joined(separator: "; ")
-        #expect(Readings(at: after).nextEclipse == expected)
+        // The readout there: next saros glyph Η Ξ2 in cell 166, new moon 2027-06-11.
+        #expect(Readings(at: after).nextEclipse == "Solar, AD 2027 Jun 11")
     }
 
     /// Under the manual reset, long after it, both spiral pointers stand stopped at their slots'

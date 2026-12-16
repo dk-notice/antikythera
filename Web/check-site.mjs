@@ -56,9 +56,12 @@ report(`every script parses: ${sources.length}`, unparsed);
 // Every relative import, static or dynamic, names a file in the site.
 const missing = [];
 for (const source of sources) {
-    const imports = [...source.text.matchAll(/(?:\bfrom\s*|\bimport\s*\(\s*|\bimport\s+)['"](\.{1,2}\/[^'"]+)['"]/g)];
+    // Comments out first, so a path named in one isn't taken for an import.
+    const code = source.text.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:'"`])\/\/.*$/gm, '$1');
+    const imports = [...code.matchAll(/(?:\bfrom\s*|\bimport\s*\(\s*|\bimport\s+)['"](\.{1,2}\/[^'"]+)['"]/g)];
     for (const [, path] of imports) {
-        if (!existsSync(join(dirname(source.file), path))) missing.push(`${source.name} imports ${path}`);
+        const file = path.replace(/[?#].*$/, '');
+        if (!existsSync(join(dirname(source.file), file))) missing.push(`${source.name} imports ${path}`);
     }
 }
 report('every module imported is in the site', missing);
