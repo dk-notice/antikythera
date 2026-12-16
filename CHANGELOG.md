@@ -3,7 +3,26 @@
 What each version adds. `scripts/publish-release.sh` puts a version's section in its GitHub
 release notes.
 
-## v1.0.1
+## v1.1
+
+The web version, and the Mac's looks and words brought in line with it. New since v1.0.1:
+
+- **The web version** at [dk-notice.github.io/antikythera](https://dk-notice.github.io/antikythera/),
+  in a browser with WebGPU: the same mechanism from the same code, built to WebAssembly and lit
+  as on the Mac. It opens live at today, set to today's sky, with a time bar (the date, Play,
+  the crank, a speed slider), Moments (the next full and new moon, eclipse, Olympic Games and
+  Mars turning back, as the mechanism predicts them), a readings card and a phone layout;
+  every reconstruction setting, kept between visits and shared by link; and the views: the
+  plates peeled back, the evidence looks, one train, the exploded view, the cutaway and the part
+  stamps. The website counts visits with GoatCounter, with no cookies; the Mac app sends nothing.
+- Bronze is the default look: the whole machine in used bronze, with the crank's wooden knob in
+  cedar. Mark Hypothetical and By Evidence give every part its evidence class's colors.
+- The used bronze's rubbed wear fades in on curved surfaces instead of ending in a hard edge.
+- The Moon phase cylinder can be hidden (View → Plates, `cylinder` in `--plates`) to show the
+  phase gearing under it.
+- The View menu's and Settings panel's Colors are now Evidence, and Labels Part Stamps, as on
+  the web; the commands and options keep their names.
+
 
 The same mechanism, with its core made ready for a web version. New since v1.0:
 

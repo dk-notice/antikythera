@@ -21,14 +21,14 @@ outside models or images of the mechanism are included.
 
 ## Download
 
-**[Antikythera v1.0.1](https://github.com/dk-notice/antikythera/releases/tag/v1.0.1)**: download
-`Antikythera-v1.0.1.zip`, open it, and move `Antikythera.app` to Applications. It runs on any Mac
+**[Antikythera v1.1](https://github.com/dk-notice/antikythera/releases/tag/v1.1)**: download
+`Antikythera-v1.1.zip`, open it, and move `Antikythera.app` to Applications. It runs on any Mac
 with Apple silicon (M1 and later) and macOS 15 or later. The app is signed and notarized by
 Apple, so macOS asks once, the first time, whether to open an app downloaded from the internet.
 What each version adds: [CHANGELOG.md](CHANGELOG.md).
 
-**In a browser:** [dk-notice.github.io/antikythera](https://dk-notice.github.io/antikythera/), a
-web version in progress, in a browser with WebGPU (checked in Chrome): the same mechanism,
+**In a browser:** [dk-notice.github.io/antikythera](https://dk-notice.github.io/antikythera/), the
+web version, in a browser with WebGPU (checked in Chrome): the same mechanism,
 opening live at today and set to today's sky, with a time bar, Moments (the next full moon,
 eclipse, Olympic Games, Mars turning back, as the mechanism predicts them), a readings card, a phone layout,
 every reconstruction setting, kept between visits and shared by link, and the views: the
@@ -38,7 +38,7 @@ The website counts visits with [GoatCounter](https://www.goatcounter.com), with 
 receives the page's address, title, the referring site, screen size, browser and rough
 country. The Mac app sends nothing.
 
-**Status:** an update of the first full release (v1.0.1). The whole mechanism works, front and back, and the
+**Status:** the first full release with its web version (v1.1). The whole mechanism works, front and back, and the
 inscriptions are drawn: the Front Cover, Back Cover, Parapegma and Back Plate inscriptions, the
 dials' words and the planets' ring markings, with the Earth's dome on the Moon phase cylinder.
 Every part has been checked against the published evidence, and the design is locked.
