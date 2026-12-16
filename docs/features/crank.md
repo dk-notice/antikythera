@@ -5,7 +5,7 @@
 The mechanism was driven by hand through an axle out of its right-hand side. On it sat a1, a
 48-tooth crown gear meshing with the main drive wheel b1. The app draws a1, the axle and a turned
 and fluted knob pinned on the axle's end, all turning with the date. The knob is wood by default, bronze as a
-setting. You turn it with a knob on the control bar or the
+setting. You turn it with a knob on the time bar or the
 `crank` command: one turn moves the date 48/223 of b1's 365¼-day turn, 17532/223 days, about
 78.6, so 223 turns are exactly 48 years.
 
@@ -19,7 +19,7 @@ back,front,circular,display,main`, then `epoch`, `view side`, `camera 50 15 170 
 
 ## How to use it
 
-In the window, drag round the knob on the control bar: clockwise goes forward. The 3D knob's flutes
+In the window, drag round the knob on the time bar: clockwise goes forward. The 3D knob's flutes
 and pin, and the bar knob's dot, turn with a1, whatever moves the date. Settings → Crank knob picks turned
 wood or turned bronze (`knob wood|bronze`, `--knob` for the window, pictures and movies). Side (on the bar, `view side`, `--view side`)
 looks at the right side, where the crank turns face on. From a script:
@@ -93,7 +93,7 @@ overflow.
 
 a1, its turns, the date per turn and the parts' places and sizes are `Crank`, in Mechanism.
 Shaped, in Geometry, by `CrownGearShape` (a1) and `TurnedShape` (the knob, a profile spun round
-its axis); placed for a moment by `CrankParts`, in Scene. The control bar's knob is `CrankKnob`,
+its axis); placed for a moment by `CrankParts`, in Scene. The time bar's knob is `CrankKnob`,
 in App.
 
 Tests: `CrankTests` (a1's 223/48 turns and 17532/223 days a turn, exactly; a1's tips in b1's
@@ -147,7 +147,7 @@ crank at their edge).
   it all but vanished against the wall (step 48). First a pale boxwood; cedar since
   2026-12-14 (owner: a little darker, not as dark as the case).
   The parts and the command are still called "the crank", as the papers speak of cranking it.
-- Turned from a knob on the control bar, not by grabbing the 3D handle, whose axle is horizontal
+- Turned from a knob on the time bar, not by grabbing the 3D handle, whose axle is horizontal
   and turns edge-on in the front and back views (owner, 2026-12-07); a Side view added to watch it
   (owner, 2026-12-07).
 - a1's fittings at the sizes Fragment A's CT gives, not Price's: the socket 6.0 × 9.0 mm in place

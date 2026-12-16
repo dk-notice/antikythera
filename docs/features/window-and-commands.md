@@ -2,12 +2,25 @@
 
 ## What it does
 
-The app shows the mechanism in a window, lit by a photographed studio, at a chosen moment, with
-the date and b1's angle in the bottom left corner. Drag to orbit, shift-drag or right-drag to pan,
-scroll or pinch to zoom. A
-control bar along the bottom picks the face or the Side, moves the date, jumps to a moment worth
-seeing, turns the crank ([crank.md](crank.md)) and runs the mechanism on by itself, and its Settings
-button opens a panel down the window's right side, in two tabs: View (the evidence look and hiding the hypothetical parts, the plates,
+The app shows the mechanism in a window, lit by a photographed studio, at a chosen moment. Drag
+to orbit, shift-drag or right-drag to pan, scroll or pinch to zoom. Panels float over it in the
+web viewer's layout and words ([web-viewer.md](web-viewer.md), step 79c):
+
+- **Top left:** the title, how the dials are set ("As the 2021 model sets them: geared on from 205
+  BC, drifting from the sky", or "Set to the sky of …" when re-anchored), and the look's key, By
+  Evidence's three colors as swatches; under the manual reset or leap step, a warning when a
+  pointer waits for its reset or a ring is off; while one train is shown, a pill naming it, whose
+  ✕ shows every part again.
+- **Top right:** Settings.
+- **Bottom left:** Front, Back, Side, ¾ (three-quarter), Explode, Greek | English.
+- **Bottom center:** the time bar (below): Live, the date with its steps, Play/Pause, the crank
+  ([crank.md](crank.md)), the speed slider and Moments. ⌄ folds it to a pill with the date.
+- **Bottom right:** the readings card: the Moon's phase, the Sun's sign and degree, the Metonic
+  year and month, the Games year and festivals, the Saros cell, the next eclipse glyph's date
+  and b1's angle, in the web's words (Mechanism's `Readings`). ⌄ folds it to a pill.
+
+When the bottom three don't fit on one line, the side ones step up above the time bar, as on the
+web. Settings opens a panel down the window's right side, in two tabs: View (the evidence look and hiding the hypothetical parts, the plates,
 the one train shown, the part stamps, the lettering, the light: ambient occlusion, shadows, finishes
 and age, and the ways of looking inside) and Mechanism (every reconstruction
 option). The View menu has the same view settings, and the Mechanism menu the date and the
@@ -41,23 +54,25 @@ own. The window also takes `--date`, `--view front|back|side|three-quarter`, `--
 hidden) and `--defaults` (below, "Saved settings"). The full list is the usage text a bad option
 prints (`LaunchOptions.usage`).
 
-### The control bar and keys
+### The panels and keys
 
 | Control | Does | Command |
 |---|---|---|
-| Front, Back, Side | look at a face, or at the right side where the crank comes out | `view front`, `view back`, `view side` |
-| − Year, − Month, − Day, Day +, Month +, Year + | step the date | `step -1 year` … `step 1 year` |
+| Front, Back, Side, ¾ | look at a face, at the right side where the crank comes out, or at the whole case at an angle; pressed while the camera is headed there | `view front\|back\|side\|three-quarter` |
+| Explode | take the plates and gears apart, or put them together | `explode 1`, `explode 0` |
+| Greek, English | the dials' words | `lettering greek\|english` |
+| Live | follow the clock: now, then on a second a second (a red dot shows it); any other move of the date, Play, Pause or the slider ends it | `live` |
+| −Y, −M, −D, +D, +M, +Y | step the date a year, a month or a day | `step -1 year` … `step 1 year` |
 | the date field | type a date in UT and press Return; Escape or a click elsewhere drops it; a date it can't read turns its border red | `date <date>` |
-| Now | the clock's moment | `now` |
-| Epoch | the epoch, 205 BC May 12 13:21 UT: the first full moon of the Saros dial, where the dials start | `epoch` |
-| Moments | a menu of dates worth seeing (below, "Moments") | `jump <line>` |
+| Play/Pause | run at the last speed (1 week a second forward at first), or stop | `run <last speed>`, `stop` |
 | the crank knob | drag round it, clockwise to go forward: a turn is 78.6 days ([crank.md](crank.md)) | `crank <turns>` |
-| ◀ ❚❚ ▶ | run backwards, stop, run forwards | `run -<speed>`, `stop`, `run <speed>` |
-| the speed menu | 1 hour, 1 day, 1 week, 30 days or 1 year a second; picking one runs at it, in the last run's direction | `run <days a second>` |
+| the speed slider | Paused in the middle; 1 day, 1 week, 30 days or 1 year a second either way. Its words say the speed, Paused, Live, or Running for a speed off its stops (`run 1/24`) | `run <days a second>`, `stop` |
+| Moments | a menu of dates worth seeing (below, "Moments") | `jump <line>` |
+| ⌄ on the time bar or the readings card | fold it to a pill; the pill's ⌃ opens it again | none |
 | ←, → (⇧ for a month) | step a day (a month) | `step ±1 day`, `step ±1 month` |
 | space | run at the last speed, or stop | `run <last speed>`, `stop` |
 | Settings (⌃⌘I, View → Show Settings) | show or hide the Settings panel | none: `--settings` at launch |
-| View → Hide Control Bar (⌥⌘B) | hide or show the bar itself; the date label stays at the bottom left, the menus and keys still work, and the bar comes back at the next launch | none: `--no-bar` at launch |
+| View → Hide Control Bar (⌥⌘B) | hide or show the time bar; the other panels, the menus and keys still work, and the bar comes back at the next launch | none: `--no-bar` at launch |
 
 ### The menus
 
@@ -92,7 +107,7 @@ there. Far past the latest year the gear trains' 128-bit arithmetic would overfl
 
 ### Moments
 
-The Moments menu, in the menu bar and on the control bar, is the web viewer's list
+The Moments menu, in the menu bar and on the time bar, is the web viewer's list
 ([web-viewer.md](web-viewer.md)), each found line with its day: Today; the next full moon and new
 moon (front); the next lunar and solar eclipse (back); 205 BC, the epoch (front, the time set
 Faithful); the next Olympic Games (back); Mars turning retrograde (front, a month before, running
@@ -301,13 +316,15 @@ and orbits about the point panned to.
   bytes is refused, not run; the socket file is the user's alone (`0600`), whatever the umask; a client that hangs up early can't stop the app; a second window can't take over a socket a window is still listening on.
 - **Capture** draws the window's current scene again, offscreen, at the window's size in pixels
   (2560 × 1600 for a 1280 × 800 window on a Retina screen), through the same renderer: the same
-  picture as the window, without the date label.
+  picture as the window, without the floating panels.
 
 ## Files
 
 - In App: `AntikytheraMain` (the entry and the command-line outputs), `LaunchOptions`,
-  `AntikytheraApp` (the window, the date label and the menus), `MechanismView`, `Viewer`,
-  `ControlCommand`, `ControlChannel`, `OrbitCamera`, `ControlBar`, `MomentsMenu`, `CrankKnob`, `SettingsPanel`,
+  `AntikytheraApp` (the window and the menus), `MechanismView`, `Viewer`,
+  `ControlCommand`, `ControlChannel`, `OrbitCamera`, the floating panels (`FloatingPanels`,
+  `TitleCorner`, `ViewButtons`, `TimeBar`, `ReadingsCard`, their look in `GlassPanel`),
+  `MomentsMenu`, `CrankKnob`, `SettingsPanel`,
   `SavedSettings`, `DateKeys`, `Running`, `AboutPanel` (the version, the About
   panel, `--version`; the credits are Mechanism's `Credits`); the Settings panel's words and the
   rules for switching to by hand are Mechanism's (`Setting`), shared with the web's drawer; the
@@ -332,8 +349,11 @@ and orbits about the point panned to.
 ## Known limits
 
 - One window.
-- The Settings panel and the control bar can't be shown or hidden over the control channel, only
-  at launch (`--settings`, `--no-bar`) and in the window; `capture` shows neither.
+- The Settings panel and the time bar can't be shown or hidden over the control channel, only
+  at launch (`--settings`, `--no-bar`) and in the window; `capture` shows neither, nor any
+  floating panel, and the folds are not kept between launches.
+- The readings card always shows b1's angle; the web shows it only when switched on in Settings,
+  a switch the Mac takes up with the Views and Settings drawers (step 79d).
 - With the manual pointer reset saved, `--last-reset <date>` on its own is refused: the command
   line is checked alone first, so it still needs `--pointer-reset manual` (`--last-leap-step` the
   same, and `--sun-distance` with Carman & Di Cocco saved still needs `--moon-phase
@@ -343,16 +363,18 @@ and orbits about the point panned to.
 - The date field reads the historians' form with the year first or last: `5 May 12` is read as
   AD 5 May 12, not 5 May AD 12. An era must stand next to the year, so `5 May 12 BC` is refused
   rather than read as 5 BC May 12 (step 14).
-- While running, the label and the date field are redrawn every frame.
-- `capture` doesn't include the date label. It adds the credit and record of every exported
+- While running, the panels' date, readings and slider are redrawn every frame.
+- `capture` doesn't include the floating panels. It adds the credit and record of every exported
   picture ([export-credit.md](export-credit.md)), unless the window was started with `--credit off` (which covers `capture` only, not the
   window's movies).
 - Not verified by a test, only by hand: the idle window drawing again after a change (checked
   2026-12-13: view, lettering and explode reached the screen); clicking the Settings panel's controls other than the
   Alternative reconstructions row (Restore Defaults among them), and how the panel and its two
   tabs look and read; how dragging, shift-dragging, right-dragging, scrolling and pinching feel (the crank knob
-  too), and how a camera move's easing feels; the date label's look ("Reset needed" and "Calendar
-  ring off" included); the View, Mechanism and Moments menus' items and the bar's Moments button
+  too), and how a camera move's easing feels; the floating panels' look and clicks (checked by
+  screenshot at step 79c: Live, the slider, Play/Pause, folding, the train pill's ✕, Explode,
+  the narrow layout; "Reset needed" and "Calendar ring off" not seen); the View, Mechanism and
+  Moments menus' items and the time bar's Moments button
   (each runs a command the tests cover); whether the bronze and the studio
   light look right to the eye.
 
@@ -375,6 +397,18 @@ and orbits about the point panned to.
   `explode` always has; `CameraMoveTests` drives it with the test's clock.
 - **`view three-quarter`** (recommended, owner OK'd, 2026-12-15, step 79b): without it, once
   Front is clicked the opening view is reached only by dragging; the web takes the same word.
+- **The web's layout on the Mac** (owner, 2026-12-15; step 79c): the window's panels are the web
+  viewer's corners, time bar and readings card, in SwiftUI, every control still a
+  `ControlCommand`. The Mac-only controls stay on the panels too (owner, 2026-12-15): Side and ¾
+  beside Front and Back, the day, month and year steps beside the date. The web's speed slider
+  replaced the speed menu and three play buttons, and Play starts at 1 week a second, as the
+  web's (recommended, owner OK'd, 2026-12-15). Now and Epoch left the bar for Live and the
+  Moments' 205 BC (both still in the Mechanism menu). The side panels step up by their own
+  sizes (SwiftUI's ViewThatFits), not a fixed width as the web's 1440 px, so the Settings panel open
+  is allowed for. The Views and Settings drawers are step 79d.
+- **Live is a command** (step 79c): `live` shows now and runs a second a second, and any other
+  move of the date ends it, as the web's Live; the shared Moments' Today runs it, so Today goes
+  Live on both, and the web takes the same word.
 - **Moments are lines of commands, shared** (step 79b, from the step-79 review): the list,
   each line's commands as the control channel's words, and the Layers presets' plate sets are
   Scene's (`MomentLine`, `Plate.Layers`, `Plate.fromFront`), so the Mac and the web run the
@@ -398,9 +432,9 @@ and orbits about the point panned to.
   of the 2021 model. Opening the row is not a command or a saved setting, as showing the panel isn't.
 - Showing or hiding the panel is not a command: it changes how the window looks, not what it shows,
   and every setting inside it is one (step 8b). `--settings` opens it at launch, so the panel can
-  be looked at without clicking. Hiding the control bar is the same kind of switch, with
-  `--no-bar` at launch; the Settings button stays on the bar, and with the bar hidden the panel
-  is reached by View → Show Settings or ⌃⌘I, the shortcut Foldscape uses (owner, 2026-12-07).
+  be looked at without clicking. Hiding the time bar is the same kind of switch, with
+  `--no-bar` at launch; the Settings button is at the top right, and also reached by View → Show
+  Settings or ⌃⌘I, the shortcut Foldscape uses (owner, 2026-12-07).
 - **Two menus and two tabs** (owner, 2026-12-10; step 55): the View menu holds how the machine is
   seen, in groups (faces; evidence and hypothetical parts; what is drawn; the ways inside; the
   window's panel and bar), and a Mechanism menu the actions on the machine (the date, running,

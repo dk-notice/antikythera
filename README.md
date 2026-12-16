@@ -87,20 +87,24 @@ What comes next: [the plan](docs/plan.md).
 
 ## Using it
 
-The bar along the window's bottom picks the face (Front, Back) or the Side, where the crank comes
-out; steps the date a day, a month or a year either way; takes a typed date (`205 BC May 12
-13:21` or `-204-05-12T13:21`); jumps to Now, to the epoch (205 BC May 12, where the dials start) or to a
-moment worth seeing (Moments, below); turns the crank (drag round its knob: a turn is 78.6
-days); and runs the mechanism on, forwards or backwards, from an hour to a year a second. Keys:
+The window has the web version's panels. At the top left, how the dials are set and the look's
+key; at the bottom left, the face (Front, Back, the Side where the crank comes out, or ¾ for the
+whole case at an angle), Explode, and Greek or English on the dials; at the bottom right, the
+readings card (the Moon's phase, the Sun's sign, the Metonic, Games and Saros dials, the next
+eclipse, b1's angle). The time bar along the bottom follows the clock (Live); steps the date a
+day, a month or a year either way; takes a typed date (`205 BC May 12 13:21` or
+`-204-05-12T13:21`); jumps to a moment worth seeing (Moments, below); turns the crank (drag
+round its knob: a turn is 78.6 days); and plays or pauses, its slider running the mechanism on,
+forwards or backwards, from a day to a year a second. The bar and the card each fold to a pill. Keys:
 ←/→ a day, ⇧←/⇧→ a month, space runs or stops. The window opens at a three-quarter view of the
 whole case; drag to orbit, shift-drag or right-drag to pan, scroll or pinch to zoom.
 
-- **Moments:** the bar's Moments button or the Moments menu, as on the web: Today, the next full
+- **Moments:** the bar's Moments button or the Moments menu, as on the web: Today (Live), the next full
   and new moon, the next lunar and solar eclipse, 205 BC, the next Olympic Games, Mars turning
   retrograde, and the Moon's fast and slow motion, each found by running the mechanism forward
   and shown from the face it is seen on.
 
-- **Settings:** the bar's Settings button, or View → Show Settings (⌃⌘I), opens a panel in two
+- **Settings:** the Settings button at the top right, or View → Show Settings (⌃⌘I), opens a panel in two
   tabs. View: Evidence and hiding the hypothetical parts, the plates, one train shown alone,
   Part stamps, the lettering, the light (ambient occlusion, shadows, finishes and the bronze's
   age), the exploded view and the cutaway. Mechanism: every reconstruction option (the leap step, the
@@ -113,8 +117,8 @@ whole case; drag to orbit, shift-drag or right-drag to pan, scroll or pinch to z
   view and the cutaway open fresh); Restore Defaults puts them back.
 - **Mechanism menu:** Now, Epoch, a day, month or year back or forward, Run or Stop. With the
   spiral pointers' reset or the calendar ring's leap step set to manual, Mechanism → Reset Spiral
-  Pointers (⇧⌘R) and Mechanism → Step Calendar Ring do what the original's user did; the date
-  label says when one is due.
+  Pointers (⇧⌘R) and Mechanism → Step Calendar Ring do what the original's user did; the top
+  left says when one is due.
 - **View menu:** Front, Back, Side and Three-Quarter (⌘1–⌘4), each eased to. View → Evidence picks Bronze (every metal part in bronze, the pins iron,
   as the machine might have looked new, with the inscriptions' restored letters; the default), Mark
   Hypothetical (hypothetical parts pale) or By Evidence (bronze survives, blue is
@@ -132,7 +136,7 @@ whole case; drag to orbit, shift-drag or right-drag to pan, scroll or pinch to z
   turned arbors, the case's grain ([finishes](docs/features/finishes.md)); View → Age shows the bronze
   freshly polished, lightly toned or used, the default ([age](docs/features/age.md)); View → Exploded View (⌥⌘X) pulls the layers
   apart; View → Cutaway (⌥⌘K) cuts a wedge away (half at first); View → Hide Control Bar (⌥⌘B)
-  clears the view.
+  hides the time bar.
 - **Movies:** File → Export Video (⌘E) makes a movie of a date range ([Video](docs/features/video.md)).
 
 Dates are UT, on the Julian calendar before 15 October 1582; years are astronomical (205 BC is
