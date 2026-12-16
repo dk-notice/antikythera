@@ -42,6 +42,7 @@ import Testing
         #expect(try Self.list("AGES", in: js) == Age.allCases.map(\.rawValue), "OptionCodes.age reads Age.allCases' index")
         #expect(try Self.list("LOOKS", in: js) == EvidenceView.Colors.allCases.map(\.rawValue), "ShownView reads the look's index")
         #expect(try Self.list("TRAINS", in: js) == Trains.Output.allCases.map(\.rawValue), "ShownView reads the train's index")
+        #expect(try Self.list("GUIDE_CARDS", in: js) == GuideCard.allCases.map(\.rawValue), "ShownGuide reads the card's index")
         let standard = try Self.list("STANDARD_OPTIONS", in: js).map { try #require(Int32($0)) }
         #expect(try OptionCodes.options(standard, at: Epoch.moment).get() == .standard)
         #expect(try Self.list("CUT_KINDS", in: js) == Cutaway.Kind.allCases.map(\.rawValue), "CutWords reads the kind's index")
