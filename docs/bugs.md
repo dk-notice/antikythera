@@ -39,11 +39,6 @@ bugs: they are under "Known limits" on the feature's page in
   `Spotlight.dimmed` only scales the base color and reflectance, and a metal's mirror reflection
   rises to full at a grazing angle whatever its color. A per-item light scale in the shader
   would dim it at any angle; in both renderers once the web has the guide (step 80b).
-- **`--guide` with `--explode` or `--cutaway` draws the face straight on** (2026-12-15, review of
-  step 80a; read in the code, not run): the window turns a card to Explode's angle while apart
-  or cut (`GuideCommandTests/guideCommand`), but `LaunchOptions.parse` sets the plain face, so
-  the picture's layers hide one another. Use `angledFromFace` there, or say on
-  [guide-mode.md](features/guide-mode.md) that pictures stay straight on.
 - **With Part Stamps on, the window is blank for seconds at launch** (2026-12-15, seen by the
   owner and reproduced): the window opens blank with a beachball until `PartLabels` has fitted
   every stamp clear of the engraved lettering, which builds all four long inscriptions in both

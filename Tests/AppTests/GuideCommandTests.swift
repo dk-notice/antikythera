@@ -75,4 +75,23 @@ import Renderer
                                                occlusion: true, shadows: true, finishes: true, age: .used)
         #expect(arguments.joined(separator: " ").contains("--guide saros"))
     }
+
+    /// Apart or cut, `--guide` sees its face at Explode's angle, as the window's `guide` command
+    /// turns it (`guideCommand`), so the layers don't hide one another; a cut whose opening faces
+    /// away from the crank turns the other way, as in the window. `--view` still wins.
+    @Test func guideOptionTurnsFromTheFaceWhenApartOrCut() throws {
+        func parse(_ text: String) throws -> LaunchOptions { try LaunchOptions.parse(text.split(separator: " ").map(String.init)).get() }
+        #expect(try parse("--render a.png --guide saros").camera == OrbitCamera(.back))
+        #expect(try parse("--render a.png --guide saros --explode 1").camera == OrbitCamera(.back).angledFromFace())
+        #expect(try parse("--render a.png --guide zodiac --cutaway half").camera == OrbitCamera(.front).angledFromFace())
+        #expect(try parse("--render a.png --guide zodiac --cutaway half --cut-angle 270").camera
+                == OrbitCamera(.front).angledFromFace(towardsCrank: false))
+        #expect(try parse("--render a.png --guide zodiac --cutaway half --cut-open 0").camera == OrbitCamera(.front))
+        #expect(try parse("--render a.png --guide saros --explode 1 --view side").camera == OrbitCamera(.side))
+        #expect(try parse("--render a.png --explode 1").camera == OrbitCamera(.front))
+        // A movie that comes apart part-way through is turned from its first frame.
+        let movie = try parse("--video a.mp4 --from -204-05-12 --to -204-06-12 --guide moon --explode 0:1")
+        guard case .video(let made) = movie.action else { Issue.record("not a video"); return }
+        #expect(made.camera == OrbitCamera(.front).angledFromFace())
+    }
 }

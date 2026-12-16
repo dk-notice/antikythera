@@ -105,7 +105,7 @@ enum AntikytheraMain {
             let url = URL(fileURLWithPath: path)
             let moment = options.moment
             let record = options.credit ? ExportRecord.still(
-                of: scene, at: moment, camera: OrbitCamera(options.view ?? .front), width: width, height: height, plates: options.plates,
+                of: scene, at: moment, camera: options.camera, width: width, height: height, plates: options.plates,
                 options: options.reconstruction(at: moment), evidence: options.evidence, train: options.train,
                 guide: options.guide, exploded: options.exploded, cutaway: options.cutaway, labels: options.labels, lettering: options.lettering,
                 parts: options.parts, occlusion: options.occlusion, shadows: options.shadows, finishes: options.finishes, age: options.age) : nil
@@ -151,7 +151,7 @@ enum AntikytheraMain {
         let renderer = try renderer ?? FrameRenderer()
         let scene = try scene ?? MechanismScene()
         let moment = options.moment
-        var drawn = scene.scene(at: moment, camera: OrbitCamera(options.view ?? .front).camera, plates: options.plates,
+        var drawn = scene.scene(at: moment, camera: options.camera.camera, plates: options.plates,
                                 options: options.reconstruction(at: moment), evidence: options.evidence, train: options.train,
                                 guide: options.guide, exploded: options.exploded, cutaway: options.cutaway, labels: options.labels,
                                 lettering: options.lettering, only: options.parts)
