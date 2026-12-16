@@ -9,15 +9,6 @@ bugs: they are under "Known limits" on the feature's page in
 [features/](features/).
 <!-- template:end intro -->
 
-- **The web readings card's "Next eclipse" skips a glyph in the current cell** (2026-12-15, seen in
-  the web viewer while building step 78b; reproduced): on AD 2026 Dec 16, re-anchored, the Saros
-  pointer is in cell 161, whose lunar glyph's full moon is Dec 24, yet the card says "Solar, AD
-  2027 Jun 4" while Moments says the next lunar eclipse is Dec 24. Cause: `Readings` takes
-  `EclipseGlyphs.next(after:)`, the first glyph in a later cell, so a glyph the pointer already
-  stands in is passed over even before its day. The Mac's readout has no such fault: it names
-  the current cell's glyph on a line of its own (`saros glyph:`). A fix touches `Readings` and
-  `ReadingsTests` only.
-
 - **A GPU error once failed two rendering tests** (2026-12-07, `scripts/test.sh` on `main` after
   step 7a's merge, run while another program was building): `ReferenceImageTests` (front-quarter-year)
   and `ControlChannelTests/refusesWhatItCantRunAndKeepsListening` threw "The GPU couldn't finish

@@ -306,8 +306,6 @@ window (4080 × 2316). The iPhone: an iPhone 18 Pro on battery, Low Power Mode o
 - A landscape phone gets the desktop layout, cramped.
 - Moments checked in the in-app browser (Chrome) at desktop and phone sizes, each line clicked
   and the date, face, time setting and run read back; not in Safari or on a phone.
-- The readings card's "Next eclipse" skips a glyph in the Saros pointer's current cell, so it
-  can name a later eclipse than Moments' next lunar or solar one ([bugs.md](../bugs.md)).
 - A moment's dates are the mechanism's: Faithful, they drift days from the real sky; re-anchored
   they come near it (the next Mars station, 2027 Jan 30, against the real sky's mid-January).
   The eclipses are possibilities, as the glyphs are [F2014-SI Note S5].

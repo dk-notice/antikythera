@@ -22,6 +22,25 @@ import Testing
         #expect(readings.setting.hasPrefix("As the 2021 model sets them"))
     }
 
+    /// 2026 Dec 20, faithful: the pointer stands in cell 161 already, whose lunar glyph's full
+    /// moon, Dec 31, is still ahead, so the card names it, as Moments' next lunar eclipse does;
+    /// on 2027 Jan 5, still in cell 161 but past that day, it names the glyph after.
+    @Test func namesTheGlyphThePointerStandsInUntilItsDay() throws {
+        let before = try #require(CalendarDate("2026-12-20")).moment
+        #expect(Readings(at: before).saros == "Cell 161 of 223")
+        #expect(Readings(at: before).nextEclipse == "Lunar, AD 2026 Dec 31")
+        #expect(NotableMoment.lunarEclipse.next(after: before).map { Readings.day($0) } == "AD 2026 Dec 31")
+        let after = try #require(CalendarDate("2027-01-05")).moment
+        #expect(Readings(at: after).saros == "Cell 161 of 223")
+        let (glyph, cycle) = EclipseGlyphs.next(after: 161, at: after)
+        #expect(glyph.cell != 161)
+        let expected = [
+            glyph.isLunar ? "Lunar, \(Readings.day(EclipseGlyphs.fullMoon(inCell: glyph.cell, cycle: cycle)))" : nil,
+            glyph.isSolar ? "Solar, \(Readings.day(EclipseGlyphs.newMoon(inCell: glyph.cell, cycle: cycle)))" : nil,
+        ].compactMap { $0 }.joined(separator: "; ")
+        #expect(Readings(at: after).nextEclipse == expected)
+    }
+
     /// Under the manual reset, long after it, both spiral pointers stand stopped at their slots'
     /// outer ends: the card says so and gives no eclipse, as the readout gives no glyph.
     @Test func aStoppedPointerSaysResetNeeded() {

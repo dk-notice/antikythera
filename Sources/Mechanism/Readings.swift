@@ -15,7 +15,8 @@ public struct Readings: Sendable, Equatable {
     public let games: String
     /// The Saros pointer's cell: "Cell 160 of 223", with "reset needed" when stopped.
     public let saros: String
-    /// The next eclipse glyph the Saros pointer reaches and the day it gives: "Lunar, AD 2026
+    /// The next eclipse a glyph gives, from the pointer's own cell while its day is ahead, else
+    /// from the next glyph the pointer reaches, with its day: "Lunar, AD 2026
     /// Dec 31". A glyph marks an eclipse possible, not certain [F2014-SI Note S5].
     public let nextEclipse: String
     /// b1's angle, cut to hundredths as the Mac window's label: "216.55°".
@@ -38,14 +39,38 @@ public struct Readings: Sendable, Equatable {
         if dials.sarosStop != nil {
             nextEclipse = "None until the pointer is reset"
         } else {
-            let (glyph, cycle) = EclipseGlyphs.next(after: dials.sarosCellNumber, at: moment, options: options)
-            nextEclipse = [
-                glyph.isLunar ? "Lunar, \(Self.day(EclipseGlyphs.fullMoon(inCell: glyph.cell, cycle: cycle, options: options)))" : nil,
-                glyph.isSolar ? "Solar, \(Self.day(EclipseGlyphs.newMoon(inCell: glyph.cell, cycle: cycle, options: options)))" : nil,
-            ].compactMap { $0 }.joined(separator: "; ")
+            // The glyph in the pointer's own cell comes first while its day is still ahead: the
+            // pointer reaches a cell some two weeks before its full moon. Past that day, or in a
+            // cell without one, the next glyph the pointer reaches.
+            let cell = dials.sarosCellNumber
+            let here = EclipseGlyphs.glyph(inCell: cell).map {
+                Self.eclipses($0, cycle: EclipseGlyphs.cycle(at: moment, options: options), options: options)
+                    .filter { $0.moment > moment }
+            } ?? []
+            if here.isEmpty {
+                let (glyph, cycle) = EclipseGlyphs.next(after: cell, at: moment, options: options)
+                nextEclipse = Self.eclipses(glyph, cycle: cycle, options: options).map(\.text).joined(separator: "; ")
+            } else {
+                nextEclipse = here.map(\.text).joined(separator: "; ")
+            }
         }
         let degrees = MainDrive.angle(at: moment) * 180 / .pi
         b1 = "\(Readout.written(Int128((degrees * 100).rounded(.down)), places: 2))°"
+    }
+
+    /// A glyph's eclipses in Saros cycle `cycle`, lunar (at its full moon) before solar (at its
+    /// new moon, later in the month), each with its day as the card words it.
+    static func eclipses(_ glyph: EclipseGlyphs.Glyph, cycle: Int, options: ReconstructionOptions) -> [(moment: Moment, text: String)] {
+        var found: [(moment: Moment, text: String)] = []
+        if glyph.isLunar {
+            let full = EclipseGlyphs.fullMoon(inCell: glyph.cell, cycle: cycle, options: options)
+            found.append((full, "Lunar, \(day(full))"))
+        }
+        if glyph.isSolar {
+            let new = EclipseGlyphs.newMoon(inCell: glyph.cell, cycle: cycle, options: options)
+            found.append((new, "Solar, \(day(new))"))
+        }
+        return found
     }
 
     /// The setting line: how the dials stand against the sky.
