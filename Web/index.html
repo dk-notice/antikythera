@@ -509,7 +509,7 @@ function perform(line) {
         // Coming apart from a face seen straight on, the layers would hide one another: the camera
         // turns about 35° towards the crank's side so they read (docs/plan.md, step 78; the web
         // only until step 79).
-        if (explode.to === 0 && amount > 0 && !restoring) easeCamera(angledFromFace(camera));
+        if (explode.to === 0 && amount > 0 && !restoring) easeCamera(angledFromFace(cameraHeading()));
         Object.assign(explode, { from: explode.now, to: amount, startedAt: performance.now() });
         updateControls();
         showViews();
@@ -701,15 +701,19 @@ function between(a, b, t) {
                      target: a.target.map((v, i) => mix(v, b.target[i])) });
 }
 
+// Where the camera is going: a move under way counts as made, so the drawer and Explode's turn
+// follow the face just picked, not the one the ease started from.
+const cameraHeading = () => cameraEase?.to ?? camera;
 // The face the camera looks at: the back once it has turned more than a quarter turn round.
-const faceInView = () => (Math.abs(camera.yaw) > Math.PI / 2 ? 'back' : 'front');
+const faceInView = () => (Math.abs(cameraHeading().yaw) > Math.PI / 2 ? 'back' : 'front');
 
 // Within 15° of a face seen straight on, the camera turned 35° towards the crank's side (the
 // side view, yaw 90°); otherwise where it is. Both chosen (step 78): the plan's "about 35°",
-// and a margin that leaves the opening three-quarter view alone.
+// and a margin that leaves the opening three-quarter view alone. The back is at yaw −π once
+// `limited` has normalized it, and −π − 35° wraps to π − 35°, towards the side view.
 const EXPLODE_TURN = 35 * Math.PI / 180, STRAIGHT_ON = 15 * Math.PI / 180;
 function angledFromFace(o) {
-    for (const [yaw, side] of [[0, 1], [Math.PI, -1], [-Math.PI, 1]]) {
+    for (const [yaw, side] of [[0, 1], [Math.PI, -1], [-Math.PI, -1]]) {
         if (Math.abs(o.yaw - yaw) < STRAIGHT_ON) return { ...o, yaw: yaw + side * EXPLODE_TURN };
     }
     return o;
@@ -1121,6 +1125,12 @@ function layers(name, from = faceInView()) {
 }
 
 function buildViews() {
+    // A plate the core has but the order doesn't (or the other way round) would be listed out of
+    // order or missing unseen: say so, as the Settings drawer does for a setting.
+    const names = viewWords.plates.map(p => p.name);
+    if (names.length !== PLATES_FROM_FRONT.length || !names.every(n => PLATES_FROM_FRONT.includes(n))) {
+        say(`Plates not laid out: ${names.filter(n => !PLATES_FROM_FRONT.includes(n)).join(', ') || 'the order names a plate the core lacks'}`, true);
+    }
     const list = $('plate-list');
     for (const plate of viewWords.plates) {
         const box = element('input', { type: 'checkbox', value: plate.name });
@@ -1159,6 +1169,7 @@ function showViews() {
     const list = $('plate-list');
     for (const name of order) {
         const row = list.querySelector(`[data-plate="${name}"]`);
+        if (!row) continue;
         row.querySelector('input').checked = !!(view.plates & plateBits([name]));
         list.append(row);
     }

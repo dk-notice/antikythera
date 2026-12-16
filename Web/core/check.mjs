@@ -287,7 +287,7 @@ core.readout('2026-12-14'); // still alive after them
         && saros.some(p => p.name === 'Saros pointer'), true);
     const stamped = core.shownParts({ stamps: true }).parts;
     expect('stamps', stamped.length > whole.length && stamped.every((p, i) => p.stamp === null
-        || (stamped[i + 1].mesh === p.stamp && stamped[i + 1].name === `${p.name} stamp`)), true);
+        || (stamped[i + 1]?.mesh === p.stamp && stamped[i + 1]?.name === `${p.name} stamp`)), true);
     const tinted = core.shownParts({ look: 'evidence' }).parts;
     expect('by evidence', tinted.length === whole.length && tinted.some((p, i) => p.material.baseColor[2] !== whole[i].material.baseColor[2]), true);
     const proven = core.shownParts({ hideHypothetical: true }).parts;
