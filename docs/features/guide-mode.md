@@ -113,5 +113,9 @@ the drawer turning it off, `--guide`, the bundled file).
 - **Closing the drawer turns the guide off** (step 80a): a spotlight with no card on screen would
   leave the machine dimmed for no reason the window shows. The guide isn't kept between launches,
   as One train isn't.
+- **Cards light parts by name, and fade what their plate holds fixed** (step 80a): a part
+  renamed in `Connections` drops out of the card that names it, unseen; the spotlight fades
+  every fixed part of the Dial Plate or the Back Plate into it, so only engraving may be fixed
+  there. A new card or title changes `GuideCard` and `guide.md` together (`GuideCardTests`).
 - **The rising of Sirius isn't a Moment** (recommended, owner OK'd, 2026-12-15): its index letter
   Ξ doesn't survive on the zodiac ([ideas.md](../ideas.md)).
