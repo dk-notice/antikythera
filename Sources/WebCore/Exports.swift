@@ -99,15 +99,18 @@ public func wcParts(_ date: UnsafeRawPointer?, _ dateLength: Int32, _ codes: Uns
 
 /// The same at the moment shown (`wc_show` and the moves after it) with the settings held
 /// (`wc_setting`), `explode` apart (0 assembled to 1 fully apart, `ExplodedView`; step 76e), in
-/// the Views drawer's look, train and part stamps (`ShownView`'s codes; step 78).
+/// the Views drawer's look, train and part stamps (`ShownView`'s codes; step 78), with a guide
+/// card's spotlight (step 80b).
 @_expose(wasm, "wc_shown_parts")
 @_cdecl("wc_shown_parts")
 public func wcShownParts(_ plates: Int32, _ lettering: Int32, _ age: Int32, _ explode: Double,
-                         _ colors: Int32, _ hypothetical: Int32, _ train: Int32, _ stamps: Int32) -> Int32 {
+                         _ colors: Int32, _ hypothetical: Int32, _ train: Int32, _ stamps: Int32,
+                         _ guide: Int32) -> Int32 {
     answering {
         guard ExplodedView.amounts.contains(explode) else { throw Refusal("explode needs 0 to 1, not \(explode)") }
         let options = Shown.settings.options
-        let view = try ShownView(colors: colors, hypothetical: hypothetical, train: train, stamps: stamps, options: options)
+        let view = try ShownView(colors: colors, hypothetical: hypothetical, train: train, stamps: stamps, guide: guide,
+                                 options: options)
         try answerParts(at: Shown.moment.moment, options: options, plates, lettering, age,
                         exploded: ExplodedView(amount: explode), view: view)
     }
@@ -140,6 +143,33 @@ public func wcShownReadings() -> Int32 {
         Handoff.answer([("setting", r.setting), ("moon", r.moon), ("sun", r.sun), ("metonic", r.metonic),
                         ("games", r.games), ("saros", r.saros), ("nextEclipse", r.nextEclipse), ("b1", r.b1)]
             .map { "\($0.0)\t\($0.1)" }.joined(separator: "\n"))
+    }
+}
+
+/// Reads the guide's cards file (step 80b), the Mac's `guide.md` as the page fetched it, and
+/// keeps it for `wc_guide`; answers with the cards' list (`ShownGuide.cards`).
+@_expose(wasm, "wc_guide_text")
+@_cdecl("wc_guide_text")
+public func wcGuideText(_ text: UnsafeRawPointer?, _ textLength: Int32) -> Int32 {
+    answering {
+        // Checked before anything is read, as the date's length is.
+        guard textLength <= ShownGuide.longestFile else {
+            throw Refusal("the cards file is at most \(ShownGuide.longestFile) bytes, not \(textLength)")
+        }
+        Shown.guide = GuideText(markdown: Handoff.text(at: text, length: textLength))
+        Handoff.answer(ShownGuide.cards(Shown.guide))
+    }
+}
+
+/// One guide card (by its code, `ShownGuide.card`) at the moment shown with the settings held,
+/// as the drawer shows it (`ShownGuide.card`): its paragraphs from the file `wc_guide_text` read,
+/// and its live reading.
+@_expose(wasm, "wc_guide")
+@_cdecl("wc_guide")
+public func wcGuide(_ code: Int32) -> Int32 {
+    answering {
+        guard let card = try ShownGuide.card(code) else { throw Refusal("no guide card -1: pick one, 0 to \(GuideCard.allCases.count - 1)") }
+        Handoff.answer(ShownGuide.card(card, text: Shown.guide, at: Shown.moment.moment, options: Shown.settings.options))
     }
 }
 
@@ -322,6 +352,9 @@ private func answering(_ body: () throws -> Void) -> Int32 {
 private enum Shown {
     nonisolated(unsafe) static var moment = ShownMoment()
     nonisolated(unsafe) static var settings = ShownSettings()
+    /// The guide's cards file, once the page has passed it (`wc_guide_text`); empty until then,
+    /// so a card shows its title and reading only.
+    nonisolated(unsafe) static var guide = GuideText(markdown: "")
 }
 
 /// Runs a move on the moment shown; answers with its text, or refuses leaving it as it was.
@@ -348,7 +381,9 @@ private func answerParts(at moment: Moment, options: ReconstructionOptions, _ pl
         let parts = try Built.needed().shownParts(at: moment, plates: shown, options: options, evidence: look,
                                                   train: view?.train, exploded: exploded, labels: view?.stamps ?? false,
                                                   lettering: lettering == 1 ? .english : .greek)
-        Handoff.answer(bytes: PartWords.answer(of: look.parts(parts), age: aged))
+        // The spotlight dims the colors the look chose, as the Mac's frame does (`MechanismFrame`).
+        let spotlit = try Built.needed().spotlit(look.parts(parts), card: view?.guide, options: options)
+        Handoff.answer(bytes: PartWords.answer(of: spotlit, age: aged))
     }
 }
 

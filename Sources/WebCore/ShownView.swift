@@ -10,14 +10,17 @@ import Scene
 ///     hypothetical  0 shown, 1 hidden
 ///     train         -1 every part, else one output by its place in `Trains.Output.allCases`
 ///     stamps        0 off, 1 on
+///     guide         -1 no card, else one by its place in `GuideCard.allCases` (`ShownGuide.card`)
 struct ShownView: Equatable {
     var evidence: EvidenceView
     var train: Trains.Output?
     var stamps: Bool
+    var guide: GuideCard?
 
     /// The choices the codes stand for, or why not. A train the options don't fit (the nodes'
     /// without the Dragon Hand) is refused, as the Mac's `train` command refuses it.
-    init(colors: Int32, hypothetical: Int32, train: Int32, stamps: Int32, options: ReconstructionOptions) throws(Refusal) {
+    init(colors: Int32, hypothetical: Int32, train: Int32, stamps: Int32, guide: Int32 = -1,
+         options: ReconstructionOptions) throws(Refusal) {
         let looks = EvidenceView.Colors.allCases
         guard colors >= 0, Int(colors) < looks.count else { throw Refusal("the look needs 0 to \(looks.count - 1), not \(colors)") }
         guard hypothetical == 0 || hypothetical == 1 else { throw Refusal("hypothetical needs 0 (shown) or 1 (hidden), not \(hypothetical)") }
@@ -31,6 +34,7 @@ struct ShownView: Equatable {
         evidence = EvidenceView(colors: looks[Int(colors)], hidesHypothetical: hypothetical == 1)
         self.train = output
         self.stamps = stamps == 1
+        self.guide = try ShownGuide.card(guide)
     }
 
     /// The drawer's words, worded once for both apps (`Plate.label`, `EvidenceView`,
