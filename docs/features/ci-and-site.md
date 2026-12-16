@@ -49,6 +49,19 @@ The Mac side has no CI: `scripts/test.sh` on a Mac gates every merge into `main`
 - **The site** is `Web/index.html`, `Web/core/` (`core.js`, `wasi.js`, `core.wasm`) and
   `Web/renderer/`'s scripts and shaders, with the studio image copied in place of its link to
   `Sources/Renderer/Resources/`. The checks and probe pages stay out.
+- **Analytics.** The published page counts visits with GoatCounter (dashboard:
+  dk-notice.goatcounter.com). Two script tags at the top of `Web/index.html`: a setting that
+  names each visit's page by `location.pathname` alone, so a shared link's settings
+  ([web-viewer.md](web-viewer.md)) don't split one page into many, and GoatCounter's
+  count.v5.js, pinned by its integrity hash so the browser refuses it if it ever changes. The
+  script still sends the query in a field of its own (`q`, for campaign tags; it has no setting
+  to stop that), with the title, referrer, screen size and a bot flag; GoatCounter's server
+  sees the browser and works out the rough country from the request. It sets no cookies. It
+  ignores visits from localhost, so
+  local runs and the checks aren't counted, and a visitor's blocker that stops it changes
+  nothing else on the page. To stop counting your own visits, open the site once with
+  `#toggle-goatcounter` at the end of the address: GoatCounter keeps that one flag in the
+  browser's storage, its only use of it (the same address again turns counting back on).
 - **No secret is stored.** Publishing uses the job's own short-lived permission (`pages: write`,
   `id-token: write`), given only to `deploy`; the other jobs can only read the repository.
 
