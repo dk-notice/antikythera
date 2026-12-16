@@ -149,7 +149,8 @@ which 76e built and 77a, 77b, 78, 78c and 78b fill, so no step writes throwaway 
   sections and `docs/howto.md` (not into `/next-step`, which comes from the template). The outside
   review of Scene, WebCore and `Web/`, put off at 75a (owner, 2026-12-14), offered again here.
   The owner decides, after using the web version, which of its choices the Mac takes up: the
-  re-anchored first open, the default framing, the layout.
+  re-anchored first open, the default framing, the layout, Explode's camera turn and the eased
+  camera moves.
 
 ## Later batches
 
