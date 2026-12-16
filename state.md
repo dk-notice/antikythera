@@ -27,9 +27,8 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Batch 11, the web version: 75a to 76f, 77a, 77b, 78, 78c and 78b done; next 79 (batch-end
-  checks and v1.1). 77a to 78b unchecked in Safari and on an iPhone (web-viewer.md, Known
-  limits).
+- Batch 11, the web version: 75a to 78c done; next 79 (batch end, v1.1). 77a to 78b
+  unchecked in Safari and on an iPhone (web-viewer.md, Known limits).
 
 ## Decisions that steer future work
 
