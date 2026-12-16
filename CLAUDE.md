@@ -254,6 +254,11 @@ packages, so there is nothing for a dependency audit.
 - **Settings kept in the browser** (step 77b, `localStorage`, in the plan the owner approved,
   2026-12-15): the visitor's own Settings choices, nothing personal, read back through the same
   checks as a link's; damaged or refused values fall back to the default.
+- **Visit counts on the website** (`Web/index.html`, owner, 2026-12-15): GoatCounter's script,
+  a pinned version (`count.v5.js`) checked by its integrity hash, sends each visit's page path
+  (not the query, which holds a link's settings), referrer, browser, screen size and rough
+  country to dk-notice.goatcounter.com; no cookies, and nothing stored in the browser except
+  its own opt-out flag (`#toggle-goatcounter`). The Mac app sends nothing.
 
 ## Fidelity
 

@@ -33,6 +33,9 @@ opening live at today and set to today's sky, with a time bar, a readings card, 
 every reconstruction setting, kept between visits and shared by link, and the views: the
 plates peeled back, the evidence colors, one train, the exploded view and the part stamps; not
 yet the cutaway ([the web viewer](docs/features/web-viewer.md)).
+The website counts visits with [GoatCounter](https://www.goatcounter.com): no cookies, and
+only the page's path, referrer, browser, screen size and rough country are sent. The Mac app
+sends nothing.
 
 **Status:** an update of the first full release (v1.0.1). The whole mechanism works, front and back, and the
 inscriptions are drawn: the Front Cover, Back Cover, Parapegma and Back Plate inscriptions, the
