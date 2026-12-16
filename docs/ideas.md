@@ -56,6 +56,13 @@ worth keeping goes in the feature page's "Decisions".
   and prefiltered in the browser (step 75). Taken up only if the web version's cold load feels
   slow.
 
+- **If the site's traffic grows** (owner asked, 2026-12-15; advice, not decided): GitHub Pages
+  has a soft limit of 100 GB a month, met with an email, not a cut-off. A first visit downloads
+  about 8 to 10 MB (`core.wasm` 3.1 MB and the studio `.hdr` 4.4 MB gzipped, measured 2026-12-15),
+  so roughly 10,000 first visits a month (an estimate). Past that: a smaller or pre-baked studio
+  light (above) about halves a visit; or deploy to Cloudflare Pages (free, no bandwidth limit)
+  from the same CI. Neither needed now.
+
 - **Screen callouts** (step 20b; owner, 2026-12-10: asked at batch 12's proposal, Explained,
   after guide mode; written into the plan there, recommended, owner OK'd, 2026-12-12): each part's name in screen-sized text beside it, joined to it by
   a leader line, as in a technical drawing: readable at any zoom, unlike the stamped gear labels
