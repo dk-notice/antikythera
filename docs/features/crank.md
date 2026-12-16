@@ -21,7 +21,7 @@ back,front,circular,display,main`, then `epoch`, `view side`, `camera 50 15 170 
 
 In the window, drag round the knob on the time bar: clockwise goes forward. The 3D knob's flutes
 and pin, and the bar knob's dot, turn with a1, whatever moves the date. Settings → Crank knob picks turned
-wood or turned bronze (`knob wood|bronze`, `--knob` for the window, pictures and movies). Side (on the bar, `view side`, `--view side`)
+wood or turned bronze (`knob wood|bronze`, `--knob` for the window, pictures and movies). Side (on the bottom-left buttons, `view side`, `--view side`)
 looks at the right side, where the crank turns face on. From a script:
 
 ```

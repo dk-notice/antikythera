@@ -28,12 +28,12 @@ struct FloatingPanels: View {
             }
             Spacer(minLength: 0)
             ViewThatFits(in: .horizontal) {
+                // The side panels each take half the room the bar leaves, so the bar stays on the
+                // window's middle, as the web's, whatever folds.
                 HStack(alignment: .bottom, spacing: Self.gap) {
-                    ViewButtons(viewer: viewer)
-                    Spacer(minLength: 0)
+                    ViewButtons(viewer: viewer).frame(maxWidth: .infinity, alignment: .leading)
                     timeBar
-                    Spacer(minLength: 0)
-                    ReadingsCard(viewer: viewer, folded: $readingsFolded)
+                    ReadingsCard(viewer: viewer, folded: $readingsFolded).frame(maxWidth: .infinity, alignment: .trailing)
                 }
                 VStack(spacing: Self.gap) {
                     HStack(alignment: .bottom) {

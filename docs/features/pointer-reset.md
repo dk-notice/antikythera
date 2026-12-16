@@ -55,7 +55,7 @@ automatic`, `reset spiral pointers at -0185-09-01 00:00:00 UT`, and in automatic
 is automatic: nothing to reset`.
 
 In the window, Mechanism → Reset Spiral Pointers (⇧⌘R) does what `reset` does, and an orange line
-under the date names the pointers that need it. The Settings panel's "Spiral pointers' reset" group
+at the top left names the pointers that need it. The Settings panel's "Spiral pointers' reset" group
 switches between automatic and by hand, and in manual has a Reset Spiral Pointers Now button
 ([window-and-commands.md](window-and-commands.md#the-settings-panel)).
 
@@ -87,7 +87,7 @@ In Mechanism: the options value and `PointerReset` are `ReconstructionOptions`; 
 stops are `BackDials` (`spiralReading`, `SpiralStop`); the `pointer reset` line and "reset needed"
 are `Readout`. In App: `--pointer-reset` and `--last-reset` in `LaunchOptions`, the
 `pointer-reset` and `reset` commands in `ControlCommand` and `Viewer`, the menu item and the
-"Reset needed" line in `AntikytheraApp`.
+"Reset needed" line in `TitleCorner`.
 
 Tests: `PointerResetTests` (automatic the default; manual free within the reset's cycle and
 stopped outside it; a reset back to the gearing), `ReadoutTests`, `LaunchOptionsTests` and

@@ -51,7 +51,7 @@ scripts/control.sh leap-step auto
 The replies: `leap-step manual, last set -0204-05-12 13:21:00 UT`, `calendar ring set right at
 -0194-09-01 00:00:00 UT`, `leap-step automatic`, and in automatic `leap step is automatic: the
 ring steps by itself`. Mechanism → Step Calendar Ring does what `step-ring` does, and an orange line
-under the date says how many days the ring is off. The Settings panel's Leap step group switches
+at the top left says how many days the ring is off. The Settings panel's Leap step group switches
 it too ([window-and-commands.md](window-and-commands.md#the-settings-panel)).
 
 ## How it works

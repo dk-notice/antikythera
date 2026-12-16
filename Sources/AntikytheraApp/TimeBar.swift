@@ -38,6 +38,7 @@ struct TimeBar: View {
                 }
                 stepButtons(back: true)
                 dateField
+                Text("UT").foregroundStyle(.secondary)
                 stepButtons(back: false)
                 Button { run(viewer.running == nil ? .run(daysPerSecond: viewer.speed) : .stop) } label: {
                     Image(systemName: viewer.running == nil ? "play.fill" : "pause.fill").frame(width: 22, height: 20)

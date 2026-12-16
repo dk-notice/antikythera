@@ -2,7 +2,8 @@ import Mechanism
 import Scene
 import SwiftUI
 
-/// The window's top left, as the web viewer's (step 79c): the title; how the dials are set
+/// The window's top left, as the web viewer's (step 79c): the title; the date while the time
+/// bar is hidden; how the dials are set
 /// (`Readings.setting`, the web's words); the look's key, By Evidence's three colors as
 /// swatches; under the manual pointer reset, which spiral pointers wait for one, and under the
 /// manual leap step, how far a ring is off; and while one train is shown, a pill naming it, whose
@@ -12,16 +13,9 @@ struct TitleCorner: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 3) {
-            Text("Antikythera Mechanism").font(.system(size: 15, weight: .semibold))
-            Text(Readings.setting(viewer.options.time))
-            if viewer.evidence.colors == .evidence {
-                EvidenceKey(hidesHypothetical: viewer.evidence.hidesHypothetical).padding(.top, 3)
-            } else {
-                Text(viewer.evidence.legend)
-            }
-            ForEach(Self.warnings(viewer), id: \.self) { warning in
-                Text(warning).foregroundStyle(.orange)
-            }
+            lines
+                // Only words: a drag that starts on them still orbits, as before step 79c.
+                .allowsHitTesting(false)
             if let train = viewer.train {
                 HStack(spacing: 4) {
                     Text("One train: \(train.label(options: viewer.options))")
@@ -38,6 +32,23 @@ struct TitleCorner: View {
         .foregroundStyle(.white.opacity(0.85))
         .shadow(color: .black.opacity(0.6), radius: 3)
         .environment(\.colorScheme, .dark)
+    }
+
+    private var lines: some View {
+        VStack(alignment: .leading, spacing: 3) {
+            Text("Antikythera Mechanism").font(.system(size: 15, weight: .semibold))
+            // With the time bar hidden (`--no-bar`), the date is said here, so it is never off screen.
+            if !viewer.barShown { Text(DateCaption.text(at: viewer.moment)).monospacedDigit() }
+            Text(Readings.setting(viewer.options.time))
+            if viewer.evidence.colors == .evidence {
+                EvidenceKey(hidesHypothetical: viewer.evidence.hidesHypothetical).padding(.top, 3)
+            } else {
+                Text(viewer.evidence.legend)
+            }
+            ForEach(Self.warnings(viewer), id: \.self) { warning in
+                Text(warning).foregroundStyle(.orange)
+            }
+        }
     }
 
     /// What needs a hand on the machine: spiral pointers stopped for a reset, a ring off by days

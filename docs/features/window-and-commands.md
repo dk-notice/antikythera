@@ -6,7 +6,7 @@ The app shows the mechanism in a window, lit by a photographed studio, at a chos
 to orbit, shift-drag or right-drag to pan, scroll or pinch to zoom. Panels float over it in the
 web viewer's layout and words ([web-viewer.md](web-viewer.md), step 79c):
 
-- **Top left:** the title, how the dials are set ("As the 2021 model sets them: geared on from 205
+- **Top left:** the title, the date while the time bar is hidden, how the dials are set ("As the 2021 model sets them: geared on from 205
   BC, drifting from the sky", or "Set to the sky of …" when re-anchored), and the look's key, By
   Evidence's three colors as swatches; under the manual reset or leap step, a warning when a
   pointer waits for its reset or a ring is off; while one train is shown, a pill naming it, whose
@@ -72,7 +72,7 @@ prints (`LaunchOptions.usage`).
 | ←, → (⇧ for a month) | step a day (a month) | `step ±1 day`, `step ±1 month` |
 | space | run at the last speed, or stop | `run <last speed>`, `stop` |
 | Settings (⌃⌘I, View → Show Settings) | show or hide the Settings panel | none: `--settings` at launch |
-| View → Hide Control Bar (⌥⌘B) | hide or show the time bar; the other panels, the menus and keys still work, and the bar comes back at the next launch | none: `--no-bar` at launch |
+| View → Hide Control Bar (⌥⌘B) | hide or show the time bar; the date moves to the top left, the other panels, the menus and keys still work, and the bar comes back at the next launch | none: `--no-bar` at launch |
 
 ### The menus
 
@@ -261,8 +261,8 @@ field of view; dragging turns the view about the vertical and tilts it up to str
 below; zooming goes from 40 to 1200 mm. Shift-dragging or right-dragging pans: the mechanism
 follows the pointer, the point in the middle of the picture moving exactly with it at any zoom, and the view then turns and
 zooms about the point panned to. Panning stops 200 mm from b1's center (`OrbitCamera.panLimit`),
-so some of the mechanism is always in view. The named views (`view`: the bar's Front, Back and
-Side, and the View menu's Three-Quarter) look at b1's center again, easing there over 0.6 s; a drag, scroll or pan stops the move where it has got to.
+so some of the mechanism is always in view. The named views (`view`: the bottom-left buttons Front, Back,
+Side and ¾, and the View menu's four) look at b1's center again, easing there over 0.6 s; a drag, scroll or pan stops the move where it has got to.
 The window opens at the web's three-quarter view, `three-quarter`: from the front right (yaw
 0.6 rad) and a little above (pitch −0.3 rad), 850 mm away, so the whole case fits; `--render`
 and `--video` still look at the front unless `--view` says otherwise. Explode, and opening a
@@ -323,7 +323,8 @@ and orbits about the point panned to.
 - In App: `AntikytheraMain` (the entry and the command-line outputs), `LaunchOptions`,
   `AntikytheraApp` (the window and the menus), `MechanismView`, `Viewer`,
   `ControlCommand`, `ControlChannel`, `OrbitCamera`, the floating panels (`FloatingPanels`,
-  `TitleCorner`, `ViewButtons`, `TimeBar`, `ReadingsCard`, their look in `GlassPanel`),
+  `TitleCorner`, `ViewButtons`, `TimeBar`, `ReadingsCard`, their look in `GlassPanel` and
+  `PanelButton`),
   `MomentsMenu`, `CrankKnob`, `SettingsPanel`,
   `SavedSettings`, `DateKeys`, `Running`, `AboutPanel` (the version, the About
   panel, `--version`; the credits are Mechanism's `Credits`); the Settings panel's words and the

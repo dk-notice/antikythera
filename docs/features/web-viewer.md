@@ -249,8 +249,8 @@ window (4080 × 2316). The iPhone: an iPhone 18 Pro on battery, Low Power Mode o
   lunar-eclipse` then `view back`; `epoch`, `anchor faithful`, `view front`), with keeping
   turned off while they run. The list and each line's commands are the core's (Scene's
   `MomentLine`, step 79b), so the Mac's Moments menu runs the same lines; Today's line is
-  `live` (step 79c), which the page also takes as a command, and the page adds re-anchoring
-  Today to now. The core finds each next date with Mechanism's `NotableMoment`,
+  `live` (step 79c), which the page also takes as a command; re-anchoring Today to now is
+  not in the shared line, and both apps add it. The core finds each next date with Mechanism's `NotableMoment`,
   which runs the mechanism forward a few days to a month at a time and halves the step the event fell in,
   to the minute: the Moon phase sphere passing full or new, the Games dial entering year 1, the
   Mars pointer turning westward; the eclipses are the Saros glyphs' days as the readings card
