@@ -47,6 +47,20 @@
     #title h1 { margin: 0; font-size: 17px; font-weight: 600; letter-spacing: .02em; }
     #title p { margin: 3px 0 0; color: var(--muted); font-size: 12px; }
 
+    /* The evidence key: By Evidence's three colors, in the drawer and, while in use, under the
+       title. The swatches are the classes' metals as the studio light shows them, by eye
+       (chosen, step 78). */
+    .key { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: var(--text); }
+    .key span { display: inline-flex; align-items: center; gap: 5px; }
+    .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 3px; }
+    .swatch.survives { background: #b07a3c; }
+    .swatch.reconstructed { background: #4f6f9a; }
+    .swatch.hypothetical { background: #d8cdb8; }
+    #title-key { margin-top: 6px; }
+    /* One train shown: a pill naming it, whose ✕ shows every part again. */
+    #train-pill { display: inline-flex; margin-top: 8px; padding: 2px 2px 2px 10px; gap: 4px; pointer-events: auto; }
+    #train-pill[hidden] { display: none !important; }
+
     /* Top right: Views and Settings, each opening its drawer. */
     #top-right { position: fixed; top: var(--gap); right: var(--gap); display: flex; gap: 6px; padding: 4px; }
 
@@ -65,6 +79,10 @@
     .drawer .later { margin-top: auto; font-style: italic; }
     .drawer input[type="radio"], .drawer input[type="checkbox"] { accent-color: var(--accent); margin: 0; flex: none; }
     .drawer .settings { display: flex; flex-direction: column; gap: 14px; }
+    .drawer .list { display: flex; flex-direction: column; gap: 4px; }
+    .drawer #plate-list { margin-top: 6px; }
+    .drawer select { align-self: stretch; }
+    .drawer #explode-amount input { flex: 1; accent-color: var(--accent); background: none; padding: 0; }
     .drawer .choice { align-items: flex-start; }
     .drawer .choice input { margin-top: 2px; }
     .drawer .note-date { color: var(--text); font-variant-numeric: tabular-nums; }
@@ -193,7 +211,13 @@
 <div id="title">
     <h1>Antikythera Mechanism</h1>
     <p id="setting"></p>
-    <p>Hypothetical parts shown in bronze</p>
+    <p id="legend"></p>
+    <div id="title-key" class="key" hidden>
+        <span><i class="swatch survives"></i>Survives</span>
+        <span><i class="swatch reconstructed"></i>Reconstructed</span>
+        <span id="title-key-hypothetical"><i class="swatch hypothetical"></i>Hypothetical</span>
+    </div>
+    <div id="train-pill" class="glass row" hidden><span id="train-name"></span><button class="bare symbol" id="train-off" aria-label="Show every part">✕</button></div>
 </div>
 
 <div id="top-right">
@@ -203,10 +227,14 @@
 
 <aside id="views" class="drawer glass" aria-label="Views" hidden>
     <header><h2>Views</h2><button class="bare symbol" data-close aria-label="Close">✕</button></header>
+    <!-- The order of docs/plan.md's step 78: Explode, Dial text, Layers, Evidence, One train,
+         Part stamps (the Cutaway joins after Evidence in step 78c). The plates', looks' and
+         trains' names come from the core (`ShownView.words`), shared with the Mac. -->
     <section>
         <h3>Explode</h3>
         <div class="row"><button data-command="explode" aria-pressed="false">Explode</button></div>
-        <p>Pulls the layers apart along the main wheel's axis.</p>
+        <label id="explode-amount" hidden>Apart <input id="explode-slider" type="range" min="0.1" max="1" step="0.01" value="1" aria-label="How far apart"></label>
+        <p>Pulls the layers apart along the main wheel's axis, turning to see them from an angle.</p>
     </section>
     <section>
         <h3>Dial text</h3>
@@ -216,7 +244,40 @@
         </div>
         <p>The dials' words and the four long inscriptions, as engraved or in their editions' English.</p>
     </section>
-    <p class="later">Plates, evidence, the cutaway, one train and part stamps come here next.</p>
+    <section>
+        <h3>Layers</h3>
+        <div class="segmented" role="group" aria-label="Layers">
+            <button data-layers="whole" aria-pressed="true">Whole</button>
+            <button data-layers="no-case" aria-pressed="false">No case</button>
+            <button data-layers="gears" aria-pressed="false">Gears</button>
+        </div>
+        <details id="plates-fold">
+            <summary>Plates one by one</summary>
+            <div id="plate-list" class="list"></div>
+        </details>
+        <p>Peel the machine back from the face in view: the case, then the plates over the gearing.</p>
+    </section>
+    <section>
+        <h3>Evidence</h3>
+        <div id="look-list" class="list"></div>
+        <label><input type="checkbox" id="hide-hypothetical"> Hide hypothetical parts</label>
+        <div class="key" aria-label="By Evidence's colors">
+            <span><i class="swatch survives"></i>Survives</span>
+            <span><i class="swatch reconstructed"></i>Reconstructed</span>
+            <span><i class="swatch hypothetical"></i>Hypothetical</span>
+        </div>
+        <p>By Evidence colors each part by what is known of it: it survives in the fragments, is lost but required by the evidence, or is a guess with no physical evidence.</p>
+    </section>
+    <section>
+        <h3>One train</h3>
+        <select id="train" aria-label="One train"></select>
+        <p>Only the parts that turn one pointer or ring, from the crank; everything else hidden.</p>
+    </section>
+    <section>
+        <h3>Part stamps</h3>
+        <label><input type="checkbox" id="stamps"> Part stamps</label>
+        <p>Each gear's name, teeth and source, and each plate's, engraved on the metal as a modern maker's mark, not an ancient one. Zoom in to read them.</p>
+    </section>
 </aside>
 
 <aside id="settings" class="drawer glass" aria-label="Settings" hidden>
@@ -330,10 +391,10 @@
 </div>
 
 <script type="module">
-import { loadCore, CoreError } from './core/core.js';
+import { loadCore, CoreError, PLATES, DEFAULT_PLATES, plateBits } from './core/core.js';
 import { Renderer, NoWebGPU } from './renderer/renderer.js';
 import { checkMultisampling } from './renderer/multisampling-check.js';
-import { orbit, opening, dragged, panned, zoomed, cameraOf } from './renderer/camera.js';
+import { orbit, opening, dragged, panned, zoomed, limited, cameraOf } from './renderer/camera.js';
 import { testSettings, showBlur, runBench } from './bench.js';
 import { fromLink, withoutLink, fromKept, opening as openingSettings, commands, remembered, linkFor } from './kept-settings.js';
 
@@ -370,6 +431,13 @@ let facePicked = null;
 // The reconstruction settings as the core holds them (`core.settings()`), shown in the drawer.
 let settings = null;
 const explode = { to: 0, from: 0, startedAt: 0, now: 0 };
+// The Views drawer's choices (step 78), which the core draws with (`ShownView`): the plates shown
+// (one bit each, `PLATES`), the look, whether the hypothetical parts are hidden, one train or
+// null for every part, and the part stamps; and the drawer's words (`core.viewWords()`).
+const view = { plates: DEFAULT_PLATES, look: 'bronze', hideHypothetical: false, train: null, stamps: false };
+let viewWords = null;
+// A camera move under way: eased from `from` to `to` over `seconds` (step 78).
+let cameraEase = null;
 // The speed in days a second ({ numerator, denominator }) while running, and when the run
 // started; `live` while following the clock (1 second a second from now).
 let running = null, live = false;
@@ -424,21 +492,54 @@ function perform(line) {
         return true;
     }
     case 'stop': live = false; stopRunning(); return true;
-    case 'view':
+    case 'view': {
         if (!['front', 'back', 'side'].includes(argument)) return false;
-        camera = orbit(argument, canvas.clientWidth / Math.max(canvas.clientHeight, 1));
+        const to = orbit(argument, canvas.clientWidth / Math.max(canvas.clientHeight, 1));
+        // Opening a visit goes straight there; a click eases.
+        if (restoring) camera = to; else easeCamera(to);
         if (argument !== 'side') face = facePicked = argument;
         updateControls();
-        requestFrame();
-        return true;
-    case 'explode': {
-        const amount = Number(argument);
-        if (argument === '' || !(amount >= 0 && amount <= 1)) return false;
-        Object.assign(explode, { from: explode.now, to: amount, startedAt: performance.now() });
-        updateControls();
+        showViews();
         requestFrame();
         return true;
     }
+    case 'explode': {
+        const amount = Number(argument);
+        if (argument === '' || !(amount >= 0 && amount <= 1)) return false;
+        // Coming apart from a face seen straight on, the layers would hide one another: the camera
+        // turns about 35° towards the crank's side so they read (docs/plan.md, step 78; the web
+        // only until step 79).
+        if (explode.to === 0 && amount > 0 && !restoring) easeCamera(angledFromFace(camera));
+        Object.assign(explode, { from: explode.now, to: amount, startedAt: performance.now() });
+        updateControls();
+        showViews();
+        requestFrame();
+        return true;
+    }
+    case 'plates': {
+        const bits = plateList(argument);
+        if (bits === null) return false;
+        view.plates = bits;
+        return viewChanged(line);
+    }
+    case 'colors':
+        if (!viewWords.looks.some(l => l.name === argument)) return false;
+        view.look = argument;
+        return viewChanged(line);
+    case 'hypothetical':
+        if (!['shown', 'hidden'].includes(argument)) return false;
+        view.hideHypothetical = argument === 'hidden';
+        return viewChanged(line);
+    case 'labels':
+        if (!['on', 'off'].includes(argument)) return false;
+        view.stamps = argument === 'on';
+        return viewChanged(line);
+    case 'train':
+        // Only a train the settings fit (the nodes' needs the Dragon Hand), as the Mac's `train`.
+        if (argument !== 'all' && !viewWords.trains.some(t => t.name === argument)) return false;
+        view.train = argument === 'all' ? null : argument;
+        // Not kept, as the Mac doesn't keep it.
+        return viewChanged(null);
     case 'lettering':
         if (!['greek', 'english'].includes(argument)) return false;
         english = argument === 'english';
@@ -462,7 +563,9 @@ function perform(line) {
         settings = core.setting('defaults');
         const wasRestoring = restoring;
         restoring = true;
-        for (const command of ['shadows on', 'occlusion on', 'lettering greek', `anchor ${shown.field}`]) perform(command);
+        for (const command of ['shadows on', 'occlusion on', 'lettering greek', `anchor ${shown.field}`,
+                               `plates ${plateText(DEFAULT_PLATES)}`, 'colors bronze', 'hypothetical shown', 'labels off',
+                               'train all']) perform(command);
         restoring = wasRestoring;
         showB1 = false;
         $('show-b1').checked = false;
@@ -483,11 +586,37 @@ function perform(line) {
             return false;
         }
         keep(line);
+        // The trains the settings fit, and their words, may have changed: one taken away (the
+        // nodes', with the Dragon Hand) shows every part again, as on the Mac.
+        viewWords = core.viewWords();
+        if (view.train && !viewWords.trains.some(t => t.name === view.train)) view.train = null;
+        fillTrains();
         refreshParts();
         showReadings();
         showSettings();
+        showViews();
         return true;
     }
+}
+
+// After a choice in the Views drawer: kept (unless `line` is null), drawn and shown.
+function viewChanged(line) {
+    if (line) keep(line);
+    refreshParts();
+    showViews();
+    return true;
+}
+
+// The plates as the Mac's `plates` command writes them (`Plate.text`): their names in order, or
+// `none`; and read back, null for an unknown name.
+function plateText(bits) {
+    const names = PLATES.filter((_, i) => bits & 1 << i).sort();
+    return names.length ? names.join(',') : 'none';
+}
+function plateList(text) {
+    if (text === 'none') return 0;
+    const names = text.split(',');
+    return names.length && names.every(name => PLATES.includes(name)) ? plateBits(names) : null;
 }
 
 // Keeps what a command the visitor gave chose, for the next visit (kept-settings.js).
@@ -536,6 +665,12 @@ function frame() {
                                                      1000 - (performance.now() - running.startedAt) % 1000);
         else again = !!running;
     }
+    if (cameraEase) {
+        const t = Math.min(1, (performance.now() - cameraEase.startedAt) / 1000 / cameraEase.seconds);
+        camera = between(cameraEase.from, cameraEase.to, t * t * (3 - 2 * t));
+        if (t >= 1) cameraEase = null;
+        again = true;
+    }
     if (explode.now !== explode.to) {
         // Smoothstep over a second a whole amount (`Viewer.eased`).
         const seconds = Math.abs(explode.to - explode.from) * 1;
@@ -546,6 +681,38 @@ function frame() {
     }
     if (again) requestFrame();
     draw();
+}
+
+// --- Camera moves (step 78): short eases, with the smoothstep the explode uses. A drag or a
+// pinch ends one where it has got to.
+
+const CAMERA_EASE_SECONDS = 0.6;  // chosen: quick enough not to wait for, slow enough to follow (step 78)
+function easeCamera(to) {
+    cameraEase = { from: camera, to: limited(to), startedAt: performance.now(), seconds: CAMERA_EASE_SECONDS };
+    requestFrame();
+}
+
+// Part of the way from one orbit to another, `t` from 0 to 1; yaw the short way round.
+function between(a, b, t) {
+    let yaw = b.yaw - a.yaw;
+    yaw -= 2 * Math.PI * Math.round(yaw / (2 * Math.PI));
+    const mix = (x, y) => x + (y - x) * t;
+    return limited({ yaw: a.yaw + yaw * t, pitch: mix(a.pitch, b.pitch), distance: mix(a.distance, b.distance),
+                     target: a.target.map((v, i) => mix(v, b.target[i])) });
+}
+
+// The face the camera looks at: the back once it has turned more than a quarter turn round.
+const faceInView = () => (Math.abs(camera.yaw) > Math.PI / 2 ? 'back' : 'front');
+
+// Within 15° of a face seen straight on, the camera turned 35° towards the crank's side (the
+// side view, yaw 90°); otherwise where it is. Both chosen (step 78): the plan's "about 35°",
+// and a margin that leaves the opening three-quarter view alone.
+const EXPLODE_TURN = 35 * Math.PI / 180, STRAIGHT_ON = 15 * Math.PI / 180;
+function angledFromFace(o) {
+    for (const [yaw, side] of [[0, 1], [Math.PI, -1], [-Math.PI, 1]]) {
+        if (Math.abs(o.yaw - yaw) < STRAIGHT_ON) return { ...o, yaw: yaw + side * EXPLODE_TURN };
+    }
+    return o;
 }
 
 function draw() {
@@ -602,9 +769,15 @@ function inView() {
 
 // --- The date: every move goes through the core, which answers with what to show.
 
+// What the core draws the parts with: the view's choices.
+function partsShown() {
+    return { english, explode: explode.now, plates: view.plates, look: view.look,
+             hideHypothetical: view.hideHypothetical, train: view.train, stamps: view.stamps };
+}
+
 // The parts at the moment shown, as the view's choices draw them.
 function refreshParts(frame = true) {
-    const result = core.shownParts({ english, explode: explode.now });
+    const result = core.shownParts(partsShown());
     renderer.catchUp(core, result.meshCount);
     parts = result.parts;
     if (result.leftOff.length) say(`Left off: ${result.leftOff.join('; ')}`, true);
@@ -796,6 +969,7 @@ function setDrawer(name) {
     for (const button of all('[data-drawer]')) button.setAttribute('aria-expanded', String(button.dataset.drawer === name));
     if (name) setTimeSheet(false);
     if (name === 'settings') showSettings();
+    if (name === 'views') showViews();
 }
 const openDrawer = () => all('.drawer').find(d => !d.hidden)?.id ?? null;
 for (const button of all('[data-drawer]')) {
@@ -930,6 +1104,92 @@ function showSettings() {
     $('occlusion').checked = look.occlusion !== false;
 }
 
+// --- The Views drawer (step 78), built once from the core's words; each choice sends the Mac's
+// command for it (`plates`, `colors`, `hypothetical`, `train`, `labels`).
+
+// The plates from the outside in, seen from the front: the list and the peel-back follow the face
+// in view, reversed from the back.
+const PLATES_FROM_FRONT = ['front-cover', 'case', 'front', 'display', 'dome', 'cylinder', 'circular', 'main', 'back', 'back-cover'];
+// The presets (docs/plan.md, batch 11): the whole machine as it opens; without the case; and the
+// gearing, with the case and what covers the gears on the face in view taken away: from the front
+// the dial plate, the ring display, the Moon phase cylinder with the Earth's dome, and the
+// Circular Plate over b1's gearing; from the back the back plate.
+const GEARS_UNDER = { front: ['case', 'front', 'display', 'dome', 'cylinder', 'circular'], back: ['case', 'back'] };
+function layers(name, from = faceInView()) {
+    if (name === 'whole') return DEFAULT_PLATES;
+    return DEFAULT_PLATES & ~plateBits(name === 'no-case' ? ['case'] : GEARS_UNDER[from]);
+}
+
+function buildViews() {
+    const list = $('plate-list');
+    for (const plate of viewWords.plates) {
+        const box = element('input', { type: 'checkbox', value: plate.name });
+        box.addEventListener('change', () => {
+            const bit = plateBits([plate.name]);
+            perform(`plates ${plateText(box.checked ? view.plates | bit : view.plates & ~bit)}`);
+        });
+        const row = element('label', {}, box, ` ${plate.label}`);
+        row.dataset.plate = plate.name;
+        list.append(row);
+    }
+    for (const lookWords of viewWords.looks) {
+        const radio = element('input', { type: 'radio', name: 'look', value: lookWords.name });
+        radio.addEventListener('change', () => { if (radio.checked) perform(`colors ${lookWords.name}`); });
+        $('look-list').append(element('label', {}, radio, ` ${lookWords.label}`));
+    }
+    fillTrains();
+}
+
+// The train menu: every part, then each train the settings fit, by its words.
+function fillTrains() {
+    const select = $('train');
+    select.replaceChildren(element('option', { value: 'all', textContent: 'All parts' }),
+                           ...viewWords.trains.map(t => element('option', { value: t.name, textContent: t.label })));
+    select.value = view.train ?? 'all';
+}
+
+// The drawer, the key under the title and the train's pill as the view's choices stand.
+function showViews() {
+    if (!viewWords) return;
+    const from = faceInView();
+    for (const button of all('[data-layers]')) {
+        button.setAttribute('aria-pressed', String(layers(button.dataset.layers, from) === view.plates));
+    }
+    const order = from === 'front' ? PLATES_FROM_FRONT : [...PLATES_FROM_FRONT].reverse();
+    const list = $('plate-list');
+    for (const name of order) {
+        const row = list.querySelector(`[data-plate="${name}"]`);
+        row.querySelector('input').checked = !!(view.plates & plateBits([name]));
+        list.append(row);
+    }
+    for (const radio of all('#look-list input')) radio.checked = radio.value === view.look;
+    $('hide-hypothetical').checked = view.hideHypothetical;
+    $('stamps').checked = view.stamps;
+    $('train').value = view.train ?? 'all';
+    $('explode-amount').hidden = explode.to === 0;
+    if (explode.to > 0) $('explode-slider').value = explode.to;
+    // By Evidence's key replaces the line under the title while it is in use, as the Mac's corner
+    // gives the key for every look.
+    const byEvidence = view.look === 'evidence';
+    $('legend').hidden = byEvidence;
+    $('legend').textContent = viewWords.legends[view.look][view.hideHypothetical ? 1 : 0];
+    $('title-key').hidden = !byEvidence;
+    $('title-key-hypothetical').lastChild.textContent = view.hideHypothetical ? 'Hypothetical: hidden' : 'Hypothetical';
+    const train = viewWords.trains.find(t => t.name === view.train);
+    $('train-pill').hidden = !train;
+    $('train-name').textContent = train ? `One train: ${train.label}` : '';
+}
+
+for (const button of all('[data-layers]')) {
+    button.addEventListener('click', () => perform(`plates ${plateText(layers(button.dataset.layers))}`));
+}
+$('hide-hypothetical').addEventListener('change', event => perform(`hypothetical ${event.target.checked ? 'hidden' : 'shown'}`));
+$('stamps').addEventListener('change', event => perform(`labels ${event.target.checked ? 'on' : 'off'}`));
+$('train').addEventListener('change', event => perform(`train ${event.target.value}`));
+$('train').addEventListener('keydown', event => event.stopPropagation());
+$('train-off').addEventListener('click', () => perform('train all'));
+$('explode-slider').addEventListener('input', event => perform(`explode ${event.target.value}`));
+
 // --- Copy Link and Restore Defaults, at the drawer's foot.
 
 // Every setting as the page shows it, by its link name (kept-settings.js): the core's choices
@@ -944,8 +1204,9 @@ function currentValues() {
         if (word !== 'anchor') values[word] = value;
     }
     if (settings.choices.moonPhase === 1 && settings.sunDistance) values['sun-distance'] = settings.sunDistance;
-    return { ...values, lettering: english ? 'english' : 'greek', shadows: look.shadows ? 'on' : 'off',
-             occlusion: look.occlusion ? 'on' : 'off', b1: showB1 ? 'on' : 'off' };
+    return { ...values, lettering: english ? 'english' : 'greek', plates: plateText(view.plates), colors: view.look,
+             hypothetical: view.hideHypothetical ? 'hidden' : 'shown', labels: view.stamps ? 'on' : 'off',
+             shadows: look.shadows ? 'on' : 'off', occlusion: look.occlusion ? 'on' : 'off', b1: showB1 ? 'on' : 'off' };
 }
 
 // A link to the mechanism as shown: every setting that changes the dials, the dial text and the
@@ -1113,6 +1374,7 @@ canvas.addEventListener('pointerdown', event => {
     panning = event.shiftKey || event.button === 2;
     pinch = pointers.size === 2 ? twoFingers() : null;
     canvas.classList.add('dragging');
+    cameraEase = null;
     document.activeElement?.blur?.();
 });
 canvas.addEventListener('pointermove', event => {
@@ -1137,13 +1399,14 @@ canvas.addEventListener('pointermove', event => {
 const pointerUp = event => {
     pointers.delete(event.pointerId);
     pinch = pointers.size === 2 ? twoFingers() : null;
-    if (pointers.size === 0) canvas.classList.remove('dragging');
+    if (pointers.size === 0) { canvas.classList.remove('dragging'); showViews(); }
 };
 canvas.addEventListener('pointerup', pointerUp);
 canvas.addEventListener('pointercancel', pointerUp);
 canvas.addEventListener('contextmenu', event => event.preventDefault());
 canvas.addEventListener('wheel', event => {
     event.preventDefault();
+    cameraEase = null;
     // A trackpad (and its pinch, sent as a wheel with ctrlKey) gives many small deltas in
     // pixels, zoomed 0.01 a point as on the Mac. A mouse wheel's notch arrives as a line or as
     // about 100 pixels, depending on the browser: each event is held to the Mac's 0.1 for one
@@ -1184,7 +1447,10 @@ try {
     $('ui').hidden = false;
     buildSettings();
     settings = core.settings();
+    viewWords = core.viewWords();
+    buildViews();
     moved(core.now());
+    showViews();
     // The visit's opening settings: the link's date first, so a by-hand reset counts as made
     // there; then the web's first open, re-anchored to the date shown (docs/plan.md, batch 11; the
     // Mac, the command line and the tests stay faithful, Pure 2021); then the kept and linked
@@ -1236,7 +1502,7 @@ try {
                 // frame on the canvas inside the timing.
                 for (let i = 0; i < count; i++) {
                     shown = core.step(1, 'day');
-                    const result = core.shownParts({ english, explode: explode.now });
+                    const result = core.shownParts(partsShown());
                     renderer.catchUp(core, result.meshCount);
                     parts = result.parts;
                     target.draw();
