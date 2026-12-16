@@ -31,9 +31,9 @@ public enum Spotlight {
     /// bronze, wood or steel but drops back into shadow. Chosen by eye (step 80a).
     public static func dimmed(_ material: Material) -> Material {
         Material(baseColor: material.baseColor * dimming, metallic: material.metallic,
-                 roughness: max(material.roughness, 0.6), reflectance: material.reflectance * dimming)
+                 roughness: max(material.roughness, 0.6), reflectance: material.reflectance * dimming)  // chosen (step 80a)
     }
 
     /// How much of its color a dimmed part keeps. Chosen by eye (step 80a).
-    public static let dimming: Float = 0.05
+    public static let dimming: Float = 0.05  // chosen (step 80a)
 }
