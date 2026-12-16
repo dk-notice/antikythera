@@ -6,7 +6,7 @@ is on its page in `docs/features/`; what a step did and how it was checked is in
 (`git log --grep "Step 7c"`).
 
 **Status:** batches 1 to 11 done, `v1.1` released: the Mac app and the web version. Batch 12
-(Explained) under way: 79b done; next, 79c. The
+(Explained) under way: 79b done; 79c under way, then 79d. The
 design is locked from step 53 on (owner, 2026-12-12): no later step changes a part's shape,
 size or place ([design-lock.md](features/design-lock.md)).
 
@@ -59,12 +59,22 @@ Right after the web version, so the public site explains its dials from early on
 2026-12-15, at 79b): screen callouts stay parked until after guide mode (step 80); reading a
 cover on its own goes to a light session (`docs/tweaks.md`).
 
-- **79c — The web's layout on the Mac** (owner, 2026-12-15): the Mac's window takes up the web
-  interface's layout and words (the floating panels, Views and Settings drawers, the time bar,
-  the readings card) in SwiftUI, every control still a `ControlCommand`. The Layers preset buttons
-  (Whole, No case, Gears) join the Mac here, from Scene's `Plate.Layers` (agreed at 79b,
-  recommended, owner OK'd, 2026-12-15). Probably more than
-  one session; its proposal splits it.
+- **The web's layout on the Mac** (owner, 2026-12-15): the Mac's window takes up the web
+  interface's layout and words in SwiftUI, every control still a `ControlCommand`. Split in two
+  at 79c's proposal (recommended, owner OK'd, 2026-12-15). The Mac-only controls go on the
+  panels too, not only in the menus (owner, 2026-12-15).
+  - **79c — Corners, time bar and readings card:** top left, the title, how the dials are set,
+    the look's key and the one-train pill; bottom left, Front | Back with the Mac's Side and
+    Three-Quarter, Explode, Greek | English; bottom center, the time bar with Live (following
+    the clock, new on the Mac), the date with the day, month and year steps, Play/Pause, the
+    crank knob, the web's speed slider (replacing the speed menu and three play buttons:
+    recommended, owner OK'd, 2026-12-15) and Moments, folding to a pill; bottom right, the
+    readings card from Mechanism's `Readings`, folding to a pill. Checked with screenshots of
+    the window (computer use, owner OK'd, 2026-12-15).
+  - **79d — Views and Settings drawers:** the web's two drawers replace the Settings
+    inspector, with the Mac's Finishes and Age in Views and Export Video beside the two
+    buttons; the Layers preset buttons (Whole, No case, Gears) from Scene's `Plate.Layers`
+    (agreed at 79b, recommended, owner OK'd, 2026-12-15).
 - **80 — Guide mode:** a spotlight and cards (owner, 2026-12-08, replacing "each dial region
   tinted its own color").
   - A side panel lists one card per dial, front (calendar ring, zodiac, Sun and Date pointer,
