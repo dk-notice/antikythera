@@ -476,6 +476,8 @@ import { fromLink, withoutLink, fromKept, opening as openingSettings, commands, 
 const $ = id => document.getElementById(id);
 const all = selector => [...document.querySelectorAll(selector)];
 const canvas = $('canvas'), message = $('message');
+// A portrait phone, where the drawers are half-height sheets: the CSS's own query.
+const PHONE = matchMedia('(orientation: portrait) and (max-width: 600px)');
 let core, renderer, context, format;
 // What is drawn: the parts at the moment shown, and where the camera is.
 let parts = [], camera, shown;
@@ -656,9 +658,15 @@ function perform(line) {
         const card = guideCards.find(c => c.name === guide);
         if (card) {
             if (openDrawer() !== 'guide') setDrawer('guide');
+            // The card just picked is at the drawer's top: scrolled back to it from the list.
+            $('guide').scrollTop = 0;
             if (card.face) {
-                const aspect = canvas.clientWidth / Math.max(canvas.clientHeight, 1);
-                const straight = orbit(card.face, aspect);
+                // On a phone the drawer is a sheet over the lower half, where a back card's dial
+                // (the Saros) would hide: the whole face is fitted into what is left above it.
+                const sheet = PHONE.matches ? $('guide').offsetHeight : 0;
+                const height = canvas.clientHeight, visible = Math.max(height - sheet, 1);
+                let straight = orbit(card.face, canvas.clientWidth / visible);
+                if (sheet) straight = panned({ ...straight, distance: straight.distance * height / visible }, 0, sheet / 2, height);
                 const apart = explode.to > 0 || cutaway.to > 0;
                 const towards = cutaway.to === 0 || Math.sin(cutaway.angle * Math.PI / 180) >= -1e-9 ? 1 : -1;
                 const to = apart ? angledFromFace(straight, towards) : straight;
