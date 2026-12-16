@@ -255,10 +255,11 @@ packages, so there is nothing for a dependency audit.
   2026-12-15): the visitor's own Settings choices, nothing personal, read back through the same
   checks as a link's; damaged or refused values fall back to the default.
 - **Visit counts on the website** (`Web/index.html`, owner, 2026-12-15): GoatCounter's script,
-  a pinned version (count.v5.js) checked by its integrity hash, sends each visit's page path
-  (not the query, which holds a link's settings), referrer, browser, screen size and rough
-  country to dk-notice.goatcounter.com; no cookies, and nothing stored in the browser except
-  its own opt-out flag (`#toggle-goatcounter`). The Mac app sends nothing.
+  a pinned version (count.v5.js) checked by its integrity hash, sends each visit's page path,
+  query (which holds a shared link's settings: accepted, owner, 2026-12-15), title, referrer,
+  screen size and bot flag to dk-notice.goatcounter.com, which also sees the browser and the
+  rough country from the request; no cookies, and nothing stored in the browser except its
+  own opt-out flag (`#toggle-goatcounter`). The Mac app sends nothing.
 
 ## Fidelity
 

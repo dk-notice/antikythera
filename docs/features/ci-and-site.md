@@ -51,10 +51,13 @@ The Mac side has no CI: `scripts/test.sh` on a Mac gates every merge into `main`
   `Sources/Renderer/Resources/`. The checks and probe pages stay out.
 - **Analytics.** The published page counts visits with GoatCounter (dashboard:
   dk-notice.goatcounter.com). Two script tags at the top of `Web/index.html`: a setting that
-  sends only `location.pathname`, since the query holds a shared link's settings
-  ([web-viewer.md](web-viewer.md)), and GoatCounter's count.v5.js, pinned by its integrity
-  hash so the browser refuses it if it ever changes. GoatCounter sets no cookies; it also sends
-  the referrer, browser, screen size and rough country. It ignores visits from localhost, so
+  names each visit's page by `location.pathname` alone, so a shared link's settings
+  ([web-viewer.md](web-viewer.md)) don't split one page into many, and GoatCounter's
+  count.v5.js, pinned by its integrity hash so the browser refuses it if it ever changes. The
+  script still sends the query in a field of its own (`q`, for campaign tags; it has no setting
+  to stop that), with the title, referrer, screen size and a bot flag; GoatCounter's server
+  sees the browser and works out the rough country from the request. It sets no cookies. It
+  ignores visits from localhost, so
   local runs and the checks aren't counted, and a visitor's blocker that stops it changes
   nothing else on the page. To stop counting your own visits, open the site once with
   `#toggle-goatcounter` at the end of the address: GoatCounter keeps that one flag in the
