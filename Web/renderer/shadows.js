@@ -19,8 +19,9 @@ export const SHADOWS = { lights: 0, seed: 288, turned: 292, bias: 296, size: 304
 
 export class ShadowMaps {
     // `lights` from `shadowLights`; `prefiltered` the lights blurred as the studio is, one layer
-    // each (the renderer makes it, as it makes the studio's); `module` holds `shadowMapVertex`.
-    constructor(device, lights, prefiltered, module, drawLayout, environmentTurn) {
+    // each (the renderer makes it, as it makes the studio's); `module` holds `shadowMapVertex`
+    // and `shadowMapCutFragment`; `frameBuffer` the renderer's frame uniforms, for the cut.
+    constructor(device, lights, prefiltered, module, drawLayout, environmentTurn, frameBuffer) {
         if (lights.length !== LIGHT_COUNT) {
             throw new Error(`shadow lights: the studio has ${lights.length} bright patches, not ${LIGHT_COUNT}`);
         }
@@ -38,25 +39,31 @@ export class ShadowMaps {
         const mapLayout = device.createBindGroupLayout({ entries: [
             { binding: 0, visibility: GPUShaderStage.VERTEX, buffer: {} },
             { binding: 1, visibility: GPUShaderStage.VERTEX, buffer: {} },
+            { binding: 2, visibility: GPUShaderStage.FRAGMENT, buffer: {} },  // the frame, for the cut
         ] });
-        this.pipeline = device.createRenderPipeline({
+        // Without a cut, depth only; with one, a fragment stage leaves the wedge out (step 78c).
+        const pipeline = cut => device.createRenderPipeline({
             layout: device.createPipelineLayout({ bindGroupLayouts: [mapLayout, drawLayout] }),
             vertex: { module, entryPoint: 'shadowMapVertex', buffers: [{
                 arrayStride: 24, attributes: [{ shaderLocation: 0, offset: 0, format: 'float32x3' }] }] },
+            ...(cut ? { fragment: { module, entryPoint: 'shadowMapCutFragment', targets: [] } } : {}),
             // Only the faces towards the light, which the map's turned handedness makes clockwise;
             // the slope bias keeps a surface the light grazes from shadowing itself (ShadowMaps.swift).
             primitive: { topology: 'triangle-list', frontFace: 'cw', cullMode: 'back' },
             depthStencil: { format: 'depth32float', depthWriteEnabled: true, depthCompare: 'less',
                             depthBias: 0, depthBiasSlopeScale: 1.5, depthBiasClamp: 0.01 },  // chosen in Lepine
         });
+        this.pipeline = pipeline(false);
+        this.cutPipeline = pipeline(true);
         // One bind group a light: the uniforms and that light's index (Metal's buffer(3)).
         this.mapGroups = lights.map((_, k) => {
             const index = device.createBuffer({ size: 16, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
             device.queue.writeBuffer(index, 0, new Uint32Array([k, 0, 0, 0]));
             return device.createBindGroup({ layout: mapLayout, entries: [
-                { binding: 0, resource: { buffer: this.uniforms } }, { binding: 1, resource: { buffer: index } }] });
+                { binding: 0, resource: { buffer: this.uniforms } }, { binding: 1, resource: { buffer: index } },
+                { binding: 2, resource: { buffer: frameBuffer } }] });
         });
-        this.drawnFor = null;  // the parts' meshes and transforms the maps were last drawn for
+        this.drawnFor = null;  // the parts' meshes and transforms, and the cut, the maps were last drawn for
     }
 
     // Makes the maps if they aren't held; true if it made them (their bind group is then new).
@@ -76,14 +83,16 @@ export class ShadowMaps {
     }
 
     // Draws the maps for `parts` unless they were last drawn for the same meshes in the same
-    // places. `boxes[mesh]` is each mesh's { min, max }; `drawParts(pass)` draws every part with
+    // places with the same cut (`cut`, the core's, or null; its planes are in the frame's
+    // uniforms, written before the commands are submitted). `boxes[mesh]` is each mesh's { min, max }; `drawParts(pass)` draws every part with
     // its draw uniforms bound, the pipeline already set. Returns what was drawn, or null if
     // nothing was; the maps count as drawn only once the caller has submitted the commands and
     // passed that to `submitted`, so a frame that throws before its submit leaves them to be
     // drawn again, as the Mac's `drawnBy` does. A failure on the GPU itself WebGPU reports
     // by losing the device, after which nothing draws.
-    encode(encoder, parts, boxes, drawParts) {
-        const key = parts.map(part => [part.mesh, ...part.transform]).flat();
+    encode(encoder, parts, boxes, drawParts, cut = null) {
+        const key = [...(cut ? [1, ...cut.point, ...cut.normals.flat()] : [0]),
+                     ...parts.map(part => [part.mesh, ...part.transform]).flat()];
         if (this.drawnFor && this.drawnFor.length === key.length && this.drawnFor.every((v, i) => v === key[i])) return null;
         const bounds = boundsOf(parts.map(part => sphereOf(boxes[part.mesh], part.transform)));
         const uniforms = new DataView(new ArrayBuffer(SHADOWS.size));
@@ -96,7 +105,7 @@ export class ShadowMaps {
             const pass = encoder.beginRenderPass({ colorAttachments: [], depthStencilAttachment: {
                 view: this.maps.createView({ dimension: '2d', baseArrayLayer: k, arrayLayerCount: 1 }),
                 depthLoadOp: 'clear', depthClearValue: 1, depthStoreOp: 'store' } });
-            pass.setPipeline(this.pipeline);
+            pass.setPipeline(cut ? this.cutPipeline : this.pipeline);
             pass.setBindGroup(0, this.mapGroups[k]);
             drawParts(pass);
             pass.end();

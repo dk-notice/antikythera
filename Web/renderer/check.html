@@ -10,7 +10,8 @@
      this page in Chrome without a window and waits for `window.checked`; #result shows it too,
      for a person opening the page in a browser. A case with "fxaa" is drawn a second time without
      multisampling, smoothed by FXAA as Safari draws it (step 76f), and compared the same way; and
-     the page's multisampling check runs on the first case, which must keep Chrome at 4×. -->
+     the page's multisampling check runs on the first case, which must keep Chrome at 4×. A case
+     with "cut" is drawn cut away, as `--cutaway` and `--cut-angle` draw it (step 78c). -->
 <pre id="result">running</pre>
 <script type="module">
 import { loadCore, STANDARD_OPTIONS } from '../core/core.js';
@@ -94,7 +95,9 @@ async function check() {
         if (leftOff.length) throw new Error(`lettering left off: ${leftOff.join('; ')}`);
         renderer.catchUp(core, meshCount);
         const lit = c.light === 'on';
-        const scene = { parts, camera: namedView(c.view), finishes: true, occlusion: lit, shadows: lit };
+        // A cut, fully open, as `--cutaway` draws it (step 78c).
+        const cut = c.cut ? core.cut({ kind: c.cut.kind, angle: c.cut.angle, open: 1 }) : null;
+        const scene = { parts, camera: namedView(c.view), finishes: true, occlusion: lit, shadows: lit, cut };
         const mac = await macPixels(`.check/mac-${c.name}.png`);
         if (!multisampling) {
             const target = renderer.device.createTexture({ size: [WIDTH, HEIGHT], format: 'rgba8unorm-srgb',

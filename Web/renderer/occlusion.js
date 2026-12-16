@@ -16,17 +16,21 @@ export const OCCLUSION = { inverseViewProjection: 0, cameraPosition: 64, forward
 const DISTANCE_FORMAT = 'r32float', DEPTH_FORMAT = 'depth32float', OCCLUSION_FORMAT = 'rgba16float';
 
 export class ScreenSpaceOcclusion {
-    // `meshModule` holds `meshVertex` and `meshDistanceFragment`, drawn with the renderer's frame
-    // and draw layouts; `passesModule` the estimate and the blur.
+    // `meshModule` holds `meshVertex`, `meshDistanceFragment` and `meshCutDistanceFragment`, drawn
+    // with the renderer's frame and draw layouts; `passesModule` the estimate and the blur.
     constructor(device, meshModule, passesModule, frameLayout, drawLayout, vertexBuffers) {
         this.device = device;
-        this.distancePipeline = device.createRenderPipeline({
+        // With a cut (step 78c), the wedge left out and back faces drawn, as the cutting pass draws them.
+        const distancePipeline = cut => device.createRenderPipeline({
             layout: device.createPipelineLayout({ bindGroupLayouts: [frameLayout, drawLayout] }),
             vertex: { module: meshModule, entryPoint: 'meshVertex', buffers: vertexBuffers },
-            fragment: { module: meshModule, entryPoint: 'meshDistanceFragment', targets: [{ format: DISTANCE_FORMAT }] },
-            primitive: { topology: 'triangle-list', frontFace: 'ccw', cullMode: 'back' },
+            fragment: { module: meshModule, entryPoint: cut ? 'meshCutDistanceFragment' : 'meshDistanceFragment',
+                        targets: [{ format: DISTANCE_FORMAT }] },
+            primitive: { topology: 'triangle-list', frontFace: 'ccw', cullMode: cut ? 'none' : 'back' },
             depthStencil: { format: DEPTH_FORMAT, depthWriteEnabled: true, depthCompare: 'less' },
         });
+        this.distancePipeline = distancePipeline(false);
+        this.cutDistancePipeline = distancePipeline(true);
         const compute = (entryPoint, entries) => device.createComputePipeline({
             layout: device.createPipelineLayout({ bindGroupLayouts: [device.createBindGroupLayout({ entries })] }),
             compute: { module: passesModule, entryPoint } });
@@ -53,15 +57,16 @@ export class ScreenSpaceOcclusion {
 
     // Draws the distances at half size (`drawParts(pass)` draws every part with the distance
     // pipeline set), then estimates and blurs the occlusion. Returns the occlusion's view for the
-    // studio-lit pass. `viewProjection` is the frame's, `camera` its camera.
-    encode(encoder, { camera, viewProjection, width, height, drawParts }) {
+    // studio-lit pass. `viewProjection` is the frame's, `camera` its camera; `cut` whether
+    // something is cut (its planes are in the frame's uniforms).
+    encode(encoder, { camera, viewProjection, width, height, drawParts, cut = false }) {
         const images = this.#images(width, height);
         const distance = encoder.beginRenderPass({
             colorAttachments: [{ view: images.distance.createView(), loadOp: 'clear', clearValue: [0, 0, 0, 0], storeOp: 'store' }],
             depthStencilAttachment: { view: images.depth.createView(), depthLoadOp: 'clear', depthClearValue: 1,
                                       depthStoreOp: 'discard' },
         });
-        distance.setPipeline(this.distancePipeline);
+        distance.setPipeline(cut ? this.cutDistancePipeline : this.distancePipeline);
         drawParts(distance);
         distance.end();
 

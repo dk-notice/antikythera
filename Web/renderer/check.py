@@ -72,6 +72,7 @@ def render_mac(cases):
             "--view", case["view"], "--date", case["date"], "--age", case["age"],
             "--occlusion", case["light"], "--shadows", case["light"],
             "--calendar-ring", str(case.get("ring", 365)), "--dragon-hand", "on" if case.get("dragonHand", True) else "off",
+            *(["--cutaway", case["cut"]["kind"], "--cut-angle", str(case["cut"]["angle"])] if "cut" in case else []),
             "--credit", "off", "--size", f"{SIZE[0]}x{SIZE[1]}",
             stdout=subprocess.DEVNULL)
 

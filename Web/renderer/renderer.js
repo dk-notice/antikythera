@@ -6,7 +6,7 @@
 // smoothed by FXAA on its way to the target (fxaa.wgsl).
 // Since step 75b, the ambient occlusion (occlusion.js) and the shadows (shadows.js) as the Mac
 // draws them. One pass, as the Mac's window draws; no supersampling, as the web version exports
-// no stills. Not yet: the cut (step 78).
+// no stills. Since step 78c, the cut (the cutaway view) as the Mac draws it.
 //
 // No libraries. Shader files are fetched next to this one.
 
@@ -49,6 +49,17 @@ export class NoWebGPU extends Error {}
 
 function linearFromSRGB(c) {
     return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;  // Material.linear(fromSRGB:)
+}
+
+// A cut face's sRGB color as the light that the exposure and tone mapping turn back into exactly
+// that color (`FrameUniforms.init`'s `light`, with `FrameRenderer.beforeToneMapping`).
+function cutLight(srgb) {
+    const linear = srgb.map(linearFromSRGB);
+    const darkest = Math.min(...linear);
+    // Above 0.04 the offset is 0.04; below, the darkest channel c before is the root of
+    // 6.25 c² = darkest, and the offset c − 6.25 c².
+    const offset = darkest >= 0.04 ? 0.04 : Math.sqrt(darkest / 6.25) - darkest;
+    return linear.map(c => (c + offset) / EXPOSURE);
 }
 
 async function text(url) {
@@ -222,7 +233,7 @@ export class Renderer {
         used.forEach(resource => resource.destroy());
 
         this.shadowMaps = new ShadowMaps(device, lights, lightPrefiltered, this.modules.shadowMaps,
-                                         this.drawLayout, ENVIRONMENT_TURN);
+                                         this.drawLayout, ENVIRONMENT_TURN, this.frameBuffer);
         const samplers = [device.createSampler({ magFilter: 'nearest', minFilter: 'nearest' }),
                           device.createSampler({ magFilter: 'linear', minFilter: 'linear', compare: 'less-equal' })];
         const shadowGroup = (uniforms, irradiance, prefiltered, maps) => device.createBindGroup({
@@ -276,19 +287,22 @@ export class Renderer {
     }
 
     // The studio-lit pipelines for `sampleCount`, by whether they cast shadows (`castShadows`, as
-    // the Mac's function constant).
+    // the Mac's function constant), then whether something is cut: `[shadows][cut]`, as the Mac's
+    // `StudioPipeline`. The cutting one leaves out the wedge, which costs the GPU its early
+    // depth test, so it is used only when something is cut.
     #meshPipelines(sampleCount) {
         const device = this.device;
-        return [false, true].map(castShadows => device.createRenderPipeline({
+        return [false, true].map(castShadows => [false, true].map(cut => device.createRenderPipeline({
             layout: device.createPipelineLayout({ bindGroupLayouts: [this.frameLayout, this.drawLayout, this.shadowLayout] }),
             vertex: { module: this.modules.mesh, entryPoint: 'meshVertex', buffers: VERTEX_BUFFERS },
-            fragment: { module: this.modules.mesh, entryPoint: 'meshFragment', targets: [{ format: SCENE_FORMAT }],
-                        constants: { castShadows: castShadows ? 1 : 0 } },
-            // Meshes are closed, so back faces are never seen (until the cut, step 78).
-            primitive: { topology: 'triangle-list', frontFace: 'ccw', cullMode: 'back' },
+            fragment: { module: this.modules.mesh, entryPoint: cut ? 'meshCutFragment' : 'meshFragment',
+                        targets: [{ format: SCENE_FORMAT }], constants: { castShadows: castShadows ? 1 : 0 } },
+            // Meshes are closed, so back faces are never seen, except through a cut, where they
+            // are the cut faces.
+            primitive: { topology: 'triangle-list', frontFace: 'ccw', cullMode: cut ? 'none' : 'back' },
             depthStencil: { format: DEPTH_FORMAT, depthWriteEnabled: true, depthCompare: 'less' },
             multisample: { count: sampleCount },
-        }));
+        })));
     }
 
     // Draws the lit pass with `count` samples a pixel from the next frame on: 4, or 1 with FXAA
@@ -308,9 +322,10 @@ export class Renderer {
         this.shadowGroup = null;
     }
 
-    // Draws `scene` ({ parts, camera, finishes, occlusion, shadows }) into `view`, a texture view
-    // of an sRGB format (`format`), `width` × `height`; occlusion and shadows are on unless
-    // `false`, as in the Mac app. Returns once the commands are submitted. As
+    // Draws `scene` ({ parts, camera, finishes, occlusion, shadows, cut }) into `view`, a texture
+    // view of an sRGB format (`format`), `width` × `height`; occlusion and shadows are on unless
+    // `false`, as in the Mac app; `cut` is the core's (`core.cut`), nothing cut if absent or its
+    // `cut` is false. Returns once the commands are submitted. As
     // `FrameRenderer.renderFrame` with one pass: the shadow maps if the parts moved, the
     // occlusion, the studio-lit parts, then the tone mapping.
     draw(scene, view, format, width, height) {
@@ -318,13 +333,25 @@ export class Renderer {
         const targets = this.#targets(width, height);
         const occluded = scene.occlusion !== false, shadowed = scene.shadows !== false;
         if (shadowed && this.shadowMaps.make()) this.shadowGroup = this.makeShadowGroup();
-        // The frame: the camera, the studio's turn and blur levels; the cut's fields stay zero.
+        const cut = scene.cut?.cut ? scene.cut : null;
+        // The frame: the camera, the studio's turn and blur levels, and the cut (`FrameUniforms.init`).
         const frame = new DataView(new ArrayBuffer(FRAME.size));
+        const f32 = (offset, values) => values.forEach((v, i) => frame.setFloat32(offset + 4 * i, v, true));
         const matrix = viewProjection(scene.camera, width / Math.max(height, 1));
-        matrix.forEach((v, i) => frame.setFloat32(FRAME.viewProjection + 4 * i, v, true));
-        scene.camera.position.forEach((v, i) => frame.setFloat32(FRAME.cameraPosition + 4 * i, v, true));
-        frame.setFloat32(FRAME.environmentTurn, ENVIRONMENT_TURN, true);
-        frame.setFloat32(FRAME.prefilteredLevels, PREFILTERED_LEVELS, true);
+        f32(FRAME.viewProjection, matrix);
+        f32(FRAME.cameraPosition, scene.camera.position);
+        f32(FRAME.environmentTurn, [ENVIRONMENT_TURN]);
+        f32(FRAME.prefilteredLevels, [PREFILTERED_LEVELS]);
+        if (cut) {
+            f32(FRAME.cutPoint, cut.point);
+            f32(FRAME.cutAxis, cut.axis);
+            f32(FRAME.cutNormal0, cut.normals[0]);
+            f32(FRAME.cutNormal1, cut.normals[1]);
+            f32(FRAME.cutFills, cutLight(cut.fills[0]));
+            f32(FRAME.cutFills + 16, cutLight(cut.fills[1]));
+            f32(FRAME.cutLine, cutLight(cut.line));
+            f32(FRAME.hatchSpacing, [cut.hatchSpacing]);
+        }
         device.queue.writeBuffer(this.frameBuffer, 0, frame.buffer);
 
         // Each part's uniforms, one slot each in one buffer, picked by a dynamic offset.
@@ -350,10 +377,10 @@ export class Renderer {
         });
 
         const encoder = device.createCommandEncoder();
-        const mapped = shadowed ? this.shadowMaps.encode(encoder, parts, this.boxes, drawParts) : null;
+        const mapped = shadowed ? this.shadowMaps.encode(encoder, parts, this.boxes, drawParts, cut) : null;
         let frameGroup = targets.openGroup;
         if (occluded) {
-            this.occlusion.encode(encoder, { camera: scene.camera, viewProjection: matrix, width, height,
+            this.occlusion.encode(encoder, { camera: scene.camera, viewProjection: matrix, width, height, cut: !!cut,
                 drawParts: pass => { pass.setBindGroup(0, targets.openGroup); drawParts(pass); } });
             frameGroup = targets.occludedGroup;
         }
@@ -365,7 +392,7 @@ export class Renderer {
             depthStencilAttachment: { view: targets.depths, depthLoadOp: 'clear', depthClearValue: 1,
                                       depthStoreOp: 'discard' },
         });
-        light.setPipeline(this.meshPipelines[shadowed ? 1 : 0]);
+        light.setPipeline(this.meshPipelines[shadowed ? 1 : 0][cut ? 1 : 0]);
         light.setBindGroup(0, frameGroup);
         light.setBindGroup(2, shadowed ? this.shadowGroup : this.noShadowGroup);
         drawParts(light);
@@ -425,6 +452,8 @@ export class Renderer {
         f32(DRAW.metallic, [part.material.metallic]);
         f32(DRAW.roughness, [part.material.roughness]);
         f32(DRAW.reflectance, [part.material.reflectance]);
+        f32(DRAW.cutHatch, [part.cutPattern.hatch]);
+        f32(DRAW.cutFill, [part.cutPattern.fill]);
         u32(DRAW.finish, finishes ? part.finish.kind : 0);
         u32(DRAW.finishSeed, part.finish.seed);
         const boards = finishes ? part.finish.boards : [];
