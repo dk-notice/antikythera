@@ -123,7 +123,7 @@ draws the Saros card against the Mac's `--render --guide saros`.
 - A card lights its pointer's whole train from the crank, so the crank's knob and b1 are lit with
   every card but Zodiac and General help.
 - Dimmed parts aren't see-through: from the front, the Dial Plate and the rings cover the gears
-  a card lights. See-through parts are step 82 ([plan.md](../plan.md)).
+  a card lights. See-through parts were dropped from the plan (owner, 2026-12-16).
 - The Parapegma card reads the Sun's sign and degree, not which index letter it is at: that
   lookup is step 80c.
 - The drawers themselves are checked by hand (computer use on the Mac's window, the built-in
@@ -145,7 +145,7 @@ draws the Saros card against the Mac's `--render --guide saros`.
 - **A link can open a card** (recommended, owner OK'd, 2026-12-16, step 80b): `guide=<card>`, as
   the Mac's `--guide`; never kept for the next visit, as the Mac doesn't keep it.
 - **Dimmed, not hidden, and not see-through** (recommended, owner OK'd, 2026-12-15, step 80a):
-  hiding the rest is One train's job; see-through is step 82's.
+  hiding the rest is One train's job; see-through parts were dropped (owner, 2026-12-16).
 - **The back dial scales split by dial** (owner, 2026-12-15, step 80a), so a back card lights its
   own scale alone ([design-lock.md](design-lock.md#decisions)).
 - **The dial's plate stays lit and its other engraving fades into it** (step 80a): with the plate

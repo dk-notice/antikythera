@@ -9,19 +9,6 @@ bugs: they are under "Known limits" on the feature's page in
 [features/](features/).
 <!-- template:end intro -->
 
-- **A GPU error once failed two rendering tests** (2026-12-07, `scripts/test.sh` on `main` after
-  step 7a's merge, run while another program was building): `ReferenceImageTests` (front-quarter-year)
-  and `ControlChannelTests/refusesWhatItCantRunAndKeepsListening` threw "The GPU couldn't finish
-  the frame: Discarded (victim of GPU error/recovery)" (`kIOGPUCommandBufferCallbackErrorInnocentVictim`).
-  The next run passed all 202 tests; not reproduced. First guess: another process's GPU work faulted
-  and macOS reset the GPU, discarding our command buffer. If it recurs, consider having
-  `scripts/test.sh` say so plainly, or retrying a frame discarded as an "innocent victim".
-- **`MovieTests/windowWritesAMovieFromItsCamera` failed once** (2026-12-15, full `scripts/test.sh`
-  on the step-76f branch, which changed no Swift, run just after Chrome had been drawing the web
-  viewer): its first frame wasn't the same up to noise as the window's picture
-  (`GPUNoise.sameUpToNoise`, `MovieTests.swift`). `scripts/test.sh MovieTests` then passed, and so
-  did the full run after. Not reproduced. First guess: GPU work from another program, as in the
-  entry above, or a timing dependence between the window's frame and the movie's first.
 - **A record's manual reset and leap step are rounded to the second** (2026-12-14, fresh-eyes
   review, step 67; read in the code, not run): `ExportRecord` writes `--last-reset` and
   `--last-leap-step` as `CalendarDate(...).description`, while the window's moments sit on a
