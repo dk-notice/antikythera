@@ -10,8 +10,9 @@ is on its page in `docs/features/`; what a step did and how it was checked is in
 design is locked from step 53 on (owner, 2026-12-12): no later step changes a part's shape,
 size or place ([design-lock.md](features/design-lock.md)).
 
-Contents: how the batches work; later batches; not scheduled. Finished batches, finished steps
-and batch-end checks are in [finished.md](finished.md).
+Contents: how the batches work; later batches. Parked and dropped work is in
+[ideas.md](ideas.md); finished batches, finished steps and batch-end checks in
+[finished.md](finished.md).
 
 ## How the batches work (Part 2)
 
@@ -92,13 +93,3 @@ writes no movie.
   To settle: drawing them on the glyphs changes locked markings, so it needs the owner's OK at
   this step's proposal.
 - **92 — Batch-end checks and v1.5.**
-
-## Not scheduled
-
-- The education piece: writing, not the app.
-
-Dropped at the plan review (owner, 2026-12-16), not to be planned again without a new reason:
-see-through parts (step 82), the keyframed camera and date timeline (86), the true-sky overlay
-(89), modern aids for the viewer's location (91) and ray tracing; and the parked ideas of
-restored index letters on the zodiac, more of the engraver's letter forms, reversed-Z depth and
-video export on the web.
