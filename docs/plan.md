@@ -55,8 +55,9 @@ Part 1 (steps 0–9b) built a first working version; Part 2 improves it in batch
 ### Batch 12 (v1.2) — Explained
 
 Right after the web version, so the public site explains its dials from early on (owner,
-2026-12-10). Its proposal also asks (recommended, owner OK'd, 2026-12-12) about two parked
-ideas: screen callouts, and reading a cover on its own (`docs/ideas.md`).
+2026-12-10). The two parked ideas its proposal asked about (recommended, owner OK'd,
+2026-12-15, at 79b): screen callouts stay parked until after guide mode (step 80); reading a
+cover on its own goes to a light session (`docs/tweaks.md`).
 
 - **79b — Moments and the camera on the Mac** (owner, 2026-12-15): the web's Moments (78b) in
   the Mac's window, from the same `NotableMoment`, with a command for the control channel; the
@@ -64,7 +65,9 @@ ideas: screen callouts, and reading a cover on its own (`docs/ideas.md`).
   camera turns. Estimated one session. The Moments' command lists and the Layers presets'
   plate order and gears-under sets live only in `Web/index.html` today: they move into Scene
   or Mechanism (a `Plate.covering(face:)`, the moments' commands as words) for both apps to use
-  (fresh-eyes review, step 79).
+  (fresh-eyes review, step 79). Agreed at its proposal (recommended, owner OK'd, 2026-12-15): a
+  `view three-quarter` command in both apps, so the opening view can be gone back to; the Mac's
+  Layers preset buttons wait for 79c's Views drawer, only their plate sets move now.
 - **79c — The web's layout on the Mac** (owner, 2026-12-15): the Mac's window takes up the web
   interface's layout and words (the floating panels, Views and Settings drawers, the time bar,
   the readings card) in SwiftUI, every control still a `ControlCommand`. Probably more than
