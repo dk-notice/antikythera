@@ -1101,7 +1101,9 @@ function buildMoments() {
 // The lines as the date shown and the settings stand: each found moment's day, or why there's none.
 let momentsShownAt = 0;
 function showMoments() {
-    if (!shown || ($('moments-popover').hidden && !$('timebar').classList.contains('open'))) return;
+    // Only while in view: the popover open, or the phone's strip shown (offsetParent is null
+    // while it or the sheet is hidden, as in a turned phone's desktop layout).
+    if (!shown || ($('moments-popover').hidden && $('moments-strip').offsetParent === null)) return;
     momentsShownAt = performance.now();
     const found = Object.fromEntries(core.moments().map(m => [m.name, m]));
     for (const button of all('[data-moment]')) {
@@ -1125,6 +1127,8 @@ function setMoments(open) {
     popover.style.bottom = `${innerHeight - button.top + 12}px`;
 }
 $('moments-button').addEventListener('click', () => setMoments($('moments-popover').hidden));
+// Placed where the button was when opened: a resize or an opening drawer moves the bar, so it closes.
+window.addEventListener('resize', () => setMoments(false));
 document.addEventListener('pointerdown', event => {
     if (!$('moments-popover').hidden && !event.target.closest('#moments-popover, #moments-button')) setMoments(false);
 }, true);
@@ -1134,7 +1138,7 @@ function setDrawer(name) {
     for (const drawer of all('.drawer')) drawer.hidden = drawer.id !== name;
     document.body.classList.toggle('drawer-open', !!name);
     for (const button of all('[data-drawer]')) button.setAttribute('aria-expanded', String(button.dataset.drawer === name));
-    if (name) setTimeSheet(false);
+    if (name) { setTimeSheet(false); setMoments(false); }
     if (name === 'settings') showSettings();
     if (name === 'views') showViews();
 }

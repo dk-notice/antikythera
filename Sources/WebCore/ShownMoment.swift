@@ -66,7 +66,7 @@ struct ShownMoment {
             throw Refusal("moment needs one of \(NotableMoment.allCases.map(\.rawValue).joined(separator: ", ")), not \(name)")
         }
         guard let found = kind.next(after: moment, options: options) else {
-            throw Refusal(Self.none(kind, options: options))
+            throw Refusal(none(kind, options: options))
         }
         moment = found
     }
@@ -76,15 +76,17 @@ struct ShownMoment {
     func notables(options: ReconstructionOptions) -> String {
         NotableMoment.allCases.map { kind in
             let day = kind.next(after: moment, options: options).map { Readings.day($0.adding(days: Fraction(kind.lead))) }
-            return "\(kind.rawValue)\t\(kind.title)\t\(day ?? Self.none(kind, options: options))"
+            return "\(kind.rawValue)\t\(kind.title)\t\(day ?? none(kind, options: options))"
         }.joined(separator: "\n")
     }
 
-    /// Why no such moment comes: the Saros pointer left stopped, or the end of the dates shown.
-    static func none(_ kind: NotableMoment, options: ReconstructionOptions) -> String {
+    /// Why no such moment comes after `moment`: the Saros pointer, reset by hand, stopped by
+    /// then, or the end of the dates shown.
+    func none(_ kind: NotableMoment, options: ReconstructionOptions) -> String {
         let eclipse = kind == .lunarEclipse || kind == .solarEclipse
-        if eclipse, case .manual = options.pointerReset { return "None until the pointer is reset" }
-        return "None before the latest date shown"
+        guard eclipse, case .manual = options.pointerReset else { return "None before the latest date shown" }
+        return BackDials(at: moment, options: options).sarosStop != nil
+            ? "None until the pointer is reset" : "None before the pointer stops for its reset"
     }
 
     mutating func epoch() {

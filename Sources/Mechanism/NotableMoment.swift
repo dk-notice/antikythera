@@ -71,9 +71,11 @@ public enum NotableMoment: String, CaseIterable, Sendable {
         func at(_ minute: Int128) -> Moment { Moment(julianDay: Fraction(minute, minutesPerDay)) }
         var low = (moment.julianDay * Fraction(minutesPerDay)).floor + 1
         var lowSign = sign(at(low))
+        // The last minute shown: a step past it is cut short there, so an event in it still counts.
+        let last = (ShownDates.latest.julianDay * Fraction(minutesPerDay)).floor
         for _ in 0..<(maxDays + stepDays - 1) / stepDays {
-            let high = low + minutesPerDay * Int128(stepDays)
-            guard !(ShownDates.latest < at(high)) else { return nil }
+            guard low < last else { return nil }
+            let high = min(low + minutesPerDay * Int128(stepDays), last)
             let highSign = sign(at(high))
             if lowSign < 0 && highSign >= 0 {
                 // The turn is in (low, high]: halve until the two are a minute apart.
