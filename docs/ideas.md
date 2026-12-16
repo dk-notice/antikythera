@@ -56,12 +56,19 @@ worth keeping goes in the feature page's "Decisions".
   light (above) about halves a visit; or deploy to Cloudflare Pages (free, no bandwidth limit)
   from the same CI. Neither needed now.
 
+- **Reading a cover on its own** (step 25c): the Back Cover
+  Inscription faces the back plate, so from the front the gearing hides part of it, and from the
+  back it can't be seen ([back-cover-inscription.md](features/back-cover-inscription.md)). A flat
+  drawing of a cover's inscribed face (`--layout --face back-cover`, as the back face's) would let
+  it be read whole; the cover shown on its own, taken off and turned round, is the other way.
+
 - **Screen callouts** (step 20b; owner, 2026-12-10: asked at batch 12's proposal, Explained,
   after guide mode; asked again at 79b and left parked until after step 80, recommended, owner OK'd, 2026-12-15): each part's name in screen-sized text beside it, joined to it by
   a leader line, as in a technical drawing: readable at any zoom, unlike the stamped gear labels
   ([labels.md](features/labels.md)), whose letters are 0.6 to 1 mm (up to 3 mm on the plates). With about 70 gears they would
   crowd the view, so best for one train, or the parts near the pointer. The renderer has no 2D
   overlay yet; text drawn over the frame as the date caption is (`DateCaption`) is one way.
+
 ## Outreach and education
 
 - Education piece: story, timeline, fun facts and images for lay readers. Sourced outline in
@@ -75,20 +82,32 @@ worth keeping goes in the feature page's "Decisions".
   index letters that survive on the zodiac, so the degree the Sun pointer reaches isn't read. A
   published placement of col. iv's letters on the zodiac would bring it back.
 
-## Look on the web
-
-- **Adaptive quality** (step 76d, 2026-12-15): the page watches its own frame rate for the
-  first seconds and steps down (shadows off, then density 1.5) if a device is slow. Not needed
-  since 76f: every device measured runs at 60 fps at full quality; worth it if a
-  slower phone or GPU is found.
-- **Cheaper soft shadows** (Gemini's review at step 76d, 2026-12-15): about 240 shadow-map
-  reads a pixel (three lights, a 16-gather blocker search and two 32-tap filters); fewer taps,
-  or the specular filter skipped where the reflection misses the light, would cut it. Changes
-  the look, so the Mac's shaders change with the web's; not needed since 76f.
-
 ## Tools
 
-Debugging and picture tools parked when the design was locked (owner, 2026-12-12).
+Debugging and picture tools, parked when the design was locked (owner, 2026-12-12).
+
+- **One-train view leaves out a part's small fixings** (step 36's review, 2026-12-11): it draws a
+  train's parts and what holds them (`Trains.drawn`), so nothing held by nobody else is drawn:
+  the pillars' retaining pins, the cross pin of r1's arbor, the pin through Spoke D's block (step 38), the rivets joining Venus's disk to
+  r1, the D-plate's letters, Spoke C's bearing ring, and, since step 16b, b1's central disk and
+  spoke rivets. Their holes show empty (`train venus`: the Strap's hole with the arbor's tip and
+  no pin). To do: also draw a part that is held by a drawn part and turns with it, and check
+  `OneTrainTests` and the `one-train.png` picture.
+  Step 40's Moon phase cylinder spacer is left out the same way (`--train moon`).
+- **A capture can catch the window part-way through an easing** (seen after step 38, 2026-12-11): with the window behind other windows, `explode 1` then `capture` two seconds later gave
+  a half-exploded picture; six seconds later it had settled. Until looked into, take a second
+  capture and compare. To do: find out whether a hidden window eases slower than its second,
+  and either make `capture` wait for the easing or say so in `docs/howto.md`, "Checking it
+  works".
+- **`--render` can't look closely at a part** (step 38a's check, 2026-12-11): it takes `--view front|back|side|three-quarter` only, so a
+  close-up of one small part (the D-plate's letters, 2 mm high) needs a window, `camera` and
+  `capture`. To do: a `--camera <yaw> <pitch> <distance> [<x> <y> <z>]` option for `--render`,
+  read as the `camera` command is.
+
+## Code clean-ups waiting for a trigger
+
+Weak spots found by reviews: nothing is wrong today, but a later change could go wrong
+unnoticed. Each says when it is worth doing.
 
 - **One list of the option sets that change what is drawn** (fresh-eyes review, step 54): six
   lists are kept by hand (`PartLabels.optionSets`, `Connections.classes`,
@@ -102,25 +121,6 @@ Debugging and picture tools parked when the design was locked (owner, 2026-12-12
   also locks Carman & Di Cocco's gears only at the 19:1 ratio, though their pin gear's axis moves
   with it. To do: a line per piece (or each piece's center), and the far end of the ratio's
   range as a setting; the manifest re-approved with the owner.
-
-- **One-train view leaves out a part's small fixings** (tools session dropped at the design lock, owner, 2026-12-12; 2026-12-11, step 36's review): it draws a
-  train's parts and what holds them (`Trains.drawn`), so nothing held by nobody else is drawn:
-  the pillars' retaining pins, the cross pin of r1's arbor, the pin through Spoke D's block (step 38), the rivets joining Venus's disk to
-  r1, the D-plate's letters, Spoke C's bearing ring, and, since step 16b, b1's central disk and
-  spoke rivets. Their holes show empty (`train venus`: the Strap's hole with the arbor's tip and
-  no pin). To do: also draw a part that is held by a drawn part and turns with it, and check
-  `OneTrainTests` and the `one-train.png` picture.
-  Step 40's Moon phase cylinder spacer is left out the same way (`--train moon`).
-- **A capture can catch the window part-way through an easing** (tools session dropped at the design lock, owner, 2026-12-12; 2026-12-11, seen after step
-  38): with the window behind other windows, `explode 1` then `capture` two seconds later gave
-  a half-exploded picture; six seconds later it had settled. Until looked into, take a second
-  capture and compare. To do: find out whether a hidden window eases slower than its second,
-  and either make `capture` wait for the easing or say so in `docs/howto.md`, "Checking it
-  works".
-- **`--render` can't look closely at a part** (tools session dropped at the design lock, owner, 2026-12-12; 2026-12-11, step 38a's check): it takes `--view front|back|side|three-quarter` only, so a
-  close-up of one small part (the D-plate's letters, 2 mm high) needs a window, `camera` and
-  `capture`. To do: a `--camera <yaw> <pitch> <distance> [<x> <y> <z>]` option for `--render`,
-  read as the `camera` command is.
 - **One value for the look** (fresh-eyes review, step 64): occlusion, shadows, finishes and age
   are copied field by field in `Viewer`, `AntikytheraMain.frame`, `Movie.write`,
   `Viewer.startVideo`, `ExportRecord.arguments`, `LaunchOptions` and `SavedSettings`, and
@@ -183,6 +183,9 @@ so they aren't raised again without a new reason.
   mm, about 15× the triangles): looks the same, and fixing it re-approves the locked manifest
   (recommended, owner OK'd, 2026-12-13).
 - **Front Cover line 31's half-letter blanks and Metonic cells 41, 43, 139's breaks as IAM2016's apparatus has them:** not blatant, and they move locked letters (recommended, owner OK'd, 2026-12-13).
+- **A hook in `ControlChannel` to replace `ControlChannelTests`' fixed 200 ms wait:** the wait has never failed; worth it only if the test turns flaky (recommended, owner OK'd, 2026-12-16).
+- **Adaptive quality on the web** (step 76d): every device measured runs at 60 fps at full quality since 76f; worth it if a slower phone or GPU is found (recommended, owner OK'd, 2026-12-16).
+- **Cheaper soft shadows** (Gemini's review, step 76d: about 240 shadow-map reads a pixel): not needed since 76f, and it changes the look on both versions (recommended, owner OK'd, 2026-12-16).
 
 ## Not wanted
 
@@ -192,3 +195,5 @@ so they aren't raised again without a new reason.
 - **Switchable reconstructions:** adds parts to the locked design; only the 2021 front has an open gear table (owner, 2026-12-12).
 - **Uneven zodiac as a setting** [ECT2010; CE2019]: changes the locked markings (owner, 2026-12-12).
 - **IJ2019's index rows and glyph scheme as an alternative:** the design is locked ([back-plate-inscription.md](features/back-plate-inscription.md); owner, 2026-12-09 and 2026-12-12).
+- **Steps 82, 86, 89, 91 and ray tracing:** see-through parts, the camera timeline, the true-sky overlay, location aids; the plan narrowed to what matters (owner, 2026-12-16; plans in ee2a8df).
+- **Restored zodiac index letters, more letter forms, reversed-Z depth, web video:** small gains, dropped to narrow the plan (owner, 2026-12-16).

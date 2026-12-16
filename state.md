@@ -225,7 +225,8 @@ later batches.
 
 ## Open questions
 
-- None.
+- **Fragment D's letters on the Planets card** (2026-12-15): the card lights the D-plate, so
+  its letters fade into it, as markings do. Should they stay lit? One line in `GuideCard.lit`.
 
 ## Known limits
 
@@ -248,11 +249,6 @@ Changes to how we work that aren't specific to this project, to copy back into
   in six such sessions in one day).
 - `docs/howto.md`, "Outside review": first find which commit the review read and count the
   commits since (recommended, owner OK'd, 2026-12-13; here under "Project additions").
-- A worktree session can't land the way `/next-step` says (owner, 2026-12-11: that session
-  landed from the main checkout instead): the guard's merge check reads the pass records in the
-  main checkout's `build/`, but a worktree's checks write theirs in its own. Either the guard
-  also accepts the records of the worktree that has the branch, or the skill says to land from
-  the main checkout.
 - A project's own count printed by `land.py` beside "Test cost" (recommended, owner OK'd,
   2026-12-12: here, `scripts/count-chosen.py`'s line): a hook in the shared script that runs a project script if one exists.
 - `/next-step`, before "Wrap up?": say if the step's findings change later steps, and propose
@@ -270,6 +266,9 @@ Changes to how we work that aren't specific to this project, to copy back into
   `_template.md`'s "Files" names main types and test suites, not paths; facts said once;
   how-it-works by module job, testing.md by test group; the fact-check brief checks claims and
   stale descriptions, not names; a step's record in its merge message and plan row only.
+- `docs/howto.md`'s shared text (step 67's docs audit, 2026-12-14): "Guards" omits that
+  `land.py` followed by `|`, `&&`, `;` or a new line is blocked; "Docs for a step" and "Helpers"
+  each keep a sentence of history.
 - `check-docs.py`: a capitalized name in backticks must be declared in the code (here in its
   project section; recommended, owner OK'd, 2026-12-14).
 - `docs/plan.md`'s numbering: a split step takes a letter, later steps are never renumbered
