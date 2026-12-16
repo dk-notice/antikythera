@@ -1,6 +1,6 @@
 // Checks an assembled site (Web/assemble-site.sh) in Node with no packages, before it is
-// published: every JavaScript file, and the page's own module script, parses; and every module
-// they import is in the site. A syntax error or a module the assembly didn't copy would
+// published: every JavaScript file, and the page's own module script, parses; every module
+// they import is in the site; and so is every file the page fetches. A syntax error or a module the assembly didn't copy would
 // otherwise publish a blank page with every other check passing (fresh-eyes review, step 79).
 // The shaders are compiled only by a browser: Web/renderer/check.py, by hand.
 //
@@ -65,5 +65,15 @@ for (const source of sources) {
     }
 }
 report('every module imported is in the site', missing);
+
+// Every file the page's own scripts fetch by a written path (the core, the guide's cards file:
+// step 80b) is in the site: a fetch resolves against the page's address, so beside index.html.
+const unfetched = [];
+for (const text of inline) {
+    for (const [, path] of text.matchAll(/\bfetch\(\s*['"]([^'"]+)['"]/g)) {
+        if (!existsSync(join(site, path.replace(/[?#].*$/, '')))) unfetched.push(`index.html fetches ${path}`);
+    }
+}
+report('every file the page fetches is in the site', unfetched);
 
 process.exit(differing ? 1 : 0);

@@ -68,7 +68,7 @@
     #train-pill { display: inline-flex; margin-top: 8px; padding: 2px 2px 2px 10px; gap: 4px; pointer-events: auto; }
     #train-pill[hidden] { display: none !important; }
 
-    /* Top right: Views and Settings, each opening its drawer. */
+    /* Top right: Guide, Views and Settings, each opening its drawer. */
     #top-right { position: fixed; top: var(--gap); right: var(--gap); display: flex; gap: 6px; padding: 4px; }
 
     /* The drawers: on the right on a desktop, never blocking the mechanism: it still turns
@@ -102,6 +102,17 @@
     .drawer a { color: var(--accent); }
     .drawer .foot { margin-top: auto; padding-top: 4px; }
     .drawer .foot .row { gap: 6px; flex-wrap: wrap; }
+    /* The Guide drawer (step 80b): the card picked, then the cards, as the Mac's drawer. */
+    .drawer .cards { display: flex; flex-direction: column; gap: 2px; }
+    .drawer .cards button { text-align: left; background: none; }
+    .drawer .cards button:hover { background: var(--control-hover); }
+    .drawer .cards button[aria-pressed="true"] { background: var(--on); }
+    #guide-card { gap: 8px; }
+    #guide-card h3 { font-size: 14px; text-transform: none; letter-spacing: 0; color: var(--text); }
+    #guide-card p { color: var(--text); font-size: 13px; user-select: text; -webkit-user-select: text; }
+    #guide-reading { padding: 8px; border-radius: 7px; background: rgba(255, 255, 255, .08); font-variant-numeric: tabular-nums;
+                     white-space: pre-line; }
+    #guide-reading:empty { display: none; }
 
     /* Bottom left: the face, Explode, the dials' language. */
     #view-controls { position: fixed; left: var(--gap); bottom: var(--gap); padding: 6px; }
@@ -163,7 +174,7 @@
     #readings.folded #readings-pill { display: inline; }
 
     /* Phone only: the readings strip with Live, and the dock. */
-    #strip, #dock, #face-toggle, #time-button, #views-dock { display: none; }
+    #strip, #dock, #face-toggle, #time-button, #views-dock, #guide-dock { display: none; }
 
     /* A desktop too narrow for the three bottom groups on one line: the side ones step up. */
     @media (max-width: 1440px) and (min-width: 601px), (max-width: 1440px) and (orientation: landscape) {
@@ -186,11 +197,11 @@
         :root { --gap: 12px; }
         #title { max-width: calc(100vw - 120px); }
         #title h1 { font-size: 15px; }
-        #views-top, #view-controls, #readings, #crank, #timebar .divider, #live-in-bar { display: none !important; }
+        #views-top, #guide-top, #view-controls, #readings, #crank, #timebar .divider, #live-in-bar { display: none !important; }
         #dock { display: flex; position: fixed; left: var(--gap); right: var(--gap);
                 bottom: calc(var(--gap) + env(safe-area-inset-bottom)); padding: 4px; gap: 4px; }
         #dock button { flex: 1; min-height: 44px; font-size: 15px; }
-        #face-toggle, #time-button, #views-dock { display: block; }
+        #face-toggle, #time-button, #views-dock, #guide-dock { display: block; }
         #strip { display: flex; position: fixed; left: var(--gap); right: var(--gap);
                  bottom: calc(var(--gap) + env(safe-area-inset-bottom) + 64px); padding: 6px 6px 6px 12px; gap: 8px; align-items: center; }
         #strip .lines { flex: 1; min-width: 0; font-size: 12px; }
@@ -252,9 +263,26 @@
 </div>
 
 <div id="top-right">
+    <button id="guide-top" class="glass" data-drawer="guide" aria-expanded="false">Guide</button>
     <button id="views-top" class="glass" data-drawer="views" aria-expanded="false">Views</button>
     <button class="glass" data-drawer="settings" aria-expanded="false">Settings</button>
 </div>
+
+<aside id="guide" class="drawer glass" aria-label="Guide" hidden>
+    <header><h2>Guide</h2><button class="bare symbol" data-close aria-label="Close">✕</button></header>
+    <!-- Guide mode (step 80b, the Mac's since 80a): the card picked, its paragraph from the Mac's
+         cards file (guide.md) and its dial's live reading, then the cards, from the core
+         (`ShownGuide`). Picking a card lights its dial and turns to its face; picking it again,
+         or closing the drawer, turns the guide off. -->
+    <section id="guide-card" hidden>
+        <h3 id="guide-title"></h3>
+        <div id="guide-text"></div>
+        <div id="guide-reading"></div>
+    </section>
+    <section><h3>Front</h3><div id="guide-front" class="cards"></div></section>
+    <section><h3>Back</h3><div id="guide-back" class="cards"></div></section>
+    <section><h3>Help</h3><div id="guide-help" class="cards"></div></section>
+</aside>
 
 <aside id="views" class="drawer glass" aria-label="Views" hidden>
     <header><h2>Views</h2><button class="bare symbol" data-close aria-label="Close">✕</button></header>
@@ -433,6 +461,7 @@
     <button id="face-toggle">Back</button>
     <button id="time-button" aria-expanded="false">Time</button>
     <button id="views-dock" data-drawer="views" aria-expanded="false">Views</button>
+    <button id="guide-dock" data-drawer="guide" aria-expanded="false">Guide</button>
 </nav>
 </div>
 
@@ -487,6 +516,9 @@ const cutaway = { kind: 'half', angle: 90, to: 0, from: 0, startedAt: 0, now: 0,
 // null for every part, and the part stamps; and the drawer's words (`core.viewWords()`).
 const view = { plates: DEFAULT_PLATES, look: 'bronze', hideHypothetical: false, train: null, stamps: false };
 let viewWords = null;
+// Guide mode (step 80b): the card shown (`GUIDE_CARDS`' names) or null, its dial spotlit; and the
+// cards' list from the core (`core.guideText`). Not kept between visits, as on the Mac.
+let guide = null, guideCards = [];
 // A camera move under way: eased from `from` to `to` over `seconds` (step 78).
 let cameraEase = null;
 // The speed in days a second ({ numerator, denominator }) while running, and when the run
@@ -616,6 +648,29 @@ function perform(line) {
         view.train = argument === 'all' ? null : argument;
         // Not kept, as the Mac doesn't keep it.
         return viewChanged(null);
+    case 'guide': {
+        // The Mac's `guide <card>` and `guide off`: a card opens the Guide drawer with it and turns
+        // the view to its dial's face, at Explode's angle while apart or cut, as `Viewer` does.
+        if (argument !== 'off' && !guideCards.some(c => c.name === argument)) return false;
+        guide = argument === 'off' ? null : argument;
+        const card = guideCards.find(c => c.name === guide);
+        if (card) {
+            if (openDrawer() !== 'guide') setDrawer('guide');
+            if (card.face) {
+                const aspect = canvas.clientWidth / Math.max(canvas.clientHeight, 1);
+                const straight = orbit(card.face, aspect);
+                const apart = explode.to > 0 || cutaway.to > 0;
+                const towards = cutaway.to === 0 || Math.sin(cutaway.angle * Math.PI / 180) >= -1e-9 ? 1 : -1;
+                const to = apart ? angledFromFace(straight, towards) : straight;
+                if (restoring) camera = to; else easeCamera(to);
+                face = card.face;
+                updateControls();
+            }
+        }
+        refreshParts();
+        showGuide();
+        return true;
+    }
     case 'lettering':
         if (!['greek', 'english'].includes(argument)) return false;
         english = argument === 'english';
@@ -669,6 +724,7 @@ function perform(line) {
         fillTrains();
         refreshParts();
         showReadings();
+        showGuide();
         showSettings();
         showViews();
         showMoments();
@@ -850,7 +906,7 @@ function inView() {
 // What the core draws the parts with: the view's choices.
 function partsShown() {
     return { english, explode: explode.now, plates: view.plates, look: view.look,
-             hideHypothetical: view.hideHypothetical, train: view.train, stamps: view.stamps };
+             hideHypothetical: view.hideHypothetical, train: view.train, stamps: view.stamps, guide };
 }
 
 // The parts at the moment shown, as the view's choices draw them.
@@ -868,6 +924,7 @@ function moved(answer, frame = true) {
     refreshParts(frame);
     showDate();
     showReadings();
+    showGuide();
     showSettings();
     const degrees = answer.a1 * 180 / Math.PI;
     $('crank-grip').setAttribute('transform', `rotate(${degrees} 15 15)`);
@@ -1121,6 +1178,9 @@ document.addEventListener('pointerdown', event => {
 
 // The drawers: its word opens it, and pressed again, its ✕ or Escape close it. Only one is open.
 function setDrawer(name) {
+    // Closing the Guide drawer, by any way, turns the guide off (step 80a's rule): a spotlight
+    // with no card on screen would leave the machine dimmed for no reason the page shows.
+    if (openDrawer() === 'guide' && name !== 'guide' && guide) { guide = null; refreshParts(); showGuide(); }
     for (const drawer of all('.drawer')) drawer.hidden = drawer.id !== name;
     document.body.classList.toggle('drawer-open', !!name);
     for (const button of all('[data-drawer]')) button.setAttribute('aria-expanded', String(button.dataset.drawer === name));
@@ -1133,6 +1193,39 @@ for (const button of all('[data-drawer]')) {
     button.addEventListener('click', () => setDrawer(openDrawer() === button.dataset.drawer ? null : button.dataset.drawer));
 }
 for (const button of all('[data-close]')) button.addEventListener('click', () => setDrawer(null));
+
+// --- The Guide drawer (step 80b), built once from the core's list of cards; each card sends the
+// Mac's `guide` command, and picking the card shown again sends `guide off`.
+
+function buildGuide(list) {
+    guideCards = list.cards;
+    for (const card of guideCards) {
+        const button = element('button', { textContent: card.label });
+        button.setAttribute('aria-pressed', 'false');
+        button.dataset.card = card.name;
+        button.addEventListener('click', () => perform(`guide ${guide === card.name ? 'off' : card.name}`));
+        $(card.face ? `guide-${card.face}` : 'guide-help').append(button);
+    }
+    // A heading in the file that names no card would leave a card empty: said, as the Mac's test fails.
+    if (list.unknown.length) say(`The guide's cards file has headings that name no card: ${list.unknown.join('; ')}`, true);
+}
+
+// The card shown, with its live reading, and the cards' buttons; only what changed is rewritten,
+// as this runs every frame while the date runs.
+function showGuide() {
+    for (const button of all('#guide .cards button')) button.setAttribute('aria-pressed', String(button.dataset.card === guide));
+    $('guide-card').hidden = !guide;
+    if (!guide) return;
+    const card = core.guideCard(guide);
+    const set = (id, text) => { if ($(id).textContent !== text) $(id).textContent = text; };
+    set('guide-title', card.title);
+    const paragraphs = [...card.paragraphs, ...(card.note ? [card.note] : [])];
+    if ($('guide-text').dataset.shown !== paragraphs.join('\n')) {
+        $('guide-text').replaceChildren(...paragraphs.map(text => element('p', { textContent: text })));
+        $('guide-text').dataset.shown = paragraphs.join('\n');
+    }
+    set('guide-reading', card.reading.join('\n'));
+}
 
 // --- The Settings drawer, built once from the core's words (`Setting`). Each choice sends the
 // Mac's command for it; the drawer then shows what the core holds.
@@ -1370,13 +1463,14 @@ function currentValues() {
 // A link to the mechanism as shown: every setting that changes the dials, the dial text and the
 // time (Faithful or its anchor's date), even at their defaults, since the opener's browser may
 // keep others and a link replaces only what it names; b1's angle if shown; the date unless Live;
-// Front or Back if one was picked. Not Shadows or Occlusion: those are the opener's device's.
+// Front or Back if one was picked; the guide card shown (step 80b). Not Shadows or Occlusion: those are the opener's device's.
 async function copyLink() {
     settings = core.settings();
     const { shadows, occlusion, ...values } = currentValues();
     values.anchor = settings.choices.time === 0 ? 'faithful' : settings.anchor;
     if (!live) values.date = shown.field;
     if (facePicked) values.view = facePicked;
+    if (guide) values.guide = guide;
     const link = location.origin + location.pathname + linkFor(values, { b1: 'off' });
     const field = $('link-field');
     try {
@@ -1587,10 +1681,13 @@ window.viewer = { perform, goLive, get camera() { return camera; }, set camera(c
 
 try {
     say('Downloading the mechanism and the studio light…');
-    const [module, made] = await Promise.all([
+    // The guide's cards file comes with them; missing, each card shows its title and reading only,
+    // as the Mac's does without its bundled file.
+    const [module, made, cardsFile] = await Promise.all([
         fetch('core/core.wasm').then(r => { if (!r.ok) throw new Error(`core.wasm: ${r.status}`); return r.arrayBuffer(); })
             .then(bytes => WebAssembly.compile(bytes)),
-        Renderer.create(undefined, { shadows: look.shadows, samples: test.msaa === 'auto' ? 4 : test.msaa })]);
+        Renderer.create(undefined, { shadows: look.shadows, samples: test.msaa === 'auto' ? 4 : test.msaa }),
+        fetch('guide.md').then(r => (r.ok ? r.text() : '')).catch(() => '')]);
     renderer = made;
     core = await loadCore(module);
     say('Building the mechanism…');
@@ -1608,6 +1705,7 @@ try {
     settings = core.settings();
     viewWords = core.viewWords();
     buildViews();
+    buildGuide(core.guideText(cardsFile));
     buildMoments();
     moved(core.now());
     showViews();
@@ -1622,6 +1720,8 @@ try {
     for (const line of [...commands(kept), ...commands(starting)]) perform(line);
     if (starting.b1 === 'on' || (starting.b1 !== 'off' && kept.b1 === 'on')) { showB1 = true; $('show-b1').checked = true; showReadings(); }
     if (['front', 'back'].includes(starting.view)) perform(`view ${starting.view}`);
+    // A link's guide card last: it opens the drawer and turns to the card's face (step 80b).
+    if (starting.guide !== undefined) perform(`guide ${starting.guide}`);
     restoring = false;
     if (Object.keys(linked).length) history.replaceState(null, '', location.pathname + withoutLink(location.search) + location.hash);
     if (!test.bench && !dated) goLive();
