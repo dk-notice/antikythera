@@ -54,8 +54,9 @@ The second shows the calendar ring two days behind, as it stands before two miss
 are made. Leaving `front` out of `--plates` hides the Dial Plate and the calendar ring in its sink;
 leaving `display` out hides the ring display's rings and everything resting on them (the stones,
 the eclipse-limit triangles, the Date and Sun pointers on their posts, the golden sphere and its rays), to
-show the gearing; leaving `dome` out hides the dome, to show q1 in the cylinder's disc.
-The parts on the central arbor and tubes stay: the Moon phase cylinder with its pointer and phase
+show the gearing; leaving `dome` out hides the dome, to show q1 in the cylinder's disc; leaving
+`cylinder` out hides the drum (and the dome on it), to show b0 and the phase gearing.
+The parts on the central arbor and tubes stay: the Moon pointer and phase
 sphere, the lunar-day pointer and the Dragon Hand, and q1, with b0 or, as a setting, Carman & Di Cocco's three gears. In a running window, `date`, `leap-step`, `step-ring`,
 `moon-phase` and `plates` change what is drawn ([sun-and-calendar.md](sun-and-calendar.md),
 [moon.md](moon.md)).

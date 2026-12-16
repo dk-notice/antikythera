@@ -39,8 +39,8 @@ the crown gear q1 set in the cylinder's disc, which turns the phase sphere's axl
 
 ## How to use it
 
-Hide the front plate, the ring display and the Circular Plate (`--plates none`) to see the gearing (it is drawn whether or not they
-are shown):
+Hide the front plate, the ring display and the Circular Plate (`--plates none`, which hides the Moon
+phase cylinder too) to see the gearing (it is drawn whether or not they are shown):
 
 ```
 .build/release/Antikythera --render gearing.png --date -204-05-12T13:21 --view front --plates none

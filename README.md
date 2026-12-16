@@ -94,14 +94,14 @@ days); and runs the mechanism on, forwards or backwards, from an hour to a year 
 ←/→ a day, ⇧←/⇧→ a month, space runs or stops. Drag to orbit, shift-drag or right-drag to pan, scroll or pinch to zoom.
 
 - **Settings:** the bar's Settings button, or View → Show Settings (⌃⌘I), opens a panel in two
-  tabs. View: the colors and hiding the hypothetical parts, the plates, one train shown alone,
-  the labels, the lettering, the light (ambient occlusion, shadows, finishes and the bronze's
+  tabs. View: Evidence and hiding the hypothetical parts, the plates, one train shown alone,
+  Part stamps, the lettering, the light (ambient occlusion, shadows, finishes and the bronze's
   age), the exploded view and the cutaway. Mechanism: every reconstruction option (the leap step, the
   spiral pointers' reset, the Dragon Hand and the crank knob, the 2021 model's; then, under
   Alternative reconstructions, closed at first, the calendar ring, the Moon phase gearing, the
   Moon phase cylinder, the planets' calibration and faithful or re-anchored time), each labeled
   hypothetical or a correction where it is one. The window keeps the reconstruction options, the
-  colors and hiding the hypothetical parts, the labels, the lettering, the light settings and
+  Evidence look and hiding the hypothetical parts, the Part stamps, the lettering, the light settings and
   the plates for the next launch (the train, the exploded
   view and the cutaway open fresh); Restore Defaults puts them back.
 - **Mechanism menu:** Now, Epoch, a day, month or year back or forward, Run or Stop. With the

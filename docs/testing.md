@@ -59,7 +59,7 @@ the new one.
 
 **The WebAssembly build** is compared with the Mac by `Web/core/check.sh`, run by hand before
 merging a change to the portable modules and by the Linux CI on every push (the Mac's readouts
-stored in `Web/core/readouts.txt`, kept true by `StoredReadoutTests`): the readout on nine dates and option sets, the design
+stored in `Web/core/readouts.txt`, kept true by `StoredReadoutTests`): the readout on a set of dates and option sets, the design
 manifest, every part's box, triangles and volume recomputed in JavaScript from the exported
 arrays, the web viewer's date moves, its exploded parts, its readings, its views and the cut
 ([web-core.md](features/web-core.md)). The web viewer's controls and gestures have no

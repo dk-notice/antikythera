@@ -122,7 +122,7 @@ names it.
   says the gears and plates were hammered sheet, sawn and filed [P1974 p.63].
 - **Kept apart from the material** (step 62): `DrawItem.finish`, not a field of `Material`, so
   the evidence view's recoloring keeps each part's finish (but wood or stone recolored to a
-  metal, By Evidence or pale in Mark Hypothetical, loses its grain or flecks), and finishes off draws the plain look of step 61.
+  metal, By Evidence or pale in Mark Hypothetical, loses its grain or flecks), and finishes off draws the plain look without finishes.
 - **One grain per board, along its longest side** (bug fix, 2026-12-13: a side wall's edges
   were grained across its face): boards given as boxes rather than the case split
   into a draw item per board, which would change the design lock's piece counts.

@@ -7,6 +7,9 @@ inlay of darker metal in a plain industrial typeface, so nobody takes it for an 
 inscription. Each label turns with its part, and is read from the side it faces: the back gears'
 back faces from behind, their front faces from in front.
 
+The window and the web viewer call them Part Stamps; the command and option stay `labels` and
+`--labels`.
+
 ![The Saros train from the back, pulled apart: "f2 · 30 · Frag. A" on f2's face, "f1 · 53 · Frag. A" and "g1 · 54 · Frag. A" on their rims](labels.png)
 
 (The command below at 3840 × 2400, cropped to 960 × 600 at x 1225, y 1590.)
@@ -47,7 +50,7 @@ a few millimeters of face with the pointer passing through them, have no label.
 ## How to use it
 
 - In the window: View → Part Stamps (⌥⌘L), or the Settings panel's Part stamps group (the
-  window's name for them since step 78, as the web viewer's; the command stays `labels`). In the
+  command is still `labels`). In the
   web viewer: Views → Part stamps ([web-viewer.md](web-viewer.md)). Kept between
   launches. Zoom in to read the gears': their letters are 0.6 to 1 mm tall; the plates' are up to
   3 mm.

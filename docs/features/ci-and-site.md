@@ -46,7 +46,7 @@ The Mac side has no CI: `scripts/test.sh` on a Mac gates every merge into `main`
 - **The toolchain is the Mac's.** Apple's official image `swift:6.4.2-noble` and swift.org's
   Swift SDK for WebAssembly, checked by the same checksum as on the Mac
   ([howto.md](../howto.md#webassembly-toolchain)). Node 24 comes from GitHub's `setup-node`: Ubuntu's own (18) reads `core.js` as CommonJS.
-- **The site** is `Web/index.html`, `Web/core/` (`core.js`, `wasi.js`, `core.wasm`) and
+- **The site** is `Web/index.html`, `Web/kept-settings.js`, `Web/bench.js`, `Web/core/` (`core.js`, `wasi.js`, `core.wasm`) and
   `Web/renderer/`'s scripts and shaders, with the studio image copied in place of its link to
   `Sources/Renderer/Resources/`. The checks and probe pages stay out.
 - **Analytics.** The published page counts visits with GoatCounter (dashboard:

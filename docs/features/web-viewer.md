@@ -192,10 +192,10 @@ window (4080 × 2316). The iPhone: an iPhone 18 Pro on battery, Low Power Mode o
 - **Every move sends a command.** Each control that moves the date, runs, turns the view,
   explodes or changes the lettering calls the page's `perform` with the Mac's command words (`ControlCommand`): `date`, `step 1 day`, `now`, `epoch`,
   `run 7`, `run 1461/4`, `stop`, `crank 5/720`, `view back`, `explode 1`, `lettering english`,
-  `moment full-moon` (the next one after the date shown; no Mac command: step 79 decides),
+  `moment full-moon` (the next one after the date shown; web only for now; the Mac takes up the Moments in a later step, owner, 2026-12-15),
   and the Views drawer's `plates back,main`, `colors evidence`, `hypothetical hidden`,
   `train saros` (`train all`) and `labels on`.
-  Live is the core's now, then a run at 1/86400 days a second (no Mac command: step 79 decides).
+  Live is the core's now, then a run at 1/86400 days a second (web only for now; the Mac takes it up in a later step (owner, 2026-12-15)).
   The settings send theirs too: `dragon-hand off`, `moon-phase carman-di-cocco 40`,
   `anchor AD 2026 Dec 15 13:21:00`, `reset`, `step-ring`, `shadows off`, `occlusion off`.
   The drawers, the folds and Settings' b1 switch only change the page. So what a click does is what a typed
@@ -337,7 +337,7 @@ window (4080 × 2316). The iPhone: an iPhone 18 Pro on battery, Low Power Mode o
   reconstruction (an option's name, its plain line, its source) come from Mechanism, shared
   with the Mac, as the readings do; the interface's own words (Close, Views) stay in each app.
 - **The first open's camera and Live are web-only** (step 76e): the Mac opens at the front view,
-  not live, until step 79 decides; the command line and `--render` keep the Mac's.
+  not live, and takes up the camera behavior in a later step (owner, 2026-12-15); the command line and `--render` keep the Mac's.
 - **A portrait window's face views step back** (step 76e): Front and Back from 400 mm fill a
   phone with half a face; narrower than 3:4, the distance grows until the face's width fits.
 - **No crank on a phone** (step 76e): a 30 px knob is too small to drag round with a finger; the
@@ -360,8 +360,8 @@ window (4080 × 2316). The iPhone: an iPhone 18 Pro on battery, Low Power Mode o
   visitor meets the reconstruction's choices before its calibration. The Mac's panel groups them
   by 2021 or not; the words are the same.
 - **The first open re-anchored to the moment it opens** (planned, 2026-12-15; built step 77a), on
-  the web only: the Mac, the command line and the tests stay Faithful (Pure 2021) until step 79
-  decides.
+  the web only: the Mac, the command line and the tests keep opening Faithful (Pure 2021)
+  (owner, 2026-12-15).
 - **The drawer refreshed on each move of the date only while open** (step 77a): whether the date
   shown can be an anchor changes as it moves, but a run would otherwise ask the core for the
   settings every frame with no one looking.
@@ -378,11 +378,11 @@ window (4080 × 2316). The iPhone: an iPhone 18 Pro on battery, Low Power Mode o
 - **Explode turns the camera 35° from a face seen straight on, on the web only** (recommended,
   owner OK'd, 2026-12-15): straight on, the layers hide one another. Within 15° of a face, so the
   opening three-quarter view stays; towards the crank's side. The Mac's Explode doesn't turn
-  until step 79 decides.
+  yet; the Mac takes it up in a later step (owner, 2026-12-15).
 - **Opening a cut turns the camera the same way** (recommended, owner OK'd, 2026-12-15, step
   78c): seen straight on, the cut plane is edge-on. Towards the side the wedge faces (the
   crank's side for Facing 0° to 180°, the other side past it); only when a cut opens, not when
-  Facing moves. Web only until step 79 decides.
+  Facing moves. Web only for now; the Mac takes it up in a later step (owner, 2026-12-15).
 - **Moments count from the date shown** (recommended, owner OK'd, 2026-12-15, step 78b): a
   second click goes to the one after, and they work at any date, not only from today. Each line
   shows the day it goes to (Mars: the day it turns).
@@ -393,8 +393,8 @@ window (4080 × 2316). The iPhone: an iPhone 18 Pro on battery, Low Power Mode o
   second the pointer slows, stops and turns back in about four seconds; starting on the day it
   turns would show nothing.
 - **Found by the mechanism, in Mechanism** (in the step-78b plan the owner approved, 2026-12-15): no eclipse table or
-  ephemeris ships, and the Mac can use the same search; no Mac command or menu until step 79
-  decides.
+  ephemeris ships, and the Mac can use the same search; no Mac command or menu yet;
+  the Mac takes it up in a later step (owner, 2026-12-15).
 - **The eclipse moments count the glyph in the current cell** while its full or new moon is
   still to come (step 78b): skipping it, as the readings card does, would send "next lunar
   eclipse" past one a week away.

@@ -432,8 +432,7 @@ Nothing is removed without the owner's OK.
 
 - **Is the part done?** (the shared procedure above), for this project: also run `--readout`
   and `--render` (front, back, `--plates none`) at both ends of the stated date range and look at
-  the pictures, and write a short `--video`. No part has an open "done when" list now; Part 1's
-  was met at `v0.1` and is in git history.
+  the pictures, and write a short `--video`.
 - **Accuracy rescored:** each of the four scores in [accuracy.md](accuracy.md) re-estimated
   from what the batch changed, its "On" and "Short of 100" lines rewritten to match, and a row
   added to its history.

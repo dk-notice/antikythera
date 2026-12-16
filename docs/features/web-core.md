@@ -47,7 +47,7 @@ arrays: 333 parts, 312 meshes, against the manifest      same  252 names
 refusals: 9 bad inputs                                   same
 the moment shown: typed, cranked, stepped, run, refused, exploded, read, settings same
 views: one train, stamps, looks, hidden, cut, refused    same
-core.wasm: 12.0 MB, 3.29 MB gzipped, limit 10 MB         same
+core.wasm: 12.0 MB, 3.30 MB gzipped, limit 10 MB         same
 ```
 
 - **Readout:** six dates with the default options (the epoch, an eclipse in the Saros dial's
@@ -175,7 +175,7 @@ readout, the number of parts and meshes, and how long the scene took to build.
 
   | Build | Raw | gzip -9 |
   |---|---|---|
-  | `core.wasm`: Mechanism, ModernSky, Geometry, Scene, WebCore (step 77a) | 12.0 MB | 3.28 MB |
+  | `core.wasm`: Mechanism, ModernSky, Geometry, Scene, WebCore (step 77a) | 12.0 MB | 3.30 MB |
   | Step 68's probe, Mechanism and ModernSky only | 10.2 MB | 2.75 MB |
   | Step 68's probe with full Foundation | 61.1 MB | 20.3 MB |
   | An empty Swift program, for scale | 7.2 MB | 1.9 MB |
@@ -183,7 +183,7 @@ readout, the number of parts and meshes, and how long the scene took to build.
   The 18 MB Foundation cost is its international-text data, pulled in by `String(format:)` alone.
   In Node, building the scene takes about 0.16 s and writing the manifest about 1.5 s. In the
   in-app browser, fetching and compiling the file from this Mac took 0.03 s and building the scene
-  0.17 s. 3.28 MB is about 1 s to download at 25 Mbit/s. The studio light
+  0.17 s. 3.30 MB is about 1 s to download at 25 Mbit/s. The studio light
   (`studio_small_09_2k.hdr`, 4.6 MB gzipped) adds about 1.5 s at that speed when the renderer's page loads it ([web-renderer.md](web-renderer.md)).
 
 ## Files

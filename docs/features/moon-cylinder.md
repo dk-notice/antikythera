@@ -41,7 +41,8 @@ cylinder spacer, b0, q1, Moon phase sphere arbor, Moon phase sphere, mean Sun ou
 
 ## How to use it
 
-It is always drawn, with the Moon pointer and the phase sphere. The arrangement is the Settings
+It is drawn by default and hidden by its own plates entry (View → Plates → Moon phase cylinder;
+`cylinder` in `--plates`); the Moon pointer and the phase sphere stay either way. The arrangement is the Settings
 panel's "Moon phase cylinder" group, under Alternative reconstructions, and it is kept between
 launches:
 
@@ -66,8 +67,11 @@ and the dome on it, so b0, q1 and the phase gearing under the disc show, turning
 pointer, the phase sphere and its rod or arbor stay. The phase gearing is a setting
 ([moon.md](moon.md)).
 
+The gearing under the disc, with the cylinder hidden (the dome stands on the cylinder, so it
+goes too):
+
 ```
-.build/release/Antikythera --render gearing.png --date -204-06-03T06:00 --view front --plates front,back,circular,display,main,case,dome
+.build/release/Antikythera --render gearing.png --date -204-06-03T06:00 --view front --plates front,back,circular,display,main,case
 ```
 
 ## How it works

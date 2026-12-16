@@ -143,7 +143,7 @@ launches).
 - From the front, a planet's ring (and from either face, the Circular Plate) covers its gears; hide
   the plates or look from the side.
 - The plates and the case, which hold some of a train's parts, aren't drawn with it.
-- The picker works in the window (the owner, 2026-12-15).
+- Not covered by a test: the picker in the window (checked by hand).
 - The train tests don't check that a train's parts touch where they meet in 3D: that is the
   layout tests' business, as for the connection audit.
 
