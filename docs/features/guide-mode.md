@@ -11,7 +11,7 @@ A card for each dial, front and back, plus General help. Picking a card:
   apart or cut, so the layers still read);
 - **shows a short paragraph** on what the dial is and how it was read, then the dial's live
   reading, which follows the date as it moves. With the 354-day ring switched on
-  ([lunar-ring.md](lunar-ring.md)), the Calendar card adds a line on that ring under its
+  ([lunar-ring.md](lunar-ring.md)), the Calendar card adds a short note on that ring under its
   paragraph, which describes the 365-day one.
 
 The cards: Calendar ring, Zodiac, Sun and Date pointer, Moon, Planets (hypothetical) and
@@ -28,8 +28,9 @@ The Mac app has it from step 80a; the web viewer gets it in 80b ([plan.md](../pl
 - **Over the control channel:** `scripts/control.sh guide saros` replies with the card and its
   reading, and opens the drawer with it; `guide off` turns the spotlight off (`--guide off` likewise for pictures).
 - **Pictures and movies:** `--render out.png --guide saros`, `--video … --guide moon`. The
-  picture turns to the card's face unless `--view` is given, at Explode's angle with `--explode`
-  or `--cutaway` as in the window, and its record keeps `--guide`.
+  picture turns to the card's face unless `--view` is given, at Explode's angle while the parts
+  are apart or cut, as in the window, and its record keeps `--guide`. A movie apart or cut at any
+  frame is seen at that angle throughout, where the window eases round only once they part.
 
 ```
 $ scripts/control.sh guide saros
