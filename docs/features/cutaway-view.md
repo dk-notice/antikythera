@@ -128,4 +128,6 @@ little is cut.
 - Not kept between launches: the window opens with nothing cut (owner, 2026-12-08).
 - Default angle 90°, facing the Side view (step 19b).
 - Cut colors are exact through the tone mapping (`FrameRenderer.beforeToneMapping`); a change to
-  `pbrNeutral` must keep `CutawayTests/cutFacesShowOnlyWhereSomethingIsCut` passing.
+  `pbrNeutral` must keep `CutawayTests/cutFacesShowOnlyWhereSomethingIsCut` passing, and reach
+  the web's copy of `beforeToneMapping` in `renderer.js` (`cutLight`), which only
+  `Web/renderer/check.py`'s cut cases hold to it.

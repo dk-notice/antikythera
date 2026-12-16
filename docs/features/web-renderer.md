@@ -29,8 +29,9 @@ they are:
 | Back, 92 days after the epoch | on | 0.84 | 0.12% | 3.1% |
 | Front, the same, 354-day ring | on | 0.71 | 0.09% | 2.6% |
 | Front, the Dragon Hand's case | on | 0.72 | 0.09% | 2.6% |
-| Side, the epoch, half cut facing 90° | on | 0.90 | 1.22% | 2.6% |
-| Side, the epoch, quarter cut facing 45° | on | 0.19 | 0.10% | 0.4% |
+| Side, the epoch, used bronze, half cut facing 90° | on | 0.90 | 1.22% | 2.6% |
+| Side, the epoch, used bronze, quarter cut facing 45° | on | 0.19 | 0.10% | 0.4% |
+| The same quarter cut, with FXAA | on | 0.22 | 0.16% | 0.5% |
 
 (Measured 2026-12-15, step 78c.) The four before the cuts are the stored reference pictures' dates and options (`ReferenceImageTests`). The
 pixels that differ lie on edges: thin lines, letters and the rims of rings. The Mac's `--render`
@@ -86,7 +87,8 @@ To compare with the Mac, run `Web/renderer/check.py` (below).
   copied to the GPU after each `parts`, as `FrameRenderer.catchUp` does.
 - **The cut** (step 78c): `meshCutFragment`, the occlusion's `meshCutDistanceFragment` and the
   shadow maps' `shadowMapCutFragment`, ported as the rest, each pass drawn with a cutting
-  pipeline only while something is cut, back faces then drawn, as `FrameRenderer` does. The
+  pipeline only while something is cut, as `FrameRenderer` does; the lit and distance passes
+  then draw back faces, while the shadow maps keep only the faces towards each light. The
   cut's planes and colors come from the core (`core.cut`), each part's hatching from its words;
   only turning the colors into the light the tone mapping gives back exactly
   (`FrameRenderer.beforeToneMapping`) is copied into `renderer.js`. WGSL lets `fwidth` run only
@@ -128,15 +130,15 @@ by 4% gave a mean of 1.8 to 2.5 on the front and back, so the check catches an e
 size; the side view is mostly background and caught it only weakly (0.68). It catches the web
 drawing without shadows or without occlusion on every front and back case, but not on the side.
 
-Two cases are marked `fxaa` and drawn a second time without multisampling, with FXAA, as Safari
+Three cases are marked `fxaa` and drawn a second time without multisampling, with FXAA, as Safari
 draws them, and compared with the same Mac picture (`<name>-fxaa`). Their limits are looser,
 a mean of 3.0 and 5% of blocks off by more than 16: one sample a pixel at 960 × 600, where the dials' ticks are
-thinner than a pixel, against the Mac's 8-pass average (measured 1.27 and 2.16, 1.3% and 3.5%).
+thinner than a pixel, against the Mac's 8-pass average (measured on the front and back 1.27 and 2.16, 1.3% and 3.5%).
 They catch a broken pass, not a shade; how FXAA looks was judged in pictures at density 2. The
 page's multisampling check also runs on the first case and must keep Chrome at 4×.
 
 Two cases are cut away (`cut`), as `--cutaway` and `--cut-angle` draw them, within their own
-limits, a mean of 1.0 and 2% of blocks: where a surface lies in the cut plane, the Mac's 8
+limits, a mean of 1.0 and 2% of blocks (the quarter's FXAA pass keeps the FXAA limit): where a surface lies in the cut plane, the Mac's 8
 passes average a sliver the web's one pass draws whole. Against a one-pass Mac render (set by
 hand, once), the half cut differed by a mean of 0.01 and 0.01% of blocks, as every other case
 did, so the port draws what Metal draws.
