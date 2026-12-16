@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-16 (step 80a done)
+Updated: 2026-12-16 (step 80b done)
 
 Last workflow retro: 2026-12-14.
 
@@ -27,7 +27,7 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Batch 12 (Explained): 79b to 80a done. Next: 80b, guide mode on the web.
+- Batch 12 (Explained): 79b to 80b done. Next: 80c, the readout following index letters.
 
 ## Decisions that steer future work
 

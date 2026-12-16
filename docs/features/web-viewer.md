@@ -15,7 +15,10 @@ default look: all bronze, the inscriptions' restored letters drawn
   Faithful), and the look's key, the Mac's corner text ("Hypothetical parts shown in bronze"),
   or By Evidence's three colors while it is on. While one train is shown, a pill naming it, whose
   ✕ shows every part again.
-- **Top right:** Views and Settings, each opening a drawer on the right.
+- **Top right:** Guide, Views and Settings, each opening a drawer on the right.
+- **The Guide drawer:** a card for each dial, front and back, and General help, as on the Mac
+  ([guide-mode.md](guide-mode.md)): picking one lights its dial, dims the rest, turns to its
+  face and shows its paragraph and live reading.
 - **The Views drawer:** Explode, with a slider for how far apart while apart; Dial text (Greek
   or English); Layers, three presets (Whole, No case, Gears) over the plates one by one, folded;
   Evidence (Bronze, Mark Hypothetical, By Evidence, Hide hypothetical parts, and By Evidence's
@@ -45,7 +48,7 @@ default look: all bronze, the inscriptions' restored letters drawn
 
 At 1440 px wide or less, the bottom-left controls and the readings card step up above the time bar; with a drawer open, the bottom-left controls step up at 1792 px or less, as the drawer's 352 px move the bar left.
 On a portrait window 600 px wide or less (a phone): Settings at top right; a two-line readings strip with
-Live; a dock of Front/Back, Time and Views, each at least 44 px tall. Time opens the time bar as
+Live; a dock of Front/Back, Time, Views and Guide, each at least 44 px tall. Time opens the time bar as
 a low sheet with a strip of Moments (no crank: dragging a small knob on a phone isn't usable); the drawers open as
 half-height sheets.
 
@@ -83,6 +86,7 @@ opens at now, Live. Stop the server when done.
 | See what is evidence | Views → Evidence: Mark Hypothetical draws the guesses pale; By Evidence colors each part survives, reconstructed or hypothetical, with the key under the title; Hide hypothetical parts leaves only what the evidence supports |
 | Cut it open | Views → Cutaway: Half or Quarter eases a wedge out along b1's axis over a second, the cut faces in hatched red; Facing turns it round the axis; None closes it. From a face seen straight on, the camera turns 35° towards the cut, as for Explode |
 | Follow one train | Views → One train: only the parts that turn one pointer or ring, from the crank; the pill under the title names it, and its ✕ shows every part again. The nodes' train is offered only with the Dragon Hand fitted, and goes when it is taken off |
+| Read a dial | Guide, then a card: its dial lit, the rest dimmed, the view turned to its face, and its paragraph with the reading, which follows the date. Pick it again, close the drawer or open another to turn it off. On a phone the face is fitted above the sheet |
 | Read the parts' names | Views → Part stamps: each gear's name, teeth and source, and each plate's, engraved as a modern maker's mark; zoom in to read them |
 | Read the dials in English | Greek | English, here or in Views: the dials' words and the four long inscriptions |
 | Close a drawer | Its ✕, its word again, or Escape. The mechanism still turns beside it |
@@ -90,8 +94,8 @@ opens at now, Live. Stop the server when done.
 | Set the dials to the sky | Settings → Calibration and resets → Time: Re-anchored sets them to the date shown, Re-anchor to Date Shown again on a later date, Faithful runs on from 205 BC. Outside 3000 BC to AD 3000 they are grayed out, with a note |
 | Run the machine by hand | Calibration and resets: the spiral pointers' reset and the leap step By hand, then Reset Spiral Pointers Now or Set Ring Right Now when the date has moved on; the line beside says when it was last done |
 | Draw faster | Settings → Display: Shadows off (its 192 MB of shadow maps let go until it is on again) or Ambient occlusion off |
-| Keep the settings | Nothing to do: the browser keeps each choice in the Settings drawer, the dial text and the plates, look, hidden hypotheticals and part stamps, as the Mac keeps them, for the next visit; not one train, Explode or the cutaway. The time is kept only as Faithful: left re-anchored, each visit is set to that day's sky |
-| Share what you see | Settings → Copy Link: a link with every setting that changes the dials, the dial text, the views kept (plates, look, hidden hypotheticals, part stamps) and the time, b1's angle if shown, the date unless Live, and Front or Back if one was pressed; not Shadows or Occlusion (see "Links" below). Where copying is refused, the link is shown below the button, selected |
+| Keep the settings | Nothing to do: the browser keeps each choice in the Settings drawer, the dial text and the plates, look, hidden hypotheticals and part stamps, as the Mac keeps them, for the next visit; not the guide card, one train, Explode or the cutaway. The time is kept only as Faithful: left re-anchored, each visit is set to that day's sky |
+| Share what you see | Settings → Copy Link: a link with every setting that changes the dials, the dial text, the views kept (plates, look, hidden hypotheticals, part stamps) and the time, b1's angle if shown, the date unless Live, Front or Back if one was pressed, and the guide card shown; not Shadows or Occlusion (see "Links" below). Where copying is refused, the link is shown below the button, selected |
 | Start again | Settings → Restore Defaults: everything as a first visit opens it, re-anchored to the date shown, and nothing kept |
 
 A step, crank or date past 4713 BC or AD 999,999 is refused and the date stays; a run stops at
@@ -127,6 +131,7 @@ setting, or the default.
 | `b1` | `on`, `off`: b1's angle in the readings (the page's own; the Mac has no option for it) |
 | `date` | Any date the date field takes (`2026-12-06T18:30`, `205 BC May 12 13:21`); absent, Live |
 | `view` | `front`, `back`; absent, the opening three-quarter view |
+| `guide` | A guide card's name, as the Mac's `--guide` takes it (`saros`, `moon`, …: [guide-mode.md](guide-mode.md)): the Guide drawer opens with it, turned to its face, after `view` |
 
 ## Measuring its speed
 
@@ -263,20 +268,20 @@ window (4080 × 2316). The iPhone: an iPhone 18 Pro on battery, Low Power Mode o
 ## Files
 
 - The page, `Web/index.html` (its commands in `perform`, the Settings drawer in `buildSettings`
-  and `showSettings`, the Views drawer in `buildViews` and `showViews`, Copy Link in `copyLink`); the settings kept and shared, `Web/kept-settings.js`,
+  and `showSettings`, the Views drawer in `buildViews` and `showViews`, the Guide drawer in `buildGuide` and `showGuide`, Copy Link in `copyLink`); the settings kept and shared, `Web/kept-settings.js`,
   checked by `Web/check-kept-settings.mjs`; the benchmark and test settings,
   `Web/bench.js`; the camera, `Web/renderer/camera.js` (the opening view in `opening`); the
   core's calls in `core.js`.
-- `ShownMoment`, `ShownSettings`, `ShownView` and their exports, in WebCore; `Setting` and `Credits`, in
+- `ShownMoment`, `ShownSettings`, `ShownView`, `ShownGuide` and their exports, in WebCore; `Setting` and `Credits`, in
   Mechanism, shared with the Mac's panels; `Readings`, `DateEntry`, `ShownDates`, `Run` and
   `NotableMoment` (the moments), in Mechanism, and the Moments list, `MomentLine`, and the Layers
   presets' plates (`Plate.Layers`, `Plate.fromFront`), in Scene, shared with the Mac; `Plate`, `EvidenceView` and `Trains.Output`'s words, shared
   with the Mac's View menu.
 - Tests: `ShownMomentTests` (each move lands where the Mac's command does; refusals leave the
   date), `NotableMomentTests` (each moment lands on its event, and the next is the one after), `ShownSettingsTests` (a by-hand reset and an anchor stay as the date moves; refusals
-  change nothing), `ShownViewTests` (the views' codes and refusals), `CutWordsTests` (the cut's codes and refusals), `ReadingsTests`, `DateEntryTests`, `OrbitCameraTests` (the views and limits `camera.js`
+  change nothing), `ShownViewTests` (the views' codes and refusals), `ShownGuideTests` (the guide's words and codes), `CutWordsTests` (the cut's codes and refusals), `ReadingsTests`, `DateEntryTests`, `OrbitCameraTests` (the views and limits `camera.js`
   copies). The core check (`Web/core/check.sh`) runs the moves, the exploded parts, the
-  readings and the views in WebAssembly.
+  readings, the views and the guide in WebAssembly.
 
 ## Known limits
 
@@ -328,8 +333,7 @@ window (4080 × 2316). The iPhone: an iPhone 18 Pro on battery, Low Power Mode o
 - **The web interface** (agreed 2026-12-15, step 76e; recommended, owner OK'd, but the speed
   slider's stops, owner): a museum instrument, full-window, floating frosted panels; words, not
   icons; no modal dialogs, drawers that never block the mechanism; the layout under "What it
-  does". Its later steps filled it: Settings (77a, 77b), Views (78, 78c), Moments (78b); Guide
-  (80b) comes with no button before its step. Age stays Used and Finishes on, with no switch
+  does". Its later steps filled it: Settings (77a, 77b), Views (78, 78c), Moments (78b), Guide (80b). Age stays Used and Finishes on, with no switch
   on the web.
 - **Explode and the dial text in the Views drawer from 76e** (recommended, owner OK'd,
   2026-12-15): on a phone they have no other place, and step 78 puts them there anyway, so no

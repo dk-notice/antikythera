@@ -23,8 +23,11 @@
 //      Mac's commands land (`crank 1` at the epoch answers -0204-07-30 04:12:07,
 //      docs/features/crank.md), a refused move leaves it, and the parts there are `parts`' at
 //      the same date.
+//   6. the Views drawer's choices (step 78).
+//   7. guide mode (step 80b): the Mac's cards file read by the core, a card's words and reading
+//      (ShownGuideTests hold them to the Mac's `guide` reply in Swift), and its spotlight.
 import { readFile } from 'node:fs/promises';
-import { loadCore, ALL_PLATES, STANDARD_OPTIONS, CoreError, PLATES, LOOKS, TRAINS } from './core.js';
+import { loadCore, ALL_PLATES, STANDARD_OPTIONS, CoreError, PLATES, LOOKS, TRAINS, GUIDE_CARDS } from './core.js';
 
 const [wasmPath = 'Web/core/core.wasm'] = process.argv.slice(2);
 const readoutsPath = 'Web/core/readouts.txt';
@@ -325,6 +328,45 @@ core.readout('2026-12-14'); // still alive after them
     refused('no such cut', () => core.cut({ kind: 'third' }));
     expect('cut patterns', whole.every((p, i) => p.cutPattern.fill === i % 2 && p.cutPattern.hatch > 0), true);
     report('views: one train, stamps, looks, hidden, cut, refused', wrong.length === 0);
+    wrong.forEach(w => console.log(`  ${w}`));
+}
+
+// 7. Guide mode (step 80b): the cards file the site publishes, read by the core, lists every card
+// and no unknown heading; the Saros card at 2026 Dec 15 says what guide-mode.md's example says;
+// its spotlight keeps every part, the Saros pointer as it was, and darkens the Metonic pointer;
+// General help changes nothing; a card out of range is refused.
+{
+    const wrong = [];
+    const expect = (what, got, wanted) => { if (got !== wanted) wrong.push(`${what}: ${got}, expected ${wanted}`); };
+    const refused = (what, call) => {
+        try { call(); wrong.push(`${what}: accepted`); } catch (error) { if (!(error instanceof CoreError)) wrong.push(`${what}: ${error}`); }
+    };
+    const list = core.guideText(await readFile('Sources/AntikytheraApp/Resources/guide.md', 'utf8'));
+    expect('cards', list.cards.map(c => c.name).join(), GUIDE_CARDS.join());
+    expect('unknown headings', list.unknown.length, 0);
+    expect('faces', list.cards.filter(c => c.face === 'back').length + list.cards.filter(c => c.face === 'front').length, GUIDE_CARDS.length - 1);
+    core.setting('defaults');
+    core.show('2026-12-15');
+    const card = core.guideCard('saros');
+    expect('saros title', card.title, 'Saros dial');
+    expect('saros paragraph', card.paragraphs.length === 1 && card.paragraphs[0].includes('223'), true);
+    expect('saros reading', card.reading.join(' | '), 'Cell 160 of 223 | Next eclipse: Lunar, AD 2026 Dec 31');
+    expect('calendar note only with the 354-day ring', core.guideCard('calendar').note, null);
+    core.setting('calendar-ring 354');
+    expect('calendar note with the 354-day ring', !!core.guideCard('calendar').note, true);
+    core.setting('defaults');
+    const whole = core.shownParts().parts;
+    const lit = core.shownParts({ guide: 'saros' }).parts;
+    const pointer = name => [whole.find(p => p.name === name), lit.find(p => p.name === name)];
+    const [sarosBefore, sarosAfter] = pointer('Saros pointer'), [metonicBefore, metonicAfter] = pointer('Metonic pointer');
+    expect('spotlight keeps every part', lit.map(p => p.name).join() === whole.map(p => p.name).join(), true);
+    expect('saros pointer lit', JSON.stringify(sarosAfter.material) === JSON.stringify(sarosBefore.material), true);
+    expect('metonic pointer dimmed', metonicAfter.material.baseColor[0] < metonicBefore.material.baseColor[0] / 10, true);
+    expect('general help dims nothing', JSON.stringify(core.shownParts({ guide: 'help' }).parts) === JSON.stringify(whole), true);
+    refused('no such card', () => core.guideCard('pluto'));
+    refused('no such spotlight', () => core.shownParts({ guide: 'pluto' }));
+    expect('card codes -1 and past the last refused', `${core.x.wc_guide(-1)} ${core.x.wc_guide(GUIDE_CARDS.length)}`, '1 1');
+    report('guide: cards file, a card, its spotlight, refused', wrong.length === 0);
     wrong.forEach(w => console.log(`  ${w}`));
 }
 

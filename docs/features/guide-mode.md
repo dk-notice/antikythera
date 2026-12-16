@@ -18,13 +18,17 @@ The cards: Calendar ring, Zodiac, Sun and Date pointer, Moon, Planets (hypotheti
 Parapegma on the front; Metonic, Saros, Games, Callippic (hypothetical) and Exeligmos dials on
 the back; General help, which spotlights nothing.
 
-The Mac app has it from step 80a; the web viewer gets it in 80b ([plan.md](../plan.md)).
+The Mac app has it from step 80a, the web viewer from 80b, with the same cards and spotlight.
 
 ## How to use it
 
 - **In the window:** Guide at the top right (or View → Show Guide, ⌃⌘G) opens the Guide drawer.
   Pick a card; pick it again to turn the guide off, as does closing the drawer or opening
   another. Not kept between launches.
+- **On the web:** Guide at the top right, or in the dock on a phone, opens the same drawer, and
+  works as on the Mac ([web-viewer.md](web-viewer.md)). On a phone, where the drawer is a sheet
+  over the lower half, a card fits its face into the part above it, so the Saros dial isn't
+  hidden. A link can open a card: `?guide=saros`; Copy Link adds the card shown.
 - **Over the control channel:** `scripts/control.sh guide saros` replies with the card and its
   reading, and opens the drawer with it; `guide off` turns the spotlight off (`--guide off` likewise for pictures).
 - **Pictures and movies:** `--render out.png --guide saros`, `--video … --guide moon`. The
@@ -49,8 +53,10 @@ The card names: `help`, `calendar`, `zodiac`, `sun`, `moon`, `planets`, `parapeg
 
 - **The text is data:** `Sources/AntikytheraApp/Resources/guide.md`, one `## ` heading per card
   with its title exactly as the app gives it, read at launch from the app's bundle by our own
-  small reader (`GuideText`, in Mechanism: paragraphs only). Edit the file to change a card;
-  a misspelt heading fails `GuideCardTests`.
+  small reader (`GuideText`, in Mechanism: paragraphs only). The website publishes the same file
+  (`Web/guide.md` is a link to it); the page fetches it and hands it to the core, which reads it
+  with the same reader (`ShownGuide`, in WebCore), so both apps show one text. Edit the file to change a card;
+  a misspelled heading fails `GuideCardTests`.
 - **What a card lights** is Mechanism's (`GuideCard.spotlit`), by `Connections` names, so the web
   can share it: the dial's scale, markings and inscriptions, the trains of the pointers that
   read it (`Trains.drawn`, as One train draws them), and the plate it is engraved on (the Dial
@@ -73,7 +79,8 @@ The card names: `help`, `calendar`, `zodiac`, `sun`, `moon`, `planets`, `parapeg
   dark lines on a plate, so darkening the plate would hide the card's own scale, and darkening
   the other scales' lines would make them stand out more, not less. Dimmed parts are solid: they
   still cover what is behind them. Which parts a card lights is worked out once per card and
-  options (`MechanismScene.spotlit`), not every frame.
+  options (`MechanismScene.spotlit`), not every frame. The web's core applies it to the parts it
+  hands the page, after the look, as the Mac's frame does.
 - **The readings** use the readings card's words (`Readings`); what only a card shows (the
   calendar's day, the Moon's and each planet's sign, the Callippic period, the Exeligmos sector)
   is worked out by `GuideCard.reading` for the card picked, so the readings card, built every
@@ -90,12 +97,18 @@ The cards, what each lights and reads, `GuideCard`, and the file's reader, `Guid
 Mechanism; the dimming, `Spotlight`, and its cache, `MechanismScene.spotlit`, in Scene; in the
 App, the cards file, `GuideFile` (reading it from the bundle), the drawer, `GuideDrawer`, and the
 `guide` command and `--guide` option through `ControlCommand`, `Viewer` and `LaunchOptions`.
-`scripts/make-app.sh` copies the bundle that holds the cards file into the app.
+`scripts/make-app.sh` copies the bundle that holds the cards file into the app. On the web, the
+cards and a card's lines, `ShownGuide`, and the spotlight's code with the parts (`ShownView`), in
+WebCore; the drawer, `buildGuide` and `showGuide` in `Web/index.html`; `Web/assemble-site.sh`
+publishes the cards file.
 
 Tests: `GuideCardTests` (the cards file, the reader, each card lighting its own dial),
 `SpotlightTests` (lit, faded and dimmed parts, nothing moved, only engraving faded),
 `GuideCommandTests` (the command,
-the drawer turning it off, `--guide`, the bundled file).
+the drawer turning it off, `--guide`, the bundled file), `ShownGuideTests` (the web's lines read
+as the Mac's reply, the cards' list, codes refused). The core check (`Web/core/check.sh`) reads
+the cards file in WebAssembly and checks the Saros card and its spotlight; the web renderer's check
+draws the Saros card against the Mac's `--render --guide saros`.
 
 ## Known limits
 
@@ -113,8 +126,10 @@ the drawer turning it off, `--guide`, the bundled file).
   a card lights. See-through parts are step 82 ([plan.md](../plan.md)).
 - The Parapegma card reads the Sun's sign and degree, not which index letter it is at: that
   lookup is step 80c.
-- The drawer itself is checked by hand (computer use on the window), not by a test: the tests
-  drive the commands it sends.
+- The drawers themselves are checked by hand (computer use on the Mac's window, the built-in
+  browser on the web), not by a test: the tests drive the commands they send.
+- On a phone the face is fitted at the Mac's framing above the sheet, so a dial at the face's
+  edge can still be partly cut off; drag to see the rest.
 - The cards' wording is this project's own, checked against `docs/research.md`, the feature
   pages and `docs/history.md`, not reviewed by a specialist.
 
@@ -123,6 +138,12 @@ the drawer turning it off, `--guide`, the bundled file).
 - **A card per dial, its text in one Markdown file the app loads** (owner, 2026-12-08, the plan's
   step 80), in our own words: Bruno et al.'s help menus [BRU2020] and [AUTH2019] are models for
   tone, not sources to copy.
+- **A card is picked from the list, not by clicking a part** (owner, 2026-12-08): clicking a
+  part to open its card is not wanted.
+- **On a phone, a card fits its face above the sheet** (step 80b): centered on the whole
+  screen, the Saros card lit a dial under the half-height sheet and showed the dimmed Metonic.
+- **A link can open a card** (recommended, owner OK'd, 2026-12-16, step 80b): `guide=<card>`, as
+  the Mac's `--guide`; never kept for the next visit, as the Mac doesn't keep it.
 - **Dimmed, not hidden, and not see-through** (recommended, owner OK'd, 2026-12-15, step 80a):
   hiding the rest is One train's job; see-through is step 82's.
 - **The back dial scales split by dial** (owner, 2026-12-15, step 80a), so a back card lights its
@@ -135,6 +156,9 @@ the drawer turning it off, `--guide`, the bundled file).
 - **Closing the drawer turns the guide off** (step 80a): a spotlight with no card on screen would
   leave the machine dimmed for no reason the window shows. The guide isn't kept between launches,
   as One train isn't.
+- **One cards file for both apps** (step 80b): the site publishes the Mac's `guide.md` through
+  its link, `Web/guide.md`, never a copy. A new card also goes in `core.js`'s `GUIDE_CARDS`,
+  or `CoreLayoutTests` fails.
 - **Cards light parts by name** (step 80a): a part renamed in `Connections` drops out of the
   card that names it, unseen. A new card or title changes `GuideCard` and `guide.md` together
   (`GuideCardTests`).

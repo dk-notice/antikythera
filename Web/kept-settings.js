@@ -8,7 +8,7 @@
 // Kept between visits: every setting below, the Views drawer's plates, look, hidden hypotheticals
 // and part stamps among them, as the Mac keeps them (step 78); not one train or Explode. The time is kept only as Faithful: a visitor who
 // leaves it re-anchored is re-anchored to the day of each visit (docs/plan.md, batch 11), so the
-// anchor's date is never kept. A link also carries the date shown and the face in view.
+// anchor's date is never kept. A link also carries the date shown, the face in view and the guide card.
 //
 // A link, and what a browser kept, are input someone else could have written (CLAUDE.md,
 // "Exposure"): only the names below are read, each value must be short printable text, and its
@@ -21,8 +21,9 @@
 export const SETTINGS = ['calendar-ring', 'moon-phase', 'sun-distance', 'moon-cylinder', 'dragon-hand', 'knob',
                          'planet-calibration', 'pointer-reset', 'leap-step', 'anchor', 'lettering', 'plates',
                          'colors', 'hypothetical', 'labels', 'shadows', 'occlusion', 'b1'];
-// Carried only by a link: the date shown (`date` takes any form `DateEntry` reads) and the face.
-export const LINK_ONLY = ['date', 'view'];
+// Carried only by a link: the date shown (`date` takes any form `DateEntry` reads), the face, and
+// the guide card shown (step 80b; checked against the cards' names where the page runs it).
+export const LINK_ONLY = ['date', 'view', 'guide'];
 // The page's own switches, with no command in the core or the Mac (Settings' b1 angle).
 const PAGE_ONLY = ['b1'];
 

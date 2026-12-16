@@ -17,11 +17,20 @@ import Testing
         }
     }
 
-    @Test func everyFieldHoldsNoTabOrNewline() {
+    @Test func everyFieldHoldsNoTabOrNewline() throws {
         Self.expectFields(ShownSettings.words, ["setting": 6, "choice": 3, "alternativesNote": 2, "anchorRangeNote": 2], "settings' words")
         let options = [ReconstructionOptions.standard, ReconstructionOptions(dragonHand: false)]
         for option in options {
             Self.expectFields(ShownView.words(options: option), ["plate": 3, "look": 3, "legend": 4, "train": 3, "order": 2, "layers": 4], "views' words")
+        }
+        // The guide's cards and each card's lines (step 80b), with the 354-day ring's note.
+        let guide = try ShownGuideTests.cardsFile()
+        Self.expectFields(ShownGuide.cards(guide), ["card": 4, "unknown": 2], "guide cards")
+        for option in options + [ReconstructionOptions(calendarRing: .lunar354)] {
+            for card in GuideCard.allCases {
+                Self.expectFields(ShownGuide.card(card, text: guide, at: CalendarDate("2026-12-20")!.moment, options: option),
+                                  ["title": 2, "paragraph": 2, "note": 2, "reading": 2], "guide card \(card)")
+            }
         }
         // The Moments' lines are named by their names, each five fields.
         let moments = Dictionary(uniqueKeysWithValues: MomentLine.all.map { ($0.name, 5) })

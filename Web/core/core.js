@@ -25,6 +25,8 @@ export const AGES = ['polished', 'toned', 'used'];
 export const LOOKS = ['bronze', 'marked', 'evidence'];
 // The trains, by code (`Trains.Output.allCases` in Sources/Mechanism/Trains.swift).
 export const TRAINS = ['sun', 'date', 'moon', 'nodes', 'mercury', 'venus', 'mars', 'jupiter', 'saturn', 'metonic', 'saros', 'exeligmos', 'games', 'callippic'];
+// The guide's cards, by code (`GuideCard.allCases` in Sources/Mechanism/GuideCard.swift).
+export const GUIDE_CARDS = ['help', 'calendar', 'zodiac', 'sun', 'moon', 'planets', 'parapegma', 'metonic', 'saros', 'games', 'callippic', 'exeligmos'];
 // The cutaway's kinds, by code (`Cutaway.Kind.allCases` in Sources/Scene/Cutaway.swift).
 export const CUT_KINDS = ['half', 'quarter'];
 // Words in wc_cut's answer (`CutWords.count`).
@@ -120,10 +122,11 @@ class Core {
     // The parts at the moment shown (`show` and the moves below) with the settings held
     // (`setting`), as `parts` gives them, `explode` apart: 0 assembled to 1 fully apart; in a
     // look (`LOOKS`), with the hypothetical parts hidden or not, one train (`TRAINS`) or null for
-    // every part, and the part stamps, each drawn as a part after the one it is stamped on
-    // (`ShownView` in Sources/WebCore). A train the settings don't fit is refused.
+    // every part, and the part stamps, each drawn as a part after the one it is stamped on; with a
+    // guide card's spotlight (`GUIDE_CARDS`, or null for none) (`ShownView` in Sources/WebCore). A
+    // train the settings don't fit is refused.
     shownParts({ plates = DEFAULT_PLATES, english = false, age = 'used', explode = 0, look = 'bronze',
-                 hideHypothetical = false, train = null, stamps = false } = {}) {
+                 hideHypothetical = false, train = null, stamps = false, guide = null } = {}) {
         const ageCode = AGES.indexOf(age);
         if (ageCode < 0) throw new CoreError(`no age ${age}: ${AGES.join(', ')}`);
         if (typeof explode !== 'number') throw new CoreError(`explode must be a number, not ${explode}`);
@@ -131,8 +134,10 @@ class Core {
         if (lookCode < 0) throw new CoreError(`no look ${look}: ${LOOKS.join(', ')}`);
         const trainCode = train === null ? -1 : TRAINS.indexOf(train);
         if (train !== null && trainCode < 0) throw new CoreError(`no train ${train}: ${TRAINS.join(', ')}`);
+        const guideCode = guide === null ? -1 : GUIDE_CARDS.indexOf(guide);
+        if (guide !== null && guideCode < 0) throw new CoreError(`no guide card ${guide}: ${GUIDE_CARDS.join(', ')}`);
         this.#check(this.x.wc_shown_parts(whole32(plates, 'the plates'), english ? 1 : 0, ageCode, explode,
-                                          lookCode, hideHypothetical ? 1 : 0, trainCode, stamps ? 1 : 0));
+                                          lookCode, hideHypothetical ? 1 : 0, trainCode, stamps ? 1 : 0, guideCode));
         return this.#readParts();
     }
 
@@ -176,6 +181,35 @@ class Core {
     shownReadings() {
         return Object.fromEntries(this.#text(this.x.wc_shown_readings()).split('\n').map(line => line.split('\t')));
     }
+    // Guide mode (step 80b). `guideText` reads the cards file (the Mac's `guide.md`, as fetched)
+    // and keeps it, and gives { cards: [{ name, label, face }], unknown:
+    // [headings that name no card] }, the cards in `GUIDE_CARDS`' order, face 'front', 'back' or
+    // null. `guideCard` gives one card at the moment shown with the settings held: { title,
+    // paragraphs, note (or null), reading: [lines] } (`ShownGuide` in Sources/WebCore).
+    guideText(markdown) { return this.#guideCards(this.#withText(markdown, (t, tl) => this.x.wc_guide_text(t, tl))); }
+    #guideCards(code) {
+        const list = { cards: [], unknown: [] };
+        for (const line of this.#text(code).split('\n')) {
+            const [kind, ...rest] = line.split('\t');
+            if (kind === 'card') list.cards.push({ name: rest[0], label: rest[1], face: rest[2] || null });
+            else if (kind === 'unknown') list.unknown.push(rest[0]);
+        }
+        return list;
+    }
+    guideCard(name) {
+        const code = GUIDE_CARDS.indexOf(name);
+        if (code < 0) throw new CoreError(`no guide card ${name}: ${GUIDE_CARDS.join(', ')}`);
+        const card = { title: '', paragraphs: [], note: null, reading: [] };
+        for (const line of this.#text(this.x.wc_guide(code)).split('\n')) {
+            const at = line.indexOf('\t'), kind = line.slice(0, at), text = line.slice(at + 1);
+            if (kind === 'title') card.title = text;
+            else if (kind === 'paragraph') card.paragraphs.push(text);
+            else if (kind === 'note') card.note = text;
+            else if (kind === 'reading') card.reading.push(text);
+        }
+        return card;
+    }
+
     // The readout `--readout` prints at the moment shown with the settings held.
     shownReadout() { return this.#text(this.x.wc_shown_readout()); }
 

@@ -107,7 +107,7 @@ whole case; drag to orbit, shift-drag or right-drag to pan, scroll or pinch to z
 - **Guide:** the Guide button at the top right (or View → Show Guide, ⌃⌘G) lists a card for each
   dial. Pick one and its dial is spotlit, the rest of the machine dimmed, the view turns to its
   face, and a short paragraph explains it with its live reading for the date shown
-  ([guide mode](docs/features/guide-mode.md)). On the Mac for now; the web version gets it next.
+  ([guide mode](docs/features/guide-mode.md)). The web version has the same cards.
 
 - **Views and Settings:** the buttons at the top right (or View → Show Views, ⌃⌘V, and Show
   Settings, ⌃⌘I) open the web's Views and Settings drawers down the window's right side, floating over the

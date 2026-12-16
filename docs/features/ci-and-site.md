@@ -49,9 +49,10 @@ The Mac side has no CI: `scripts/test.sh` on a Mac gates every merge into `main`
   ([howto.md](../howto.md#webassembly-toolchain)). Node 24 comes from GitHub's `setup-node`: Ubuntu's own (18) reads `core.js` as CommonJS.
 - **The site** is `Web/index.html` and every module beside it (`kept-settings.js`, `bench.js`), `Web/core/` (`core.js`, `wasi.js`, `core.wasm`) and
   `Web/renderer/`'s scripts and shaders, with the studio image copied in place of its link to
-  `Sources/Renderer/Resources/`. The checks and probe pages stay out. Before it is handed on,
-  `Web/check-site.mjs` checks that every script in it, the page's own included, parses, and
-  that every module they import is there; nothing compiles the shaders, which only a browser
+  `Sources/Renderer/Resources/`, and the guide's cards file, `guide.md`, likewise in place of its
+  link to the Mac app's (step 80b). The checks and probe pages stay out. Before it is handed on,
+  `Web/check-site.mjs` checks that every script in it, the page's own included, parses, that
+  every module they import is there, and that every file the page fetches is; nothing compiles the shaders, which only a browser
   can (`Web/renderer/check.py`, by hand).
 - **Analytics.** The published page counts visits with GoatCounter (dashboard:
   dk-notice.goatcounter.com). Two script tags at the top of `Web/index.html`: a setting that

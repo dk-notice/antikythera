@@ -30,4 +30,6 @@ cp core/core.js core/wasi.js core/core.wasm "$OUT/core/"
 cp renderer/*.js renderer/*.wgsl "$OUT/renderer/"
 # -L: the image itself, not the link to Sources/Renderer/Resources/.
 cp -L renderer/studio_small_09_2k.hdr "$OUT/renderer/"
+# The guide's cards (step 80b): the Mac app's own file, through its link, so both show one text.
+cp -L guide.md "$OUT/"
 echo "$OUT: $(find "$OUT" -type f | wc -l | tr -d ' ') files, $(du -sk "$OUT" | cut -f1) KB"

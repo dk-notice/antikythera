@@ -6,7 +6,7 @@ is on its page in `docs/features/`; what a step did and how it was checked is in
 (`git log --grep "Step 7c"`).
 
 **Status:** batches 1 to 11 done, `v1.1` released: the Mac app and the web version. Batch 12
-(Explained) under way: 80a done; next, 80b (guide mode on the web). The
+(Explained) under way: 80a and 80b done; next, 80c (the readout following the index letters). The
 design is locked from step 53 on (owner, 2026-12-12): no later step changes a part's shape,
 size or place ([design-lock.md](features/design-lock.md)).
 
@@ -59,10 +59,6 @@ Right after the web version, so the public site explains its dials from early on
 2026-12-15, at 79b): screen callouts stay parked until after guide mode (step 80); reading a
 cover on its own goes to a light session (`docs/tweaks.md`).
 
-- **80b — Guide on the web** (80a built it on the Mac: [guide-mode.md](features/guide-mode.md)):
-  the Guide button at the web viewer's top right and in the phone's dock (76e), its drawer, the
-  same cards (the Mac's `guide.md`, served with the site) and spotlight through WebCore
-  (`MechanismScene.spotlit` after the look, as the Mac's frame does), with its live reading.
 - **80c — The readout following the index letters** (owner asked 2026-12-10; its own step after
   80b, owner, 2026-12-15): as the machine was read, the Saros glyph under the pointer to its Back
   Plate Inscription paragraph, the zodiac letter by the Sun to its Parapegma line, a planet near a
@@ -308,6 +304,7 @@ One line each; the feature page has the detail, the merge commit the record.
 | 79c | The web's corners, time bar and readings card on the Mac: the title corner with By Evidence's swatches and the train pill, the view buttons with Side and ¾, the time bar with Live (`live`, which the shared Moments' Today now runs on both), the date's steps and the web's speed slider, the readings card from Mechanism's `Readings`, folding, stepping up when narrow ([window-and-commands.md](features/window-and-commands.md)) |
 | 79d | The web's Views and Settings drawers on the Mac: floating over the picture in the web's order and words, the Layers presets from Scene's `Plate.Layers`, Finishes and Age in Views, Export Video beside the two buttons, b1's angle a kept setting (`b1`, off by default), `--views` ([window-and-commands.md](features/window-and-commands.md#the-drawers)) |
 | 80a | Guide mode on the Mac: a card per dial in one Markdown file the app loads, the dial spotlit (its scale, train and plate lit, the plate's other engraving faded, the rest dimmed), the view turned to its face, the live reading; the Guide drawer, `guide`, `--guide`; the back dial scales split by dial ([guide-mode.md](features/guide-mode.md)) |
+| 80b | Guide mode on the web: the Guide button and the phone's dock button, the same drawer, cards (the Mac's `guide.md`, published with the site) and spotlight through WebCore, a phone fitting the face above the sheet, `guide=` links; the Moon card names the Dragon Hand ([guide-mode.md](features/guide-mode.md)) |
 
 ## Batch-end checks
 

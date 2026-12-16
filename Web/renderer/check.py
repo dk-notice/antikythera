@@ -14,7 +14,9 @@ A case marked "fxaa" is also drawn without multisampling, smoothed by FXAA as Sa
 (step 76f), as `<name>-fxaa`, against the same Mac picture within the looser FXAA tolerance
 below; and the page's
 multisampling check must keep Chrome at 4×. A case with "cut" is drawn cut away (step 78c),
-as `--cutaway` and `--cut-angle` draw it, within the cut cases' tolerance below.
+as `--cutaway` and `--cut-angle` draw it, within the cut cases' tolerance below. A case with
+"guide" is drawn with that guide card's spotlight (step 80b), as `--guide` draws it, within the
+guide cases' tolerance below.
 
 Each case says whether ambient occlusion and shadows are on ("light"): the cases with both off
 check the studio light alone, as step 75a did; those with both on, the occlusion and the shadows
@@ -60,6 +62,12 @@ FXAA_TOLERANCE = {"mean": 3.0, "over16": 0.05}
 # 0.19 and 0.10%; against a one-pass Mac render (set by hand, once) 0.01 and 0.01%, so the port
 # draws what Metal draws (recommended, owner OK'd, 2026-12-15).
 CUT_TOLERANCE = {"mean": 1.0, "over16": 0.02}
+# The guide cases (step 80b): the spotlight draws the parts behind the back plate's spiral slots
+# nearly black, so the slots' edges are sharp black on bright bronze, where one pass and the Mac's
+# average of 8 differ most. Measured: the Saros card from the back 0.85 and 0.61%, the same view
+# without it 0.86 and 0.13%; against a one-pass Mac render (set by hand, once) 0.03 and 0.00%, so
+# the port draws what Metal draws (recommended, owner OK'd, 2026-12-16).
+GUIDE_TOLERANCE = {"mean": 1.0, "over16": 0.01}
 
 
 def run(*command, **kwargs):
@@ -79,6 +87,7 @@ def render_mac(cases):
             "--occlusion", case["light"], "--shadows", case["light"],
             "--calendar-ring", str(case.get("ring", 365)), "--dragon-hand", "on" if case.get("dragonHand", True) else "off",
             *(["--cutaway", case["cut"]["kind"], "--cut-angle", str(case["cut"]["angle"])] if "cut" in case else []),
+            *(["--guide", case["guide"]] if "guide" in case else []),
             "--credit", "off", "--size", f"{SIZE[0]}x{SIZE[1]}",
             stdout=subprocess.DEVNULL)
 
@@ -189,6 +198,7 @@ def main():
         sys.exit(f"No Chrome at {CHROME}")
     cases = json.loads((HERE / "check-cases.json").read_text())
     cut = {case["name"] for case in cases if "cut" in case}
+    guided = {case["name"] for case in cases if "guide" in case}
     build()
     render_mac(cases)
     server = serve()
@@ -201,7 +211,8 @@ def main():
     print(f"WebGPU on {answer['adapter']}, {SIZE[0]} × {SIZE[1]}, against the Mac's --render; "
           f"limits over 4 × 4 blocks: mean {TOLERANCE['mean']}, "
           f"over 16 in {TOLERANCE['over16']:.2%} (FXAA: {FXAA_TOLERANCE['mean']}, {FXAA_TOLERANCE['over16']:.0%}; "
-          f"cut: {CUT_TOLERANCE['mean']}, {CUT_TOLERANCE['over16']:.0%})")
+          f"cut: {CUT_TOLERANCE['mean']}, {CUT_TOLERANCE['over16']:.0%}; "
+          f"guide: {GUIDE_TOLERANCE['mean']}, {GUIDE_TOLERANCE['over16']:.0%})")
     # Chrome shades once a pixel, so the page's multisampling check (step 76f) must keep its 4×.
     ms = answer["multisampling"]
     kept = ms["samples"] == 4
@@ -214,7 +225,8 @@ def main():
         (OUT / f"web-{a['name']}.png").write_bytes(base64.b64decode(png))
         blocks = a["blocks"]
         limit = (FXAA_TOLERANCE if a["name"].endswith("-fxaa")
-                 else CUT_TOLERANCE if a["name"] in cut else TOLERANCE)
+                 else CUT_TOLERANCE if a["name"] in cut
+                 else GUIDE_TOLERANCE if a["name"] in guided else TOLERANCE)
         within = blocks["mean"] <= limit["mean"] and blocks["over16"] <= limit["over16"]
         failed += not within
         print(f"{a['name']:<20} blocks: mean {blocks['mean']:4.2f}  over 16 {blocks['over16']:6.2%}  "

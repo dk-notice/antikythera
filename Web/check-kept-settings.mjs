@@ -91,4 +91,11 @@ check('the views come after the dial text, as the Mac\'s words',
       commands({ labels: 'on', plates: 'none', lettering: 'english', colors: 'evidence', hypothetical: 'hidden' }),
       ['lettering english', 'plates none', 'colors evidence', 'hypothetical hidden', 'labels on']);
 
+// The guide card (step 80b): carried by a link, never kept, written last by Copy Link.
+check('a link carries the guide card', fromLink('?guide=saros&view=back'), { view: 'back', guide: 'saros' });
+check('the guide card isn\'t kept', [fromKept('{"guide":"saros"}'), remembered({}, 'guide saros')], [{}, {}]);
+check('the guide card comes last in a link', linkFor({ guide: 'moon', date: '2026-12-15', knob: 'bronze' }, {}),
+      '?knob=bronze&date=2026-12-15&guide=moon');
+check('the guide card sends no command of its own', commands({ guide: 'saros' }), []);
+
 process.exit(differing ? 1 : 0);

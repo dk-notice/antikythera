@@ -14,8 +14,9 @@ part, run in a browser as one WebAssembly file, `core.wasm`. JavaScript calls it
   typed date, a step, the crank, the epoch, now and a run, each as the Mac's command of that
   name moves it ([web-viewer.md](web-viewer.md)); the parts there, pulled apart by any amount of
   the exploded view, in any of the Views drawer's looks, one train alone or with the part stamps;
-  what the dials read there in a visitor's words, for the readings card (`Readings`); and the
-  next full moon, eclipse and the other Moments after it, found by the mechanism
+  what the dials read there in a visitor's words, for the readings card (`Readings`); guide
+  mode's cards, read from the cards file the page fetches, a card's words and live reading, and
+  its spotlight on the parts (`ShownGuide`, step 80b); and the next full moon, eclipse and the other Moments after it, found by the mechanism
   (`NotableMoment`, `wc_moment` and `wc_moments`).
 
 A check compares all of it with the Mac app. A small page shows the readout and the scene's size
@@ -43,11 +44,12 @@ readout -204-05-12, by settings                          same
 ...
 design manifest, written in WebAssembly                  same  to the character
 lettering: nothing left off                              same
-arrays: 333 parts, 312 meshes, against the manifest      same  252 names
+arrays: 336 parts, 315 meshes, against the manifest      same  255 names
 refusals: 9 bad inputs                                   same
 the moment shown: typed, cranked, stepped, run, refused, exploded, read, settings same
 views: one train, stamps, looks, hidden, cut, refused    same
-core.wasm: 12.0 MB, 3.30 MB gzipped, limit 10 MB         same
+guide: cards file, a card, its spotlight, refused        same
+core.wasm: 12.1 MB, 3.33 MB gzipped, limit 10 MB         same
 ```
 
 - **Readout:** six dates with the default options (the epoch, an eclipse in the Saros dial's
@@ -83,6 +85,10 @@ core.wasm: 12.0 MB, 3.30 MB gzipped, limit 10 MB         same
   Dragon Hand the nodes' train is neither offered nor drawn; a quarter cut facing 45° has the
   planes it should, a closed one cuts nothing, a cut out of range is refused, and each part's
   cut fill alternates.
+- **Guide:** the cards file lists every card and no unknown heading; the Saros card at 2026 Dec 15
+  reads "Cell 160 of 223" and the next eclipse on Dec 31; the Calendar card has its note only with
+  the 354-day ring; the Saros spotlight keeps every part, the Saros pointer as it was and the
+  Metonic pointer dimmed; General help changes nothing; an unknown card is refused.
 - **Lettering:** none left off (below).
 - **Size:** fails above 10 MB gzipped.
 
