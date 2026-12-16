@@ -235,7 +235,7 @@ declaration = re.compile(r"\b(?:struct|enum|class|protocol|actor|typealias|exten
                          r"let|var|const|function)\s+([A-Z][A-Za-z0-9]*)")
 declared = set(NOT_OUR_TYPES)
 for f in files:
-    if f.exists() and f.suffix in (".swift", ".js", ".mjs", ".metal", ".h"):
+    if f.exists() and f.suffix in (".swift", ".js", ".mjs", ".metal", ".h", ".wgsl"):
         declared |= set(declaration.findall(f.read_text(encoding="utf-8", errors="ignore")))
         declared.add(f.stem)
 declared |= {p.split("/")[1] for p in existing

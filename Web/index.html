@@ -547,7 +547,7 @@ function perform(line) {
         // Opening from a face seen straight on, the cut would be edge-on: the camera turns as for
         // Explode, towards the cut's side (recommended, owner OK'd, 2026-12-15; web only until step 79).
         if (cutaway.to === 0 && amount > 0 && !restoring) {
-            easeCamera(angledFromFace(cameraHeading(), Math.sin(angle * Math.PI / 180) < 0 ? -1 : 1));
+            easeCamera(angledFromFace(cameraHeading(), Math.sin(angle * Math.PI / 180) < -1e-9 ? -1 : 1));
         }
         if (kind !== 'off') Object.assign(cutaway, { kind, angle });
         Object.assign(cutaway, { from: cutaway.now, to: amount, startedAt: performance.now() });

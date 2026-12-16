@@ -39,6 +39,9 @@ with the date under the cut.
   part of the wedge).
 - Movies: `--video … --cutaway half --cut-open 0:1` opens over the movie; the options, and the
   `video` command's `cutaway` and `cut-open`: [video.md](video.md#how-to-use-it).
+- On the web (step 78c): the Views drawer's **Cutaway**, None, Half or Quarter, with **Facing**
+  while cut; it eases open as the window's does, and from a face seen straight on the camera
+  turns towards the cut ([web-viewer.md](web-viewer.md#how-to-use-it)).
 
 Look at an angle to the cut: straight at the cut plane, little but cut faces shows; along it,
 little is cut.
@@ -74,6 +77,9 @@ little is cut.
   reaching down into the disc.
 - **The window's easing** (`Viewer.shownCutaway`) eases only the amount open, as the exploded view
   eases its amount (smoothstep, a second for the whole way); kind and angle change at once.
+- **On the web** the core works out the cut from the same `Cutaway` and hands each part its
+  pattern, and the cut's three shader functions are ported to WGSL
+  ([web-renderer.md](web-renderer.md#how-it-works)).
 - **A movie's amount open** at frame *i* of *n* is the start plus (end − start) × *i* / (*n* − 1)
   (`Movie.cutaway(ofFrame:)`, with `Ramp`, the type the exploded view's movie ramp uses too).
 
@@ -88,12 +94,15 @@ little is cut.
   `LaunchOptions` and `AntikytheraMain`; written as text by `Cutaway.text`; a movie's ramp in
   `Movie` and `Ramp`; the menu item in `AntikytheraApp` and the panel's group in
   `SettingsPanel`; `SavedSettings` keeps none of it.
+- On the web: `CutWords`, in WebCore; the WGSL twins in `mesh.wgsl` and `shadow-maps.wgsl`; the
+  drawer's section in `Web/index.html`.
 
 - Tests: `CutawayTests` (every drawn mesh closed; the wedge where its angle says; cut faces only
   where something is cut, and the uncut picture exactly at amount 0; only what is fixed on the
   central arbor solid on the axis; the command's easing on the window's clock; `--render` and
   `--video` taking the cut; nothing kept between launches), `FrontDialStackTests` (b0's and the
-  Dragon Hand's holes).
+  Dragon Hand's holes), `CutWordsTests` (the web's codes and words); the web's pictures against
+  the Mac's in `Web/renderer/check.py`'s cut cases.
 
 ## Known limits
 
@@ -105,7 +114,8 @@ little is cut.
   angles.
 - From exactly along the cut plane the cut faces are edge-on and hard to see.
 - No test covers the window's menu item and Settings panel controls, nor the look of the easing
-  and hatching; they were checked once by hand (owner, 2026-12-08).
+  and hatching; they were checked once by hand (owner, 2026-12-08). The web's drawer likewise,
+  in the in-app browser at desktop and phone sizes (step 78c).
 
 ## Decisions
 
