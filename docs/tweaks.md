@@ -42,7 +42,3 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
 - **`Spotlight.swift`'s comment names step 82** (2026-12-16, the plan review): its doc comment
   says see-through is step 82's; that step was dropped (owner, 2026-12-16). Reword it as the
   feature pages were.
-- **Bring in the template's history move** (2026-12-16, plan review): the template's branch
-  `finished-md` moves `docs/plan.md`'s finished batches, finished steps and batch-end checks to
-  a new finished.md in `docs/`. Once it is on GitHub, run `/update-from-template`; its docs check will flag
-  three "Not taken" lines in `docs/ideas.md` over the 250-character limit, to shorten.
