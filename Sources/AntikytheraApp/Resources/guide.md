@@ -40,7 +40,8 @@ in the zodiac.
 The Moon pointer goes round the zodiac once a month. A pin riding in a slot between two gears
 makes it speed up and slow down, as the real Moon does: a mechanical version of Hipparchus's
 lunar theory. The small ball on the pointer, half silver and half dark, turns to show the
-Moon's phase.
+Moon's phase. The Dragon Hand, hypothetical like its gearing, shows where the Moon's path
+crosses the Sun's: eclipses happen only when the Sun is near one of its two ends.
 
 ## Planets
 

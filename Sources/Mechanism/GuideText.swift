@@ -11,7 +11,7 @@
 public struct GuideText: Sendable, Equatable {
     /// Each card's paragraphs, blank lines between them dropped.
     public let paragraphs: [GuideCard: [String]]
-    /// Headings that name no card, in the file's order: a misspelt title, or a smaller heading
+    /// Headings that name no card, in the file's order: a misspelled title, or a smaller heading
     /// inside a card (`### …`), which would cut the card short. A test catches both.
     public let unknownHeadings: [String]
 

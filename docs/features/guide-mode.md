@@ -50,7 +50,7 @@ The card names: `help`, `calendar`, `zodiac`, `sun`, `moon`, `planets`, `parapeg
 - **The text is data:** `Sources/AntikytheraApp/Resources/guide.md`, one `## ` heading per card
   with its title exactly as the app gives it, read at launch from the app's bundle by our own
   small reader (`GuideText`, in Mechanism: paragraphs only). Edit the file to change a card;
-  a misspelt heading fails `GuideCardTests`.
+  a misspelled heading fails `GuideCardTests`.
 - **What a card lights** is Mechanism's (`GuideCard.spotlit`), by `Connections` names, so the web
   can share it: the dial's scale, markings and inscriptions, the trains of the pointers that
   read it (`Trains.drawn`, as One train draws them), and the plate it is engraved on (the Dial
@@ -123,6 +123,8 @@ the drawer turning it off, `--guide`, the bundled file).
 - **A card per dial, its text in one Markdown file the app loads** (owner, 2026-12-08, the plan's
   step 80), in our own words: Bruno et al.'s help menus [BRU2020] and [AUTH2019] are models for
   tone, not sources to copy.
+- **A card is picked from the list, not by clicking a part** (owner, 2026-12-08): clicking a
+  part to open its card is not wanted.
 - **Dimmed, not hidden, and not see-through** (recommended, owner OK'd, 2026-12-15, step 80a):
   hiding the rest is One train's job; see-through is step 82's.
 - **The back dial scales split by dial** (owner, 2026-12-15, step 80a), so a back card lights its

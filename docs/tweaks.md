@@ -33,16 +33,6 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
   Settings drawer took the web's order, neither app shows the line once under "Alternative
   reconstructions"; WebCore's `ShownSettings` still hands it out. Remove both (and run
   `Web/core/check.sh`).
-- **The Moon card doesn't name the Dragon Hand it lights** (2026-12-15, review of step 80a): the
-  card lights the nodes' train and the eclipse limits, but its paragraph in `guide.md` never
-  mentions them or says they are hypothetical, as `CLAUDE.md` asks of every hypothetical part.
-  Add a sentence, or leave the nodes' train out of the card.
-- **"Clicking a part to open a card: not wanted" (owner, 2026-12-08) is written nowhere** since
-  step 80a rewrote the plan's step 80: add it to the Decisions on
-  [guide-mode.md](features/guide-mode.md) before step 80b builds the web's guide.
-- **"misspelt" for "misspelled"** (2026-12-15, review of step 80a; US spelling, owner,
-  2026-12-06): [guide-mode.md](features/guide-mode.md), `GuideText`'s comment, and
-  `GuideCardTests`' comment.
 - **Fragment D's letters fade on the Planets card** (2026-12-15, the guide spotlight fix): the
   card lights the D-plate, so its letters fade into it by the rule for markings; the owner hasn't
   said whether they should stay lit instead (one line in `GuideCard.lit`).

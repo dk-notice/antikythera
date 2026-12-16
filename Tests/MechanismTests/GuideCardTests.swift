@@ -12,7 +12,7 @@ import Testing
         return GuideText(markdown: try String(contentsOf: url, encoding: .utf8))
     }
 
-    /// Every card has its one short paragraph, and every heading names a card, so a misspelt
+    /// Every card has its one short paragraph, and every heading names a card, so a misspelled
     /// title can't leave a card empty in the app.
     @Test func cardsFileHasOneParagraphForEveryCard() throws {
         let text = try Self.cardsFile()
