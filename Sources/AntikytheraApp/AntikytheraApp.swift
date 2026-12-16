@@ -229,7 +229,7 @@ private struct MomentLabel: View {
                     .foregroundStyle(.orange)
             }
             if let train = viewer.train {
-                Text("One train shown: \(TrainListing.label(train, options: viewer.options)), from the crank (View → Show Train)")
+                Text("One train shown: \(train.label(options: viewer.options)), from the crank (View → Show Train)")
             }
             Text(viewer.evidence.legend)
         }

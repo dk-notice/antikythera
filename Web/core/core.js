@@ -21,6 +21,10 @@ export const EVIDENCE = ['survives', 'reconstructed', 'hypothetical'];
 // The bronze's ages, by code (`Age.allCases` in Sources/Scene/Age.swift). The app's default is
 // used (`LaunchOptions.age`; owner, 2026-12-13), and so is `parts`'.
 export const AGES = ['polished', 'toned', 'used'];
+// The looks, by code (`EvidenceView.Colors.allCases` in Sources/Scene/EvidenceView.swift).
+export const LOOKS = ['bronze', 'marked', 'evidence'];
+// The trains, by code (`Trains.Output.allCases` in Sources/Mechanism/Trains.swift).
+export const TRAINS = ['sun', 'date', 'moon', 'nodes', 'mercury', 'venus', 'mars', 'jupiter', 'saturn', 'metonic', 'saros', 'exeligmos', 'games', 'callippic'];
 // Words a part takes in wc_parts's answer (`PartWords.stride`: 32, then 9 for each of
 // `Finish.maxBoards` boards).
 const PART_STRIDE = 68;
@@ -93,7 +97,8 @@ class Core {
 
     // Every part drawn at `date`, in the standard look (all bronze, the restored letters drawn;
     // `EvidenceView.standard`), and what the renderer must know with them:
-    // { parts, meshCount, leftOff }. Each part is { name, mesh, label, evidence, transform (16
+    // { parts, meshCount, leftOff }. Each part is { name, mesh, stamp (the stamp's mesh, drawn
+    // as the next part, or null), evidence, transform (16
     // floats, column by column), material { baseColor, metallic, roughness, reflectance } (aged),
     // finish { kind, seed, boards: [{ min, max, grain }] }, worn, rubbedColor }. `meshCount` is
     // the scene's mesh count after drawing them (`meshCount()`), and `leftOff` every piece of
@@ -109,13 +114,37 @@ class Core {
     }
 
     // The parts at the moment shown (`show` and the moves below) with the settings held
-    // (`setting`), as `parts` gives them, `explode` apart: 0 assembled to 1 fully apart.
-    shownParts({ plates = DEFAULT_PLATES, english = false, age = 'used', explode = 0 } = {}) {
+    // (`setting`), as `parts` gives them, `explode` apart: 0 assembled to 1 fully apart; in a
+    // look (`LOOKS`), with the hypothetical parts hidden or not, one train (`TRAINS`) or null for
+    // every part, and the part stamps, each drawn as a part after the one it is stamped on
+    // (`ShownView` in Sources/WebCore). A train the settings don't fit is refused.
+    shownParts({ plates = DEFAULT_PLATES, english = false, age = 'used', explode = 0, look = 'bronze',
+                 hideHypothetical = false, train = null, stamps = false } = {}) {
         const ageCode = AGES.indexOf(age);
         if (ageCode < 0) throw new CoreError(`no age ${age}: ${AGES.join(', ')}`);
         if (typeof explode !== 'number') throw new CoreError(`explode must be a number, not ${explode}`);
-        this.#check(this.x.wc_shown_parts(whole32(plates, 'the plates'), english ? 1 : 0, ageCode, explode));
+        const lookCode = LOOKS.indexOf(look);
+        if (lookCode < 0) throw new CoreError(`no look ${look}: ${LOOKS.join(', ')}`);
+        const trainCode = train === null ? -1 : TRAINS.indexOf(train);
+        if (train !== null && trainCode < 0) throw new CoreError(`no train ${train}: ${TRAINS.join(', ')}`);
+        this.#check(this.x.wc_shown_parts(whole32(plates, 'the plates'), english ? 1 : 0, ageCode, explode,
+                                          lookCode, hideHypothetical ? 1 : 0, trainCode, stamps ? 1 : 0));
         return this.#readParts();
+    }
+
+    // The Views drawer's words with the settings held (`ShownView.words`): { plates: [{ name,
+    // label }], looks: [{ name, label }], legends: { <look>: [shown, hidden] }, trains: [{ name,
+    // label }] }, the trains only those the settings fit, so it is asked again after a setting.
+    viewWords() {
+        const words = { plates: [], looks: [], legends: {}, trains: [] };
+        for (const line of this.#text(this.x.wc_view_words()).split('\n')) {
+            const [kind, name, ...rest] = line.split('\t');
+            if (kind === 'plate') words.plates.push({ name, label: rest[0] });
+            else if (kind === 'look') words.looks.push({ name, label: rest[0] });
+            else if (kind === 'legend') (words.legends[name] ??= [])[Number(rest[0])] = rest[1];
+            else if (kind === 'train') words.trains.push({ name, label: rest[0] });
+        }
+        return words;
     }
     // What the dials show at the moment shown, in a visitor's words (`Readings`): { setting,
     // moon, sun, metonic, games, saros, nextEclipse, b1 }, each a short text.
@@ -229,7 +258,7 @@ class Core {
             parts.push({
                 name: names[i],
                 mesh: ints[at],
-                label: ints[at + 1] < 0 ? null : ints[at + 1],
+                stamp: ints[at + 1] < 0 ? null : ints[at + 1],
                 evidence: EVIDENCE[ints[at + 2]],
                 transform: all.slice(at + 3, at + 19),
                 material: { baseColor: [...all.subarray(at + 19, at + 22)], metallic: all[at + 22],

@@ -47,6 +47,12 @@ public enum Trains {
 
         var planet: Planet.Name? { Planet.Name(rawValue: rawValue) }
 
+        /// Its name, marked when a gear in its train is hypothetical: "Mars (hypothetical)". The
+        /// Mac's train picker and the web's One train both show it (step 78).
+        public func label(options: ReconstructionOptions) -> String {
+            title + (Trains.isHypothetical(self, options: options) ? " (hypothetical)" : "")
+        }
+
         /// Whether it is fitted with these options: the nodes only with the Dragon Hand.
         public func isFitted(_ options: ReconstructionOptions) -> Bool {
             self != .nodes || options.dragonHand

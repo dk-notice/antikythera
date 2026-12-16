@@ -368,7 +368,7 @@ struct TrainPicker: View {
             Text("All parts").tag(Trains.Output?.none)
             Divider()
             ForEach(Trains.Output.allCases.filter { $0.isFitted(viewer.options) }, id: \.self) { output in
-                Text(TrainListing.label(output, options: viewer.options)).tag(Trains.Output?.some(output))
+                Text(output.label(options: viewer.options)).tag(Trains.Output?.some(output))
             }
         }
     }

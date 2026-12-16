@@ -98,15 +98,27 @@ public func wcParts(_ date: UnsafeRawPointer?, _ dateLength: Int32, _ codes: Uns
 }
 
 /// The same at the moment shown (`wc_show` and the moves after it) with the settings held
-/// (`wc_setting`), `explode` apart (0 assembled to 1 fully apart, `ExplodedView`; step 76e).
+/// (`wc_setting`), `explode` apart (0 assembled to 1 fully apart, `ExplodedView`; step 76e), in
+/// the Views drawer's look, train and part stamps (`ShownView`'s codes; step 78).
 @_expose(wasm, "wc_shown_parts")
 @_cdecl("wc_shown_parts")
-public func wcShownParts(_ plates: Int32, _ lettering: Int32, _ age: Int32, _ explode: Double) -> Int32 {
+public func wcShownParts(_ plates: Int32, _ lettering: Int32, _ age: Int32, _ explode: Double,
+                         _ colors: Int32, _ hypothetical: Int32, _ train: Int32, _ stamps: Int32) -> Int32 {
     answering {
         guard ExplodedView.amounts.contains(explode) else { throw Refusal("explode needs 0 to 1, not \(explode)") }
-        try answerParts(at: Shown.moment.moment, options: Shown.settings.options, plates, lettering, age,
-                        exploded: ExplodedView(amount: explode))
+        let options = Shown.settings.options
+        let view = try ShownView(colors: colors, hypothetical: hypothetical, train: train, stamps: stamps, options: options)
+        try answerParts(at: Shown.moment.moment, options: options, plates, lettering, age,
+                        exploded: ExplodedView(amount: explode), view: view)
     }
+}
+
+/// The Views drawer's words with the settings held (`ShownView.words`): the plates, the looks
+/// and their keys, and the trains the settings fit.
+@_expose(wasm, "wc_view_words")
+@_cdecl("wc_view_words")
+public func wcViewWords() -> Int32 {
+    answering { Handoff.answer(ShownView.words(options: Shown.settings.options)) }
 }
 
 /// What the dials show at the moment shown with the settings held, for the readings card
@@ -297,17 +309,19 @@ private func moving(_ move: (inout ShownMoment) throws(Refusal) -> Void) -> Int3
 }
 
 private func answerParts(at moment: Moment, options: ReconstructionOptions, _ plates: Int32,
-                         _ lettering: Int32, _ age: Int32, exploded: ExplodedView = .assembled) throws {
+                         _ lettering: Int32, _ age: Int32, exploded: ExplodedView = .assembled,
+                         view: ShownView? = nil) throws {
     guard let shown = OptionCodes.plates(plates) else { throw Refusal("no plate has bit \(plates)") }
     guard lettering == 0 || lettering == 1 else { throw Refusal("lettering needs 0 (Greek) or 1 (English), not \(lettering)") }
     guard let aged = OptionCodes.age(age) else { throw Refusal("the age needs 0 to \(Age.allCases.count - 1), not \(age)") }
     try MainActor.assumeIsolated {
-        // The window's default look (owner, 2026-12-14); the web's Colors choice is step 78's.
-        let look = EvidenceView.standard
+        // The window's default look (owner, 2026-12-14) unless the Views drawer picked another.
+        let look = view?.evidence ?? .standard
         // The exploded layout is the window's: worked out at the epoch and kept, so no part
         // jumps as the date runs (`MechanismScene.shownParts`).
         let parts = try Built.needed().shownParts(at: moment, plates: shown, options: options, evidence: look,
-                                                  exploded: exploded, lettering: lettering == 1 ? .english : .greek)
+                                                  train: view?.train, exploded: exploded, labels: view?.stamps ?? false,
+                                                  lettering: lettering == 1 ? .english : .greek)
         Handoff.answer(bytes: PartWords.answer(of: look.parts(parts), age: aged))
     }
 }

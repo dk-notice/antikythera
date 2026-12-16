@@ -24,7 +24,7 @@
 //      docs/features/crank.md), a refused move leaves it, and the parts there are `parts`' at
 //      the same date.
 import { readFile } from 'node:fs/promises';
-import { loadCore, ALL_PLATES, STANDARD_OPTIONS, CoreError } from './core.js';
+import { loadCore, ALL_PLATES, STANDARD_OPTIONS, CoreError, PLATES, LOOKS, TRAINS } from './core.js';
 
 const [wasmPath = 'Web/core/core.wasm'] = process.argv.slice(2);
 const readoutsPath = 'Web/core/readouts.txt';
@@ -268,6 +268,39 @@ core.readout('2026-12-14'); // still alive after them
     expect('credits', core.credits().copyright.includes('CC BY-NC 4.0'), true);
     core.setting('defaults');
     report('the moment shown: typed, cranked, stepped, run, refused, exploded, read, settings', wrong.length === 0);
+    wrong.forEach(w => console.log(`  ${w}`));
+}
+
+// 6. The Views drawer's choices (`ShownView`), as ShownViewTests check them in Swift: one train
+// draws fewer parts, all of them among the whole machine's; the stamps follow their parts; By
+// Evidence recolors; hidden, no hypothetical part is left; the nodes' train needs the Dragon Hand.
+{
+    const wrong = [];
+    const expect = (what, got, wanted) => { if (got !== wanted) wrong.push(`${what}: ${got}, expected ${wanted}`); };
+    const refused = (what, call) => {
+        try { call(); wrong.push(`${what}: accepted`); } catch (error) { if (!(error instanceof CoreError)) wrong.push(`${what}: ${error}`); }
+    };
+    core.show('2026-12-15');
+    const whole = core.shownParts().parts, names = new Set(whole.map(p => p.name));
+    const saros = core.shownParts({ train: 'saros' }).parts;
+    expect('saros train', saros.length > 0 && saros.length < whole.length && saros.every(p => names.has(p.name))
+        && saros.some(p => p.name === 'Saros pointer'), true);
+    const stamped = core.shownParts({ stamps: true }).parts;
+    expect('stamps', stamped.length > whole.length && stamped.every((p, i) => p.stamp === null
+        || (stamped[i + 1].mesh === p.stamp && stamped[i + 1].name === `${p.name} stamp`)), true);
+    const tinted = core.shownParts({ look: 'evidence' }).parts;
+    expect('by evidence', tinted.length === whole.length && tinted.some((p, i) => p.material.baseColor[2] !== whole[i].material.baseColor[2]), true);
+    const proven = core.shownParts({ hideHypothetical: true }).parts;
+    expect('hidden', proven.length < whole.length && proven.every(p => p.evidence !== 'hypothetical'), true);
+    const words = core.viewWords();
+    expect('view words', words.plates.length === PLATES.length && words.looks.length === LOOKS.length
+        && words.trains.length === TRAINS.length && Object.values(words.legends).every(l => l[0] && l[1]), true);
+    core.setting('dragon-hand off');
+    refused('the nodes without the Dragon Hand', () => core.shownParts({ train: 'nodes' }));
+    expect('trains without the Dragon Hand', core.viewWords().trains.some(t => t.name === 'nodes'), false);
+    refused('no such train', () => core.shownParts({ train: 'pluto' }));
+    core.setting('defaults');
+    report('views: one train, stamps, looks, hidden, refused', wrong.length === 0);
     wrong.forEach(w => console.log(`  ${w}`));
 }
 
