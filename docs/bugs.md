@@ -38,7 +38,8 @@ bugs: they are under "Known limits" on the feature's page in
   pale and bright as the lit Dial Plate; from `--view back` it is dark as meant. First guess:
   `Spotlight.dimmed` only scales the base color and reflectance, and a metal's mirror reflection
   rises to full at a grazing angle whatever its color. A per-item light scale in the shader
-  would dim it at any angle; in both renderers once the web has the guide (step 80b).
+  would dim it at any angle, in both renderers: the web has the guide since step 80b and copies
+  the shader, so it is expected there too (not yet looked at on the web).
 - **With Part Stamps on, the window is blank for seconds at launch** (2026-12-15, seen by the
   owner and reproduced): the window opens blank with a beachball until `PartLabels` has fitted
   every stamp clear of the engraved lettering, which builds all four long inscriptions in both

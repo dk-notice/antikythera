@@ -143,6 +143,13 @@ passes average a sliver the web's one pass draws whole. Against a one-pass Mac r
 hand, once), the half cut differed by a mean of 0.01 and 0.01% of blocks, as every other case
 did, so the port draws what Metal draws.
 
+One case is the Saros guide card from the back (`guide`, step 80b), as `--guide` draws it, within
+its own limits, a mean of 1.0 and 1% of blocks: the spotlight draws what shows through the back
+plate's spiral slots nearly black, so the slots' edges are sharp black on bright bronze, where
+the Mac's 8 passes and the web's one differ most (measured 0.85 and 0.61%; the same view without
+the guide 0.86 and 0.13%). Against a one-pass Mac render (set by hand, once), it differed by 0.03
+and 0.00%.
+
 ## Files
 
 - In `Web/renderer/`: `renderer.js` (the device, the studio's preparation, the meshes, the
@@ -227,6 +234,9 @@ did, so the port draws what Metal draws.
   2% of blocks, for the slivers in the cut plane (measured 0.90 and 1.22%). Rejected: a
   `--passes` option for the Mac's stills, and testing the half cut only at a facing where few
   surfaces lie in the plane.
+- **The guide cases' limit** (recommended, owner OK'd, 2026-12-16, step 80b): a mean of 1.0
+  and 1% of blocks, for the spiral slots' black edges (measured 0.85 and 0.61%). Rejected:
+  dropping the picture case and relying on the core check's colors alone.
 - **FXAA, not a higher density** (step 76f): drawing at twice the density shades four times the
   pixels, the very cost being removed. FXAA's softening at 0.25 (Lottes: 0.75), chosen in pictures
   at densities 1 and 2.

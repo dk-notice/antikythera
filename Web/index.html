@@ -697,14 +697,15 @@ function perform(line) {
         return true;
     }
     case 'defaults': {
-        // Restore Defaults: as a first visit opens, re-anchored to the date shown, and nothing kept.
+        // Restore Defaults: as a first visit opens, re-anchored to the date shown, the guide off
+        // (as the Mac's), and nothing kept.
         if (argument) return false;
         settings = core.setting('defaults');
         const wasRestoring = restoring;
         restoring = true;
         for (const command of ['shadows on', 'occlusion on', 'lettering greek', `anchor ${shown.field}`,
                                `plates ${plateText(DEFAULT_PLATES)}`, 'colors bronze', 'hypothetical shown', 'labels off',
-                               'train all']) perform(command);
+                               'train all', 'guide off']) perform(command);
         restoring = wasRestoring;
         showB1 = false;
         $('show-b1').checked = false;

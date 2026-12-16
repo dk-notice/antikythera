@@ -30,7 +30,8 @@ A Linux CI on GitHub (step 76b, [ci-and-site.md](features/ci-and-site.md)) runs,
 the tests of Mechanism, ModernSky, Geometry, Scene, WebCore and `ArchitectureTests`;
 `check-docs.py` and `check-tests.py`; the WebAssembly core's check (`Web/core/check.mjs`); and the
 web viewer's kept and shared settings (`Web/check-kept-settings.mjs`); and, on the assembled
-site, that every script parses and finds the modules it imports (`Web/check-site.mjs`).
+site, that every script parses and finds the modules it imports, and every file the page
+fetches is there (`Web/check-site.mjs`).
 AppTests needs Metal and AppKit, so it runs only on a Mac: GitHub's Macs are slow, virtual and
 have no real GPU (owner, 2026-12-06). The gate is still a full `scripts/test.sh` pass on a Mac
 that covers each push to `main` (`docs/howto.md`, "Guards"); the CI is an independent second check.
@@ -62,12 +63,13 @@ the new one.
 merging a change to the portable modules and by the Linux CI on every push (the Mac's readouts
 stored in `Web/core/readouts.txt`, kept true by `StoredReadoutTests`): the readout on a set of dates and option sets, the design
 manifest, every part's box, triangles and volume recomputed in JavaScript from the exported
-arrays, the web viewer's date moves, its exploded parts, its readings, its views and the cut
+arrays, the web viewer's date moves, its exploded parts, its readings, its views and the cut,
+and the guide: the cards file read in WebAssembly, the Saros card's words and its spotlight
 ([web-core.md](features/web-core.md)). The web viewer's controls and gestures have no
 automated check: they were tried by hand in the browser. Its kept and shared settings have one:
 `node Web/check-kept-settings.mjs` (step 77b) checks which settings a link or a browser's kept
 text gives (unknown names and odd values left out), what each command keeps (the views but
-one train), what Copy Link writes, and that a link naming every plate is taken (the plates
+one train), what Copy Link writes (the guide card, carried but never kept, among it), and that a link naming every plate is taken (the plates
 read from `core.js`, so a new plate is counted); not what the page then does with them, which was tried by hand
 ([web-viewer.md](features/web-viewer.md)). `scripts/test.sh` doesn't run it (it needs the
 WebAssembly toolchain), so it is run by hand.
@@ -78,7 +80,8 @@ without a window, with ambient occlusion and shadows off and on, the stored refe
 dates and options among them, each against the Mac's `--render`, within a tolerance over 4 × 4 blocks
 ([web-renderer.md](features/web-renderer.md#checked-against-the-mac)). Three cases are also drawn
 without multisampling, with FXAA, as Safari draws them, and the page's multisampling check must
-keep Chrome at 4×; two are cut away, a half and a quarter, within their own limit. Safari itself
+keep Chrome at 4×; two are cut away, a half and a quarter, within their own limit; one is the Saros guide card,
+within the guide cases' limit. Safari itself
 is checked by hand, through the benchmark.
 
 ## What each group of tests guards
@@ -201,15 +204,17 @@ doesn't cover, so a change there is checked another way.
   commands pick, the nodes' train is refused without the Dragon Hand, and its words cover every
   plate, look and fitted train (`ShownViewTests`); the cut's codes pick the Mac's `Cutaway`,
   out-of-range ones are refused, and its words read back as the Mac's `Cut` (`CutWordsTests`);
+  the guide's lines put together read as the Mac's `guide` reply for every card, the cards' list
+  names each with its face, and card codes out of range are refused (`ShownGuideTests`);
   what `core.js` copies by hand: its plates' order, default plates, evidence classes, ages,
-  looks, trains, cut kinds, standard options, part stride and cut word count, read from the file
+  looks, trains, guide cards, cut kinds, standard options, part stride and cut word count, read from the file
   as text, and the parts' and meshes' words read back at the offsets it uses, each stamp after
   its part, material, finish and cut pattern included (`CoreLayoutTests`); every line of the
   text answers `core.js` splits on tabs and newlines has its kind's count of fields, so no
   setting's note, label, moment or reading holds either (`TextAnswersTests`).
 - **Doesn't guard:** what crosses to JavaScript in WebAssembly, which `Web/core/check.sh` checks,
   by hand and in the Linux CI (above), including each setting word's effect and WebCore's copy of
-  `Anchoring`, through the stored readouts. The Settings and Views drawers themselves have no test:
+  `Anchoring`, through the stored readouts. The Settings, Views and Guide drawers themselves have no test:
   their controls were checked by hand in the browser. `CoreLayoutTests` reads the words at the offsets
   `PartWords` documents, not `core.js`'s own code: a typo in `core.js`'s reader shows only in
   `check.mjs` (the places) or the renderer's pictures (material and finish).
