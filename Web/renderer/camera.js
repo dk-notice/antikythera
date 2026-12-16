@@ -32,14 +32,42 @@ export function orbit(view, aspect = Infinity) {
     return { yaw: VIEWS[view], pitch: TILT, distance: Math.min(distance, DISTANCE_RANGE[1]), target: [0, 0, 0] };
 }
 
-// The web viewer's first open (step 76e): the whole case at a gentle three-quarter angle, from
-// the front right and a little above, far enough back that the case fits a window of this
-// width over height (a portrait phone's narrow window needs more distance). Web-only: the Mac
-// opens at the front view until step 79 decides.
+// The web viewer's first open (step 76e), and the Mac's since step 79b (`OrbitCamera.opening`,
+// `view three-quarter`): the whole case at a gentle three-quarter angle, from the front right and
+// a little above, far enough back that the case fits a window of this width over height (a
+// portrait phone's narrow window needs more distance; a Mac window is wide).
 const OPENING = { yaw: 0.6, pitch: -0.3, distance: 850 };  // chosen: fits the case (step 76e)
 export function opening(aspect) {
     const distance = Math.min(OPENING.distance * Math.max(1, 1.25 / aspect), DISTANCE_RANGE[1]);
     return limited({ yaw: OPENING.yaw, pitch: OPENING.pitch, distance, target: [0, 0, 0] });
+}
+
+// How long a move between views takes (`OrbitCamera.easeSeconds`). Chosen: quick enough not to
+// wait for, slow enough to follow (step 78).
+export const CAMERA_EASE_SECONDS = 0.6;
+
+// Part of the way from one orbit to another, `t` from 0 to 1; yaw the short way round
+// (`OrbitCamera.between`).
+export function between(a, b, t) {
+    let yaw = b.yaw - a.yaw;
+    yaw -= 2 * Math.PI * Math.round(yaw / (2 * Math.PI));
+    const mix = (x, y) => x + (y - x) * t;
+    return limited({ yaw: a.yaw + yaw * t, pitch: mix(a.pitch, b.pitch), distance: mix(a.distance, b.distance),
+                     target: a.target.map((v, i) => mix(v, b.target[i])) });
+}
+
+// Within 15° of a face seen straight on, the camera turned 35° towards the crank's side (the
+// side view, yaw 90°; `towards` 1) or the other (−1, for a cut on that side); otherwise where it
+// is (`OrbitCamera.angledFromFace`). Both chosen (step 78): the plan's "about 35°", and a margin
+// that leaves the opening three-quarter view alone. The back is at yaw −π once `limited` has
+// normalized it, and −π − 35° wraps to π − 35°, towards the side view.
+const FACE_TURN = 35 * Math.PI / 180;
+const STRAIGHT_ON = 15 * Math.PI / 180;
+export function angledFromFace(o, towards = 1) {
+    for (const [yaw, side] of [[0, 1], [Math.PI, -1], [-Math.PI, -1]]) {
+        if (Math.abs(o.yaw - yaw) < STRAIGHT_ON) return limited({ ...o, yaw: yaw + side * towards * FACE_TURN });
+    }
+    return o;
 }
 
 // After a drag: yaw follows horizontal movement, pitch vertical.

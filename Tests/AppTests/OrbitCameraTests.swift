@@ -82,5 +82,11 @@ import simd
         #expect(try constant("PITCH_RANGE") == "[-Math.PI / 2, Math.PI / 2]" && OrbitCamera.pitchRange == -Double.pi / 2...Double.pi / 2)
         #expect(try Double(constant("PAN_LIMIT")) == OrbitCamera.panLimit)
         #expect(try Double(constant("RADIANS_PER_POINT")) == OrbitCamera.radiansPerPoint)
+        // The opening view, the camera moves' time and Explode's turn (step 79b).
+        let o = OrbitCamera.opening
+        #expect(try constant("OPENING") == "{ yaw: \(o.yaw), pitch: \(o.pitch), distance: \(Int(o.distance)) }")
+        #expect(try Double(constant("CAMERA_EASE_SECONDS")) == OrbitCamera.easeSeconds)
+        #expect(try constant("FACE_TURN") == "35 * Math.PI / 180" && OrbitCamera.faceTurn == 35 * Double.pi / 180)
+        #expect(try constant("STRAIGHT_ON") == "15 * Math.PI / 180" && OrbitCamera.straightOn == 15 * Double.pi / 180)
     }
 }

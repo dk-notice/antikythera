@@ -440,7 +440,7 @@
 import { loadCore, CoreError, PLATES, DEFAULT_PLATES, plateBits } from './core/core.js';
 import { Renderer, NoWebGPU } from './renderer/renderer.js';
 import { checkMultisampling } from './renderer/multisampling-check.js';
-import { orbit, opening, dragged, panned, zoomed, limited, cameraOf } from './renderer/camera.js';
+import { orbit, opening, dragged, panned, zoomed, limited, cameraOf, between, angledFromFace, CAMERA_EASE_SECONDS } from './renderer/camera.js';
 import { testSettings, showBlur, runBench } from './bench.js';
 import { fromLink, withoutLink, fromKept, opening as openingSettings, commands, remembered, linkFor } from './kept-settings.js';
 
@@ -531,9 +531,10 @@ function perform(line) {
     }
     case 'now': return move(() => core.now());
     case 'epoch': return move(() => core.epoch());
-    // The next notable moment after the date shown, found by the mechanism (`NotableMoment`; no
-    // Mac command: step 79 decides).
+    // The next notable moment after the date shown, found by the mechanism (`NotableMoment`), as
+    // the Mac's `moment`; `jump` runs a whole line of the Moments list, as its button does.
     case 'moment': return move(() => core.moment(argument));
+    case 'jump': return jump(argument);
     case 'crank': {
         const turns = fraction(argument);
         return !!turns && move(() => core.crank(turns.numerator, turns.denominator));
@@ -547,11 +548,12 @@ function perform(line) {
     }
     case 'stop': live = false; stopRunning(); return true;
     case 'view': {
-        if (!['front', 'back', 'side'].includes(argument)) return false;
-        const to = orbit(argument, canvas.clientWidth / Math.max(canvas.clientHeight, 1));
+        if (!['front', 'back', 'side', 'three-quarter'].includes(argument)) return false;
+        const aspect = canvas.clientWidth / Math.max(canvas.clientHeight, 1);
+        const to = argument === 'three-quarter' ? opening(aspect) : orbit(argument, aspect);
         // Opening a visit goes straight there; a click eases.
         if (restoring) camera = to; else easeCamera(to);
-        if (argument !== 'side') face = facePicked = argument;
+        if (argument === 'front' || argument === 'back') face = facePicked = argument;
         updateControls();
         showViews();
         requestFrame();
@@ -561,8 +563,7 @@ function perform(line) {
         const amount = Number(argument);
         if (argument === '' || !(amount >= 0 && amount <= 1)) return false;
         // Coming apart from a face seen straight on, the layers would hide one another: the camera
-        // turns about 35° towards the crank's side so they read (docs/plan.md, step 78; the web
-        // only until step 79).
+        // turns about 35° towards the crank's side so they read (step 78; the Mac's too since 79b).
         if (explode.to === 0 && amount > 0 && !restoring) easeCamera(angledFromFace(cameraHeading()));
         Object.assign(explode, { from: explode.now, to: amount, startedAt: performance.now() });
         updateControls();
@@ -579,7 +580,7 @@ function perform(line) {
         if (kind === 'off' ? rest.length !== 1 : !['half', 'quarter'].includes(kind) || rest.length > 3
             || !(angle >= 0 && angle <= 360) || !(amount >= 0 && amount <= 1)) return false;
         // Opening from a face seen straight on, the cut would be edge-on: the camera turns as for
-        // Explode, towards the cut's side (recommended, owner OK'd, 2026-12-15; web only until step 79).
+        // Explode, towards the cut's side (recommended, owner OK'd, 2026-12-15; the Mac's too since 79b).
         if (cutaway.now === 0 && amount > 0 && !restoring) {
             easeCamera(angledFromFace(cameraHeading(), Math.sin(angle * Math.PI / 180) < -1e-9 ? -1 : 1));
         }
@@ -768,22 +769,13 @@ function frame() {
     draw();
 }
 
-// --- Camera moves (step 78): short eases, with the smoothstep the explode uses. A drag or a
-// pinch ends one where it has got to.
+// --- Camera moves (step 78): short eases, with the smoothstep the explode uses (`between`,
+// `angledFromFace` and the times in camera.js, the Mac's `OrbitCamera`). A drag or a pinch ends
+// one where it has got to.
 
-const CAMERA_EASE_SECONDS = 0.6;  // chosen: quick enough not to wait for, slow enough to follow (step 78)
 function easeCamera(to) {
     cameraEase = { from: camera, to: limited(to), startedAt: performance.now(), seconds: CAMERA_EASE_SECONDS };
     requestFrame();
-}
-
-// Part of the way from one orbit to another, `t` from 0 to 1; yaw the short way round.
-function between(a, b, t) {
-    let yaw = b.yaw - a.yaw;
-    yaw -= 2 * Math.PI * Math.round(yaw / (2 * Math.PI));
-    const mix = (x, y) => x + (y - x) * t;
-    return limited({ yaw: a.yaw + yaw * t, pitch: mix(a.pitch, b.pitch), distance: mix(a.distance, b.distance),
-                     target: a.target.map((v, i) => mix(v, b.target[i])) });
 }
 
 // Where the camera is going: a move under way counts as made, so the drawer and Explode's turn
@@ -791,19 +783,6 @@ function between(a, b, t) {
 const cameraHeading = () => cameraEase?.to ?? camera;
 // The face the camera looks at: the back once it has turned more than a quarter turn round.
 const faceInView = () => (Math.abs(cameraHeading().yaw) > Math.PI / 2 ? 'back' : 'front');
-
-// Within 15° of a face seen straight on, the camera turned 35° towards the crank's side (the
-// side view, yaw 90°; `towards` 1) or the other (−1, for a cut on that side); otherwise where it
-// is. Both chosen (step 78): the plan's "about 35°", and a margin that leaves the opening
-// three-quarter view alone. The back is at yaw −π once `limited` has normalized it, and −π − 35°
-// wraps to π − 35°, towards the side view.
-const EXPLODE_TURN = 35 * Math.PI / 180, STRAIGHT_ON = 15 * Math.PI / 180;
-function angledFromFace(o, towards = 1) {
-    for (const [yaw, side] of [[0, 1], [Math.PI, -1], [-Math.PI, -1]]) {
-        if (Math.abs(o.yaw - yaw) < STRAIGHT_ON) return { ...o, yaw: yaw + side * towards * EXPLODE_TURN };
-    }
-    return o;
-}
 
 // The core's cut for the cutaway as it now is, and a frame drawn with it (unless `frame` is false).
 function cutChanged(frame = true) {
@@ -1061,48 +1040,48 @@ document.addEventListener('pointerdown', event => {
     if (!$('date-popover').hidden && !event.target.closest('#date-popover, #date-button')) setPopover(false);
 }, true);
 
-// Moments (step 78b, web-viewer.md's Decisions): each sets the date, the face and, for two, a run. The next
-// full moon and the rest are found by the core from the date shown, so a second click goes to
-// the one after; 205 BC also sets the time Faithful, the gearing's own start (owner, 2026-12-15);
-// Today re-anchors to now if re-anchored, as a first visit opens.
-const MOMENTS = [
-    { name: 'today', title: 'Today', act: () => { goLive(); if (settings.choices.time !== 0) perform(`anchor ${shown.field}`); } },
-    { name: 'full-moon', face: 'front' }, { name: 'new-moon', face: 'front' },
-    { name: 'lunar-eclipse', face: 'back' }, { name: 'solar-eclipse', face: 'back' },
-    { name: 'epoch', title: '205 BC, the epoch', day: 'May 12', commands: ['epoch', 'anchor faithful', 'view front'] },
-    { name: 'olympia', face: 'back' },
-    // A month before the pointer turns, run at a week a second, so it slows, stops and turns back.
-    { name: 'mars-retrograde', face: 'front', after: ['run 7'] },
-    { name: 'moon-motion', title: "The Moon's fast and slow motion", day: '1 day a second',
-      commands: () => ['view back', `plates ${plateText(layers('gears', 'back'))}`, 'run 1'] },
-];
-const MOMENTS_NOTE = "Found by running the mechanism: its own predictions, days from the real sky when Faithful.";
+// Moments (step 78b, web-viewer.md's Decisions): the core's list (`MomentLine`, shared with the
+// Mac since step 79b), each line the commands it runs. The next full moon and the rest are found
+// from the date shown, so a second click goes to the one after; 205 BC also sets the time
+// Faithful, the gearing's own start (owner, 2026-12-15); Today goes Live, and re-anchors to now
+// if re-anchored, as a first visit opens.
+let momentLines = [];
+function jump(name) {
+    const line = momentLines.find(m => m.name === name);
+    if (!line) return false;
+    setMoments(false);
+    if (name === 'today') {
+        goLive();
+        if (settings.choices.time !== 0) perform(`anchor ${shown.field}`);
+        return true;
+    }
+    // A refused moment (none to be found) leaves everything as it was. Nothing it changes is
+    // kept for the next visit (the Moon's motion takes the back plate off): a jump, not a choice.
+    jumping = true;
+    try {
+        if (!perform(line.commands[0])) return false;
+        for (const command of line.commands.slice(1)) perform(command);
+        return true;
+    } finally { jumping = false; }
+}
 
 function momentButton(m) {
     const button = element('button', { className: 'moment' }, element('span', { className: 'title' }),
                            element('span', { className: 'day' }));
     button.dataset.moment = m.name;
-    button.addEventListener('click', () => {
-        setMoments(false);
-        if (m.act) return m.act();
-        const commands = typeof m.commands === 'function' ? m.commands() : m.commands
-            ?? [`moment ${m.name}`, `view ${m.face}`, ...(m.after ?? [])];
-        // A refused moment (none to be found) leaves everything as it was. Nothing it changes is
-        // kept for the next visit (the Moon's motion takes the back plate off): a jump, not a choice.
-        jumping = true;
-        try { if (perform(commands[0])) for (const command of commands.slice(1)) perform(command); }
-        finally { jumping = false; }
-    });
+    button.addEventListener('click', () => perform(`jump ${m.name}`));
     return button;
 }
 function buildMoments() {
+    momentLines = core.moments();
+    const note = "Found by running the mechanism: its own predictions, days from the real sky when Faithful.";
     const popover = $('moments-popover');
-    popover.append(...MOMENTS.map(momentButton), element('hr'),
+    popover.append(...momentLines.map(momentButton), element('hr'),
                    element('button', { className: 'moment', id: 'moments-pick' }, 'Pick a date…'),
-                   element('div', { className: 'moments-note', textContent: MOMENTS_NOTE }));
+                   element('div', { className: 'moments-note', textContent: note }));
     $('moments-pick').addEventListener('click', () => setPopover(true));
-    $('moments-strip').querySelector('.row').append(...MOMENTS.map(momentButton));
-    $('moments-strip').querySelector('.moments-note').textContent = MOMENTS_NOTE;
+    $('moments-strip').querySelector('.row').append(...momentLines.map(momentButton));
+    $('moments-strip').querySelector('.moments-note').textContent = note;
 }
 // The lines as the date shown and the settings stand: each found moment's day, or why there's none.
 let momentsShownAt = 0;
@@ -1113,11 +1092,10 @@ function showMoments() {
     momentsShownAt = performance.now();
     const found = Object.fromEntries(core.moments().map(m => [m.name, m]));
     for (const button of all('[data-moment]')) {
-        const m = MOMENTS.find(x => x.name === button.dataset.moment), f = found[m.name];
-        button.querySelector('.title').textContent = m.title ?? f.title;
-        const none = !!f && f.day.startsWith('None');
-        button.querySelector('.day').textContent = m.day ?? f?.day ?? '';
-        button.disabled = none;
+        const f = found[button.dataset.moment];
+        button.querySelector('.title').textContent = f.title;
+        button.querySelector('.day').textContent = f.day;
+        button.disabled = !f.available;
     }
 }
 function setMoments(open) {
@@ -1284,26 +1262,11 @@ function showSettings() {
 // --- The Views drawer (step 78), built once from the core's words; each choice sends the Mac's
 // command for it (`plates`, `colors`, `hypothetical`, `train`, `labels`).
 
-// The plates from the outside in, seen from the front: the list and the peel-back follow the face
-// in view, reversed from the back.
-const PLATES_FROM_FRONT = ['front-cover', 'case', 'front', 'display', 'dome', 'cylinder', 'circular', 'main', 'back', 'back-cover'];
-// The presets (docs/plan.md, batch 11): the whole machine as it opens; without the case; and the
-// gearing, with the case and what covers the gears on the face in view taken away: from the front
-// the dial plate, the ring display, the Moon phase cylinder with the Earth's dome, and the
-// Circular Plate over b1's gearing; from the back the back plate.
-const GEARS_UNDER = { front: ['case', 'front', 'display', 'dome', 'cylinder', 'circular'], back: ['case', 'back'] };
-function layers(name, from = faceInView()) {
-    if (name === 'whole') return DEFAULT_PLATES;
-    return DEFAULT_PLATES & ~plateBits(name === 'no-case' ? ['case'] : GEARS_UNDER[from]);
-}
+// The presets (Whole, No case, Gears) seen from the face in view, as plate bits: the core's
+// (`Plate.Layers`, shared with the Mac since step 79b), each starting from the default plates.
+const layers = (name, from = faceInView()) => plateList(viewWords.layers[name][from]);
 
 function buildViews() {
-    // A plate the core has but the order doesn't (or the other way round) would be listed out of
-    // order or missing unseen: say so, as the Settings drawer does for a setting.
-    const names = viewWords.plates.map(p => p.name);
-    if (names.length !== PLATES_FROM_FRONT.length || !names.every(n => PLATES_FROM_FRONT.includes(n))) {
-        say(`Plates not laid out: ${names.filter(n => !PLATES_FROM_FRONT.includes(n)).join(', ') || 'the order names a plate the core lacks'}`, true);
-    }
     const list = $('plate-list');
     for (const plate of viewWords.plates) {
         const box = element('input', { type: 'checkbox', value: plate.name });
@@ -1338,7 +1301,8 @@ function showViews() {
     for (const button of all('[data-layers]')) {
         button.setAttribute('aria-pressed', String(layers(button.dataset.layers, from) === view.plates));
     }
-    const order = from === 'front' ? PLATES_FROM_FRONT : [...PLATES_FROM_FRONT].reverse();
+    // The plates from the outside in (`Plate.fromFront`), reversed from the back.
+    const order = from === 'front' ? viewWords.order : [...viewWords.order].reverse();
     const list = $('plate-list');
     for (const name of order) {
         const row = list.querySelector(`[data-plate="${name}"]`);

@@ -155,15 +155,19 @@ class Core {
 
     // The Views drawer's words with the settings held (`ShownView.words`): { plates: [{ name,
     // label }], looks: [{ name, label }], legends: { <look>: [shown, hidden] }, trains: [{ name,
-    // label }] }, the trains only those the settings fit, so it is asked again after a setting.
+    // label }], order: [<plate names from the outside in, seen from the front>], layers: {
+    // <preset>: { front, back } } as plate lists }, the trains only those the settings fit, so it
+    // is asked again after a setting.
     viewWords() {
-        const words = { plates: [], looks: [], legends: {}, trains: [] };
+        const words = { plates: [], looks: [], legends: {}, trains: [], order: [], layers: {} };
         for (const line of this.#text(this.x.wc_view_words()).split('\n')) {
             const [kind, name, ...rest] = line.split('\t');
             if (kind === 'plate') words.plates.push({ name, label: rest[0] });
             else if (kind === 'look') words.looks.push({ name, label: rest[0] });
             else if (kind === 'legend') (words.legends[name] ??= [])[Number(rest[0])] = rest[1];
             else if (kind === 'train') words.trains.push({ name, label: rest[0] });
+            else if (kind === 'order') words.order = name.split(',');
+            else if (kind === 'layers') words.layers[name] = { front: rest[0], back: rest[1] };
         }
         return words;
     }
@@ -236,12 +240,13 @@ class Core {
     // The next notable moment after the one shown, found by the mechanism (`NotableMoment`):
     // `full-moon`, `new-moon`, `lunar-eclipse`, `solar-eclipse`, `olympia`, `mars-retrograde`.
     moment(name) { return this.#withText(name, (n, nl) => this.#shown(this.x.wc_moment(n, nl))); }
-    // Each of them from the moment shown, with the settings held: [{ name, title, day }], `day`
-    // the event's day (`AD 2026 Dec 31`) or why there is none.
+    // The Moments list from the moment shown, with the settings held (`MomentLine`): [{ name,
+    // title, day, available, commands }], `day` the event's day (`AD 2026 Dec 31`), a fixed text
+    // or why there is none, `commands` the Mac's command words the line runs, in order.
     moments() {
         return this.#text(this.x.wc_moments()).split('\n').map(line => {
-            const [name, title, day] = line.split('\t');
-            return { name, title, day };
+            const [name, title, day, available, commands] = line.split('\t');
+            return { name, title, day, available: available === '1', commands: commands.split('|') };
         });
     }
     now() { return this.#shown(this.x.wc_now(Date.now())); }
