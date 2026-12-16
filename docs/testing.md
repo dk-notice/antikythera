@@ -190,7 +190,9 @@ doesn't cover, so a change there is checked another way.
   what `core.js` copies by hand: its plates' order, default plates, evidence classes, ages,
   looks, trains, cut kinds, standard options, part stride and cut word count, read from the file
   as text, and the parts' and meshes' words read back at the offsets it uses, each stamp after
-  its part, material, finish and cut pattern included (`CoreLayoutTests`).
+  its part, material, finish and cut pattern included (`CoreLayoutTests`); every line of the
+  text answers `core.js` splits on tabs and newlines has its kind's count of fields, so no
+  setting's note, label, moment or reading holds either (`TextAnswersTests`).
 - **Doesn't guard:** what crosses to JavaScript in WebAssembly, which `Web/core/check.sh` checks,
   by hand and in the Linux CI (above), including each setting word's effect and WebCore's copy of
   `Anchoring`, through the stored readouts. The Settings and Views drawers themselves have no test:
