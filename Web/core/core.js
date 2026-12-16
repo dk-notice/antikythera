@@ -233,6 +233,17 @@ class Core {
         return this.#shown(this.x.wc_crank(whole32(numerator, 'turns'), whole32(denominator, 'turns')));
     }
     epoch() { return this.#shown(this.x.wc_epoch()); }
+    // The next notable moment after the one shown, found by the mechanism (`NotableMoment`):
+    // `full-moon`, `new-moon`, `lunar-eclipse`, `solar-eclipse`, `olympia`, `mars-retrograde`.
+    moment(name) { return this.#withText(name, (n, nl) => this.#shown(this.x.wc_moment(n, nl))); }
+    // Each of them from the moment shown, with the settings held: [{ name, title, day }], `day`
+    // the event's day (`AD 2026 Dec 31`) or why there is none.
+    moments() {
+        return this.#text(this.x.wc_moments()).split('\n').map(line => {
+            const [name, title, day] = line.split('\t');
+            return { name, title, day };
+        });
+    }
     now() { return this.#shown(this.x.wc_now(Date.now())); }
     shown() { return this.#shown(this.x.wc_shown()); }
     // A run: `runStart` marks where it starts (again after any other move while running), and

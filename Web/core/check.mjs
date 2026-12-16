@@ -257,6 +257,14 @@ core.readout('2026-12-14'); // still alive after them
     const readings = core.shownReadings();
     expect('readings', [readings.moon, readings.sun, readings.saros, readings.nextEclipse, readings.b1].join(' | '),
            'New moon | Sagittarius, 6.6° | Cell 160 of 223 | Lunar, AD 2026 Dec 31 | 216.55°');
+    // The notable moments: the lunar eclipse is the readings card's, and an unknown one is
+    // refused, leaving the date (`NotableMomentTests`, `ShownMomentTests`).
+    const moments = core.moments();
+    expect('moments', moments.find(m => m.name === 'lunar-eclipse').day, 'AD 2026 Dec 31');
+    expect('moment', core.moment('lunar-eclipse').field.startsWith('AD 2026 Dec 31'), true);
+    try { core.moment('sirius'); wrong.push('moment sirius: accepted'); } catch (error) { if (!(error instanceof CoreError)) wrong.push(`moment sirius: ${error}`); }
+    expect('moment refused', core.shown().field.startsWith('AD 2026 Dec 31'), true);
+    core.show('2026-12-15');
     // The settings: re-anchored, the readings say so; refused, nothing changes; every setting
     // has its words and a choice.
     const anchored = core.setting(`anchor ${core.shown().field}`);

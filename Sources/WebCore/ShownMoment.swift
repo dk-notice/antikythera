@@ -59,6 +59,36 @@ struct ShownMoment {
         try move(to: Crank.moment(moment, turnedBy: turns))
     }
 
+    /// The next notable moment after the one shown, found by the mechanism with `options`
+    /// (`NotableMoment`, step 78b), named by its command word (`full-moon`, `mars-retrograde`).
+    mutating func notable(_ name: String, options: ReconstructionOptions) throws(Refusal) {
+        guard let kind = NotableMoment(rawValue: name) else {
+            throw Refusal("moment needs one of \(NotableMoment.allCases.map(\.rawValue).joined(separator: ", ")), not \(name)")
+        }
+        guard let found = kind.next(after: moment, options: options) else {
+            throw Refusal(none(kind, options: options))
+        }
+        moment = found
+    }
+
+    /// Each notable moment, one line each: its command word, its title and the day of its event
+    /// after the moment shown (`AD 2026 Dec 31`), or why there is none.
+    func notables(options: ReconstructionOptions) -> String {
+        NotableMoment.allCases.map { kind in
+            let day = kind.next(after: moment, options: options).map { Readings.day($0.adding(days: Fraction(kind.lead))) }
+            return "\(kind.rawValue)\t\(kind.title)\t\(day ?? none(kind, options: options))"
+        }.joined(separator: "\n")
+    }
+
+    /// Why no such moment comes after `moment`: the Saros pointer, reset by hand, stopped by
+    /// then, or the end of the dates shown.
+    func none(_ kind: NotableMoment, options: ReconstructionOptions) -> String {
+        let eclipse = kind == .lunarEclipse || kind == .solarEclipse
+        guard eclipse, case .manual = options.pointerReset else { return "None before the latest date shown" }
+        return BackDials(at: moment, options: options).sarosStop != nil
+            ? "None until the pointer is reset" : "None before the pointer stops for its reset"
+    }
+
     mutating func epoch() {
         moment = Epoch.moment
     }

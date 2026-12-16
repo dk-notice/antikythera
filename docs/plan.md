@@ -6,7 +6,7 @@ is on its page in `docs/features/`; what a step did and how it was checked is in
 (`git log --grep "Step 7c"`).
 
 **Status:** batches 1 to 10 done, `v1.0.1` released. Batch 11, the web version: steps 75a, 75b,
-76a to 76f, 77a, 77b, 78 and 78c done, the viewer published in the web interface's shell with its Settings and Views, the cutaway among them, kept and shared by link; next, 78b (Moments). The
+76a to 76f, 77a, 77b, 78, 78c and 78b done, the viewer published in the web interface's shell with its Settings, Views and Moments, kept and shared by link; next, 79 (batch-end checks and v1.1). The
 design is locked from step 53 on (owner, 2026-12-12): no later step changes a part's shape,
 size or place ([design-lock.md](features/design-lock.md)).
 
@@ -134,19 +134,12 @@ which 76e built and 77a, 77b, 78, 78c and 78b fill, so no step writes throwaway 
   are frosted glass, the blur costing nothing measurable on the Mac or an iPhone (owner,
   2026-12-15); phones start at full quality, shadows and full density, since 76f draws Safari
   without multisampling.
-- **78b — Moments:** a popover of dates that set the date, the calibration and the face in
-  view: Today; the next full moon, new moon, lunar eclipse and solar eclipse, each "by the
-  mechanism" (found by stepping its own Moon phase and Saros glyphs forward in Mechanism, so the
-  Mac can use it, with no eclipse table shipped); the 205 BC epoch; an Olympic Games year;
-  Mars turning retrograde, running at 1 week a second; the Moon's fast and slow motion, with
-  the gears uncovered, at 1 day a second. Pick a date at the foot opens the date popover. The
-  rising of Sirius waits for step 80's readout of the index letters.
 - **79 — Batch-end checks and v1.1:** the two tracks written into `CLAUDE.md`'s project
   sections and `docs/howto.md` (not into `/next-step`, which comes from the template). The outside
   review of Scene, WebCore and `Web/`, put off at 75a (owner, 2026-12-14), offered again here.
   The owner decides, after using the web version, which of its choices the Mac takes up: the
-  re-anchored first open, the default framing, the layout, Explode's and the cutaway's camera turns and the eased
-  camera moves.
+  re-anchored first open, the default framing, the layout, Explode's and the cutaway's camera turns, the eased
+  camera moves and the Moments (78b).
 
 ## Later batches
 
@@ -416,6 +409,7 @@ One line each; the feature page has the detail, the merge commit the record.
 | 77b | The web's settings kept in the browser between visits (the time only as Faithful) and shared by link, named as the Mac's command-line options; a link also carries the date unless Live and Front or Back if picked, and overrides for that visit only; Copy Link and Restore Defaults at the Settings drawer's foot; `?shadows` and `?occlusion` became two of them; `Web/check-kept-settings.mjs` in the CI ([web-viewer.md](features/web-viewer.md#links)) |
 | 78 | The web's Views drawer: Explode turning the camera 35° from a face, with its slider; Layers' presets and the plates one by one, following the face in view; Evidence's looks with By Evidence's key under the title; One train with its pill; Part stamps; the views kept and linked as the Mac keeps them. The Mac's Colors and Labels renamed Evidence and Part Stamps; the cutaway split out as 78c ([web-viewer.md](features/web-viewer.md)) |
 | 78c | The cutaway on the web: the cut's three shader functions ported to WGSL, the core handing the cut and each part's hatching; Views → Cutaway (None, Half, Quarter, Facing), eased, the camera turning off a face seen straight on; two cut cases in `check.py`, within their own limit ([cutaway-view.md](features/cutaway-view.md), [web-renderer.md](features/web-renderer.md)) |
+| 78b | Moments on the web: Mechanism's `NotableMoment` finds the next full and new moon, lunar and solar eclipse, Olympic Games and Mars station by running the mechanism forward; a popover in the time bar and a strip in the phone's Time sheet, each line setting the date, the face and for two a run; 205 BC sets Faithful; nothing kept ([web-viewer.md](features/web-viewer.md)) |
 
 ## Batch-end checks
 

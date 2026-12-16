@@ -62,7 +62,7 @@ public struct Readings: Sendable, Equatable {
                                    "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"]
 
     /// "AD 2026 Dec 31": a moment's day, as the date field writes it, without the time.
-    static func day(_ moment: Moment) -> String {
+    public static func day(_ moment: Moment) -> String {
         String(DateEntry.text(CalendarDate(moment)).dropLast(9))
     }
 

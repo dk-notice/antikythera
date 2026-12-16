@@ -114,7 +114,11 @@ doesn't cover, so a change there is checked another way.
   `MoonTests`, `MoonPhaseTests`, `MoonPhaseAnomalyTests`, `SunTests`, `CalendarRingTests`,
   `LunarRingTests`, `DragonHandTests`, `FrontDialTests`); the ring marks where the motion puts
   them (`SynodicScaleTests`, `AgeOfTheMoonScaleTests`); F2014's 51 glyphs and every surviving one
-  (`EclipseGlyphsTests`).
+  (`EclipseGlyphsTests`); the web's Moments land on the minute the dial shows their event (the
+  sphere full or new, the Games dial entering year 1), the Mars pointer turning back within days
+  of its moment, the
+  eclipses on the readings card's glyph days, none past the latest date or with the Saros
+  pointer stopped (`NotableMomentTests`).
 - **Against the sky, two-sided** (the model must be wrong in its published ways, not more and not
   less): Sun and Moon (`SkyTests`), the planets in both windows (`PlanetSkyTests`,
   `PlanetRingSkyTests`), NASA's eclipse canon (`EclipseRecordTests`), re-anchored on the modern
@@ -175,7 +179,8 @@ doesn't cover, so a change there is checked another way.
 
 - **Guards:** each option's number reaches its own option, and a number out of range, too many or
   too few is refused (`OptionCodesTests`); the web viewer's date, typed, stepped, cranked, set to
-  now or run, lands where the Mac's command does, and a refused move leaves it (`ShownMomentTests`);
+  now or run, lands where the Mac's command does, a moment where `NotableMoment` finds it, and a
+  refused move leaves it (`ShownMomentTests`);
   the settings it holds keep a by-hand reset and an anchor where they were made as the date moves,
   a refused setting changes nothing, and the drawer's words and state cover every setting
   (`ShownSettingsTests`); the Views drawer's codes pick the look, train and stamps the Mac's
