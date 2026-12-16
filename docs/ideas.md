@@ -169,9 +169,7 @@ so they aren't raised again without a new reason.
 
 - **Freeth's four-gear moon phase as a setting:** same output as the two-gear one (owner, 2026-12-06).
 - **Uneven tooth dividing:** no paper gives it tooth by tooth (owner, 2026-12-06).
-- **The web's speed stops from `core.speeds()`** (fresh-eyes review, step 79): `Web/core/check.mjs`,
-  run by the CI, expects `Run.presets` exactly, so a change to them fails there before the
-  page's copy can drift; the page's short names and the dropped 1-hour stop are its own.
+- **The web's speed stops from `core.speeds()`:** the CI's `Web/core/check.mjs` already fails if `Run.presets` change, so the page's copy can't drift (fresh-eyes review, step 79).
 - **One moment-rounding grid shared by runs, the crank and movie frames:** overflow no longer needs it (fresh-eyes review, step 14).
 - **`SavedSettingsTests` comparing the whole options value:** the compiler already forces new commands into `remember` (fresh-eyes review, step 14).
 - **The lower rail and fittings placed from the lower Parapegma Plate's edge:** mirroring is exact, `CaseTests` checks it (fresh-eyes review, step 24).
@@ -180,21 +178,11 @@ so they aren't raised again without a new reason.
 - **Mercury's pin gear built like Fragment D's:** no source gives its form (recommended, owner OK'd, 2026-12-11).
 - **Carman & Di Cocco's pin gear turned through exact fractions:** its 1:1 with the input gear is published [CDC2016 §3], so the wrapped angle can't jump (fresh-eyes review, step 54).
 - **The front's depths (`FrontDial.lifts`, `cylinderBack`) moved into Mechanism:** the design is locked and `DesignLockTests` holds every depth (fresh-eyes review, step 54).
-- **From the Gemini review (2026-12-13), checked against the code and not taken** (recommended, owner OK'd, 2026-12-13):
-  the movie export freezing the window (it yields every frame, so the window at most
-  stutters); `--credit off` ignored by movies (by design, `export-credit.md`); option values
-  starting `--`, ModernSky outside 3000 BC–AD 3000, the Sun–Moon ratio at 0 or 1, and superior
-  planets' elongation angles (none reachable from any input); per-frame texture churn
-  (memoryless targets, caches bounded at four sizes); the offscreen size guard (callers have
-  it); `capture`'s single pass (documented); `Fraction` at `Int128.min` (unreachable); the
-  depth-normal `slope()` threshold (the blur and 2% upsampling filter hide it); the turned
-  and drilled parts' normals (invisible); `Movie.arguments`' `%g` (frames round the same).
+- **Thirteen points of the Gemini review:** each checked against the code: unreachable inputs, by design, or invisible; listed in `docs/ideas.md` at commit 77c398f (recommended, owner OK'd, 2026-12-13).
 - **The Moon cylinder spacer's segment count** (`MoonCylinderShape.spacer()` mixes radians and
   mm, about 15× the triangles): looks the same, and fixing it re-approves the locked manifest
   (recommended, owner OK'd, 2026-12-13).
-- **Front Cover line 31's half-letter blanks and Metonic cells 41, 43 and 139's line breaks as
-  the edition has them** (IAM2016's apparatus; the code follows its main text and the turn
-  rule): not blatant errors, and they move locked letters (recommended, owner OK'd, 2026-12-13).
+- **Front Cover line 31's half-letter blanks and Metonic cells 41, 43, 139's breaks as IAM2016's apparatus has them:** not blatant, and they move locked letters (recommended, owner OK'd, 2026-12-13).
 
 ## Not wanted
 
