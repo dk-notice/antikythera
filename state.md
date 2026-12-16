@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-15 (step 79 done)
+Updated: 2026-12-15 (step 79b done)
 
 Last workflow retro: 2026-12-14.
 
@@ -27,8 +27,8 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Batch 11 done (step 79): `v1.1` released 2026-12-15. Next: the owner uses it, then
-  batch 12's outline (79b, 79c, 80 to 83) is re-read before 79b.
+- Batch 12 (Explained) under way: 79b done (Moments and the camera on the Mac). Next: 79c,
+  the web's layout on the Mac, whose proposal splits it.
 
 ## Decisions that steer future work
 
@@ -120,6 +120,9 @@ its page's Decisions (`docs/features/`); read the page before changing that feat
 - Every window action is a `ControlCommand` run by `Viewer.perform` (dragging and zooming send
   `camera`); a new control goes the same way, so the control channel can check it
   (`ControlChannelTests`).
+- The Moments list and the Layers presets' plates are Scene's (`MomentLine`, `Plate.Layers`,
+  `Plate.fromFront`), run by both apps: a new moment or preset goes there, not into
+  `Web/index.html` or the Mac's menus (`MomentsCommandTests`, `PlateLayersTests`).
 - Published numbers about one gear (teeth, radii, spokes, bearings) go in Mechanism's `GearSpec`;
   the pin-and-slot's two dimensions, which belong to a pair of gears, are in `PinAndSlot`;
   Geometry holds only chosen proportions (`SpokeLayout`).

@@ -29,7 +29,7 @@ From the command line:
 
 Options: `--from` and `--to` (both needed, the command-line date form), `--duration <seconds>`
 (10), `--fps <1…120>` (30), `--format h264|hevc|prores|png` (h264), `--size <w>x<h>`
-(1920x1080; even for every format but PNG), `--view front|back|side` (front), `--orbit <turns>` (0;
+(1920x1080; even for every format but PNG), `--view front|back|side|three-quarter` (front), `--orbit <turns>` (0;
 `1/2`, `-1` too), `--caption on|off` (on), `--credit on|off` (on: the credit under the date
 and the record in the file, [export-credit.md](export-credit.md)), and every setting `--render` takes (`--plates`,
 `--pointer-reset` with `--last-reset`, `--leap-step` with `--last-leap-step`, `--moon-phase` with `--sun-distance`, `--calendar-ring`, `--planet-calibration`,

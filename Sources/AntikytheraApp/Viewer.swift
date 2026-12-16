@@ -90,6 +90,7 @@ final class Viewer {
         self.evidence = evidence
         self.labels = labels
         self.lettering = lettering
+        findMoments(force: true)
     }
 
     /// Why `target` can't be shown (`ShownDates`), or nil.
@@ -110,6 +111,7 @@ final class Viewer {
             self.running = nil
         } else if reached != moment {
             moment = reached
+            findMoments(force: false)
         }
     }
 
@@ -207,6 +209,7 @@ final class Viewer {
     /// that succeeds is kept for the next launch.
     func perform(_ command: ControlCommand) throws -> String {
         let reply = try run(command)
+        findMoments(force: true)
         // An option that takes away the train shown (the Dragon Hand's, unfitted) shows everything.
         if let train, !train.isFitted(options) { self.train = nil }
         savedSettings?.remember(command)
@@ -249,7 +252,8 @@ final class Viewer {
             }
             return try show(found)
         case .moments:
-            return momentsShown().map { "\($0.line.name): \($0.title)\($0.day.isEmpty ? "" : ", \($0.day)")" }
+            findMoments(force: true)
+            return moments.map { "\($0.line.name): \($0.title)\($0.day.isEmpty ? "" : ", \($0.day)")" }
                 .joined(separator: "\n")
         case .jump(let line):
             return try jump(line)
@@ -327,15 +331,17 @@ final class Viewer {
         case .cutaway(let kind, let angle, let open):
             // Kind and angle change at once; only the opening eases. Changing the kind or angle
             // of an open cut jumps to it.
+            // As the web: only a cut opening from shut, not one reopened while it eases shut.
+            let wasClosed = shownCutaway.open == 0
             cutEasing = (shownCutaway.open, clock())
-            let wasClosed = cutaway.open == 0
             if let kind { cutaway.kind = kind }
             if let angle { cutaway.angle = angle }
             cutaway.open = kind == nil ? 0 : open ?? 1
             // Opening from a face seen straight on, the cut would be edge-on: the camera turns as
             // for Explode, towards the side the wedge faces (the crank's for 0° to 180°).
             if wasClosed && cutaway.open > 0 {
-                ease(to: camera.angledFromFace(towardsCrank: sin(cutaway.angle * .pi / 180) >= -1e-9))
+                // chosen: not published (step 78c): a margin so 180° (sin a hair below 0) counts as the crank's side
+            ease(to: camera.angledFromFace(towardsCrank: sin(cutaway.angle * .pi / 180) >= -1e-9))
             }
             return "cutaway \(cutaway.text)"
         case .readout:
@@ -397,7 +403,7 @@ final class Viewer {
             return "settings at their defaults"
         case .video(var movie, let view):
             if let video, video.isWriting { throw CommandError("a movie is already being written: video cancel stops it") }
-            movie.camera = view.map(OrbitCamera.init) ?? camera
+            movie.camera = view.map(OrbitCamera.init) ?? shownCamera
             if movie.explode == nil { movie.explode = .still(exploded.amount) }
             if movie.cutaway == nil {
                 movie.cutaway = cutaway
@@ -417,36 +423,38 @@ final class Viewer {
         }
     }
 
-    /// The Moments list as the date shown and the settings stand (`MomentLine.shown`). Finding
-    /// them runs the mechanism forward, so the list is kept until the date or settings change,
-    /// and found at most twice a second while the date runs, as the web's is.
-    func momentsShown() -> [(line: MomentLine, title: String, day: String, available: Bool)] {
-        if let cached = momentsCache, cached.options == options,
-           cached.moment == moment || (running != nil && clock() - cached.at < .milliseconds(500)) {
-            return cached.lines
-        }
-        let lines = MomentLine.all.map { line in
+    /// A line of the Moments list as the date shown and the settings stand.
+    typealias MomentShown = (line: MomentLine, title: String, day: String, available: Bool)
+
+    /// The Moments list as the date shown and the settings stand (`MomentLine.shown`), for the
+    /// menus. Kept here rather than worked out by the menus, so they redraw only when it changes:
+    /// after each command, and at most twice a second while the date runs, as the web's list.
+    private(set) var moments: [MomentShown] = []
+    @ObservationIgnored private var momentsFoundAt: ContinuousClock.Instant?
+    /// How often a running date's Moments are found again. Chosen: not published (step 78b, the web's).
+    static let momentsInterval = Duration.milliseconds(500)
+
+    /// Finds the Moments again: at once, or while running only once `momentsInterval` has passed.
+    private func findMoments(force: Bool) {
+        if !force, let momentsFoundAt, clock() - momentsFoundAt < Self.momentsInterval { return }
+        moments = MomentLine.all.map { line in
             let shown = line.shown(after: moment, options: options)
             return (line: line, title: shown.title, day: shown.day, available: shown.available)
         }
-        momentsCache = (moment, options, clock(), lines)
-        return lines
+        momentsFoundAt = clock()
     }
-    @ObservationIgnored private var momentsCache: (moment: Moment, options: ReconstructionOptions, at: ContinuousClock.Instant,
-                                                   lines: [(line: MomentLine, title: String, day: String, available: Bool)])?
 
     /// Runs a line of the Moments list (`MomentLine`): its commands in order, the first refused
     /// (none to be found) stopping the rest. Nothing it changes is kept for the next launch: a
     /// jump, not a choice, as on the web (step 78b), so its commands skip `perform`'s saving.
     private func jump(_ line: MomentLine) throws -> String {
-        var commands = line.commands
-        // Today, re-anchored: the time is re-anchored to now too, as the web's Today does.
-        if line.reanchorsToNow, case .reanchored = options.time { commands.append("anchor \(CalendarDate(Moment(Date())))") }
         var replies: [String] = []
-        for text in commands {
+        for text in line.commands {
             let command = try ControlCommand.parse(text).get()
             replies.append(try run(command))
         }
+        // Today, re-anchored: the time is re-anchored to the moment just shown, as the web's Today does.
+        if line.reanchorsToNow, case .reanchored = options.time { replies.append(try run(.anchor(CalendarDate(moment)))) }
         return replies.joined(separator: "; ")
     }
 

@@ -21,7 +21,7 @@ import Renderer
 ///     crank <turns>        turn the crank: one turn moves the date 17532/223 days, about 78.6
 ///                          (`Crank.daysPerTurn`); `1`, `-0.25`, `1/4`; negative turns it back;
 ///                          at most 100,000 turns either way
-///     view front|back|side|three-quarter|three-quarter   look at a face, at the right side where the crank
+///     view front|back|side|three-quarter   look at a face, at the right side where the crank
 ///                          is, or from the front right and a little above, as the window opens;
 ///                          the window eases there over 0.6 s (`OrbitCamera.easeSeconds`)
 ///     moment <name>        go to the next such moment after the date shown, as the mechanism
@@ -88,7 +88,7 @@ import Renderer
 ///     defaults             every setting in the Settings panel back to its default, and the
 ///                          saved settings forgotten (`SavedSettings`)
 ///     video <path> from <date> to <date> [seconds <n>] [fps <n>] [format h264|hevc|prores|png]
-///                          [size <w>x<h>] [view front|back|side|three-quarter|three-quarter] [orbit <turns>] [caption on|off]
+///                          [size <w>x<h>] [view front|back|side|three-quarter] [orbit <turns>] [caption on|off]
 ///                          [credit on|off] [explode <amount>|<from>:<to>] [cutaway half|quarter [<angle>]]
 ///                          [cut-open <amount>|<from>:<to>]
 ///                          write a movie of the date range (`Movie`) with the settings and

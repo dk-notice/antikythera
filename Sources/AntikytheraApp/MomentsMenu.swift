@@ -10,7 +10,7 @@ struct MomentsMenu: View {
     let viewer: Viewer
 
     var body: some View {
-        ForEach(viewer.momentsShown(), id: \.line.name) { shown in
+        ForEach(viewer.moments, id: \.line.name) { shown in
             Button {
                 _ = try? viewer.perform(.jump(shown.line))  // refused: none to be found, and nothing changes
             } label: {

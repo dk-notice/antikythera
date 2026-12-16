@@ -20,17 +20,17 @@ import Testing
         #expect(!Plate.Layers.gears.plates(seenFromBack: true).contains(.back))
     }
 
-    /// A found line names the event's day, or why there is none (grayed out); a fixed one its own text.
+    /// A found line takes its title and day from its moment; a fixed one shows its own text;
+    /// none to go to, it can't be picked.
     @Test func linesShowTheirDays() throws {
         let start = CalendarDate("2026-12-15")!.moment
-        let mars = try #require(MomentLine.named("mars-retrograde")).shown(after: start, options: .standard)
-        let station = try #require(NotableMoment.marsRetrograde.event(after: start))
-        #expect(mars.title == "Mars turns retrograde" && mars.day == Readings.day(station) && mars.available)
+        let olympia = try #require(MomentLine.named("olympia")).shown(after: start, options: .standard)
+        #expect(olympia.title == NotableMoment.olympia.title && olympia.day == NotableMoment.olympia.day(after: start).text && olympia.available)
         let epoch = try #require(MomentLine.named("epoch")).shown(after: start, options: .standard)
         #expect(epoch.title == "205 BC, the epoch" && epoch.day == "May 12" && epoch.available)
         let stopped = ReconstructionOptions(pointerReset: .manual(lastReset: Epoch.moment))
         let eclipse = try #require(MomentLine.named("solar-eclipse")).shown(after: Epoch.moment.adding(days: Fraction(20_000)), options: stopped)
-        #expect(eclipse.day == "None until the pointer is reset" && !eclipse.available)
+        #expect(!eclipse.available)
     }
 }
 

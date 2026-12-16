@@ -139,7 +139,7 @@ Debugging and picture tools parked when the design was locked (owner, 2026-12-12
   capture and compare. To do: find out whether a hidden window eases slower than its second,
   and either make `capture` wait for the easing or say so in `docs/howto.md`, "Checking it
   works".
-- **`--render` can't look closely at a part** (tools session dropped at the design lock, owner, 2026-12-12; 2026-12-11, step 38a's check): it takes `--view front|back|side` only, so a
+- **`--render` can't look closely at a part** (tools session dropped at the design lock, owner, 2026-12-12; 2026-12-11, step 38a's check): it takes `--view front|back|side|three-quarter` only, so a
   close-up of one small part (the D-plate's letters, 2 mm high) needs a window, `camera` and
   `capture`. To do: a `--camera <yaw> <pitch> <distance> [<x> <y> <z>]` option for `--render`,
   read as the `camera` command is.

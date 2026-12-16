@@ -246,8 +246,8 @@ field of view; dragging turns the view about the vertical and tilts it up to str
 below; zooming goes from 40 to 1200 mm. Shift-dragging or right-dragging pans: the mechanism
 follows the pointer, the point in the middle of the picture moving exactly with it at any zoom, and the view then turns and
 zooms about the point panned to. Panning stops 200 mm from b1's center (`OrbitCamera.panLimit`),
-so some of the mechanism is always in view. The Front, Back and Side buttons (`view`) look at b1's
-center again, easing there over 0.6 s; a drag, scroll or pan stops the move where it has got to.
+so some of the mechanism is always in view. The named views (`view`: the bar's Front, Back and
+Side, and the View menu's Three-Quarter) look at b1's center again, easing there over 0.6 s; a drag, scroll or pan stops the move where it has got to.
 The window opens at the web's three-quarter view, `three-quarter`: from the front right (yaw
 0.6 rad) and a little above (pitch −0.3 rad), 850 mm away, so the whole case fits; `--render`
 and `--video` still look at the front unless `--view` says otherwise. Explode, and opening a
