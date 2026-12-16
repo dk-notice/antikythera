@@ -178,8 +178,6 @@ its page's Decisions (`docs/features/`); read the page before changing that feat
   panel (`SettingsPanelTests`); a new option that changes which parts are drawn goes in
   `PartLabels.optionSets`, so the label tests cover it.
   The web needs it in three more places ([web-viewer.md](docs/features/web-viewer.md#decisions)).
-  A new plate also goes in `Web/index.html`'s `PLATES_FROM_FRONT` (the page says "Plates not
-  laid out" on load if not) and `core.js`'s `PLATES` (`CoreLayoutTests`).
 - The window keeps every Settings panel choice between launches (`SavedSettings`, kept as the
   command-line option and value); a new setting gets a line in `SavedSettings.remember` and
   `SavedSettings.options`, and a command in

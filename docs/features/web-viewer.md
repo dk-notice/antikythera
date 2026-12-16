@@ -354,6 +354,10 @@ window (4080 × 2316). The iPhone: an iPhone 18 Pro on battery, Low Power Mode o
   (which covers b1's gearing); from the back only the back plate, as the back gearing sits in
   front of the Main Plate. Each preset starts from the default plates: No case takes away only
   the case, and a cover or plate switched by hand goes back to its default.
+- **A new plate reaches the web in two places** (step 78): `core.js`'s `PLATES`, held to
+  `Plate.allCases` by `CoreLayoutTests`, and `Web/index.html`'s `PLATES_FROM_FRONT`, its place
+  from the outside in, which no test holds: missing there, the page says "Plates not laid out" on
+  load.
 - **A stamp crosses as a part of its own** (step 78): the Mac's window draws each label as a
   draw item after its gear (`EvidenceView.items`), and the core does the same, so the renderer
   draws it with no new code; a stamp's name is its part's plus " stamp".
