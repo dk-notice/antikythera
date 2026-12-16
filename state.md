@@ -27,7 +27,7 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Batch 12 (Explained): 79b to 80b done. Next: 80c, the readout following the index letters.
+- Batch 12 (Explained): 79b to 80b done. Next: 80c, the readout following index letters.
 
 ## Decisions that steer future work
 
