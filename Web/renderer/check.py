@@ -13,11 +13,12 @@ tolerance below, or if the multisampling check dropped 4× in Chrome. No npm, no
 A case marked "fxaa" is also drawn without multisampling, smoothed by FXAA as Safari draws it
 (step 76f), as `<name>-fxaa`, against the same Mac picture within the looser FXAA tolerance
 below; and the page's
-multisampling check must keep Chrome at 4×.
+multisampling check must keep Chrome at 4×. A case with "cut" is drawn cut away (step 78c),
+as `--cutaway` and `--cut-angle` draw it, within the cut cases' tolerance below.
 
 Each case says whether ambient occlusion and shadows are on ("light"): the cases with both off
 check the studio light alone, as step 75a did; those with both on, the occlusion and the shadows
-(step 75b), the last four at the dates and options of the stored reference pictures
+(step 75b), four of them at the dates and options of the stored reference pictures
 (Tests/AppTests/References/), all bronze, the default look on both sides since 2026-12-14. The Mac's are `--render`'s stills, averaged over 8 shifted
 passes, while the web draws one pass, as the window does: the edges differ by that much as well
 as by the two GPUs.
@@ -54,6 +55,11 @@ TOLERANCE = {"mean": 1.0, "over16": 0.0025}
 # looks at the screens' real density was judged in pictures (docs/features/web-renderer.md)
 # (recommended, owner OK'd, 2026-12-15).
 FXAA_TOLERANCE = {"mean": 3.0, "over16": 0.05}
+# The cut cases (step 78c): surfaces lying in the cut plane break into slivers in one pass that
+# the Mac's 8 passes average away. Measured: a half cut seen square on 0.90 and 1.22%, a quarter
+# 0.19 and 0.10%; against a one-pass Mac render (set by hand, once) 0.01 and 0.01%, so the port
+# draws what Metal draws (recommended, owner OK'd, 2026-12-15).
+CUT_TOLERANCE = {"mean": 1.0, "over16": 0.02}
 
 
 def run(*command, **kwargs):
@@ -72,6 +78,7 @@ def render_mac(cases):
             "--view", case["view"], "--date", case["date"], "--age", case["age"],
             "--occlusion", case["light"], "--shadows", case["light"],
             "--calendar-ring", str(case.get("ring", 365)), "--dragon-hand", "on" if case.get("dragonHand", True) else "off",
+            *(["--cutaway", case["cut"]["kind"], "--cut-angle", str(case["cut"]["angle"])] if "cut" in case else []),
             "--credit", "off", "--size", f"{SIZE[0]}x{SIZE[1]}",
             stdout=subprocess.DEVNULL)
 
@@ -181,6 +188,7 @@ def main():
     if not os.path.exists(CHROME):
         sys.exit(f"No Chrome at {CHROME}")
     cases = json.loads((HERE / "check-cases.json").read_text())
+    cut = {case["name"] for case in cases if "cut" in case}
     build()
     render_mac(cases)
     server = serve()
@@ -192,7 +200,8 @@ def main():
         sys.exit(f"check.html failed: {answer['error']}")
     print(f"WebGPU on {answer['adapter']}, {SIZE[0]} × {SIZE[1]}, against the Mac's --render; "
           f"limits over 4 × 4 blocks: mean {TOLERANCE['mean']}, "
-          f"over 16 in {TOLERANCE['over16']:.2%} (FXAA: {FXAA_TOLERANCE['mean']}, {FXAA_TOLERANCE['over16']:.0%})")
+          f"over 16 in {TOLERANCE['over16']:.2%} (FXAA: {FXAA_TOLERANCE['mean']}, {FXAA_TOLERANCE['over16']:.0%}; "
+          f"cut: {CUT_TOLERANCE['mean']}, {CUT_TOLERANCE['over16']:.0%})")
     # Chrome shades once a pixel, so the page's multisampling check (step 76f) must keep its 4×.
     ms = answer["multisampling"]
     kept = ms["samples"] == 4
@@ -204,7 +213,8 @@ def main():
         png = a["png"].split(",", 1)[1]
         (OUT / f"web-{a['name']}.png").write_bytes(base64.b64decode(png))
         blocks = a["blocks"]
-        limit = FXAA_TOLERANCE if a["name"].endswith("-fxaa") else TOLERANCE
+        limit = (FXAA_TOLERANCE if a["name"].endswith("-fxaa")
+                 else CUT_TOLERANCE if a["name"] in cut else TOLERANCE)
         within = blocks["mean"] <= limit["mean"] and blocks["over16"] <= limit["over16"]
         failed += not within
         print(f"{a['name']:<20} blocks: mean {blocks['mean']:4.2f}  over 16 {blocks['over16']:6.2%}  "

@@ -3,8 +3,7 @@
 // change to one is easy to carry to the other. The comments that explain *why* are in the Metal
 // files; here only what differs is said, and which numbers were chosen, not published.
 // renderer.js puts mapping.wgsl, occlusion.wgsl and shadows.wgsl in front of this file. The
-// ambient occlusion and the shadows came in step 75b; not yet ported: the cut (the cutaway view,
-// step 78).
+// ambient occlusion and the shadows came in step 75b, the cut (the cutaway view) in step 78c.
 //
 // The structs below are laid out as Metal lays out MeshShading.h's, where a float3 takes 16
 // bytes: WGSL puts a scalar straight after a vec3f, at +12, so each such field carries
@@ -16,7 +15,7 @@ struct FrameUniforms {
     cameraPosition: vec3f,
     @align(16) environmentTurn: f32,  // radians the studio is turned about +Y
     prefilteredLevels: f32,           // mip levels in the blurred environment
-    // The cut (Cut.swift), read only by the cutting pipeline (step 78).
+    // The cut (Cut.swift), read only by the cutting pipelines (step 78c).
     cutPoint: vec3f,
     cutAxis: vec3f,
     cutNormal0: vec3f,
@@ -460,6 +459,59 @@ fn meshFragment(f: Fragment) -> @location(0) vec4f {
     return vec4f(occludedLight(f.position, f.worldPosition, f.normal, surface, roughness), 1);
 }
 
+// The same with a cut (Cut.swift), drawn with back faces not culled: the wedge left out, and a
+// back face still seen drawn as the cut face, flat and hatched (Shaders.metal says why). The
+// screen derivatives come first, as there, and the loop has no `continue`, so WGSL's uniformity
+// rules hold for `fwidth`: the same arithmetic as Metal's.
+@fragment
+fn meshCutFragment(f: Fragment, @builtin(front_facing) frontFacing: bool) -> @location(0) vec4f {
+    let surface = finishedSurface(f.normal, f.objectPosition, f.objectNormal);
+    let roughness = clampedRoughness(filteredRoughness(surface.roughness, normalize(f.normal)));
+    let p = f.worldPosition;
+    let n0 = frame.cutNormal0;
+    let n1 = frame.cutNormal1;
+    // Where the ray last crossed a plane on the wedge's boundary before reaching this point.
+    let eye = frame.cameraPosition;
+    let ray = p - eye;
+    var q = p;
+    var normal = n0;
+    var best = -1.0;
+    for (var k = 0; k < 2; k++) {
+        let n = select(n1, n0, k == 0);
+        let other = select(n0, n1, k == 0);
+        let along = dot(ray, n);
+        if (abs(along) >= 1e-6) {
+            let t = dot(frame.cutPoint - eye, n) / along;
+            let crossing = eye + t * ray;
+            if (t >= 0 && t <= 1.001 && t > best && dot(crossing - frame.cutPoint, other) >= -1e-3) {
+                best = t;
+                q = crossing;
+                normal = n;
+            }
+        }
+    }
+    // Hatching on the cut plane: lines `hatchSpacing` apart at the item's own angle.
+    let across = cross(normal, frame.cutAxis);
+    let u = dot(q - frame.cutPoint, frame.cutAxis);
+    let v = dot(q - frame.cutPoint, across);
+    let c = (u * cos(draw.cutHatch) + v * sin(draw.cutHatch)) / frame.hatchSpacing;
+    let w = max(fwidth(c), 1e-6);  // smoothstep is undefined when its two edges are equal
+
+    if (dot(p - frame.cutPoint, n0) > 0 && dot(p - frame.cutPoint, n1) > 0) { discard; }
+    if (frontFacing) {
+        return vec4f(occludedLight(f.position, p, f.normal, surface, roughness), 1);
+    }
+
+    let d = min(fract(c), 1 - fract(c));
+    const halfWidth = 0.12;                     // chosen (step 19b): of the spacing
+    const fadeFrom = 0.3;                       // chosen (step 19b): lines per pixel
+    const fadeOver = 0.1;
+    let line = 1 - smoothstep(halfWidth - w, halfWidth + w, d);
+    let shown = saturate((fadeFrom - w) / fadeOver);
+    let fill = select(frame.cutFills[1], frame.cutFills[0], draw.cutFill < 0.5);
+    return vec4f(mix(fill, frame.cutLine, line * shown), 1);
+}
+
 // --- AmbientOcclusion.metal -----------------------------------------------------------------------
 
 // The occlusion's first pass, at half size: each pixel's distance from the camera (0 where nothing
@@ -467,4 +519,13 @@ fn meshFragment(f: Fragment) -> @location(0) vec4f {
 @fragment
 fn meshDistanceFragment(f: Fragment) -> @location(0) f32 {
     return length(f.worldPosition - frame.cameraPosition);
+}
+
+// The same with a cut: what lies in the removed wedge is left out, and a cut face keeps its own
+// distance (AmbientOcclusion.metal).
+@fragment
+fn meshCutDistanceFragment(f: Fragment) -> @location(0) f32 {
+    let p = f.worldPosition;
+    if (dot(p - frame.cutPoint, frame.cutNormal0) > 0 && dot(p - frame.cutPoint, frame.cutNormal1) > 0) { discard; }
+    return length(p - frame.cameraPosition);
 }

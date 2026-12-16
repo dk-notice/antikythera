@@ -113,6 +113,14 @@ public func wcShownParts(_ plates: Int32, _ lettering: Int32, _ age: Int32, _ ex
     }
 }
 
+/// The cutaway for a kind (0 half, 1 quarter), an angle in degrees and an amount open from 0 to
+/// 1, as the renderer needs it (`CutWords`; step 78c).
+@_expose(wasm, "wc_cut")
+@_cdecl("wc_cut")
+public func wcCut(_ kind: Int32, _ angle: Double, _ open: Double) -> Int32 {
+    answering { Handoff.answer(CutWords.words(of: try CutWords.cutaway(kind: kind, angle: angle, open: open))) }
+}
+
 /// The Views drawer's words with the settings held (`ShownView.words`): the plates, the looks
 /// and their keys, and the trains the settings fit.
 @_expose(wasm, "wc_view_words")

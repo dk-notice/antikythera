@@ -89,7 +89,7 @@
     .drawer .list { display: flex; flex-direction: column; gap: 4px; }
     .drawer #plate-list { margin-top: 6px; }
     .drawer select { align-self: stretch; }
-    .drawer #explode-amount input { flex: 1; accent-color: var(--accent); background: none; padding: 0; }
+    .drawer #explode-amount input, .drawer #cut-facing input { flex: 1; accent-color: var(--accent); background: none; padding: 0; }
     .drawer .choice { align-items: flex-start; }
     .drawer .choice input { margin-top: 2px; }
     .drawer .note-date { color: var(--text); font-variant-numeric: tabular-nums; }
@@ -235,7 +235,7 @@
 <aside id="views" class="drawer glass" aria-label="Views" hidden>
     <header><h2>Views</h2><button class="bare symbol" data-close aria-label="Close">✕</button></header>
     <!-- The order of docs/plan.md's step 78: Explode, Dial text, Layers, Evidence, One train,
-         Part stamps (the Cutaway joins after Evidence in step 78c). The plates', looks' and
+         Cutaway (step 78c), Part stamps. The plates', looks' and
          trains' names come from the core (`ShownView.words`), shared with the Mac. -->
     <section>
         <h3>Explode</h3>
@@ -274,6 +274,16 @@
             <span><i class="swatch hypothetical"></i>Hypothetical</span>
         </div>
         <p>By Evidence colors each part by what is known of it: it survives in the fragments, is lost but required by the evidence, or is a guess with no physical evidence.</p>
+    </section>
+    <section>
+        <h3>Cutaway</h3>
+        <div class="segmented" role="group" aria-label="Cutaway">
+            <button data-cut="off" aria-pressed="true">None</button>
+            <button data-cut="half" aria-pressed="false">Half</button>
+            <button data-cut="quarter" aria-pressed="false">Quarter</button>
+        </div>
+        <label id="cut-facing" hidden>Facing <input id="cut-angle" type="range" min="0" max="360" step="15" value="90" aria-label="Facing, degrees clockwise from 12 o'clock"></label>
+        <p>Cuts a wedge out along the main wheel's axis, to show the nested tubes there; cut faces in hatched red, a modern mark. Facing turns the cut round the axis.</p>
     </section>
     <section>
         <h3>One train</h3>
@@ -438,6 +448,9 @@ let facePicked = null;
 // The reconstruction settings as the core holds them (`core.settings()`), shown in the drawer.
 let settings = null;
 const explode = { to: 0, from: 0, startedAt: 0, now: 0 };
+// The cutaway (step 78c): its kind and the wedge's middle in degrees (`Cutaway`), which change at
+// once, and how open, eased as Explode is; `drawn` the core's cut for them (`core.cut`).
+const cutaway = { kind: 'half', angle: 90, to: 0, from: 0, startedAt: 0, now: 0, drawn: null };
 // The Views drawer's choices (step 78), which the core draws with (`ShownView`): the plates shown
 // (one bit each, `PLATES`), the look, whether the hypothetical parts are hidden, one train or
 // null for every part, and the part stamps; and the drawer's words (`core.viewWords()`).
@@ -521,6 +534,25 @@ function perform(line) {
         updateControls();
         showViews();
         requestFrame();
+        return true;
+    }
+    case 'cutaway': {
+        // The Mac's words: `cutaway off`, `cutaway half|quarter [<degrees> [<open>]]`, the angle
+        // staying as it was when left out (`ControlCommand`). Not kept, as the Mac doesn't keep it.
+        const [kind, angleText, openText] = rest;
+        const angle = angleText === undefined ? cutaway.angle : Number(angleText);
+        const amount = kind === 'off' ? 0 : openText === undefined ? 1 : Number(openText);
+        if (kind === 'off' ? rest.length !== 1 : !['half', 'quarter'].includes(kind) || rest.length > 3
+            || !(angle >= 0 && angle <= 360) || !(amount >= 0 && amount <= 1)) return false;
+        // Opening from a face seen straight on, the cut would be edge-on: the camera turns as for
+        // Explode, towards the cut's side (recommended, owner OK'd, 2026-12-15; web only until step 79).
+        if (cutaway.now === 0 && amount > 0 && !restoring) {
+            easeCamera(angledFromFace(cameraHeading(), Math.sin(angle * Math.PI / 180) < -1e-9 ? -1 : 1));
+        }
+        if (kind !== 'off') Object.assign(cutaway, { kind, angle });
+        Object.assign(cutaway, { from: cutaway.now, to: amount, startedAt: performance.now() });
+        cutChanged();
+        showViews();
         return true;
     }
     case 'plates': {
@@ -686,6 +718,14 @@ function frame() {
         if (!running) refreshParts(false);
         again = true;
     }
+    if (cutaway.now !== cutaway.to) {
+        // The same easing, of the amount open only (`Viewer.shownCutaway`).
+        const seconds = Math.abs(cutaway.to - cutaway.from) * 1;
+        const t = Math.min(1, (performance.now() - cutaway.startedAt) / 1000 / Math.max(seconds, 1e-9));
+        cutaway.now = t >= 1 ? cutaway.to : cutaway.from + (cutaway.to - cutaway.from) * t * t * (3 - 2 * t);
+        cutChanged(false);
+        again = true;
+    }
     if (again) requestFrame();
     draw();
 }
@@ -715,15 +755,22 @@ const cameraHeading = () => cameraEase?.to ?? camera;
 const faceInView = () => (Math.abs(cameraHeading().yaw) > Math.PI / 2 ? 'back' : 'front');
 
 // Within 15° of a face seen straight on, the camera turned 35° towards the crank's side (the
-// side view, yaw 90°); otherwise where it is. Both chosen (step 78): the plan's "about 35°",
-// and a margin that leaves the opening three-quarter view alone. The back is at yaw −π once
-// `limited` has normalized it, and −π − 35° wraps to π − 35°, towards the side view.
+// side view, yaw 90°; `towards` 1) or the other (−1, for a cut on that side); otherwise where it
+// is. Both chosen (step 78): the plan's "about 35°", and a margin that leaves the opening
+// three-quarter view alone. The back is at yaw −π once `limited` has normalized it, and −π − 35°
+// wraps to π − 35°, towards the side view.
 const EXPLODE_TURN = 35 * Math.PI / 180, STRAIGHT_ON = 15 * Math.PI / 180;
-function angledFromFace(o) {
+function angledFromFace(o, towards = 1) {
     for (const [yaw, side] of [[0, 1], [Math.PI, -1], [-Math.PI, -1]]) {
-        if (Math.abs(o.yaw - yaw) < STRAIGHT_ON) return { ...o, yaw: yaw + side * EXPLODE_TURN };
+        if (Math.abs(o.yaw - yaw) < STRAIGHT_ON) return { ...o, yaw: yaw + side * towards * EXPLODE_TURN };
     }
     return o;
+}
+
+// The core's cut for the cutaway as it now is, and a frame drawn with it (unless `frame` is false).
+function cutChanged(frame = true) {
+    cutaway.drawn = core.cut({ kind: cutaway.kind, angle: cutaway.angle, open: cutaway.now });
+    if (frame) requestFrame();
 }
 
 function draw() {
@@ -753,7 +800,8 @@ function screenSize() {
 }
 
 function sceneShown() {
-    return { parts, camera: cameraOf(camera), finishes: true, shadows: look.shadows, occlusion: look.occlusion };
+    return { parts, camera: cameraOf(camera), finishes: true, shadows: look.shadows, occlusion: look.occlusion,
+             cut: cutaway.drawn };
 }
 
 // A texture of the canvas's format, the canvas's size unless given, to draw frames into without
@@ -1186,6 +1234,10 @@ function showViews() {
     $('train').value = view.train ?? 'all';
     $('explode-amount').hidden = explode.to === 0;
     if (explode.to > 0) $('explode-slider').value = explode.to;
+    const cutKind = cutaway.to > 0 ? cutaway.kind : 'off';
+    for (const button of all('[data-cut]')) button.setAttribute('aria-pressed', String(button.dataset.cut === cutKind));
+    $('cut-facing').hidden = cutaway.to === 0;
+    $('cut-angle').value = cutaway.angle;
     // By Evidence's key replaces the line under the title while it is in use, as the Mac's corner
     // gives the key for every look.
     const byEvidence = view.look === 'evidence';
@@ -1207,6 +1259,10 @@ $('train').addEventListener('change', event => perform(`train ${event.target.val
 $('train').addEventListener('keydown', event => event.stopPropagation());
 $('train-off').addEventListener('click', () => perform('train all'));
 $('explode-slider').addEventListener('input', event => perform(`explode ${event.target.value}`));
+for (const button of all('[data-cut]')) {
+    button.addEventListener('click', () => perform(button.dataset.cut === 'off' ? 'cutaway off' : `cutaway ${button.dataset.cut}`));
+}
+$('cut-angle').addEventListener('input', event => perform(`cutaway ${cutaway.kind} ${event.target.value}`));
 
 // --- Copy Link and Restore Defaults, at the drawer's foot.
 

@@ -31,8 +31,8 @@ What each version adds: [CHANGELOG.md](CHANGELOG.md).
 web version in progress, in a browser with WebGPU (checked in Chrome): the same mechanism,
 opening live at today and set to today's sky, with a time bar, a readings card, a phone layout,
 every reconstruction setting, kept between visits and shared by link, and the views: the
-plates peeled back, the evidence colors, one train, the exploded view and the part stamps; not
-yet the cutaway ([the web viewer](docs/features/web-viewer.md)).
+plates peeled back, the evidence colors, one train, the exploded view, the cutaway and the part
+stamps ([the web viewer](docs/features/web-viewer.md)).
 The website counts visits with [GoatCounter](https://www.goatcounter.com), with no cookies: it
 receives the page's address, title, the referring site, screen size, browser and rough
 country. The Mac app sends nothing.

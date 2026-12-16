@@ -44,8 +44,8 @@ lettering: nothing left off                              same
 arrays: 333 parts, 312 meshes, against the manifest      same  252 names
 refusals: 9 bad inputs                                   same
 the moment shown: typed, cranked, stepped, run, refused, exploded, read, settings same
-views: one train, stamps, looks, hidden, refused         same
-core.wasm: 12.0 MB, 3.28 MB gzipped, limit 10 MB         same
+views: one train, stamps, looks, hidden, cut, refused    same
+core.wasm: 12.0 MB, 3.29 MB gzipped, limit 10 MB         same
 ```
 
 - **Readout:** six dates with the default options (the epoch, an eclipse in the Saros dial's
@@ -77,7 +77,9 @@ core.wasm: 12.0 MB, 3.28 MB gzipped, limit 10 MB         same
 - **Views:** one train draws fewer parts, all among the whole machine's, the Saros pointer in
   the Saros train; each stamp follows its part as `<part> stamp`; By Evidence recolors; hidden,
   no hypothetical part is left; the drawer's words name every plate, look and train; without the
-  Dragon Hand the nodes' train is neither offered nor drawn.
+  Dragon Hand the nodes' train is neither offered nor drawn; a quarter cut facing 45° has the
+  planes it should, a closed one cuts nothing, a cut out of range is refused, and each part's
+  cut fill alternates.
 - **Lettering:** none left off (below).
 - **Size:** fails above 10 MB gzipped.
 
@@ -103,13 +105,20 @@ readout, the number of parts and meshes, and how long the scene took to build.
 - **The layouts:**
   - A mesh (`MeshWords`) is its vertex and index counts, then its points, normals and indices,
     ready for GPU buffers.
-  - A part (`PartWords`) is a fixed run of 68 words: mesh, its stamp's mesh, evidence class,
+  - A part (`PartWords`) is a fixed run of 70 words: mesh, its stamp's mesh, evidence class,
     sixteen-number transform, material as aged, finish, whether it shows wear and the rubbed
-    metal's color, and up to four wood boards with their grain. The parts' names follow the words
+    metal's color, its cut face's hatching angle and fill (`Cut.pattern(ofItem:)`, by its place
+    in the list drawn, as the Mac's renderer numbers its items; step 78c), and up to four wood
+    boards with their grain. The parts' names follow the words
     in the same answer, one a line, so they can't belong to another call's parts. A part's stamp
     (the Mac's label) follows it as a part of its own, "<part> stamp", in the order the Mac's
     window draws them (`EvidenceView.items`), so the renderer draws a stamp like any part
     (step 78).
+  - The cutaway (`CutWords`, `wc_cut`, step 78c): a kind (0 half, 1 quarter), the wedge's
+    middle in degrees and how open, range-checked as the Mac's `cutaway` command checks them,
+    answered with Scene's `Cutaway.cut` (a flag, the planes' point, axis and two normals) and
+    `Cut`'s colors and hatch spacing, so the web copies none of them. Like the views, it moves
+    nothing, so the core keeps nothing for it.
   - The age (`OptionCodes.age`) is one more number beside the options: a look, not a
     reconstruction choice, so the Mac's renderer and the core apply `Age.aged` alike. The
     parts come recolored in the core as the Mac's window recolors them: `parts` in the window's
@@ -147,9 +156,9 @@ readout, the number of parts and meshes, and how long the scene took to build.
 - **`core.js`** is the only JavaScript that knows those layouts. The page, `check.mjs` and the
   renderer read plain objects from it (`readout`, `buildScene`, `mesh`, `parts`,
   `designManifest`, the moment's moves, `shownParts`, `shownReadings` and `shownReadout`, the
-  settings, `setting`, `settings`, `settingWords` and `credits`, and `viewWords`). It checks each answer's length against what it decodes, so a layout that
+  settings, `setting`, `settings`, `settingWords` and `credits`, `viewWords` and `cut`). It checks each answer's length against what it decodes, so a layout that
   drifted from Swift's is refused rather than read. Its constants (the plates' order, the
-  default plates, the evidence classes, the ages, the looks, the trains, the standard options, the part stride) are
+  default plates, the evidence classes, the ages, the looks, the trains, the cut's kinds, the standard options, the part stride and the cut's word count) are
   copied from Swift by hand, and `CoreLayoutTests` reads `core.js` as text to hold them to it. `parts` also returns the scene's mesh count
   after drawing (lettering is built the first time it is drawn) and every piece of lettering the
   scene couldn't build. The scene says that once, on standard error; `core.js` keeps it, so every
@@ -192,7 +201,7 @@ readout, the number of parts and meshes, and how long the scene took to build.
   as a moment (`Moment(Date)`), in App, the one App-only part of the readout.
 - Tests: `OptionCodesTests` (the option codes and their refusals), `CoreLayoutTests` (what
   `core.js` copies, and the words read back), `ArchitectureTests` (no
-  Foundation in the portable modules or WebCore), `ShownMomentTests`, `ShownSettingsTests`, `ShownViewTests`, `ReadoutDecimalsTests`,
+  Foundation in the portable modules or WebCore), `ShownMomentTests`, `ShownSettingsTests`, `ShownViewTests`, `CutWordsTests`, `ReadoutDecimalsTests`,
   `ReadoutTests`, `StoredReadoutTests`.
 
 ## Known limits
@@ -203,7 +212,7 @@ readout, the number of parts and meshes, and how long the scene took to build.
   ([web-renderer.md](web-renderer.md)), which compares pictures, not the readout.
 - `Anchoring` is in two copies, the App's and WebCore's: a change to one that skips the other
   shows only in `check.sh`, which `scripts/test.sh` doesn't run.
-- No parts filter (`PartFilter`, the Mac's debugging aid) and no cutaway (step 78c).
+- No parts filter (`PartFilter`, the Mac's debugging aid).
 - A trap, Swift stopping on a broken precondition, ends the core: JavaScript gets WebAssembly's
   `RuntimeError` and must load the file again.
 - Load times are from this Mac, not a measurement over a real network.

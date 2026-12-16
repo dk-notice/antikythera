@@ -25,9 +25,13 @@ export const AGES = ['polished', 'toned', 'used'];
 export const LOOKS = ['bronze', 'marked', 'evidence'];
 // The trains, by code (`Trains.Output.allCases` in Sources/Mechanism/Trains.swift).
 export const TRAINS = ['sun', 'date', 'moon', 'nodes', 'mercury', 'venus', 'mars', 'jupiter', 'saturn', 'metonic', 'saros', 'exeligmos', 'games', 'callippic'];
-// Words a part takes in wc_parts's answer (`PartWords.stride`: 32, then 9 for each of
+// The cutaway's kinds, by code (`Cutaway.Kind.allCases` in Sources/Scene/Cutaway.swift).
+export const CUT_KINDS = ['half', 'quarter'];
+// Words in wc_cut's answer (`CutWords.count`).
+const CUT_WORDS = 23;
+// Words a part takes in wc_parts's answer (`PartWords.stride`: 34, then 9 for each of
 // `Finish.maxBoards` boards).
-const PART_STRIDE = 68;
+const PART_STRIDE = 70;
 
 export function plateBits(names) {
     return names.reduce((bits, name) => {
@@ -100,7 +104,7 @@ class Core {
     // { parts, meshCount, leftOff }. Each part is { name, mesh, stamp (the stamp's mesh, drawn
     // as the next part, or null), evidence, transform (16
     // floats, column by column), material { baseColor, metallic, roughness, reflectance } (aged),
-    // finish { kind, seed, boards: [{ min, max, grain }] }, worn, rubbedColor }. `meshCount` is
+    // finish { kind, seed, boards: [{ min, max, grain }] }, worn, rubbedColor, cutPattern { hatch, fill } }. `meshCount` is
     // the scene's mesh count after drawing them (`meshCount()`), and `leftOff` every piece of
     // lettering the scene couldn't build, on every call, not only the one that found it.
     parts(date, { options = STANDARD_OPTIONS, plates = DEFAULT_PLATES, english = false,
@@ -130,6 +134,23 @@ class Core {
         this.#check(this.x.wc_shown_parts(whole32(plates, 'the plates'), english ? 1 : 0, ageCode, explode,
                                           lookCode, hideHypothetical ? 1 : 0, trainCode, stamps ? 1 : 0));
         return this.#readParts();
+    }
+
+    // The cutaway (`CUT_KINDS`, the wedge's middle in degrees clockwise from 12 o'clock seen
+    // from the front, how open from 0 to 1) as the renderer needs it, worked out by the Mac's
+    // `Cutaway` (`CutWords` in Sources/WebCore): { cut (false when nothing is cut: the rest is the
+    // uncut frame's), point, axis, normals: [n0, n1], fills: [sRGB, sRGB], line (sRGB),
+    // hatchSpacing (mm) }.
+    cut({ kind = 'half', angle = 90, open = 1 } = {}) {
+        const kindCode = CUT_KINDS.indexOf(kind);
+        if (kindCode < 0) throw new CoreError(`no cut ${kind}: ${CUT_KINDS.join(', ')}`);
+        if (typeof angle !== 'number' || typeof open !== 'number') throw new CoreError(`the cut's angle and amount open must be numbers`);
+        this.#check(this.x.wc_cut(kindCode, angle, open));
+        this.#expectLength(this.x.wc_answer_length(), CUT_WORDS * 4, 'the cut');
+        const f = new Float32Array(this.#copy(0, CUT_WORDS * 4));
+        const v = at => [f[at], f[at + 1], f[at + 2]];
+        return { cut: new Uint32Array(f.buffer)[0] === 1, point: v(1), axis: v(4), normals: [v(7), v(10)],
+                 fills: [v(13), v(16)], line: v(19), hatchSpacing: f[22] };
     }
 
     // The Views drawer's words with the settings held (`ShownView.words`): { plates: [{ name,
@@ -251,7 +272,7 @@ class Core {
             const at = i * PART_STRIDE;
             const boards = [];
             for (let b = 0; b < ints[at + 27]; b++) {
-                const s = at + 32 + 9 * b;
+                const s = at + 34 + 9 * b;
                 boards.push({ min: [...all.subarray(s, s + 3)], max: [...all.subarray(s + 3, s + 6)],
                               grain: [...all.subarray(s + 6, s + 9)] });
             }
@@ -266,6 +287,7 @@ class Core {
                 finish: { kind: ints[at + 25], seed: ints[at + 26] >>> 0, boards },
                 worn: ints[at + 28] === 1,
                 rubbedColor: [...all.subarray(at + 29, at + 32)],
+                cutPattern: { hatch: all[at + 32], fill: all[at + 33] },
             });
         }
         return { parts, meshCount: this.meshCount(), leftOff: [...this.leftOff] };

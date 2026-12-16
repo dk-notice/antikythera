@@ -61,7 +61,7 @@ the new one.
 merging a change to the portable modules and by the Linux CI on every push (the Mac's readouts
 stored in `Web/core/readouts.txt`, kept true by `StoredReadoutTests`): the readout on nine dates and option sets, the design
 manifest, every part's box, triangles and volume recomputed in JavaScript from the exported
-arrays, the web viewer's date moves, its exploded parts, its readings and its views
+arrays, the web viewer's date moves, its exploded parts, its readings, its views and the cut
 ([web-core.md](features/web-core.md)). The web viewer's controls and gestures have no
 automated check: they were tried by hand in the browser. Its kept and shared settings have one:
 `node Web/check-kept-settings.mjs` (step 77b) checks which settings a link or a browser's kept
@@ -74,9 +74,10 @@ WebAssembly toolchain), so it is run by hand.
 merging a change to the web renderer or to the Metal shaders it copies: views drawn in Chrome
 without a window, with ambient occlusion and shadows off and on, the stored reference pictures'
 dates and options among them, each against the Mac's `--render`, within a tolerance over 4 × 4 blocks
-([web-renderer.md](features/web-renderer.md#checked-against-the-mac)). Two cases are also drawn
+([web-renderer.md](features/web-renderer.md#checked-against-the-mac)). Three cases are also drawn
 without multisampling, with FXAA, as Safari draws them, and the page's multisampling check must
-keep Chrome at 4×. Safari itself is checked by hand, through the benchmark.
+keep Chrome at 4×; two are cut away, a half and a quarter, within their own limit. Safari itself
+is checked by hand, through the benchmark.
 
 ## What each group of tests guards
 
@@ -179,11 +180,12 @@ doesn't cover, so a change there is checked another way.
   a refused setting changes nothing, and the drawer's words and state cover every setting
   (`ShownSettingsTests`); the Views drawer's codes pick the look, train and stamps the Mac's
   commands pick, the nodes' train is refused without the Dragon Hand, and its words cover every
-  plate, look and fitted train (`ShownViewTests`);
+  plate, look and fitted train (`ShownViewTests`); the cut's codes pick the Mac's `Cutaway`,
+  out-of-range ones are refused, and its words read back as the Mac's `Cut` (`CutWordsTests`);
   what `core.js` copies by hand: its plates' order, default plates, evidence classes, ages,
-  looks, trains, standard options and part stride, read from the file as text, and the parts'
-  and meshes' words read back at the offsets it uses, each stamp after its part, material and
-  finish included (`CoreLayoutTests`).
+  looks, trains, cut kinds, standard options, part stride and cut word count, read from the file
+  as text, and the parts' and meshes' words read back at the offsets it uses, each stamp after
+  its part, material, finish and cut pattern included (`CoreLayoutTests`).
 - **Doesn't guard:** what crosses to JavaScript in WebAssembly, which `Web/core/check.sh` checks,
   by hand and in the Linux CI (above), including each setting word's effect and WebCore's copy of
   `Anchoring`, through the stored readouts. The Settings and Views drawers themselves have no test:
@@ -212,8 +214,9 @@ doesn't cover, so a change there is checked another way.
   (`FinishTests`); the back paler and pinker
   just polished, darker and browner used (`AgeTests`).
 - **The web renderer's uniforms:** each struct laid out alike in Swift, Metal, WGSL and the
-  JavaScript's offset tables, the occlusion's and shadows' included, and the Mac's settings it
-  copies (`UniformLayoutTests`); its pictures are checked by hand (above).
+  JavaScript's offset tables, the occlusion's and shadows' included, the shadow maps' partial
+  frame (`FrameCut`) at the frame's offsets, and the Mac's settings it copies
+  (`UniformLayoutTests`); its pictures are checked by hand (above).
 - **Files:** the `--layout` SVGs (`LayoutDrawingTests`, `FrontLayoutDrawingTests`,
   `TrainDrawingTests`), each movie setting reaching its frames, the window's single parts among them (`MovieTests`), the credit and
   record (`ExportCreditTests`).

@@ -10,5 +10,7 @@
     { "name": "front-quarter-year", "view": "front", "date": "-204-08-12T13:21", "age": "toned", "light": "on", "dragonHand": false },
     { "name": "back-quarter-year", "view": "back", "date": "-204-08-12T13:21", "age": "toned", "light": "on", "dragonHand": false },
     { "name": "front-lunar-ring", "view": "front", "date": "-204-08-12T13:21", "age": "toned", "light": "on", "dragonHand": false, "ring": 354 },
-    { "name": "front-dragon-hand", "view": "front", "date": "-204-12-20T00:54", "age": "toned", "light": "on" }
+    { "name": "front-dragon-hand", "view": "front", "date": "-204-12-20T00:54", "age": "toned", "light": "on" },
+    { "name": "side-half-cut", "view": "side", "date": "-204-05-12", "age": "used", "light": "on", "cut": { "kind": "half", "angle": 90 } },
+    { "name": "side-quarter-cut", "view": "side", "date": "-204-05-12", "age": "used", "light": "on", "cut": { "kind": "quarter", "angle": 45 }, "fxaa": true }
 ]

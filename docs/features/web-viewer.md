@@ -19,9 +19,9 @@ default look: all bronze, the inscriptions' restored letters drawn
 - **The Views drawer:** Explode, with a slider for how far apart while apart; Dial text (Greek
   or English); Layers, three presets (Whole, No case, Gears) over the plates one by one, folded;
   Evidence (Bronze, Mark Hypothetical, By Evidence, Hide hypothetical parts, and By Evidence's
-  key: Survives, Reconstructed, Hypothetical); One train; Part stamps (the Mac's labels). The
-  words are the Mac's View menu's (`Plate`, `EvidenceView`, `Trains`). The cutaway joins it in
-  step 78c.
+  key: Survives, Reconstructed, Hypothetical); Cutaway (None, Half, Quarter, with a Facing
+  slider in 15° steps while cut; [cutaway-view.md](cutaway-view.md)); One train; Part stamps
+  (the Mac's labels). The words are the Mac's View menu's (`Plate`, `EvidenceView`, `Trains`).
 - **The Settings drawer:** the reconstruction (calendar ring, Moon phase gearing with the Sun's
   distance while Carman & Di Cocco is picked, Moon phase cylinder, Dragon Hand, crank knob),
   each with its plain line; Display (Shadows, Ambient occlusion); then folded, Calibration and
@@ -73,6 +73,7 @@ opens at now, Live. Stop the server when done.
 | Pull it apart | Explode, here or in Views: the layers ease apart along b1's axis over a second, and back. From a face seen straight on, the camera also turns 35° towards the crank's side, so the layers read. Views' slider, shown while apart, sets how far |
 | Peel it back | Views → Layers: Whole; No case; Gears, which also takes away what covers the gearing on the face in view (from the front the dial plate, the ring display, the Moon phase cylinder with the Earth's dome and the Circular Plate; from the back the back plate). Plates one by one lists them from the face in view inwards, the covers among them |
 | See what is evidence | Views → Evidence: Mark Hypothetical draws the guesses pale; By Evidence colors each part survives, reconstructed or hypothetical, with the key under the title; Hide hypothetical parts leaves only what the evidence supports |
+| Cut it open | Views → Cutaway: Half or Quarter eases a wedge out along b1's axis over a second, the cut faces in hatched red; Facing turns it round the axis; None closes it. From a face seen straight on, the camera turns 35° towards the cut, as for Explode |
 | Follow one train | Views → One train: only the parts that turn one pointer or ring, from the crank; the pill under the title names it, and its ✕ shows every part again. The nodes' train is offered only with the Dragon Hand fitted, and goes when it is taken off |
 | Read the parts' names | Views → Part stamps: each gear's name, teeth and source, and each plate's, engraved as a modern maker's mark; zoom in to read them |
 | Read the dials in English | Greek | English, here or in Views: the dials' words and the four long inscriptions |
@@ -81,7 +82,7 @@ opens at now, Live. Stop the server when done.
 | Set the dials to the sky | Settings → Calibration and resets → Time: Re-anchored sets them to the date shown, Re-anchor to Date Shown again on a later date, Faithful runs on from 205 BC. Outside 3000 BC to AD 3000 they are grayed out, with a note |
 | Run the machine by hand | Calibration and resets: the spiral pointers' reset and the leap step By hand, then Reset Spiral Pointers Now or Set Ring Right Now when the date has moved on; the line beside says when it was last done |
 | Draw faster | Settings → Display: Shadows off (its 192 MB of shadow maps let go until it is on again) or Ambient occlusion off |
-| Keep the settings | Nothing to do: the browser keeps each choice in the Settings drawer, the dial text and the plates, look, hidden hypotheticals and part stamps, as the Mac keeps them, for the next visit; not one train or Explode. The time is kept only as Faithful: left re-anchored, each visit is set to that day's sky |
+| Keep the settings | Nothing to do: the browser keeps each choice in the Settings drawer, the dial text and the plates, look, hidden hypotheticals and part stamps, as the Mac keeps them, for the next visit; not one train, Explode or the cutaway. The time is kept only as Faithful: left re-anchored, each visit is set to that day's sky |
 | Share what you see | Settings → Copy Link: a link with every setting that changes the dials, the dial text, the views kept (plates, look, hidden hypotheticals, part stamps) and the time, b1's angle if shown, the date unless Live, and Front or Back if one was pressed; not Shadows or Occlusion (see "Links" below). Where copying is refused, the link is shown below the button, selected |
 | Start again | Settings → Restore Defaults: everything as a first visit opens it, re-anchored to the date shown, and nothing kept |
 
@@ -251,13 +252,12 @@ window (4080 × 2316). The iPhone: an iPhone 18 Pro on battery, Low Power Mode o
   with the Mac's View menu.
 - Tests: `ShownMomentTests` (each move lands where the Mac's command does; refusals leave the
   date), `ShownSettingsTests` (a by-hand reset and an anchor stay as the date moves; refusals
-  change nothing), `ShownViewTests` (the views' codes and refusals), `ReadingsTests`, `DateEntryTests`, `OrbitCameraTests` (the views and limits `camera.js`
+  change nothing), `ShownViewTests` (the views' codes and refusals), `CutWordsTests` (the cut's codes and refusals), `ReadingsTests`, `DateEntryTests`, `OrbitCameraTests` (the views and limits `camera.js`
   copies). The core check (`Web/core/check.sh`) runs the moves, the exploded parts, the
   readings and the views in WebAssembly.
 
 ## Known limits
 
-- No cutaway yet (step 78c).
 - The plates' list and the Gears preset follow the face the camera looks at when the drawer is
   shown or a drag ends, not while dragging.
 - The evidence key's swatches are colors picked by eye, not the materials as drawn: under the
@@ -267,14 +267,18 @@ window (4080 × 2316). The iPhone: an iPhone 18 Pro on battery, Low Power Mode o
 - The settings are kept per browser: another browser, a private window, or one that refuses
   storage opens at the defaults (and keeps nothing, with no message).
 - A link's refused value is ignored without a word; a link's date refused opens Live.
-- A link carries Front or Back, not the angle the visitor orbited to, and not Explode or one
-  train.
+- A link carries Front or Back, not the angle the visitor orbited to, and not Explode, one
+  train or the cutaway.
 - Kept settings, links, Copy Link and Restore Defaults checked in the in-app browser (Chrome) at
   desktop and phone sizes; copying to the clipboard only by its fallback there (the pane refuses
   it); not in Safari or on a phone.
 - Settings checked in the in-app browser (Chrome) at desktop and phone sizes, each control
   driven and read back; not in Safari or on a phone. Views likewise (step 78): each section
-  driven, kept views read back after a reload, a link's views opened and Restore Defaults.
+  driven, kept views read back after a reload, a link's views opened and Restore Defaults. The
+  cutaway (step 78c): Half, Quarter, Facing and None driven at desktop and phone sizes, the
+  easing seen part-way, the camera's turn seen.
+- A cut facing 12 or 6 o'clock turns the camera towards the crank's side, which shows little
+  of a cut plane lying across the face: orbit, or tip the view, to see it.
 - Checked in Chrome on this Mac, with a mouse, keys and simulated touches and pointer drags, at
   1400 × 860, 1200 × 750, 1100 × 720 and a 375 × 812 phone. Step 76e's interface reported
   working in Chrome and Safari on a MacBook and on an iPhone (the owner, 2026-12-15), by hand,
@@ -349,6 +353,12 @@ window (4080 × 2316). The iPhone: an iPhone 18 Pro on battery, Low Power Mode o
   owner OK'd, 2026-12-15): straight on, the layers hide one another. Within 15° of a face, so the
   opening three-quarter view stays; towards the crank's side. The Mac's Explode doesn't turn
   until step 79 decides.
+- **Opening a cut turns the camera the same way** (recommended, owner OK'd, 2026-12-15, step
+  78c): seen straight on, the cut plane is edge-on. Towards the side the wedge faces (the
+  crank's side for Facing 0° to 180°, the other side past it); only when a cut opens, not when
+  Facing moves. Web only until step 79 decides.
+- **The cutaway is neither kept nor linked** (step 78c), as the Mac keeps none of it: each visit
+  opens uncut, as it opens assembled.
 - **The Gears preset follows the face in view** (step 78): from the front it takes the dial
   plate, the ring display, the Moon phase cylinder with the Earth's dome and the Circular Plate
   (which covers b1's gearing); from the back only the back plate, as the back gearing sits in

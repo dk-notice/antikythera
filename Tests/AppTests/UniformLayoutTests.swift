@@ -88,6 +88,12 @@ import Testing
             #expect(metal.size == s.size && wgsl.size == s.size && javaScript["size"] == s.size,
                     "\(s.name): sizes Metal \(metal.size), WGSL \(wgsl.size), JavaScript \(javaScript["size"] ?? -1), Swift \(s.size)")
         }
+        // The shadow maps read the frame only as far as the cut's planes (`FrameCut`, step 78c),
+        // at the frame's own offsets.
+        let frameCut = try wgslLayout(of: "FrameCut", in: Self.source("Web/renderer/shadow-maps.wgsl"))
+        let frame = Self.structs[0].swift
+        #expect(frameCut.offsets.count == 8 && frameCut.offsets == frame.filter { frameCut.offsets[$0.key] != nil },
+                "FrameCut: WGSL \(frameCut.offsets), Swift \(frame)")
     }
 
     /// The web renderer copies the Mac's look: the same exposure, studio turn, background,

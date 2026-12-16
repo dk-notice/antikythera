@@ -44,13 +44,16 @@ import Testing
         #expect(try Self.list("TRAINS", in: js) == Trains.Output.allCases.map(\.rawValue), "ShownView reads the train's index")
         let standard = try Self.list("STANDARD_OPTIONS", in: js).map { try #require(Int32($0)) }
         #expect(try OptionCodes.options(standard, at: Epoch.moment).get() == .standard)
+        #expect(try Self.list("CUT_KINDS", in: js) == Cutaway.Kind.allCases.map(\.rawValue), "CutWords reads the kind's index")
         let stride = try #require(js.firstMatch(of: /const PART_STRIDE = (\d+);/)).1
         #expect(Int(stride) == PartWords.stride)
+        let cutWords = try #require(js.firstMatch(of: /const CUT_WORDS = (\d+);/)).1
+        #expect(Int(cutWords) == CutWords.count)
     }
 
     /// Every part's words read back at the offsets `core.js`'s `#readParts` uses give what the
     /// Mac's window draws (`EvidenceView.items`): each part, then its stamp as a part of its own,
-    /// with its mesh, class, place, aged material, finish with its boards, and wear. With the
+    /// with its mesh, class, place, aged material, finish with its boards, wear and cut pattern. With the
     /// stamps shown and every plate, so stamps, boards and worn bronze all appear; `check.mjs`
     /// compares only the places, so a material or finish moved in the words would go unseen.
     @Test func partWordsReadBackAtCoreJSsOffsets() throws {
@@ -80,8 +83,10 @@ import Testing
             #expect(words[at + 28] == (isWorn ? 1 : 0))
             let rubbed = isWorn ? Material.bronze.baseColor : .zero
             #expect(floats(at + 29, 3) == [rubbed.x, rubbed.y, rubbed.z])
+            let pattern = Cut.pattern(ofItem: index)
+            #expect(floats(at + 32, 2) == [pattern.hatch, pattern.fill], "numbered as the Mac's renderer numbers its items")
             for (b, board) in item.finish.boards.enumerated() {
-                let g = Finish.grain(of: board), s = at + 32 + 9 * b
+                let g = Finish.grain(of: board), s = at + 34 + 9 * b
                 #expect(floats(s, 9) == [board.min.x, board.min.y, board.min.z, board.max.x, board.max.y, board.max.z, g.x, g.y, g.z])
             }
             stamps += isStamp ? 1 : 0

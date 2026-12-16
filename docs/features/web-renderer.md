@@ -5,7 +5,8 @@
 Draws the mechanism in a web browser the way the Mac app draws it. The Mac's Metal renderer is
 ported by hand to WebGPU and its shading language, WGSL, with no libraries. The web viewer's
 mechanism is lit by the same photographed studio, with the same materials, finishes,
-bronze age, ambient occlusion and shadows as the Mac app ([lighting.md](lighting.md)). The
+bronze age, ambient occlusion and shadows as the Mac app ([lighting.md](lighting.md)), and cut
+away as the Mac cuts it ([cutaway-view.md](cutaway-view.md)). The
 viewer around it, its bar and camera, is [web-viewer.md](web-viewer.md).
 
 Mac app (left) and Chrome (right), the front at the epoch with occlusion and shadows, drawn at
@@ -16,20 +17,23 @@ they are:
 
 | Case | Occlusion and shadows | Mean difference over 4 × 4 blocks (of 255) | Blocks off by more than 16 | Pixels off by more than 16 |
 |---|---|---|---|---|
-| Front, the epoch | off | 0.64 | 0.08% | 2.4% |
-| Back, the epoch | off | 0.67 | 0.07% | 2.3% |
+| Front, the epoch | off | 0.71 | 0.10% | 2.7% |
+| Back, the epoch | off | 0.68 | 0.07% | 2.3% |
 | Side, 2026-12-14 | off | 0.09 | 0.02% | 0.1% |
-| Front, 2026-12-14, used bronze | off | 0.51 | 0.02% | 2.1% |
-| Front, the epoch | on | 0.66 | 0.09% | 2.3% |
-| Back, the epoch | on | 0.83 | 0.12% | 3.0% |
+| Front, 2026-12-14, used bronze | off | 0.55 | 0.03% | 2.3% |
+| Front, the epoch | on | 0.72 | 0.10% | 2.6% |
+| Back, the epoch | on | 0.84 | 0.12% | 3.0% |
 | Side, 2026-12-14 | on | 0.09 | 0.02% | 0.1% |
-| Front, 2026-12-14, used bronze | on | 0.54 | 0.03% | 1.9% |
-| Front, 92 days after the epoch | on | 0.65 | 0.08% | 2.3% |
-| Back, 92 days after the epoch | on | 0.83 | 0.12% | 3.0% |
-| Front, the same, 354-day ring | on | 0.65 | 0.08% | 2.3% |
-| Front, the Dragon Hand's case | on | 0.65 | 0.08% | 2.3% |
+| Front, 2026-12-14, used bronze | on | 0.60 | 0.03% | 2.1% |
+| Front, 92 days after the epoch | on | 0.71 | 0.09% | 2.6% |
+| Back, 92 days after the epoch | on | 0.84 | 0.12% | 3.1% |
+| Front, the same, 354-day ring | on | 0.71 | 0.09% | 2.6% |
+| Front, the Dragon Hand's case | on | 0.72 | 0.09% | 2.6% |
+| Side, the epoch, used bronze, half cut facing 90° | on | 0.90 | 1.22% | 2.6% |
+| Side, the epoch, used bronze, quarter cut facing 45° | on | 0.19 | 0.10% | 0.4% |
+| The same quarter cut, with FXAA | on | 0.22 | 0.16% | 0.5% |
 
-The last four are the stored reference pictures' dates and options (`ReferenceImageTests`). The
+(Measured 2026-12-15, step 78c.) The four before the cuts are the stored reference pictures' dates and options (`ReferenceImageTests`). The
 pixels that differ lie on edges: thin lines, letters and the rims of rings. The Mac's `--render`
 averages 8 slightly shifted passes, and the web draws one, as the Mac's window does.
 
@@ -81,6 +85,16 @@ To compare with the Mac, run `Web/renderer/check.py` (below).
   grain come from WebCore (`PartWords`), so the age's and finishes' rules stay in Scene
   ([web-core.md](web-core.md)). New meshes (lettering is built the first time it is drawn) are
   copied to the GPU after each `parts`, as `FrameRenderer.catchUp` does.
+- **The cut** (step 78c): `meshCutFragment`, the occlusion's `meshCutDistanceFragment` and the
+  shadow maps' `shadowMapCutFragment`, ported as the rest, each pass drawn with a cutting
+  pipeline only while something is cut, as `FrameRenderer` does; the lit and distance passes
+  then draw back faces, while the shadow maps keep only the faces towards each light. The
+  cut's planes and colors come from the core (`core.cut`), each part's hatching from its words;
+  only turning the colors into the light the tone mapping gives back exactly
+  (`FrameRenderer.beforeToneMapping`) is copied into `renderer.js`. WGSL lets `fwidth` run only
+  where every pixel of a quad takes the same path, so the Metal loop's `continue` became an
+  `if`, with the same arithmetic. The shadow maps read the frame's uniforms as far as the cut's
+  planes (`FrameCut`) and are drawn again when the cut changes.
 - **Ambient occlusion** (`occlusion.js`, `occlusion.wgsl`, `occlusion-passes.wgsl`): the Mac's
   screen-space GTAO, pass for pass ([lighting.md](lighting.md#how-it-works)). WebGPU has no
   sampler that reads zero outside an image, so the distances are read with a bounds check, as
@@ -116,12 +130,18 @@ by 4% gave a mean of 1.8 to 2.5 on the front and back, so the check catches an e
 size; the side view is mostly background and caught it only weakly (0.68). It catches the web
 drawing without shadows or without occlusion on every front and back case, but not on the side.
 
-Two cases are marked `fxaa` and drawn a second time without multisampling, with FXAA, as Safari
+Three cases are marked `fxaa` and drawn a second time without multisampling, with FXAA, as Safari
 draws them, and compared with the same Mac picture (`<name>-fxaa`). Their limits are looser,
 a mean of 3.0 and 5% of blocks off by more than 16: one sample a pixel at 960 × 600, where the dials' ticks are
-thinner than a pixel, against the Mac's 8-pass average (measured 1.27 and 2.16, 1.3% and 3.5%).
+thinner than a pixel, against the Mac's 8-pass average (measured on the front and back 1.27 and 2.16, 1.3% and 3.5%).
 They catch a broken pass, not a shade; how FXAA looks was judged in pictures at density 2. The
 page's multisampling check also runs on the first case and must keep Chrome at 4×.
+
+Two cases are cut away (`cut`), as `--cutaway` and `--cut-angle` draw them, within their own
+limits, a mean of 1.0 and 2% of blocks (the quarter's FXAA pass keeps the FXAA limit): where a surface lies in the cut plane, the Mac's 8
+passes average a sliver the web's one pass draws whole. Against a one-pass Mac render (set by
+hand, once), the half cut differed by a mean of 0.01 and 0.01% of blocks, as every other case
+did, so the port draws what Metal draws.
 
 ## Files
 
@@ -133,13 +153,14 @@ page's multisampling check also runs on the first case and must keep Chrome at 4
 - What the page draws comes from the core, `Web/core/core.js` ([web-core.md](web-core.md)).
 - Tests: `UniformLayoutTests` (in AppTests) lays out each struct by Metal's rules and WGSL's,
   reads the JavaScript's offset tables, and compares all three with Swift's layout, the
-  occlusion's and shadows' structs included; it also holds the constants the web copies
+  occlusion's and shadows' structs included, and the shadow maps' partial copy of the frame's
+  (`FrameCut`); it also holds the constants the web copies
   (exposure, studio turn, background, samples, blur levels, the occlusion's reach, the shadow
   maps' size and bias, the shadow lights' threshold and count).
 
 ## Known limits
 
-- No cut, so no cutaway (step 78c). Occlusion and shadows are switched in the Settings drawer
+- Occlusion and shadows are switched in the Settings drawer
   (step 77a), kept between visits, or off from the start by a link (`?shadows=off`, `?occlusion=off`:
   [web-viewer.md](web-viewer.md#links)).
 - The three shadow maps take 192 MB of GPU memory, made at load (with `?shadows=off`, only when
@@ -202,6 +223,10 @@ page's multisampling check also runs on the first case and must keep Chrome at 4
   shading also causes it.
 - **The FXAA cases' looser limit** (recommended, owner OK'd, 2026-12-15): a mean of 3.0 and 5%
   of blocks, to catch a broken pass; one sample a pixel can't meet the 8-pass Mac average's.
+- **The cut cases' limit** (recommended, owner OK'd, 2026-12-15, step 78c): a mean of 1.0 and
+  2% of blocks, for the slivers in the cut plane (measured 0.90 and 1.22%). Rejected: a
+  `--passes` option for the Mac's stills, and testing the half cut only at a facing where few
+  surfaces lie in the plane.
 - **FXAA, not a higher density** (step 76f): drawing at twice the density shades four times the
   pixels, the very cost being removed. FXAA's softening at 0.25 (Lottes: 0.75), chosen in pictures
   at densities 1 and 2.
