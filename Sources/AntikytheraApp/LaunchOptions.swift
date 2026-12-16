@@ -142,6 +142,16 @@ struct LaunchOptions: Equatable {
     /// Nil: the window opens at the three-quarter view, `--render` and `--video` look at the
     /// front (step 79b), so their pictures stay as they were.
     var view: OrbitCamera.View?
+    /// `--guide` without `--view`, with the parts apart or cut: the card's face is seen at
+    /// Explode's angle, turned towards the crank's side or away (`OrbitCamera.angledFromFace`), as
+    /// the window's `guide` command turns it; nil: straight on.
+    var guideTurnsTowardsCrank: Bool?
+    /// The picture's or movie's camera: `view`, the front by default, turned from the face for a
+    /// guide card apart or cut.
+    var camera: OrbitCamera {
+        let straight = OrbitCamera(view ?? .front)
+        return guideTurnsTowardsCrank.map { straight.angledFromFace(towardsCrank: $0) } ?? straight
+    }
     var plates = Plate.shownByDefault
     /// `--colors` picks the look (`EvidenceView.Colors`, bronze by default), `--hypothetical hidden`
     /// leaves hypothetical ones out.
@@ -164,7 +174,7 @@ struct LaunchOptions: Equatable {
     /// `--train <output>`: only that train drawn; nil, every part.
     var train: Trains.Output?
     /// `--guide <card>` with `--render` or `--video`: that guide card's spotlight (step 80a), and
-    /// its face unless `--view` says otherwise; nil, none.
+    /// its face unless `--view` says otherwise (`camera`); nil, none.
     var guide: GuideCard?
     /// `--parts`: the single parts drawn or left out (`PartFilter`); all by default.
     var parts = PartFilter.all
@@ -646,8 +656,17 @@ struct LaunchOptions: Equatable {
         if arguments.contains("--guide") && render == nil && video == nil {
             return .failure(CommandError("--guide is for --render and --video; in the window, the Guide drawer or the guide command"))
         }
-        // A card turns the picture to its dial's face, as picking it in the window does.
-        if options.view == nil, let face = options.guide?.face { options.view = face == .front ? .front : .back }
+        // A card turns the picture to its dial's face, as picking it in the window does; apart or
+        // cut at any frame, at Explode's angle, towards the crank unless the cut opens away from
+        // it, as the window's `guide` command turns it (`Viewer`).
+        if options.view == nil, let face = options.guide?.face {
+            options.view = face == .front ? .front : .back
+            func reaches(_ ramp: Ramp?) -> Bool { max(ramp?.from ?? 0, ramp?.to ?? 0) > 0 }
+            let cut = movie.cutaway.flatMap { reaches(movie.cutOpen) ? $0 : nil }
+            if reaches(movie.explode) || cut != nil {
+                options.guideTurnsTowardsCrank = cut.map { sin($0.angle * .pi / 180) >= -1e-9 } ?? true
+            }
+        }
         let actions = [render != nil, video != nil, readout, glyphs, layout != nil, control != nil, connections, printsTrain].filter { $0 }.count
         guard actions <= 1 else {
             return .failure(CommandError("--render, --video, --readout, --glyphs, --layout, --connections, --train on its own and --control can't be combined"))
@@ -659,7 +678,7 @@ struct LaunchOptions: Equatable {
             movie.path = video
             movie.from = from.moment
             movie.to = to.moment
-            movie.camera = OrbitCamera(options.view ?? .front)
+            movie.camera = options.camera
             (movie.width, movie.height) = givenSize ?? Movie.defaultSize
             if let problem = movie.problem { return .failure(problem) }
             // Manual settings count as set right at the movie's start, as `--render`'s at its date.

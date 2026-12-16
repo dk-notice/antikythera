@@ -52,6 +52,11 @@ import Testing
         #expect(text.unknownHeadings == ["Sarros dial", "### How to read it"])
         #expect(text.text(of: .saros) == "The spiral at the bottom, four turns.\n\nA second paragraph.")
         #expect(text.text(of: .metonic) == "")
+        // A file saved with Windows line endings reads the same: Swift takes "\r\n" as one
+        // character, which a split on "\n" alone never finds.
+        let windows = GuideText(markdown: "# Guide cards\r\n\r\n## Saros dial\r\n\r\nThe spiral,\r\nfour turns.\r\n\r\nMore.\r\n")
+        #expect(windows.paragraphs == [.saros: ["The spiral, four turns.", "More."]])
+        #expect(windows.unknownHeadings == [])
     }
 
     /// The whole card, as the `guide` command replies: title (marked when hypothetical), text, and
@@ -62,6 +67,21 @@ import Testing
         #expect(text.card(.saros, at: moment) == "Saros dial\n\nEclipses repeat.\n\nCell 160 of 223\nNext eclipse: Lunar, AD 2026 Dec 31")
         #expect(text.card(.callippic, at: moment).hasPrefix("Callippic dial (hypothetical)\n\nFour cycles.\n\nPeriod 2 of 4"))
         #expect(text.card(.help, at: moment) == "General help")
+    }
+
+    /// The Calendar card's fixed text describes the 365-day ring; with the 354-day ring fitted a
+    /// note under it says what that ring is instead, so the card doesn't say "365 in all" over a
+    /// lunar reading. No other card or ring gets it.
+    @Test func calendarCardNotesTheLunarRing() throws {
+        let moment = try #require(CalendarDate("2026-12-15")).moment
+        let text = GuideText(markdown: "## Calendar ring\nTwelve months of 30 days, 365 in all.")
+        let lunar = ReconstructionOptions(calendarRing: .lunar354)
+        let card = text.card(.calendar, at: moment, options: lunar)
+        let note = try #require(GuideCard.calendar.note(options: lunar))
+        #expect(card.hasPrefix("Calendar ring\n\nTwelve months of 30 days, 365 in all.\n\n\(note)\n\nCalendar: "))
+        #expect(note.contains("354") && note.contains("hypothetical"))
+        #expect(GuideCard.calendar.note(options: .standard) == nil)
+        #expect(GuideCard.allCases.filter { $0 != .calendar }.allSatisfy { $0.note(options: lunar) == nil })
     }
 
     /// The cards' own readings, from the same numbers as the readout on 2026 Dec 15: egyptian date

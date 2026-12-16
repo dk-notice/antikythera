@@ -168,6 +168,16 @@ public enum GuideCard: String, CaseIterable, Sendable {
         }
     }
 
+    /// A line under the card's fixed text for a setting that text doesn't describe; nil for most.
+    public func note(options: ReconstructionOptions) -> String? {
+        // The cards file describes the 2021 ring; the 354-day ring is a switch beside it
+        // (docs/features/lunar-ring.md), and its reading would otherwise sit under "365 in all".
+        guard self == .calendar, options.calendarRing == .lunar354 else { return nil }
+        return "With the 354-day ring fitted, as Budiselic et al. read the hole count, the ring is a "
+            + "lunar calendar instead: twelve months of 30 and 29 days, each begun at a new moon. A "
+            + "hypothetical lunar-day pointer reads it, and the Date pointer reads only the zodiac."  // [BTDR2020]
+    }
+
     /// The calendar ring's day under the Date pointer: "Pachon 2"; on the 354-day ring, the
     /// lunar-day pointer's day, labeled hypothetical.
     static func calendar(at moment: Moment, options: ReconstructionOptions) -> String {

@@ -279,7 +279,7 @@ so some of the mechanism is always in view. The named views (`view`: the bottom-
 Side and ¾, and the View menu's four) look at b1's center again, easing there over 0.6 s; a drag, scroll or pan stops the move where it has got to.
 The window opens at the web's three-quarter view, `three-quarter`: from the front right (yaw
 0.6 rad) and a little above (pitch −0.3 rad), 850 mm away, so the whole case fits; `--render`
-and `--video` still look at the front unless `--view` says otherwise. Explode, and opening a
+and `--video` still look at the front unless `--view` (or a `--guide` card) says otherwise. Explode, and opening a
 cut, turn the camera 35° when it looks at a face within 15° of straight on: towards the crank's
 side, or for a cut, towards the side the wedge faces ([exploded-view.md](exploded-view.md),
 [cutaway-view.md](cutaway-view.md)). In `camera`, yaw 0 is the front and 180 the back; positive pitch puts the camera

@@ -17,12 +17,16 @@ struct GuideDrawer: View {
         }
     }
 
-    /// The card shown: its title, paragraphs and reading.
+    /// The card shown: its title, paragraphs, any note for the settings (`GuideCard.note`) and
+    /// reading, as the `guide` command's reply has them.
     private func shown(_ card: GuideCard) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(card.label).font(.system(size: 14, weight: .semibold))
             ForEach(Array((GuideFile.text.paragraphs[card] ?? []).enumerated()), id: \.offset) { _, paragraph in
                 Text(paragraph).fixedSize(horizontal: false, vertical: true)
+            }
+            if let note = card.note(options: viewer.options) {
+                Text(note).fixedSize(horizontal: false, vertical: true)
             }
             let reading = card.reading(at: viewer.moment, options: viewer.options)
             if !reading.isEmpty {
