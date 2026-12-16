@@ -25,9 +25,7 @@ Part 1 (steps 0–9b) built a first working version; Part 2 improves it in batch
 - **Numbering:** whole numbers, counting on from the last finished step; a step keeps its
   number once given. When a planned step splits, the new part takes a letter (`71b`); a step
   added between two others takes a letter too; later steps and batches are never renumbered, so
-  no "step N" in the docs or code goes stale (recommended, owner OK'd, 2026-12-14; replaces
-  renumbering, owner 2026-12-10: the splits at steps 65 and 71 each left stale step numbers
-  across the docs and code comments).
+  no "step N" in the docs or code goes stale (recommended, owner OK'd, 2026-12-14).
 - **Open questions:** what a step's proposal must settle is listed under the step as "To
   settle", including any "Owner asked (date), not yet agreed" line (`CLAUDE.md`, "Nothing
   outside the step gets built").
@@ -37,27 +35,17 @@ Part 1 (steps 0–9b) built a first working version; Part 2 improves it in batch
 - **Versions:** each batch ends with batch-end checks (`docs/howto.md`), a tag and a GitHub
   release of the signed, notarized app ([releases.md](features/releases.md)). `v1.0` is the first
   public release: the whole machine, frame, case and inscriptions included (owner, 2026-12-08).
-- **Order** (owner, 2026-12-08, revised 2026-12-10, 2026-12-12, 2026-12-13 and 2026-12-14): ship
-  early; show how the parts work together; finish the machine; lock the design; materials and
-  light; the release; then the portable core and the web version, Explained, the fragments' scans, the guided tour and the eclipse times. Why:
-  - the release pipeline was the riskiest unknown, and every batch ships through it;
-  - the frame moved every depth on the back, so what depends on where parts sit (the scans, the
-    lighting, the guide's spotlights) comes after it;
-  - the lock replaced a second fidelity batch, so no part moves once the release and the web
-    version exist (owner, 2026-12-12);
-  - materials and light came before the release, so it and the web version start from the
-    finished look (owner, 2026-12-13);
-  - guide mode describes dials the inscriptions batch drew; the guided tour plays guide mode's
-    cards.
+- **Order** (owner, 2026-12-08, last revised 2026-12-16): Explained, the fragments' scans, the
+  guided tour, the eclipse times. The scans come after the lighting and the frame, so they are
+  fitted to where the parts finally sit; the tour plays guide mode's cards, so it comes after
+  them.
 
 ## Later batches
 
 ### Batch 12 (v1.2) — Explained
 
 Right after the web version, so the public site explains its dials from early on (owner,
-2026-12-10). The two parked ideas its proposal asked about (recommended, owner OK'd,
-2026-12-15, at 79b): screen callouts stay parked until after guide mode (step 80); reading a
-cover on its own goes to a light session (`docs/tweaks.md`).
+2026-12-10).
 
 - **80c — The readout following the index letters** (owner asked 2026-12-10; its own step after
   80b, owner, 2026-12-15): as the machine was read, the Saros glyph under the pointer to its Back
@@ -74,9 +62,8 @@ cover on its own goes to a light session (`docs/tweaks.md`).
 
 ### Batch 13 (v1.3) — The fragments' scans
 
-What was left of "Real light" when its materials and lighting moved before v1.0 (owner,
-2026-12-13). One step before its checks, under the 3–5 rule: when written out it grows or
-joins a neighbor. Reading scans other people made is new exposure, the owner's call at its
+One step before its checks, under the 3–5 rule: when written out it grows or joins a neighbor.
+Reading scans other people made is new exposure, the owner's call at its
 proposal (`CLAUDE.md`, "Exposure").
 
 - **84 — The fragments' scans in place** (owner's idea, 2026-12-06), after the lighting so they
@@ -276,103 +263,25 @@ One line each; the feature page has the detail, the merge commit the record.
 
 ## Batch-end checks
 
-One line per batch: what came back and where it went. The detail is in each batch-end merge.
+One line per batch: what the checks found and where it went. The detail is in each batch-end
+merge (`git log --grep "Step 79"`).
 
-- **Batch 11 (step 79, 2026-12-15):** aimed at what changed since v1.0.1. Docs: the 37 changed
-  read against the code by 4 Sonnet readers, 46 points: 20 corrected (stale names after the
-  Evidence and Part Stamps renames, the cylinder's own plates entry, sizes, pages still saying
-  the Mac's choices were pending), the rest step-number history, left as batch 10 decided.
-  Fresh-eyes code review (Opus), 9 points: 5 fixed (Moments' Mars line passed over a station
-  under a month away, today's date among them; the anchor's years copied in two places; no
-  check that the published page's scripts parse, now `Web/check-site.mjs` in the CI; text fields
-  unchecked for tabs and newlines; the kept settings' length cap tested on a hand-typed plate
-  list), 2 parked under Tools in `docs/ideas.md` (the web's settings turned back into commands
-  by hand; the board count in five places), 1 into step 79b (the Moments' and Layers' rules in
-  the page), 1 not taken (the speed stops, held by `check.mjs`). Two bugs in the batch's own
-  viewer fixed first (recommended, owner OK'd). No outside review (recommended, owner OK'd). A
-  full run 714 tests in 40.8 s, so no hunt for slow tests. Renders, readouts and a movie at both
-  ends of the date range looked right; `Web/core/check.sh` all same; `Web/renderer/check.py`
-  every case within. `state.md` 305 → 302 lines (22,049 → 21,689 bytes: the Now line, three
-  rules shortened to pointers), `plan.md` 510 → 437 (batch 11's section deleted, its three
-  decisions written nowhere else moved to web-core.md, labels.md and web-viewer.md). Accuracy
-  unchanged.
-- **Batch 10 (step 74, 2026-12-14):** aimed at what changed since v1.0, as step 67 had read
-  everything (recommended, owner OK'd, 2026-12-14). Fresh-eyes code review (Opus) of the code
-  since v1.0, 10 points: 3 fixed (`core.js` refuses numbers WebAssembly would wrap; WebCore
-  refuses a wrong option count or long date before reading, which trapped the core, with a
-  refusals check in `check.mjs` shown failing on the planted fault; a parts-filter test that
-  GPU noise alone could pass), 7 moved into steps 75 and 76 (the web core's hand-kept
-  layouts and loose ends; recommended, owner OK'd, 2026-12-14). Docs: the 57 changed since v1.0 read by 4
-  Sonnet readers, 16 points: 9 corrected, 7 not taken (step numbers as history in
-  `how-it-works.md`, `testing.md`, `ASSETS.md`, `accuracy.md`, and the step-68 probe's sizes in
-  `web-core.md`, left as before). No outside review (offered before batch 11, owner,
-  2026-12-14). A full run 677 tests in 32.4 s, so no hunt for slow tests. Renders, readouts and a
-  movie at both ends of the date range looked right; `Web/core/check.sh` all same.
-  `scripts/compare-outputs.sh` v1.0 against v1.0.1: 11 of 25 outputs differ, all holding
-  lettering, labels or the Callippic scale (the manifest's changes only in lettering). `state.md`
-  303 → 298 lines (the Now lines; the batch order a pointer to this file), `plan.md` 465 → 476 (this note). Accuracy unchanged.
-- **Batch 9 (step 67, 2026-12-14):** the whole docs audited, as batch 6 had left for this step:
-  9 Sonnet readers over the README, `how-it-works.md`, `testing.md`, `howto.md`, `ASSETS.md`, the
-  changelog and all 44 feature pages; about 90 points, nearly all corrected (most of them build
-  history a stranger can't use, a dozen wrong numbers or descriptions: the dome's height, the
-  video's speed now measured, the `--connections` sample, the View tab's groups); 4 not taken
-  (old changelog sections left as they were released; a Parapegma quote that is the edition's,
-  not the translation's; "Not verified" lines kept as honest limits); 2 in shared template text,
-  noted in `docs/tweaks.md`. Fresh-eyes code review (Opus), 7 points: 2 fixed (the saved-settings
-  test now sets a non-default age; `CalendarDate`'s range start), 2 parked under Tools in
-  `docs/ideas.md` (Mechanism's defaulted options; the mean Sun by separate routes), 2 to
-  `docs/bugs.md` (a window movie ignores the single-parts filter; a record's reset rounded to
-  the second), 1 already parked ("One value for the look"). No outside review (Gemini's of
-  2026-12-13 stands). Full runs 661 tests in 28.5 to 28.9 s, so no hunt for slow tests; one
-  flaky failure (`MovieTests/windowWritesAMovieFromItsCamera`, in `docs/bugs.md`). Renders,
-  readouts and a movie at both ends of the date range looked right. `state.md` 272 → 270 lines
-  (the Now lines; the rules naming their tests left in place this time), `plan.md` 444 → 458 (this note).
-  Accuracy unchanged.
-- **Batch 8 (step 64, 2026-12-13), covering batch 7:** kept lean: the code and docs changed
-  since v0.6 read, no outside review (Gemini's of the same day was done in two light sessions).
-  Fresh-eyes code review, 8 points: 4 fixed (the shadow-map test compared with fresh maps and
-  Restore Defaults' look with a launch's, each proven on a planted fault; the maps drawn again
-  after a failed GPU buffer; the control channel's listener closed by its own thread;
-  `Finish.boards` capped), 4 parked under Tools in `docs/ideas.md` (one value for the look; the
-  Swift and Metal structs' layout; materials matched by value; lettering failing silently).
-  Docs read by 4 readers: 17 places corrected, history wording left. All 34 docs pictures
-  re-made, their recipes given `--credit off`. A full run 654 tests in 28.0 s, so no hunt for
-  slow tests. `state.md` 298 → 295 lines (the Now lines, two rules moved to their pages'
-  Decisions with their tests); `plan.md` 477 → 457 (batch 8's section). Accuracy unchanged.
-- **Batch 6 (step 54, 2026-12-13):** kept lean: only what changed since v0.5 was read (step 67 audits
-  all of it), no outside review. Fresh-eyes code review, 8 points: 3 fixed (two tests, each
-  proven on a planted fault: every drawn part has an evidence class, every exploded-view anchor
-  names a drawn part; Venus's and Mercury's disks turned with the options passed in), 3 parked
-  under Tools in `docs/ideas.md` (one list of option sets; the design lock per piece and over
-  Carman & Di Cocco's ratio), 2 not taken. Docs read by 4 readers: 6 points, all corrected (four
-  depths and sizes left from earlier steps, a spoke corner, the options' list).
-  A full run 608 tests in 25.4 s, so no hunt for slow tests. `state.md` 370 → 286 lines (the
-  batch's step lines, already in the table and on the feature pages, cut; the outside review's
-  steps moved to batch 6's text); `plan.md` 480 → 488. Accuracy unchanged. The check of
-  the corrections found 4 more, all fixed (two slips in this line, the changelog's case depth).
-- **Batch 5 (step 27k, 2026-12-10):** code review of the code since v0.4, 7 points: 5 fixed (the
-  month in Metonic cell 226 now has the edition's line breaks, with a test; one engraving width;
-  no ligatures; two stale comments), 1 parked (the bar's proportions, `docs/ideas.md`), 1 half
-  taken (license notes on two tests; IJ2019's text stays in place, "Not taken"). Docs read: an
-  outside review's 12 points applied, then 4 readers' 19 points: 17 corrected, 1 the shared
-  template's wording (under "Workflow changes to upstream" in `state.md`), 1 not taken
-  (`connections.md`'s sample without its two header lines); session history removed from 20 pages.
-  The check of the corrections found 7 more: 4 fixed, 1 already right, 2 not changed (a prompt in
-  `releases.md` not checked against Apple's tool; the v0.5 file name, right since the release). A
-  last check of the lead's own later edits found 8: 7 fixed (four lines on the dome, whose height
-  and clearance were the 354 ring's, now measured for both; a changelog "Fixes" line for things
-  never shipped; a stale tweak; this line), 1 not wrong (`state.md` was 252 lines before the trim). `state.md` 252 → 205 lines: the
-  finished batch's steps, already on their feature pages and in the table, cut.
-- **Batch 4 (step 24, 2026-12-9):** code review 6 points and one suspicion: 2 fixed, 3 to
-  `docs/bugs.md` (now step 44), 2 not taken. Docs read: 48 points, 45 corrected, then 13 more
-  from the check of the corrections. Before the checks, the owner found the case 14.5 mm too high
-  at the bottom (fixed, `CaseShapeTests`).
-- **Batch 3 (step 21, 2026-12-8):** outside review by another AI model, 11 points: 6 fixed with
-  tests, 3 decided by the owner (the lunar ring named by the civil calendar; the eccentre stays on
-  b1; the planets' sky test became step 21b), 2 parked. Docs read: 30 points, 29 corrected, then 4
-  more.
-- **Batch 2 (step 14, 2026-12-8):** code review 7 points: 5 fixed with tests, 1 half fixed, 1 to
-  `docs/bugs.md` (fixed in step 21). Docs read: 28 points, 26 corrected, then 5 more.
-- **Part 1 (step 9b, 2026-12-7):** code review 6 points: 4 fixed with tests, 2 built in step 10.
-  Docs read: 24 points, 20 corrected. Part 1's "done when" list audited, every condition held by a
-  test or a run.
+- **Batch 11 (step 79, 2026-12-15):** docs 46 points (20 corrected); code review 9 (5 fixed, 2
+  parked under Tools in `docs/ideas.md`, 1 into step 79b, 1 not taken); 714 tests in 40.8 s.
+- **Batch 10 (step 74, 2026-12-14):** code review 10 points (3 fixed, 7 into steps 75–76); docs
+  16 (9 corrected); 677 tests in 32.4 s.
+- **Batch 9 (step 67, 2026-12-14):** whole docs audited, about 90 points, nearly all corrected;
+  code review 7 (2 fixed, 2 parked, 2 to `docs/bugs.md`); 661 tests in 28.5 s.
+- **Batch 8 (step 64, 2026-12-13), covering batch 7:** code review 8 points (4 fixed, 4 parked);
+  docs 17 corrected; 654 tests in 28.0 s.
+- **Batch 6 (step 54, 2026-12-13):** code review 8 points (3 fixed, 3 parked, 2 not taken); docs
+  6 corrected; 608 tests in 25.4 s.
+- **Batch 5 (step 27k, 2026-12-10):** code review 7 points (5 fixed); docs an outside review's 12
+  plus 19 more, nearly all corrected.
+- **Batch 4 (step 24, 2026-12-9):** code review 6 points (2 fixed, 3 to bugs); docs 48 (45
+  corrected); the case found 14.5 mm too high and fixed.
+- **Batch 3 (step 21, 2026-12-8):** outside review 11 points (6 fixed, 3 decided by the owner, 2
+  parked); docs 30 (29 corrected).
+- **Batch 2 (step 14, 2026-12-8):** code review 7 points (5 fixed); docs 28 (26 corrected).
+- **Part 1 (step 9b, 2026-12-7):** code review 6 points (4 fixed, 2 built in step 10); docs 24
+  (20 corrected); Part 1's "done when" list audited.

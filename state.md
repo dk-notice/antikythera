@@ -85,7 +85,7 @@ Only what a step in any area must respect, one line each, with who decided and w
   - Arbor and dial positions: measured where the evidence is clear, chosen where not, each marked
     (step 3).
   - Plates: each can be shown or hidden, to see the gearing.
-- Batch order: `docs/plan.md`, "Order" (owner, 2026-12-08 to 2026-12-14).
+- Batch order: `docs/plan.md`, "Order" (owner, 2026-12-08 to 2026-12-16).
 - License: MIT for the code; the inscription translations' CC BY 4.0 and CC BY-NC 4.0 stated
   as exceptions in `LICENSE`, the About panel and the README (recommended, owner OK'd, 2026-12-13).
 - Fidelity's bar (owner, 2026-12-12): no blatant errors, then lock the design. Locked: a
