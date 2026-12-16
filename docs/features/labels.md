@@ -46,7 +46,8 @@ a few millimeters of face with the pointer passing through them, have no label.
 
 ## How to use it
 
-- In the window: View → Labels (⌥⌘L), or the Settings panel's Labels group. Kept between
+- In the window: View → Part Stamps (⌥⌘L), or the Settings panel's Part stamps group (the
+  window's name for them since step 78, as the web viewer's; the command stays `labels`). Kept between
   launches. Zoom in to read the gears': their letters are 0.6 to 1 mm tall; the plates' are up to
   3 mm.
 - `scripts/control.sh labels on` (or `off`) for a window started with `--control`.

@@ -50,7 +50,7 @@ struct SettingsPanel: View {
     private var viewTab: some View {
         Form {
             Section {
-                Picker("Colors", selection: Binding(get: { viewer.evidence.colors }, set: { run(.colors($0)) })) {
+                Picker("Evidence", selection: Binding(get: { viewer.evidence.colors }, set: { run(.colors($0)) })) {
                     ForEach(EvidenceView.Colors.allCases, id: \.self) { colors in
                         Text(colors.label).tag(colors)
                     }
@@ -60,7 +60,7 @@ struct SettingsPanel: View {
                 Toggle("Hide hypothetical parts", isOn: Binding(get: { viewer.evidence.hidesHypothetical },
                                                                 set: { run(.hypothetical(!$0)) }))
             } header: {
-                Text("Colors")
+                Text("Evidence")
             } footer: {
                 note("Bronze: every part in bronze, as the machine might have looked new, with the letters the editors restore in the long inscriptions. Mark Hypothetical: hypothetical parts pale, and the inferred parts too, even with the hypothetical ones hidden. By Evidence: bronze survives in the fragments, blue is lost but reconstructed from the evidence, pale is hypothetical. Hiding the hypothetical parts leaves only what the evidence supports.")
             }
@@ -87,11 +87,11 @@ struct SettingsPanel: View {
                 note("Only the parts that turn one pointer or ring, from the crank, everything else hidden. On the command line, --train <output> prints the same train with each part's teeth and turns.")
             }
             Section {
-                Toggle("Labels", isOn: Binding(get: { viewer.labels }, set: { run(.labels($0)) }))
+                Toggle("Part stamps", isOn: Binding(get: { viewer.labels }, set: { run(.labels($0)) }))
             } header: {
-                Text("Labels")
+                Text("Part stamps")
             } footer: {
-                note("Stamps each gear's name, teeth and source round its rim, a modern mark: its fragment if it survives, recon. if lost but needed by the surviving gears, hyp. if hypothetical; and each plate's and bracket's name and source. Zoom in to read them.")
+                note("Each gear's name, teeth and source engraved round its rim, a modern maker's mark, not an ancient one: its fragment if it survives, recon. if lost but needed by the surviving gears, hyp. if hypothetical; and each plate's and bracket's name and source. Zoom in to read them.")
             }
             Section {
                 Picker("Dials' words", selection: Binding(get: { viewer.lettering }, set: { run(.lettering($0)) })) {

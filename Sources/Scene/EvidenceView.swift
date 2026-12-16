@@ -133,7 +133,7 @@ public struct EvidenceView: Equatable, Sendable {
     /// marks what is hypothetical.
     public var legend: String {
         switch (colors, hidesHypothetical) {
-        case (.marked, false): "Pale and gray parts: hypothetical or inferred (View → Colors → By Evidence tells them apart)"
+        case (.marked, false): "Pale and gray parts: hypothetical or inferred (By Evidence tells them apart)"
         // Hidden, Mark Hypothetical still draws the inferred parts (m3, n1, n3, the Strap, the
         // Circular Plate, the Date tube) pale; every gray part is hypothetical, so none is left.
         case (.marked, true): "Pale parts: inferred, not hypothetical (By Evidence shows them blue) · Hypothetical parts hidden"

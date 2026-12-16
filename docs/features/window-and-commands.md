@@ -66,8 +66,8 @@ itself (step 55). Every item runs the command beside it.
 | Menu | Items | Commands |
 |---|---|---|
 | View | Front (⌘1), Back (⌘2), Side (⌘3) | `view front\|back\|side` |
-| View | Colors: Bronze, Mark Hypothetical, By Evidence; Hypothetical Parts: Show, Hide ([evidence-view.md](evidence-view.md)) | `colors bronze\|marked\|evidence`, `hypothetical shown\|hidden` |
-| View | Plates, Show Train, Labels (⌥⌘L), English Lettering, Ambient Occlusion, Shadows ([lighting.md](lighting.md)), Finishes ([finishes.md](finishes.md)), Age: Freshly Polished, Lightly Toned, Used ([age.md](age.md)) | `plates …`, `train …`, `labels on\|off`, `lettering greek\|english`, `occlusion on\|off`, `shadows on\|off`, `finishes on\|off`, `age polished\|toned\|used` |
+| View | Evidence: Bronze, Mark Hypothetical, By Evidence; Hypothetical Parts: Show, Hide ([evidence-view.md](evidence-view.md)) | `colors bronze\|marked\|evidence`, `hypothetical shown\|hidden` |
+| View | Plates, Show Train, Part Stamps (⌥⌘L), English Lettering, Ambient Occlusion, Shadows ([lighting.md](lighting.md)), Finishes ([finishes.md](finishes.md)), Age: Freshly Polished, Lightly Toned, Used ([age.md](age.md)) | `plates …`, `train …`, `labels on\|off`, `lettering greek\|english`, `occlusion on\|off`, `shadows on\|off`, `finishes on\|off`, `age polished\|toned\|used` |
 | View | Exploded View (⌥⌘X), Cutaway (⌥⌘K), the cut last picked (half at first) | `explode 1\|0`, `cutaway <last kind>\|off` |
 | View | Show Settings (⌃⌘I), Hide Control Bar (⌥⌘B) | none |
 | Mechanism | Now, Epoch | `now`, `epoch` |
@@ -101,10 +101,10 @@ names any alternative in use in orange ("In use: 354 ring, re-anchored"), so non
 | Group | Choices | Command |
 |---|---|---|
 | *View tab:* | | |
-| Colors | Bronze, Mark Hypothetical, By Evidence; Hide hypothetical parts ([evidence-view.md](evidence-view.md)) | `colors bronze\|marked\|evidence`, `hypothetical shown\|hidden` |
+| Evidence | Bronze, Mark Hypothetical, By Evidence; Hide hypothetical parts ([evidence-view.md](evidence-view.md)) | `colors bronze\|marked\|evidence`, `hypothetical shown\|hidden` |
 | Show | Front plate, Back plate, Circular Plate, Ring display, Main Plate, Case, Front Cover, Back Cover, Earth's dome, Moon phase cylinder; which are shown by default: [back-gearing-3d.md](back-gearing-3d.md#decisions) | `plates …` |
 | One train | All parts, or one output's train ([one-train.md](one-train.md)); not kept between launches | `train <output>\|all` |
-| Labels | Gear, plate and bracket labels ([labels.md](labels.md)) | `labels on\|off` |
+| Part stamps | Gear, plate and bracket labels ([labels.md](labels.md)) | `labels on\|off` |
 | Lettering | The dials' words and the four long inscriptions in Greek or English ([english-lettering.md](english-lettering.md)) | `lettering greek\|english` |
 | Light | Ambient occlusion, Shadows and Finishes, all on by default ([lighting.md](lighting.md), [finishes.md](finishes.md)); Age, Used by default ([age.md](age.md)) | `occlusion on\|off`, `shadows on\|off`, `finishes on\|off`, `age polished\|toned\|used` |
 | Exploded view | A slider from Assembled to Exploded ([exploded-view.md](exploded-view.md)); not kept between launches | `explode <0 to 1>` |

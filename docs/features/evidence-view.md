@@ -9,7 +9,7 @@ colors, one of three looks, and whether the hypothetical parts are shown.
   the rest bronze, the inscriptions as they survive. Every hypothetical part is pale, those with
   colors of their own too: the planets' stones, the golden Sun and its rays, and the crank's
   cedar knob (owner, 2026-12-15). The phase sphere, reconstructed, keeps its silver and black. The window's corner reads "Pale and gray
-  parts: hypothetical or inferred (View → Colors → By Evidence tells them apart)". With the hypothetical parts hidden, the
+  parts: hypothetical or inferred (By Evidence tells them apart)". With the hypothetical parts hidden, the
   window's corner says the pale parts left are inferred, not hypothetical.
 - **Bronze**, the default, draws every metal part in bronze (the pins iron), the machine as it might have looked new, and adds the
   letters the editors restore in the four long inscriptions, as a complete machine had them. Only
@@ -78,8 +78,10 @@ middle and scaled to 800 × 600.)
 
 ## How to use it
 
-- In the window: View → Colors (Bronze, Mark Hypothetical, By Evidence) and View → Hypothetical
-  Parts (Show, Hide), or the Colors group in the Settings panel's View tab. The label in the
+- In the window: View → Evidence (Bronze, Mark Hypothetical, By Evidence; "Colors" until step
+  78, the command still `colors`) and View → Hypothetical Parts (Show, Hide), or the Evidence
+  group in the Settings panel's View tab. On the web: the Views drawer's Evidence
+  ([web-viewer.md](web-viewer.md)). The label in the
   corner gives the key.
 - The command line, for the window, `--render` and `--video`: `--colors bronze|marked|evidence`
   and `--hypothetical shown|hidden`.
@@ -178,7 +180,7 @@ are "Saros fiducial marks, reconstructed" [J2020 §2] (step 37).
 - In Scene: each part a `ScenePart`, named where it is drawn (`MechanismScene`, `FrontDial`,
   `FrontGearTrains`, `CircularPlate`, `CrankParts`, `BackDialPointers`); the looks, hiding,
   recoloring and legend in `EvidenceView`; `Material.blueSteel` and `darkBlueSteel`.
-- In App: View → Colors in `ColorsChoice`, View → Hypothetical Parts in the View menu
+- In App: View → Evidence in `ColorsChoice`, View → Hypothetical Parts in the View menu
   (`AntikytheraApp`), the panel's group in `SettingsPanel`.
 
 - Tests: `EvidenceTests` (the surviving and reconstructed gears, the named parts' classes,
