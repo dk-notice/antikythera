@@ -11,8 +11,8 @@ web viewer's layout and words ([web-viewer.md](web-viewer.md), step 79c):
   Evidence's three colors as swatches; under the manual reset or leap step, a warning when a
   pointer waits for its reset or a ring is off; while one train is shown, a pill naming it, whose
   ✕ shows every part again.
-- **Top right:** Views, Settings and Export Video. Views and Settings each open their drawer
-  down the window's right side (below); Export Video opens File → Export Video's sheet
+- **Top right:** Guide, Views, Settings and Export Video. Guide, Views and Settings each open
+  their drawer down the window's right side (below); Export Video opens File → Export Video's sheet
   ([video.md](video.md)).
 - **Bottom left:** Front, Back, Side, ¾ (three-quarter), Explode, Greek | English.
 - **Bottom center:** the time bar (below): Live, the date with its steps, Play/Pause, the crank
@@ -30,7 +30,7 @@ the dial text, the Layers presets and the plates one by one, the evidence look, 
 train, the part stamps, and the Mac's own finishes and age. **Settings** holds the
 reconstruction options, Display (shadows and ambient occlusion), then folded the calibration and
 resets with the switch for b1's angle, About and credits, and Restore Defaults. The View menu has
-the same view settings, and the Mechanism menu the date and the machine's own actions (below). What is chosen there, but for one train, the exploded
+the same view settings, and the Mechanism menu the date and the machine's own actions (below). What is chosen there, but for the guide, one train, the exploded
 view and the cutaway, is kept for the next launch (below, "Saved settings").
 Everything it does can also be done without the window, or sent to a running window:
 
@@ -44,6 +44,8 @@ Everything it does can also be done without the window, or sent to a running win
 - `--connections` prints what drives and holds every drawn part ([connections.md](connections.md));
 - `--train <output>` prints one output's train, or with `--render` or `--video` draws only it
   ([one-train.md](one-train.md));
+- `--guide <card>` with `--render` or `--video` spotlights one dial as the Guide drawer does, and
+  turns to its face ([guide-mode.md](guide-mode.md));
 - `--parts "hide <names>"` with `--render` or `--video` leaves single parts out of the picture or movie, or with `only` draws only them: a
   debugging aid, with a `parts` command for a running window but no control in it
   ([single-parts.md](single-parts.md));
@@ -53,7 +55,7 @@ Everything it does can also be done without the window, or sent to a running win
 - `--control` makes the window listen for commands on a local socket, which `scripts/control.sh`
   sends.
 
-Every drawer choice but one train, Explode and the cutaway (below) is also a command-line option and a control-channel command
+Every drawer choice but the guide, one train, Explode and the cutaway (below) is also a command-line option and a control-channel command
 of the same name (`--dragon-hand off`, `dragon-hand off`), and each feature's page gives its
 own. The window also takes `--date`, `--view front|back|side|three-quarter`, `--run <days a second>` (at most
 3652.5, ten years a second, either way), `--views` or `--settings` (that drawer open), `--b1 on` (b1's angle on the readings card), `--no-bar` (the bar
@@ -92,7 +94,7 @@ itself (step 55). Every item runs the command beside it.
 | View | Evidence: Bronze, Mark Hypothetical, By Evidence; Hypothetical Parts: Show, Hide ([evidence-view.md](evidence-view.md)) | `colors bronze\|marked\|evidence`, `hypothetical shown\|hidden` |
 | View | Plates, Show Train, Part Stamps (⌥⌘L), English Lettering, Ambient Occlusion, Shadows ([lighting.md](lighting.md)), Finishes ([finishes.md](finishes.md)), Age: Freshly Polished, Lightly Toned, Used ([age.md](age.md)) | `plates …`, `train …`, `labels on\|off`, `lettering greek\|english`, `occlusion on\|off`, `shadows on\|off`, `finishes on\|off`, `age polished\|toned\|used` |
 | View | Exploded View (⌥⌘X), Cutaway (⌥⌘K), the cut last picked (half at first) | `explode 1\|0`, `cutaway <last kind>\|off` |
-| View | Show Views (⌃⌘V), Show Settings (⌃⌘I), Hide Control Bar (⌥⌘B) | none |
+| View | Show Guide (⌃⌘G), Show Views (⌃⌘V), Show Settings (⌃⌘I), Hide Control Bar (⌥⌘B) | none |
 | Mechanism | Now, Epoch | `now`, `epoch` |
 | Mechanism | Day, Month and Year Back and Forward | `step ±1 day\|month\|year` |
 | Mechanism | Run or Stop, at the last speed | `run <last speed>`, `stop` |
@@ -132,8 +134,10 @@ saying why. Nothing a line changes is kept for the next launch.
 
 ### The drawers
 
-Both follow the web's drawers in order and words (step 79d); every control runs the command
-beside it, and each section ends with a plain line saying what it does.
+Views and Settings follow the web's drawers in order and words (step 79d); every control runs the
+command beside it, and each section ends with a plain line saying what it does. The Guide drawer
+(step 80a) lists a card for each dial and shows the one picked ([guide-mode.md](guide-mode.md));
+each card runs `guide <card>`, and closing the drawer runs `guide off`.
 
 | Drawer, section | Choices | Command |
 |---|---|---|

@@ -1,0 +1,115 @@
+# Guide mode
+
+## What it does
+
+A card for each dial, front and back, plus General help. Picking a card:
+
+- **spotlights its dial:** its scale and markings, the train that turns its pointer (from the
+  crank), and the plate it is engraved on keep their colors; the plate's other engraving fades
+  into the plate; everything else is drawn dark;
+- **turns the view** to the dial's face, front or back;
+- **shows a short paragraph** on what the dial is and how it was read, then the dial's live
+  reading, which follows the date as it moves.
+
+The cards: Calendar ring, Zodiac, Sun and Date pointer, Moon, Planets (hypothetical) and
+Parapegma on the front; Metonic, Saros, Games, Callippic (hypothetical) and Exeligmos dials on
+the back; General help, which spotlights nothing.
+
+The Mac app has it from step 80a; the web viewer gets it in 80b ([plan.md](../plan.md)).
+
+## How to use it
+
+- **In the window:** Guide at the top right (or View → Show Guide, ⌃⌘G) opens the Guide drawer.
+  Pick a card; pick it again to turn the guide off, as does closing the drawer or opening
+  another. Not kept between launches.
+- **Over the control channel:** `scripts/control.sh guide saros` replies with the card and its
+  reading, and opens the drawer with it; `guide off` turns the spotlight off.
+- **Pictures and movies:** `--render out.png --guide saros`, `--video … --guide moon`. The
+  picture turns to the card's face unless `--view` is given, and its record keeps `--guide`.
+
+```
+$ scripts/control.sh guide saros
+Saros dial
+
+The big spiral at the bottom of the back: 223 months, about 18 years, after which eclipses repeat. …
+
+Cell 160 of 223
+Next eclipse: Lunar, AD 2026 Dec 31
+```
+
+The card names: `help`, `calendar`, `zodiac`, `sun`, `moon`, `planets`, `parapegma`, `metonic`,
+`saros`, `games`, `callippic`, `exeligmos`.
+
+## How it works
+
+- **The text is data:** `Sources/AntikytheraApp/Resources/guide.md`, one `## ` heading per card
+  with its title exactly as the app gives it, read at launch from the app's bundle by our own
+  small reader (`GuideText`, in Mechanism: paragraphs only). Edit the file to change a card;
+  a misspelt heading fails `GuideCardTests`.
+- **What a card lights** is Mechanism's (`GuideCard.spotlit`), by `Connections` names, so the web
+  can share it: the dial's scale, markings and inscriptions, the trains of the pointers that
+  read it (`Trains.drawn`, as One train draws them), and the plate it is engraved on (the Dial
+  Plate or the Back Plate). The Sun, Moon and Planets cards light the zodiac too, as their
+  pointers are read against it.
+- **How it is drawn** is Scene's (`Spotlight`), after the look (`EvidenceView`) has colored each
+  part: lit parts as they are; engraving fixed to the card's plate takes the plate's own color, so
+  it fades into it; every other part keeps a twentieth of its color and turns rougher. A dial is
+  dark lines on a plate, so darkening the plate would hide the card's own scale, and darkening
+  the other scales' lines would make them stand out more, not less. Dimmed parts are solid: they
+  still cover what is behind them. Which parts a card lights is worked out once per card and
+  options (`MechanismScene.spotlit`), not every frame.
+- **The readings** are the readings card's (`Readings`), with the calendar's day, the Moon's
+  sign, each planet's sign, the Callippic period and the Exeligmos sector added for the cards
+  (`GuideCard.reading`).
+
+![The Saros card from the back: the Saros dial lit, the Metonic spiral's lines faded into the
+Back Plate, the Metonic pointer and the case dark](guide-mode.png)
+
+(`--render guide-mode.png --date 2026-12-15 --guide saros --size 900x600 --credit off`.)
+
+## Files
+
+The cards, what each lights and reads, `GuideCard`, and the file's reader, `GuideText`, in
+Mechanism; the dimming, `Spotlight`, and its cache, `MechanismScene.spotlit`, in Scene; in the
+App, the cards file, `GuideFile` (reading it from the bundle), the drawer, `GuideDrawer`, and the
+`guide` command and `--guide` option through `ControlCommand`, `Viewer` and `LaunchOptions`.
+`scripts/make-app.sh` copies the bundle that holds the cards file into the app.
+
+Tests: `GuideCardTests` (the cards file, the reader, each card lighting its own dial),
+`SpotlightTests` (lit, faded and dimmed parts, nothing moved), `GuideCommandTests` (the command,
+the drawer turning it off, `--guide`, the bundled file), and `ReadingsTests` for the new readings.
+
+## Known limits
+
+- The back dials' inscriptions are one part, so the Metonic, Games and Exeligmos cards light all
+  of them: the Games card shows the Metonic months' names lit too.
+- A card lights its pointer's whole train from the crank, so the crank's knob and b1 are lit with
+  every card but Zodiac and General help.
+- Dimmed parts aren't see-through: from the front, the Dial Plate and the rings cover the gears
+  a card lights. See-through parts are step 82 ([plan.md](../plan.md)).
+- The Parapegma card reads the Sun's sign and degree, not which index letter it is at: that
+  lookup is step 80c.
+- The drawer itself is checked by hand (computer use on the window), not by a test: the tests
+  drive the commands it sends.
+- The cards' wording is this project's own, checked against `docs/research.md`, not reviewed by
+  a specialist.
+
+## Decisions
+
+- **A card per dial, its text in one Markdown file the app loads** (owner, 2026-12-08, the plan's
+  step 80), in our own words: Bruno et al.'s help menus [BRU2020] and [AUTH2019] are models for
+  tone, not sources to copy.
+- **Dimmed, not hidden, and not see-through** (recommended, owner OK'd, 2026-12-15, step 80a):
+  hiding the rest is One train's job; see-through is step 82's.
+- **The back dial scales split by dial** (owner, 2026-12-15, step 80a), so a back card lights its
+  own scale alone ([design-lock.md](design-lock.md#decisions)).
+- **The dial's plate stays lit and its other engraving fades into it** (step 80a): with the plate
+  dimmed, the card's own scale vanished into it; with the other scales dimmed, their lines stood
+  out darker than the card's. Seen in renders of the Saros and Moon cards.
+- **A twentieth of a dimmed part's color** (step 80a): a fifth left the Back Plate only a little
+  darker than lit, by eye.
+- **Closing the drawer turns the guide off** (step 80a): a spotlight with no card on screen would
+  leave the machine dimmed for no reason the window shows. The guide isn't kept between launches,
+  as One train isn't.
+- **The rising of Sirius isn't a Moment** (recommended, owner OK'd, 2026-12-15): its index letter
+  Ξ doesn't survive on the zodiac ([ideas.md](../ideas.md)).
