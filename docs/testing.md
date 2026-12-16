@@ -115,7 +115,8 @@ doesn't cover, so a change there is checked another way.
   `LunarRingTests`, `DragonHandTests`, `FrontDialTests`); the ring marks where the motion puts
   them (`SynodicScaleTests`, `AgeOfTheMoonScaleTests`); F2014's 51 glyphs and every surviving one
   (`EclipseGlyphsTests`); the web's Moments land on the minute the dial shows their event (the
-  sphere full or new, the Games dial entering year 1, the Mars pointer turning back), the
+  sphere full or new, the Games dial entering year 1), the Mars pointer turning back within days
+  of its moment, the
   eclipses on the readings card's glyph days, none past the latest date or with the Saros
   pointer stopped (`NotableMomentTests`).
 - **Against the sky, two-sided** (the model must be wrong in its published ways, not more and not

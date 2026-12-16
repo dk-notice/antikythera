@@ -132,7 +132,7 @@ readout, the number of parts and meshes, and how long the scene took to build.
     given a date take them (`wc_readout`, `wc_parts`); the moment shown is drawn with the
     settings the core holds (below). `core.js` first
     refuses anything but a whole 32-bit number, since WebAssembly would wrap it into one, and
-    WebCore refuses a wrong count of options or a date over 64 bytes before reading them. The plates shown are
+    WebCore refuses a wrong count of options, or a date or a moment's name over 64 bytes, before reading them; `wc_moments` answers a line a moment: its command word, title and day (or why there is none), tab-separated. The plates shown are
     one bit each.
 - **The Views drawer's choices are the page's** (`ShownView`, step 78): the look, hidden
   hypotheticals, one train (by its place in `Trains.Output.allCases`, or -1) and the stamps cross

@@ -166,7 +166,7 @@
     #strip, #dock, #face-toggle, #time-button, #views-dock { display: none; }
 
     /* A desktop too narrow for the three bottom groups on one line: the side ones step up. */
-    @media (max-width: 1240px) and (min-width: 601px), (max-width: 1240px) and (orientation: landscape) {
+    @media (max-width: 1440px) and (min-width: 601px), (max-width: 1440px) and (orientation: landscape) {
         #view-controls, #readings { bottom: 76px; }
         #date-popover { bottom: 70px; }
     }
@@ -1055,7 +1055,7 @@ document.addEventListener('pointerdown', event => {
     if (!$('date-popover').hidden && !event.target.closest('#date-popover, #date-button')) setPopover(false);
 }, true);
 
-// Moments (docs/plan.md, step 78b): each sets the date, the face and, for two, a run. The next
+// Moments (step 78b, web-viewer.md's Decisions): each sets the date, the face and, for two, a run. The next
 // full moon and the rest are found by the core from the date shown, so a second click goes to
 // the one after; 205 BC also sets the time Faithful, the gearing's own start (owner, 2026-12-15);
 // Today re-anchors to now if re-anchored, as a first visit opens.
