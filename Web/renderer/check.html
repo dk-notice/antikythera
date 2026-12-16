@@ -91,7 +91,12 @@ async function check() {
         // The ring (code 3) and the Dragon Hand (code 5) as the case says, the rest standard.
         const options = STANDARD_OPTIONS.map((code, i) =>
             i === 3 ? (c.ring ?? 365) : i === 5 ? ((c.dragonHand ?? true) ? 1 : 0) : code);
-        const { parts, meshCount, leftOff } = core.parts(c.date, { age: c.age, options });
+        // A guide card's spotlight (step 80b) comes only with the parts shown, at the core's
+        // moment and settings: the standard ones, which the guide's cases keep.
+        if (c.guide && options.some((code, i) => code !== STANDARD_OPTIONS[i])) throw new Error(`${c.name}: a guide case keeps the standard options`);
+        if (c.guide) core.show(c.date);
+        const { parts, meshCount, leftOff } = c.guide ? core.shownParts({ age: c.age, guide: c.guide })
+                                                      : core.parts(c.date, { age: c.age, options });
         if (leftOff.length) throw new Error(`lettering left off: ${leftOff.join('; ')}`);
         renderer.catchUp(core, meshCount);
         const lit = c.light === 'on';
