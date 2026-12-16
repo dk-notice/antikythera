@@ -175,9 +175,7 @@ its page's Decisions (`docs/features/`); read the page before changing that feat
   ([export-credit.md](docs/features/export-credit.md)), and a new departure from the 2021 model
   gets a line in `ReconstructionCredit.departures`.
 - Guide cards name their parts (`GuideCard.lit`): a renamed part leaves its spotlight unseen;
-  a new engraved part goes in `Connections.markings` (`guide-mode.md`). The web publishes the
-  Mac's cards file through its link (`Web/guide.md`); a new card goes in `core.js`'s
-  `GUIDE_CARDS` too (`CoreLayoutTests`).
+  a new engraved part goes in `Connections.markings` (`guide-mode.md`).
 - Every reconstruction switch is a field of `ReconstructionOptions`, passed in with the moment
   (`PointerResetTests`, `CalendarRingTests`, `MoonPhaseTests`), with a group in the Settings
   drawer (`SettingsDrawerTests`); a new option that changes which parts are drawn goes in

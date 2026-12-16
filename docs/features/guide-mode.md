@@ -156,6 +156,9 @@ draws the Saros card against the Mac's `--render --guide saros`.
 - **Closing the drawer turns the guide off** (step 80a): a spotlight with no card on screen would
   leave the machine dimmed for no reason the window shows. The guide isn't kept between launches,
   as One train isn't.
+- **One cards file for both apps** (step 80b): the site publishes the Mac's `guide.md` through
+  its link, `Web/guide.md`, never a copy. A new card also goes in `core.js`'s `GUIDE_CARDS`,
+  or `CoreLayoutTests` fails.
 - **Cards light parts by name** (step 80a): a part renamed in `Connections` drops out of the
   card that names it, unseen. A new card or title changes `GuideCard` and `guide.md` together
   (`GuideCardTests`).
