@@ -27,8 +27,8 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Batch 11, the web version: 75a to 78c done; next 79 (batch end, v1.1). 77a to 78b
-  unchecked in Safari and on an iPhone (web-viewer.md, Known limits).
+- Batch 11, the web version: 75a to 78c done; next 79 (batch end). 77a to 78b
+  unchecked in Safari and on an iPhone (web-viewer.md's limits).
 
 ## Decisions that steer future work
 
@@ -111,7 +111,7 @@ its page's Decisions (`docs/features/`); read the page before changing that feat
   (`Cutaway.text`).
 - Dates run from 4713 BC to the end of AD 999,999 (`CalendarDate.latestYear`, `ShownDates`, held by the Mac's
   window and the web viewer alike); a run's moments are on the millisecond, a crank's on `Crank.momentGrid`
-  and a found moment's (`NotableMoment`) on the whole minute.
+  and a `NotableMoment` on the minute.
   A new way of moving the date keeps its moments in range and on a fixed grid: Mechanism's
   128-bit fractions trap on overflow, and a moment ~10⁵ times finer than the crank's grid is the
   finest tested (`FractionTests/fineMomentsAtTheEndOfTheRangeDontOverflow`,
