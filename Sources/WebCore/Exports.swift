@@ -220,6 +220,24 @@ public func wcEpoch() -> Int32 {
     moving { shown in shown.epoch() }
 }
 
+/// The next notable moment after the one shown (`moment full-moon`), with the settings held.
+@_expose(wasm, "wc_moment")
+@_cdecl("wc_moment")
+public func wcMoment(_ name: UnsafeRawPointer?, _ nameLength: Int32) -> Int32 {
+    moving { shown throws(Refusal) in
+        guard nameLength <= 64 else { throw Refusal("a moment's name is at most 64 bytes, not \(nameLength)") }
+        try shown.notable(Handoff.text(at: name, length: nameLength), options: Shown.settings.options)
+    }
+}
+
+/// Each notable moment after the one shown, with the settings held: one line each, its command
+/// word, title and day (or why there is none), tab-separated.
+@_expose(wasm, "wc_moments")
+@_cdecl("wc_moments")
+public func wcMoments() -> Int32 {
+    answering { Handoff.answer(Shown.moment.notables(options: Shown.settings.options)) }
+}
+
 /// The page's clock, in milliseconds since 1970 (`Date.now()`).
 @_expose(wasm, "wc_now")
 @_cdecl("wc_now")

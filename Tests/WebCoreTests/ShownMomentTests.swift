@@ -99,4 +99,24 @@ import Testing
         #expect(Double(lines[3]) == Crank.angle(at: Epoch.moment))
         #expect(lines[4] == "1")
     }
+
+    /// A notable moment moves to what `NotableMoment` finds with the settings given, and its list
+    /// names each event's day; an unknown name, or none to be found, leaves the date.
+    @Test func notableMomentsMoveAsMechanismFindsThem() throws {
+        let start = CalendarDate("2026-12-15")!.moment
+        var shown = ShownMoment(start)
+        try shown.notable("lunar-eclipse", options: .standard)
+        #expect(shown.moment == NotableMoment.lunarEclipse.next(after: start))
+        #expect(shown.notables(options: .standard).split(separator: "\n").count == NotableMoment.allCases.count)
+        let marsLine = ShownMoment(start).notables(options: .standard).split(separator: "\n").first { $0.hasPrefix("mars-retrograde\t") }
+        let mars = try #require(NotableMoment.marsRetrograde.next(after: start)).adding(days: Fraction(30))
+        #expect(marsLine == "mars-retrograde\tMars turns retrograde\t\(Readings.day(mars))")
+        let before = shown.moment
+        #expect(throws: Refusal.self) { try shown.notable("sirius", options: .standard) }
+        let stopped = ReconstructionOptions(pointerReset: .manual(lastReset: Epoch.moment))
+        #expect { try shown.notable("solar-eclipse", options: stopped) } throws: {
+            ($0 as? Refusal)?.reason == "None until the pointer is reset"
+        }
+        #expect(shown.moment == before)
+    }
 }
