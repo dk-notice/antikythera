@@ -56,7 +56,7 @@ worth keeping goes in the feature page's "Decisions".
   light (above) about halves a visit; or deploy to Cloudflare Pages (free, no bandwidth limit)
   from the same CI. Neither needed now.
 
-- **Reading a cover on its own** (step 25c; moved from the tweaks, 2026-12-16): the Back Cover
+- **Reading a cover on its own** (step 25c): the Back Cover
   Inscription faces the back plate, so from the front the gearing hides part of it, and from the
   back it can't be seen ([back-cover-inscription.md](features/back-cover-inscription.md)). A flat
   drawing of a cover's inscribed face (`--layout --face back-cover`, as the back face's) would let
@@ -195,5 +195,5 @@ so they aren't raised again without a new reason.
 - **Switchable reconstructions:** adds parts to the locked design; only the 2021 front has an open gear table (owner, 2026-12-12).
 - **Uneven zodiac as a setting** [ECT2010; CE2019]: changes the locked markings (owner, 2026-12-12).
 - **IJ2019's index rows and glyph scheme as an alternative:** the design is locked ([back-plate-inscription.md](features/back-plate-inscription.md); owner, 2026-12-09 and 2026-12-12).
-- **Steps 82, 86, 89, 91 and ray tracing:** see-through parts, the camera timeline, the true-sky overlay, location aids; plans in commit ee2a8df (owner, 2026-12-16).
-- **Restored zodiac index letters, more letter forms, reversed-Z depth, web video:** dropped at the plan review (owner, 2026-12-16).
+- **Steps 82, 86, 89, 91 and ray tracing:** see-through parts, the camera timeline, the true-sky overlay, location aids; the plan narrowed to what matters (owner, 2026-12-16; plans in ee2a8df).
+- **Restored zodiac index letters, more letter forms, reversed-Z depth, web video:** small gains, dropped to narrow the plan (owner, 2026-12-16).
