@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-16 (step 80a done)
+Updated: 2026-12-16 (step 80b done)
 
 Last workflow retro: 2026-12-14.
 
@@ -27,7 +27,7 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Batch 12 (Explained): 79b to 80a done. Next: 80b, guide mode on the web.
+- Batch 12 (Explained): 79b to 80b done. Next: 80c, the readout following the index letters.
 
 ## Decisions that steer future work
 
@@ -175,7 +175,9 @@ its page's Decisions (`docs/features/`); read the page before changing that feat
   ([export-credit.md](docs/features/export-credit.md)), and a new departure from the 2021 model
   gets a line in `ReconstructionCredit.departures`.
 - Guide cards name their parts (`GuideCard.lit`): a renamed part leaves its spotlight unseen;
-  a new engraved part goes in `Connections.markings` (`guide-mode.md`).
+  a new engraved part goes in `Connections.markings` (`guide-mode.md`). The web publishes the
+  Mac's cards file through its link (`Web/guide.md`); a new card goes in `core.js`'s
+  `GUIDE_CARDS` too (`CoreLayoutTests`).
 - Every reconstruction switch is a field of `ReconstructionOptions`, passed in with the moment
   (`PointerResetTests`, `CalendarRingTests`, `MoonPhaseTests`), with a group in the Settings
   drawer (`SettingsDrawerTests`); a new option that changes which parts are drawn goes in
