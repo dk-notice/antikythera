@@ -30,8 +30,15 @@ default look: all bronze, the inscriptions' restored letters drawn
   and Restore Defaults. The words are the Mac's Settings panel's, from Mechanism (`Setting`,
   `Credits`). The browser keeps every choice for the next visit, as the Mac keeps its panel's.
 - **Bottom left:** Front | Back, Explode, Greek | English. No Side button: orbit to it.
-- **Bottom center:** the time bar: Live, the date, Play/Pause, the crank knob, the speed slider.
-  ⌄ folds it to a pill with the date.
+- **Bottom center:** the time bar: Live, the date, Play/Pause, the crank knob, the speed slider
+  and Moments. ⌄ folds it to a pill with the date.
+- **Moments:** a popover of dates worth seeing, each with the day it goes to: Today; the next
+  full moon and new moon (front); the next lunar and solar eclipse (back); 205 BC, the epoch
+  (front, the time set Faithful); the next Olympic Games (back); Mars turning retrograde (front,
+  a month before, running at 1 week a second); the Moon's fast and slow motion (back, with the
+  back plate and case off, running at 1 day a second); Pick a date… at the foot opens the date
+  popover. Each "next" counts from the date shown, so a second click goes to the one after. The
+  dates are the mechanism's own ([Decisions](#decisions)), and a line says so.
 - **Bottom right:** the readings card: the Moon's phase, the Sun's sign and degree, the Metonic
   year and month, the Games year and festivals, the Saros cell and the next eclipse glyph's
   date, and b1's angle when switched on in Settings. ⌄ folds it to a pill.
@@ -39,7 +46,7 @@ default look: all bronze, the inscriptions' restored letters drawn
 Below 1240 px wide, the bottom-left controls and the readings card step up above the time bar.
 On a portrait window 600 px wide or less (a phone): Settings at top right; a two-line readings strip with
 Live; a dock of Front/Back, Time and Views, each at least 44 px tall. Time opens the time bar as
-a low sheet (no crank: dragging a small knob on a phone isn't usable); the drawers open as
+a low sheet with a strip of Moments (no crank: dragging a small knob on a phone isn't usable); the drawers open as
 half-height sheets.
 
 The viewer in Chrome at 1200 × 750, as it opens:
@@ -68,6 +75,7 @@ opens at now, Live. Stop the server when done.
 | Pick a date | Click the date: year, month (its name or number) and day each with − and + or typed (Return), BC or AD, Today, 205 BC, or type a whole date in the field below them (`-204-05-12`, `205 BC May 12 13:21`, `2026-12-06T18:30`, UT). Refused, the field is outlined red. A click outside or Escape closes it (twice while typing in a field: the first leaves the field) |
 | Step | ←/→ a day, ⇧←/⇧→ a month; or the popover's − and + |
 | Run | Play/Pause or space; the slider picks the speed, 1 day, 1 week, 30 days or 1 year a second either way, Paused in the middle. Play starts at 1 week a second forward, or the last speed picked, in its direction. A run at another speed (`run 1/24` from the console) leaves the slider in the middle, reading "Running" |
+| Jump to a moment | Moments, then a line; on a phone, the strip of moments in the Time sheet (swipe it sideways). A line grayed out has none to go to ("None until the pointer is reset", with the pointer reset by hand). Nothing a moment changes is kept for the next visit |
 | Turn the crank | Drag round the knob, clockwise to go forward: one turn is 78.6 days. Focused (Tab), ←/→ or ↑/↓ turn it a quarter |
 | Look | Front or Back (a portrait window steps back so the face's width fits); drag to orbit; shift-drag or right-drag to pan; scroll or pinch to zoom. On a touch screen one finger orbits, two pinch and pan |
 | Pull it apart | Explode, here or in Views: the layers ease apart along b1's axis over a second, and back. From a face seen straight on, the camera also turns 35° towards the crank's side, so the layers read. Views' slider, shown while apart, sets how far |
@@ -184,6 +192,7 @@ window (4080 × 2316). The iPhone: an iPhone 18 Pro on battery, Low Power Mode o
 - **Every move sends a command.** Each control that moves the date, runs, turns the view,
   explodes or changes the lettering calls the page's `perform` with the Mac's command words (`ControlCommand`): `date`, `step 1 day`, `now`, `epoch`,
   `run 7`, `run 1461/4`, `stop`, `crank 5/720`, `view back`, `explode 1`, `lettering english`,
+  `moment full-moon` (the next one after the date shown; no Mac command: step 79 decides),
   and the Views drawer's `plates back,main`, `colors evidence`, `hypothetical hidden`,
   `train saros` (`train all`) and `labels on`.
   Live is the core's now, then a run at 1/86400 days a second (no Mac command: step 79 decides).
@@ -236,6 +245,15 @@ window (4080 × 2316). The iPhone: an iPhone 18 Pro on battery, Low Power Mode o
   does, then runs the kept settings' commands, then the link's (so a link's refused value leaves
   the kept one), then its face; nothing is kept while it does. Copy Link turns the core's
   choices back into names through the same table of commands the drawer sends.
+- **Moments are commands too.** A line runs the commands a visitor could give (`moment
+  lunar-eclipse` then `view back`; `epoch`, `anchor faithful`, `view front`), with keeping
+  turned off while they run. The core finds each next date with Mechanism's `NotableMoment`,
+  which runs the mechanism forward a few days at a time and halves the step the event fell in,
+  to the minute: the Moon phase sphere passing full or new, the Games dial entering year 1, the
+  Mars pointer turning westward; the eclipses are the Saros glyphs' days as the readings card
+  reckons them. Finding all six takes about 17 ms in the browser, so the list is worked out
+  when it is opened, after each move while it is in view, and twice a second during a run
+  while the phone's strip shows.
 - **No Web Worker.** Building the scene took 0.17 s and each later date about 4 ms (Node, this
   Mac), so there was nothing slow to move off the page's thread.
 
@@ -247,11 +265,12 @@ window (4080 × 2316). The iPhone: an iPhone 18 Pro on battery, Low Power Mode o
   `Web/bench.js`; the camera, `Web/renderer/camera.js` (the opening view in `opening`); the
   core's calls in `core.js`.
 - `ShownMoment`, `ShownSettings`, `ShownView` and their exports, in WebCore; `Setting` and `Credits`, in
-  Mechanism, shared with the Mac's panels; `Readings`, `DateEntry`, `ShownDates` and `Run`, in
-  Mechanism, shared with the Mac; `Plate`, `EvidenceView` and `Trains.Output`'s words, shared
+  Mechanism, shared with the Mac's panels; `Readings`, `DateEntry`, `ShownDates`, `Run` and
+  `NotableMoment` (the moments), in Mechanism, shared with the Mac; the Moments in
+  `Web/index.html`'s `MOMENTS`; `Plate`, `EvidenceView` and `Trains.Output`'s words, shared
   with the Mac's View menu.
 - Tests: `ShownMomentTests` (each move lands where the Mac's command does; refusals leave the
-  date), `ShownSettingsTests` (a by-hand reset and an anchor stay as the date moves; refusals
+  date), `NotableMomentTests` (each moment lands on its event, and the next is the one after), `ShownSettingsTests` (a by-hand reset and an anchor stay as the date moves; refusals
   change nothing), `ShownViewTests` (the views' codes and refusals), `CutWordsTests` (the cut's codes and refusals), `ReadingsTests`, `DateEntryTests`, `OrbitCameraTests` (the views and limits `camera.js`
   copies). The core check (`Web/core/check.sh`) runs the moves, the exploded parts, the
   readings and the views in WebAssembly.
@@ -285,6 +304,15 @@ window (4080 × 2316). The iPhone: an iPhone 18 Pro on battery, Low Power Mode o
   not measured. Reported working well in Firefox with WebGPU turned on, on CachyOS
   Linux with an Intel i9-12900K and an NVIDIA RTX 4090 (the owner, 2026-12-15; not benchmarked).
 - A landscape phone gets the desktop layout, cramped.
+- Moments checked in the in-app browser (Chrome) at desktop and phone sizes, each line clicked
+  and the date, face, time setting and run read back; not in Safari or on a phone.
+- The readings card's "Next eclipse" skips a glyph in the Saros pointer's current cell, so it
+  can name a later eclipse than Moments' next lunar or solar one ([bugs.md](../bugs.md)).
+- A moment's dates are the mechanism's: Faithful, they drift days from the real sky; re-anchored
+  they come near it (the next Mars station, 2027 Jan 30, against the real sky's mid-January).
+  The eclipses are possibilities, as the glyphs are [F2014-SI Note S5].
+- The Moments popover closes on a resize or when a drawer opens, rather than following its
+  button.
 - No page test runs in `scripts/test.sh`: the controls, keys and gestures were checked by hand
   in the browser.
 - A mouse wheel's notch is held to the Mac's one-line zoom step; a browser that reports wheels
@@ -297,8 +325,8 @@ window (4080 × 2316). The iPhone: an iPhone 18 Pro on battery, Low Power Mode o
 - **The web interface** (agreed 2026-12-15, step 76e; recommended, owner OK'd, but the speed
   slider's stops, owner): a museum instrument, full-window, floating frosted panels; words, not
   icons; no modal dialogs, drawers that never block the mechanism; the layout under "What it
-  does". Its later steps fill it: Settings (77a, 77b), Views (78, 78c), Moments (78b), Guide (80), with no
-  button before its step.
+  does". Its later steps filled it: Settings (77a, 77b), Views (78, 78c), Moments (78b); Guide
+  (80) comes with no button before its step.
 - **Explode and the dial text in the Views drawer from 76e** (recommended, owner OK'd,
   2026-12-15): on a phone they have no other place, and step 78 puts them there anyway, so no
   drawer opens empty.
@@ -357,6 +385,24 @@ window (4080 × 2316). The iPhone: an iPhone 18 Pro on battery, Low Power Mode o
   78c): seen straight on, the cut plane is edge-on. Towards the side the wedge faces (the
   crank's side for Facing 0° to 180°, the other side past it); only when a cut opens, not when
   Facing moves. Web only until step 79 decides.
+- **Moments count from the date shown** (recommended, owner OK'd, 2026-12-15, step 78b): a
+  second click goes to the one after, and they work at any date, not only from today. Each line
+  shows the day it goes to (Mars: the day it turns).
+- **205 BC sets the time Faithful** (owner, 2026-12-15): at the epoch Faithful is how the
+  machine was set. The other moments keep the time setting; Today re-anchors to now when the
+  time is re-anchored, as a first visit opens.
+- **Mars starts a month before its station** (recommended, owner OK'd, 2026-12-15): at 1 week a
+  second the pointer slows, stops and turns back in about four seconds; starting on the day it
+  turns would show nothing.
+- **Found by the mechanism, in Mechanism** (`docs/plan.md`, step 78b): no eclipse table or
+  ephemeris ships, and the Mac can use the same search; no Mac command or menu until step 79
+  decides.
+- **The eclipse moments count the glyph in the current cell** while its full or new moon is
+  still to come (step 78b): skipping it, as the readings card does, would send "next lunar
+  eclipse" past one a week away.
+- **Nothing a moment changes is kept** (step 78b): the Moon's motion takes the back plate off and
+  205 BC sets Faithful, but a jump is not a choice, so the next visit opens as the visitor left
+  their own settings.
 - **The cutaway is neither kept nor linked** (step 78c), as the Mac keeps none of it: each visit
   opens uncut, as it opens assembled.
 - **The Gears preset follows the face in view** (step 78): from the front it takes the dial

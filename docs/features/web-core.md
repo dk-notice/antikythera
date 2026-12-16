@@ -14,7 +14,9 @@ part, run in a browser as one WebAssembly file, `core.wasm`. JavaScript calls it
   typed date, a step, the crank, the epoch, now and a run, each as the Mac's command of that
   name moves it ([web-viewer.md](web-viewer.md)); the parts there, pulled apart by any amount of
   the exploded view, in any of the Views drawer's looks, one train alone or with the part stamps;
-  and what the dials read there in a visitor's words, for the readings card (`Readings`).
+  what the dials read there in a visitor's words, for the readings card (`Readings`); and the
+  next full moon, eclipse and the other Moments after it, found by the mechanism
+  (`NotableMoment`, `wc_moment` and `wc_moments`).
 
 A check compares all of it with the Mac app. A small page shows the readout and the scene's size
 for a typed date. The WebGPU renderer draws what it gives ([web-renderer.md](web-renderer.md)).
@@ -71,7 +73,8 @@ core.wasm: 12.0 MB, 3.29 MB gzipped, limit 10 MB         same
 - **The moment shown:** a typed date, a crank turn, a year's step, the epoch and a run land
   where the Mac's commands do (`crank 1` at the epoch: -0204-07-30 04:12:07), a refused crank
   leaves the date, the speeds are `Run.presets`, and the parts there are those `parts` gives for the
-  same date, and come apart when exploded. Re-anchored there, the readings say so; a refused
+  same date, and come apart when exploded. The next lunar eclipse from 2026 Dec 15 is the
+  readings card's Dec 31, and an unknown moment is refused, leaving the date. Re-anchored there, the readings say so; a refused
   setting leaves the anchor; every setting has its words and choices, and the credits carry the
   CC BY-NC 4.0 line.
 - **Views:** one train draws fewer parts, all among the whole machine's, the Saros pointer in
@@ -155,7 +158,7 @@ readout, the number of parts and meshes, and how long the scene took to build.
   those few lines; `readouts.txt`'s re-anchored cases, written by the App, hold the two equal.
 - **`core.js`** is the only JavaScript that knows those layouts. The page, `check.mjs` and the
   renderer read plain objects from it (`readout`, `buildScene`, `mesh`, `parts`,
-  `designManifest`, the moment's moves, `shownParts`, `shownReadings` and `shownReadout`, the
+  `designManifest`, the moment's moves (`moment` and `moments` among them), `shownParts`, `shownReadings` and `shownReadout`, the
   settings, `setting`, `settings`, `settingWords` and `credits`, `viewWords` and `cut`). It checks each answer's length against what it decodes, so a layout that
   drifted from Swift's is refused rather than read. Its constants (the plates' order, the
   default plates, the evidence classes, the ages, the looks, the trains, the cut's kinds, the standard options, the part stride and the cut's word count) are

@@ -29,7 +29,8 @@ What each version adds: [CHANGELOG.md](CHANGELOG.md).
 
 **In a browser:** [dk-notice.github.io/antikythera](https://dk-notice.github.io/antikythera/), a
 web version in progress, in a browser with WebGPU (checked in Chrome): the same mechanism,
-opening live at today and set to today's sky, with a time bar, a readings card, a phone layout,
+opening live at today and set to today's sky, with a time bar, Moments (the next full moon,
+eclipse, Olympic Games, Mars turning back, as the mechanism predicts them), a readings card, a phone layout,
 every reconstruction setting, kept between visits and shared by link, and the views: the
 plates peeled back, the evidence colors, one train, the exploded view, the cutaway and the part
 stamps ([the web viewer](docs/features/web-viewer.md)).
