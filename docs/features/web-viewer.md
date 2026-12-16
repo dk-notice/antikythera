@@ -391,7 +391,8 @@ window (4080 × 2316). The iPhone: an iPhone 18 Pro on battery, Low Power Mode o
   time is re-anchored, as a first visit opens.
 - **Mars starts a month before its station** (recommended, owner OK'd, 2026-12-15): at 1 week a
   second the pointer slows, stops and turns back in about four seconds; starting on the day it
-  turns would show nothing.
+  turns would show nothing. Already within that month, the line goes to the station itself, and
+  from a month before, asked again, to the station, so it never passes over one to the next.
 - **Found by the mechanism, in Mechanism** (in the step-78b plan the owner approved, 2026-12-15): no eclipse table or
   ephemeris ships, and the Mac can use the same search; no Mac command or menu yet;
   the Mac takes it up in a later step (owner, 2026-12-15).

@@ -5,7 +5,8 @@
 /// ephemeris, so it is the machine's own prediction: Faithful, days from the real sky.
 ///
 /// Every moment found is on the whole minute (a grid every other move of the date shares) and
-/// strictly after the moment it searched from, so asking again from it finds the one after.
+/// strictly after the moment it searched from, so asking again always moves on: for Mars, from
+/// its lead to the station itself, then to the next station.
 public enum NotableMoment: String, CaseIterable, Sendable {
     case fullMoon = "full-moon"
     case newMoon = "new-moon"
@@ -36,31 +37,39 @@ public enum NotableMoment: String, CaseIterable, Sendable {
     /// Minutes in a day: the grid every moment found is on.
     static let minutesPerDay: Int128 = 1440
 
-    /// The moment to show for the next such event after `moment`: the event itself, less `lead`
-    /// days. Nil when there is none before the latest date shown, or when the Saros pointer,
-    /// left to be reset by hand, will be standing stopped at its slot's end when the eclipse comes.
+    /// The moment to show for the next such event after `moment`: the event less `lead` days,
+    /// or the event itself when that is no longer ahead (a visitor already within the lead).
+    /// Nil when there is none before the latest date shown, or when the Saros pointer, left to
+    /// be reset by hand, will be standing stopped at its slot's end when the eclipse comes.
     public func next(after moment: Moment, options: ReconstructionOptions = .standard) -> Moment? {
-        let from = moment.adding(days: Fraction(lead))
+        guard let event = event(after: moment, options: options) else { return nil }
+        let early = event.adding(days: Fraction(-lead))
+        let shown = moment < early ? early : event
+        return ShownDates.problem(with: shown) == nil ? shown : nil
+    }
+
+    /// The next such event itself after `moment`, nil past the latest date shown. Searched from
+    /// `moment`, not from `moment` plus the lead, so a station under a month away isn't passed.
+    public func event(after moment: Moment, options: ReconstructionOptions = .standard) -> Moment? {
         let event: Moment?
         switch self {
         // Steps short enough that the sign can't turn and turn back within one: the phase moves
         // about 50° in 4 days, the Games year changes yearly, Mars stays retrograde two months.
-        case .fullMoon: event = Self.firstMinute(after: from, stepDays: 4, maxDays: 40) { Self.phaseFrom(180, at: $0, options) }
-        case .newMoon: event = Self.firstMinute(after: from, stepDays: 4, maxDays: 40) { Self.phaseFrom(0, at: $0, options) }
-        case .lunarEclipse, .solarEclipse: event = eclipse(after: from, options: options)
+        case .fullMoon: event = Self.firstMinute(after: moment, stepDays: 4, maxDays: 40) { Self.phaseFrom(180, at: $0, options) }
+        case .newMoon: event = Self.firstMinute(after: moment, stepDays: 4, maxDays: 40) { Self.phaseFrom(0, at: $0, options) }
+        case .lunarEclipse, .solarEclipse: event = eclipse(after: moment, options: options)
         case .olympia:
             // Olympia is year 1 of the Games dial [J2020 Table 4]: the moment it begins.
-            event = Self.firstMinute(after: from, stepDays: 30, maxDays: 1470) {
+            event = Self.firstMinute(after: moment, stepDays: 30, maxDays: 1470) {
                 BackDials(at: $0, options: options).gamesYear == 1 ? 1 : -1
             }
         case .marsRetrograde:
             // The Mars pointer's motion over the next hour: it stations where that turns from
             // eastward to westward. Retrograde comes round every synodic period, about 780 days.
-            event = Self.firstMinute(after: from, stepDays: 10, maxDays: 800) { Self.westward(.mars, at: $0, options) }
+            event = Self.firstMinute(after: moment, stepDays: 10, maxDays: 800) { Self.westward(.mars, at: $0, options) }
         }
         guard let event, !(ShownDates.latest < event) else { return nil }
-        let shown = event.adding(days: Fraction(-lead))
-        return ShownDates.problem(with: shown) == nil ? shown : nil
+        return event
     }
 
     /// The first whole minute after `moment` at which `sign` turns from negative to zero or

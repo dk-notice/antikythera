@@ -115,8 +115,8 @@ doesn't cover, so a change there is checked another way.
   `LunarRingTests`, `DragonHandTests`, `FrontDialTests`); the ring marks where the motion puts
   them (`SynodicScaleTests`, `AgeOfTheMoonScaleTests`); F2014's 51 glyphs and every surviving one
   (`EclipseGlyphsTests`); the web's Moments land on the minute the dial shows their event (the
-  sphere full or new, the Games dial entering year 1), the Mars pointer turning back within days
-  of its moment, the
+  sphere full or new, the Games dial entering year 1), the Mars pointer turning back at its
+  station, a month after its moment or at once from within that month, the
   eclipses on the readings card's glyph days, none past the latest date or with the Saros
   pointer stopped (`NotableMomentTests`).
 - **Against the sky, two-sided** (the model must be wrong in its published ways, not more and not
@@ -346,6 +346,7 @@ joined to the Strap; none was removed:
 Tests given a new name, old name first. `scripts/check-tests.py` reads these lines.
 
 - `everyGearIsLabelledOnEachFace` is now `everyGearIsLabeledOnEachFace`: US spelling (owner, 2026-12-10).
+- `marsTurnsBackAMonthAfterItsMoment` is now `marsTurnsBackAtItsStation`: the moment shown is the station itself within its lead (step 79).
 - `cancelledMovieLeavesNothing` is now `canceledMovieLeavesNothing`: US spelling (owner, 2026-12-10).
 - `everyListedFaceIsLabelled` is now `everyListedFaceIsLabeled`: US spelling (owner, 2026-12-10).
 - `ageIsNewUnlessChosen` is now `ageIsUsedUnlessChosen`: Used became the default age (owner, 2026-12-13).

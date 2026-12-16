@@ -50,16 +50,28 @@ import Testing
         #expect(found.julianDay - Self.start.julianDay < Fraction(1462))
     }
 
-    /// The 2021 model's Mars pointer does go backwards: 30 days after the moment found, it stops
-    /// moving east and turns west.
-    @Test func marsTurnsBackAMonthAfterItsMoment() throws {
-        let found = try #require(NotableMoment.marsRetrograde.next(after: Self.start))
-        let station = found.adding(days: Fraction(30))
+    /// The 2021 model's Mars pointer does go backwards: at the station found it stops moving
+    /// east and turns west. From well before, the moment is 30 days ahead of it; asked again,
+    /// the station itself; then the next, a synodic period on.
+    @Test func marsTurnsBackAtItsStation() throws {
+        let station = try #require(NotableMoment.marsRetrograde.event(after: Self.start))
         func longitude(_ days: Int) -> Double { Planet(.mars, at: station.adding(days: Fraction(days))).longitude }
         #expect(Moon.degrees(longitude(0) - longitude(-5)) < 180)  // eastward before
         #expect(Moon.degrees(longitude(5) - longitude(0)) > 180)   // westward after
-        let again = try #require(NotableMoment.marsRetrograde.next(after: found))
-        #expect((700.0...860.0).contains((again.julianDay - found.julianDay).doubleValue))
+        let found = try #require(NotableMoment.marsRetrograde.next(after: station.adding(days: Fraction(-100))))
+        #expect(found == station.adding(days: Fraction(-30)))
+        #expect(NotableMoment.marsRetrograde.next(after: found) == station)
+        let again = try #require(NotableMoment.marsRetrograde.next(after: station))
+        #expect((670.0...830.0).contains((again.julianDay - station.julianDay).doubleValue))
+    }
+
+    /// 2026 Dec 15, Faithful, is inside the 30-day lead of a station: the moment is that
+    /// station, not the next one two years on (a search from the moment plus the lead started
+    /// past it).
+    @Test func marsWithinItsLeadFindsTheStationAhead() throws {
+        let station = try #require(NotableMoment.marsRetrograde.event(after: Self.start))
+        #expect(station.julianDay - Self.start.julianDay < Fraction(30))
+        #expect(NotableMoment.marsRetrograde.next(after: Self.start) == station)
     }
 
     /// Near the latest date shown nothing past it is offered.
