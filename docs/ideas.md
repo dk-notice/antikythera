@@ -96,6 +96,10 @@ worth keeping goes in the feature page's "Decisions".
 - A scroll-driven story beside the web viewer, as a front door to it, and an Explore/Study
   switch between a visitor's and a student's set of controls (raised in the web interface's
   design, 2026-12-15; not taken up then).
+- The rising of Sirius among the Moments (planned with step 80; left out, recommended, owner
+  OK'd, 2026-12-15): the Parapegma's line iv.4 gives it index letter Ξ, but Ξ isn't one of the 13
+  index letters that survive on the zodiac, so the degree the Sun pointer reaches isn't read. A
+  published placement of col. iv's letters on the zodiac would bring it back.
 
 ## Look on the web
 

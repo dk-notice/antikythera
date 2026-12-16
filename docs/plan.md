@@ -60,34 +60,34 @@ Right after the web version, so the public site explains its dials from early on
 cover on its own goes to a light session (`docs/tweaks.md`).
 
 - **80 — Guide mode:** a spotlight and cards (owner, 2026-12-08, replacing "each dial region
-  tinted its own color").
-  - A side panel lists one card per dial, front (calendar ring, zodiac, Sun and Date pointer,
-    Moon, planets, Parapegma) and back (Metonic, Saros, Games, Callippic marked hypothetical,
-    Exeligmos), plus General help.
-  - Picking a card spotlights its dial (its parts in their own colors, the rest dimmed), turns
-    the view to its side, and shows a short plain paragraph with the dial's live reading from
-    `--readout`. The spotlight builds on step 17's train selection rather than doing it again.
-  - The cards' text is data: one Markdown file the app loads, readable on GitHub.
-  - The Guide button joins the web viewer's top right and the phone's dock (76e), and the
-    rising of Sirius joins the Moments (78b) once the index letters are read.
-  - Commands `guide <dial>|off` (the reply gives the card) and `--guide <dial>` for `--render`
-    and `--video`. Clicking a part to open a card: not wanted (owner, 2026-12-08).
-  - Models: Skoulatos & Brandl's digital model, the help menus the owner liked in
-    [BRU2020 Figs. 12–13, PDF p.10]; its sidebar "Structure of the Antikythera Mechanism" (PDF
-    p.17) is a plain outline of the dials, a base for the cards' wording. Tone: one short plain
-    paragraph per dial, and a history timeline that could become an "about" card, as in
-    [AUTH2019], whose wording is copyrighted: a model, not a source. The education outline can
-    feed the cards' wording.
-  - A proposal was agreed on 2026-12-08 but no code was kept; its "Is there a better way?" check
-    is done.
+  tinted its own color"). Split in two at the proposal (recommended, owner OK'd, 2026-12-15):
+  - **80a — Guide on the Mac:** the cards file, the spotlight, the live readings, the commands and
+    the Mac's Guide drawer.
+    - One card per dial, front (calendar ring, zodiac, Sun and Date pointer, Moon, planets,
+      Parapegma) and back (Metonic, Saros, Games, Callippic marked hypothetical, Exeligmos),
+      plus General help.
+    - Picking a card spotlights its dial (its pointer, scale and train, step 17's selection, in
+      their own colors; the rest drawn dark, opaque: see-through is step 82), turns the view to
+      its side, and shows a short plain paragraph with the dial's live reading.
+    - The cards' text is data: one Markdown file the app loads, readable on GitHub, in our own
+      words (models: Skoulatos & Brandl's help menus [BRU2020 Figs. 12–13, PDF p.10] and its
+      outline of the dials, PDF p.17; [AUTH2019]'s tone, a model, not a source; the education
+      outline).
+    - The back dial scales, one part, split into one per dial so each card lights only its own
+      (owner, 2026-12-15; the design lock's part list re-approved for names only, no shape moved).
+    - Commands `guide <dial>|off` (the reply gives the card) and `--guide <dial>` for `--render`
+      and `--video`. Clicking a part to open a card: not wanted (owner, 2026-12-08).
+  - **80b — Guide on the web:** the Guide button at the web viewer's top right and in the phone's
+    dock (76e), its drawer, the same cards and spotlight through WebCore.
+  - The rising of Sirius in the Moments: left out (recommended, owner OK'd, 2026-12-15): its index
+    letter Ξ doesn't survive on the zodiac, so its degree isn't read (`docs/ideas.md`).
+- **80c — The readout following the index letters** (owner asked 2026-12-10; its own step after
+  80b, owner, 2026-12-15): as the machine was read, the Saros glyph under the pointer to its Back
+  Plate Inscription paragraph, the zodiac letter by the Sun to its Parapegma line, a planet near a
+  synodic mark to the Front Cover's text, live as the date moves, the lookup in Mechanism.
 
-  To settle:
-  - Owner asked (2026-12-10), not yet agreed: the readout following the index letters, as the
-    machine was read: the Saros glyph under the pointer to its Back Plate Inscription paragraph,
-    the zodiac letter by the Sun to its Parapegma line, a planet near a synodic mark to the Front
-    Cover's text, live as the date moves, the lookup in Mechanism. To settle: summaries in our
-    own words (the editions' translations are copyrighted), and how a mostly restored line shows
-    that only some of its letters survive.
+  To settle: summaries in our own words (the editions' translations are copyrighted), and how a
+  mostly restored line shows that only some of its letters survive.
 - **81 — Gear-train schematic:** every train from b1 to each output as a flat diagram, as in Lin
   & Yan's models [BRU2020 Fig. 14], from the same tooth counts as the model, in a panel and as an
   SVG from the command line. Builds on step 18's single-train layout and step 17's text rather
