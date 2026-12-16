@@ -27,9 +27,8 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Batch 12 (Explained) under way: 79b done (Moments and the camera on the Mac); 79c done (the
-  web's corners, time bar with Live and readings card on the Mac). Next: 79d, the Views and
-  Settings drawers on the Mac (`docs/plan.md`).
+- Batch 12 (Explained) under way: 79b and 79c done (the web's Moments, camera, corners, time
+  bar and readings card on the Mac). Next: 79d, the Views and Settings drawers.
 
 ## Decisions that steer future work
 
@@ -121,9 +120,6 @@ its page's Decisions (`docs/features/`); read the page before changing that feat
 - Every window action is a `ControlCommand` run by `Viewer.perform` (dragging and zooming send
   `camera`); a new control goes the same way, so the control channel can check it
   (`ControlChannelTests`).
-  The window's controls are the floating panels (`FloatingPanels`, step 79c), in the web's
-  layout and words; a new control goes on both, or says why it is for one (`CLAUDE.md`, "Two
-  tracks").
 - The Moments list and the Layers presets' plates are Scene's (`MomentLine`, `Plate.Layers`,
   `Plate.fromFront`), run by both apps: a new moment or preset goes there, not into
   `Web/index.html` or the Mac's menus (`MomentsCommandTests`, `PlateLayersTests`).
