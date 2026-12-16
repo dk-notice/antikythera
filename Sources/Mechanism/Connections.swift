@@ -114,6 +114,8 @@ public enum Connections {
 
     /// A back dial's pointer: "Games pointer", "Metonic pointer".
     public static func pointer(_ dial: String) -> String { "\(dial.prefix(1).uppercased())\(dial.dropFirst()) pointer" }
+    /// A back dial's engraved scale: "Saros Scale", "Callippic Scale" (one part a dial, step 80a).
+    public static func scale(_ dial: String) -> String { "\(dial.prefix(1).uppercased())\(dial.dropFirst()) Scale" }
     /// What carries a spiral pointer (`SpiralPointerFixing`), by the paper's names [ASCE2014 §2.1].
     public static func pointerArbor(_ dial: String) -> String { "\(pointer(dial)) arbor" }
     public static func pointerHeadCap(_ dial: String) -> String { "\(pointer(dial)) head cap" }
@@ -238,7 +240,8 @@ public enum Connections {
         part(BridgeOverD1.support, .d1BridgeSupport, .fixed, "Main Plate")
         part(BridgeOverD1.top, .lostD1Bridge, .fixed, BridgeOverD1.support)
         part("Back Plate", .backPlate, .fixed, "case")
-        part("back dial scales", .backMarkings, .fixed, "Back Plate")
+        // Each back dial's scale, one part a dial since step 80a, so the guide lights one alone.
+        for dial in ["metonic", "saros", "games", "exeligmos"] { part(scale(dial), .backMarkings, .fixed, "Back Plate") }
         part("eclipse glyphs", .backMarkings, .fixed, "Back Plate")
         part("back dial inscriptions", .backMarkings, .fixed, "Back Plate")
         // The dials' markings lost on the fragments, drawn apart (step 27f).
@@ -248,7 +251,7 @@ public enum Connections {
         // fragment, is drawn with the scales [J2020 §2] (step 37).
         part("Saros fiducial marks, reconstructed", .lostMarkings, .fixed, "Back Plate")
         part("Back Plate Inscription", .backMarkings, .fixed, "Back Plate")
-        part("Callippic Scale", .callippicScale, .fixed, "Back Plate")
+        part(scale("callippic"), .callippicScale, .fixed, "Back Plate")
         for dial in BackDialLayout.subsidiaryDials {
             let kind: Evidence.Part = dial.isHypothetical ? .callippicPointer : dial == BackDialLayout.exeligmos ? .exeligmosPointer : .smallPointer
             part(pointer(dial.name), kind, .turnsWith(shaft(dial.axis)), shaft(dial.axis))

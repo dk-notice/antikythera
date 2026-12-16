@@ -78,8 +78,8 @@ options (the lunar-day pointer by default).
     `k2 slot closing piece` is the lost piece Wright describes.
   - Capitals as most of the papers write them: the machine's named plates and scales are proper
     names (`Back Plate`, `Dial Plate`, `Parapegma Plate`, `Zodiac Scale`, `Egyptian Calendar
-    Scale`, `Callippic Scale`), and so are the systems (`Mercury`, `Nodes`, `true Sun`); generic
-    parts stay lowercase (`arbor e`, `Mercury output tube`, `back dial scales`). The papers
+    Scale`, `Saros Scale`, `Callippic Scale`), and so are the systems (`Mercury`, `Nodes`, `true Sun`); generic
+    parts stay lowercase (`arbor e`, `Mercury output tube`, `eclipse glyphs`). The papers
     aren't fully consistent: IAM2016 writes "Back Plate" 178 times and "back plate" 9.
   Identical parts in one role share a name: the four long pillars are all `long pillar`. The scene tags each
   `ScenePart` with its name; the part's evidence class comes from the same entry, so nothing

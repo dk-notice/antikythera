@@ -200,10 +200,9 @@ public final class MechanismScene {
         }
         let backZ = Float(BackLayout.backPlateMiddle)
         let backPlate = Part(mesh: try meshes.add(BackPlateShape.mesh()), offset: SIMD3(0, 0, backZ))
-        func scales(hypothetical: Bool) throws -> Part {
-            Part(mesh: try meshes.add(BackScalesShape.mesh(width: BackDialLayout.engravingWidth,
-                                                                depth: BackDialPointers.engravingDepth,
-                                                                hypothetical: hypothetical)),
+        func scale(_ dial: String) throws -> Part {
+            Part(mesh: try meshes.add(BackScalesShape.mesh(of: dial, width: BackDialLayout.engravingWidth,
+                                                                depth: BackDialPointers.engravingDepth)),
                  offset: SIMD3(0, 0, Float(BackDialPointers.engravingMiddle)))
         }
         pointers = try BackDialPointers(meshes: meshes)
@@ -327,12 +326,14 @@ public final class MechanismScene {
                                 (try placed(CaseShape.battens()), .wood, "Main Plate batten"),
                                 (try placed(CaseShape.rails()), .wood, "Parapegma rail")],
                   .back: [(backPlate, .bronze, "Back Plate"),
-                          (try scales(hypothetical: false), .engraving, "back dial scales"),
+                         ] + (try BackScalesShape.dials.filter { $0 != "callippic" }.map {
+                              (try scale($0), Material.engraving, Connections.scale($0))
+                          }) + [
                           (Part(mesh: try meshes.add(BackScalesShape.presumedFiducialMarks(
                                     width: BackDialLayout.engravingWidth, depth: BackDialPointers.engravingDepth)),
                                 offset: SIMD3(0, 0, Float(BackDialPointers.engravingMiddle))),
                            .engraving, "Saros fiducial marks, reconstructed"),
-                          (try scales(hypothetical: true), .paleEngraving, "Callippic Scale")],
+                          (try scale("callippic"), .paleEngraving, Connections.scale("callippic"))],
                   .front: parapegmaPlates + rivets + catches,
                   // The covers (step 23b), each built in place.
                   .frontCover: [(try placed(CaseShape.frontCover()), .bronze, "Front Cover"),

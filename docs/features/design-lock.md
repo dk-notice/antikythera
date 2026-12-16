@@ -115,6 +115,10 @@ Everything is measured from Scene's own meshes, with no GPU (since step 72), so 
   `String(format:)`, rounding exact halves to even as `printf` does
   (`DesignLockTests/numbersAreWrittenAsPrintfWroteThem`). The stored manifest is unchanged:
   `--design-manifest` printed it byte for byte before and after.
+- **The back dial scales split by dial** (owner, 2026-12-15, step 80a): one part became the
+  Metonic, Saros, Games and Exeligmos Scales, so the guide can light one dial's scale alone. No
+  line moved: the four parts' triangles add up to the old 14,364, their volumes to its 65.85 mm³,
+  and their boxes fill its box; the manifest re-approved for the names only.
 
 ### Rules for changing a locked part
 
