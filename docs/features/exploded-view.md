@@ -26,9 +26,11 @@ keep turning with the date while apart.
 
 - In the window: View → Exploded View (⌥⌘X) eases the parts apart, or back together, over a
   second. The Settings panel's **Exploded view** slider sets any amount between Assembled and
-  Exploded. The window opens assembled at each launch.
-- In the web viewer: Explode, or Views → Explode with its slider; from a face seen straight on
-  the camera turns too ([web-viewer.md](web-viewer.md)).
+  Exploded. The window opens assembled at each launch. Coming apart from a face seen straight
+  on, the camera turns 35° towards the crank's side so the layers read, in the window and on the
+  web ([window-and-commands.md](window-and-commands.md#how-to-use-it)); `--render` and `--video`
+  keep the camera they are given.
+- In the web viewer: Explode, or Views → Explode with its slider ([web-viewer.md](web-viewer.md)).
 - Over the control channel: `scripts/control.sh explode 1` (`0.5`, `0`). The reply echoes the
   amount; the window then eases there over up to a second, so a `capture` sent at once still shows
   the parts nearly assembled, and one sent half a second later shows them on their way.

@@ -259,6 +259,8 @@ import Renderer
         let (renderer, scene) = try SharedScene.get()
         let viewer = Viewer(renderer: renderer, scene: scene,
                             moment: Epoch.moment, view: .back)
+        var time = ContinuousClock.now
+        viewer.clock = { time }
         let path = "/tmp/antikythera-test-plates-\(getpid()).sock"
         let channel = try ControlChannel(path: path) { line in await viewer.respond(to: line) }
         defer { channel.close() }
@@ -282,6 +284,7 @@ import Renderer
         #expect(try frame() != covered)
         _ = try await Self.send("plates front,back,circular,display,main,case,cylinder", to: path)
         _ = try await Self.send("view front", to: path)
+        time += .seconds(1)  // the camera's move there done (`OrbitCamera.easeSeconds`)
         // The Earth's dome on its own (owner, 2026-12-09): from the front it covers q1
         // where it comes through the Moon phase cylinder's disc, and hiding it shows q1.
         let withoutDome = try frame()

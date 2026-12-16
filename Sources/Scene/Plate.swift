@@ -44,6 +44,34 @@ public enum Plate: String, CaseIterable, Comparable, Sendable {
     /// Moon phase cylinder too (owner, 2026-12-15).
     public static let shownByDefault: Set<Plate> = [.back, .front, .circular, .display, .main, .woodenCase, .earthDome, .moonCylinder]
 
+    /// Every plate from the outside in, seen from the front: the order the web's Views drawer
+    /// lists them in, reversed from the back (step 78; here for both apps since step 79b).
+    public static let fromFront: [Plate] = [.frontCover, .woodenCase, .front, .display, .earthDome, .moonCylinder,
+                                            .circular, .main, .back, .backCover]
+
+    /// What covers the gearing on a face, with the case: from the front the dial plate, the ring
+    /// display, the Moon phase cylinder with the Earth's dome, and the Circular Plate over b1's
+    /// gearing; from the back only the back plate, as the back gearing sits in front of the Main
+    /// Plate (step 78).
+    public static func coveringGearing(seenFromBack: Bool) -> Set<Plate> {
+        seenFromBack ? [.woodenCase, .back] : [.woodenCase, .front, .display, .earthDome, .moonCylinder, .circular]
+    }
+
+    /// The Layers presets (step 78): the whole machine as it opens; without the case; and the
+    /// gearing, with what covers it on the face in view taken away. Each starts from the default
+    /// plates, so a cover or plate switched by hand goes back to its default.
+    public enum Layers: String, CaseIterable, Sendable {
+        case whole, noCase = "no-case", gears
+
+        public func plates(seenFromBack: Bool) -> Set<Plate> {
+            switch self {
+            case .whole: Plate.shownByDefault
+            case .noCase: Plate.shownByDefault.subtracting([.woodenCase])
+            case .gears: Plate.shownByDefault.subtracting(Plate.coveringGearing(seenFromBack: seenFromBack))
+            }
+        }
+    }
+
     /// Its name in the View menu and the Settings panel.
     public var label: String {
         switch self {

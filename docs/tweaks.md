@@ -6,6 +6,12 @@ comment. They are done together in a `/light-step` session. An entry says what w
 commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md](ideas.md).
 <!-- template:end intro -->
 
+- **Reading a cover on its own** (step 25c; for a light session, recommended, owner OK'd,
+  2026-12-15, at step 79b): the Back Cover Inscription faces the back plate, so from the front
+  the gearing hides part of it, and from the back it can't be seen
+  ([back-cover-inscription.md](features/back-cover-inscription.md)). A flat drawing of a cover's
+  inscribed face (`--layout --face back-cover`, as the back face's) would let it be read whole;
+  the cover shown on its own, taken off and turned round, is the other way.
 - **By Evidence's blue too loud** (owner, 2026-12-15): the reconstructed parts' blue steel
   (`Material.blueSteel`, `darkBlueSteel`) is loud and fights the planets' blue stones. Try a
   muted gunmetal slate, shown to the owner as two or three renders side by side, kept clearly

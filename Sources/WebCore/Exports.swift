@@ -230,12 +230,11 @@ public func wcMoment(_ name: UnsafeRawPointer?, _ nameLength: Int32) -> Int32 {
     }
 }
 
-/// Each notable moment after the one shown, with the settings held: one line each, its command
-/// word, title and day (or why there is none), tab-separated.
+/// The Moments list after the moment shown, with the settings held (`ShownMoment.moments`).
 @_expose(wasm, "wc_moments")
 @_cdecl("wc_moments")
 public func wcMoments() -> Int32 {
-    answering { Handoff.answer(Shown.moment.notables(options: Shown.settings.options)) }
+    answering { Handoff.answer(Shown.moment.moments(options: Shown.settings.options)) }
 }
 
 /// The page's clock, in milliseconds since 1970 (`Date.now()`).

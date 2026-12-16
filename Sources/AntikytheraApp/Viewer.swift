@@ -9,7 +9,11 @@ import Renderer
 @MainActor @Observable
 final class Viewer {
     var moment: Moment
+    /// Where the camera is, or is easing to (`view`, and Explode's and the cutaway's turn);
+    /// `shownCamera` is where it is drawn from now.
     var camera: OrbitCamera
+    /// The camera move under way to `camera`: where it started, and when (step 79b).
+    @ObservationIgnored private var cameraEasing: (from: OrbitCamera, startedAt: ContinuousClock.Instant)?
     /// Which plates are drawn (`Plate`).
     var plates: Set<Plate>
     /// How parts are colored (`EvidenceView.Colors`) and whether hypothetical ones are hidden.
@@ -86,6 +90,7 @@ final class Viewer {
         self.evidence = evidence
         self.labels = labels
         self.lettering = lettering
+        findMoments(force: true)
     }
 
     /// Why `target` can't be shown (`ShownDates`), or nil.
@@ -106,6 +111,7 @@ final class Viewer {
             self.running = nil
         } else if reached != moment {
             moment = reached
+            findMoments(force: false)
         }
     }
 
@@ -134,6 +140,21 @@ final class Viewer {
         ExplodedView(amount: eased(to: exploded.amount, from: easing, secondsPerAmount: ExplodedView.secondsPerAmount))
     }
 
+    /// The camera as drawn now: on its way to `camera` over `OrbitCamera.easeSeconds`, eased in
+    /// and out as the exploded view is.
+    var shownCamera: OrbitCamera {
+        guard let cameraEasing else { return camera }
+        let t = progress(to: 1, from: (0, cameraEasing.startedAt), secondsPerAmount: OrbitCamera.easeSeconds)
+        guard t < 1 else { return camera }
+        return cameraEasing.from.between(camera, t * t * (3 - 2 * t))
+    }
+
+    /// Moves the camera to `target`, eased from where it is drawn now.
+    private func ease(to target: OrbitCamera) {
+        cameraEasing = (shownCamera, clock())
+        camera = target.limited
+    }
+
     /// The cut as drawn now: opening or closing towards `cutaway`, eased as the exploded view is.
     var shownCutaway: Cutaway {
         var shown = cutaway
@@ -147,6 +168,7 @@ final class Viewer {
     /// session, 2026-12-13).
     var isMoving: Bool {
         running != nil
+            || (cameraEasing != nil && progress(to: 1, from: (0, cameraEasing!.startedAt), secondsPerAmount: OrbitCamera.easeSeconds) < 1)
             || progress(to: exploded.amount, from: easing, secondsPerAmount: ExplodedView.secondsPerAmount) < 1
             || progress(to: cutaway.open, from: cutEasing, secondsPerAmount: Cutaway.secondsPerAmount) < 1
     }
@@ -173,7 +195,7 @@ final class Viewer {
 
     /// The scene as the window draws it now.
     func currentScene() -> RenderScene {
-        var drawn = scene.scene(at: moment, camera: camera.camera, plates: plates, options: options, evidence: evidence,
+        var drawn = scene.scene(at: moment, camera: shownCamera.camera, plates: plates, options: options, evidence: evidence,
                                 train: train, exploded: shownExploded, cutaway: shownCutaway, labels: labels,
                                 lettering: lettering, only: parts)
         drawn.occlusion = occlusion
@@ -187,6 +209,7 @@ final class Viewer {
     /// that succeeds is kept for the next launch.
     func perform(_ command: ControlCommand) throws -> String {
         let reply = try run(command)
+        findMoments(force: true)
         // An option that takes away the train shown (the Dragon Hand's, unfitted) shows everything.
         if let train, !train.isFitted(options) { self.train = nil }
         savedSettings?.remember(command)
@@ -223,10 +246,23 @@ final class Viewer {
             return "stopped at \(CalendarDate(moment))"
         case .crank(let turns):
             return try show(Crank.moment(moment, turnedBy: turns))
+        case .moment(let kind):
+            guard let found = kind.next(after: moment, options: options) else {
+                throw CommandError(kind.none(after: moment, options: options))
+            }
+            return try show(found)
+        case .moments:
+            findMoments(force: true)
+            return moments.map { "\($0.line.name): \($0.title)\($0.day.isEmpty ? "" : ", \($0.day)")" }
+                .joined(separator: "\n")
+        case .jump(let line):
+            return try jump(line)
         case .view(let view):
-            camera = OrbitCamera(view)
+            ease(to: OrbitCamera(view))
             return "view \(view.rawValue)"
         case .camera(let requested):
+            // A drag, a scroll or a pan stops a move where it has got to: it starts from `shownCamera`.
+            cameraEasing = nil
             camera = requested.limited
             let reply = String(format: "camera %.2f %.2f %.1f", camera.yaw * 180 / .pi, camera.pitch * 180 / .pi,
                                camera.distance)
@@ -237,7 +273,7 @@ final class Viewer {
             let image = try renderer.renderOffscreen(currentScene(),
                                                      width: drawableSize.width, height: drawableSize.height)
             let record = credit ? ExportRecord.still(
-                of: scene, at: moment, camera: camera, width: image.width, height: image.height, plates: plates,
+                of: scene, at: moment, camera: shownCamera, width: image.width, height: image.height, plates: plates,
                 options: options, evidence: evidence, train: train, exploded: shownExploded, cutaway: shownCutaway,
                 labels: labels, lettering: lettering, parts: parts, occlusion: occlusion, shadows: shadows,
                 finishes: finishes, age: age) : nil
@@ -286,16 +322,27 @@ final class Viewer {
             let note = missing.isEmpty ? "" : "; not drawn now, whatever this says: \(missing.joined(separator: ", "))"
             return "parts \(filter.text): \(left) of \(drawn.count) pieces drawn\(note)"
         case .explode(let target):
+            // Coming apart from a face seen straight on, the layers would hide one another: the
+            // camera turns towards the crank's side so they read (step 78 on the web).
+            if exploded.amount == 0 && target.amount > 0 { ease(to: camera.angledFromFace()) }
             easing = (shownExploded.amount, clock())
             exploded = target
             return "explode \(Ramp.text(target.amount))"
         case .cutaway(let kind, let angle, let open):
             // Kind and angle change at once; only the opening eases. Changing the kind or angle
             // of an open cut jumps to it.
+            // As the web: only a cut opening from shut, not one reopened while it eases shut.
+            let wasClosed = shownCutaway.open == 0
             cutEasing = (shownCutaway.open, clock())
             if let kind { cutaway.kind = kind }
             if let angle { cutaway.angle = angle }
             cutaway.open = kind == nil ? 0 : open ?? 1
+            // Opening from a face seen straight on, the cut would be edge-on: the camera turns as
+            // for Explode, towards the side the wedge faces (the crank's for 0° to 180°).
+            if wasClosed && cutaway.open > 0 {
+                // chosen: not published (step 78c): a margin so 180° (sin a hair below 0) counts as the crank's side
+            ease(to: camera.angledFromFace(towardsCrank: sin(cutaway.angle * .pi / 180) >= -1e-9))
+            }
             return "cutaway \(cutaway.text)"
         case .readout:
             return Readout.text(at: moment, options: options)
@@ -356,7 +403,7 @@ final class Viewer {
             return "settings at their defaults"
         case .video(var movie, let view):
             if let video, video.isWriting { throw CommandError("a movie is already being written: video cancel stops it") }
-            movie.camera = view.map(OrbitCamera.init) ?? camera
+            movie.camera = view.map(OrbitCamera.init) ?? shownCamera
             if movie.explode == nil { movie.explode = .still(exploded.amount) }
             if movie.cutaway == nil {
                 movie.cutaway = cutaway
@@ -374,6 +421,41 @@ final class Viewer {
             AboutPanel.showIfRunning()
             return AboutPanel.text
         }
+    }
+
+    /// A line of the Moments list as the date shown and the settings stand.
+    typealias MomentShown = (line: MomentLine, title: String, day: String, available: Bool)
+
+    /// The Moments list as the date shown and the settings stand (`MomentLine.shown`), for the
+    /// menus. Kept here rather than worked out by the menus, so they redraw only when it changes:
+    /// after each command, and at most twice a second while the date runs, as the web's list.
+    private(set) var moments: [MomentShown] = []
+    @ObservationIgnored private var momentsFoundAt: ContinuousClock.Instant?
+    /// How often a running date's Moments are found again. Chosen: not published (step 78b, the web's).
+    static let momentsInterval = Duration.milliseconds(500)
+
+    /// Finds the Moments again: at once, or while running only once `momentsInterval` has passed.
+    private func findMoments(force: Bool) {
+        if !force, let momentsFoundAt, clock() - momentsFoundAt < Self.momentsInterval { return }
+        moments = MomentLine.all.map { line in
+            let shown = line.shown(after: moment, options: options)
+            return (line: line, title: shown.title, day: shown.day, available: shown.available)
+        }
+        momentsFoundAt = clock()
+    }
+
+    /// Runs a line of the Moments list (`MomentLine`): its commands in order, the first refused
+    /// (none to be found) stopping the rest. Nothing it changes is kept for the next launch: a
+    /// jump, not a choice, as on the web (step 78b), so its commands skip `perform`'s saving.
+    private func jump(_ line: MomentLine) throws -> String {
+        var replies: [String] = []
+        for text in line.commands {
+            let command = try ControlCommand.parse(text).get()
+            replies.append(try run(command))
+        }
+        // Today, re-anchored: the time is re-anchored to the moment just shown, as the web's Today does.
+        if line.reanchorsToNow, case .reanchored = options.time { replies.append(try run(.anchor(CalendarDate(moment)))) }
+        return replies.joined(separator: "; ")
     }
 
     /// Writes `movie` with the plates, settings, evidence view and single parts shown now, as a task the window serves between

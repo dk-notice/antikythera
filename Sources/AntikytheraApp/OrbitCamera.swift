@@ -20,9 +20,14 @@ struct OrbitCamera: Equatable {
     var target: SIMD3<Double> = .zero
 
     /// The named views: each looking at one face, or at the right side, where the crank comes out
-    /// and turns face on (step 8c).
+    /// and turns face on (step 8c); or the window's opening view, the web's three-quarter angle
+    /// (step 79b).
     enum View: String, CaseIterable {
         case front, back, side
+        case threeQuarter = "three-quarter"
+
+        /// The names the commands take, for their usage and refusals.
+        static let names = "front, back, side or three-quarter"
     }
 
     init(yaw: Double, pitch: Double, distance: Double, target: SIMD3<Double> = .zero) {
@@ -37,7 +42,47 @@ struct OrbitCamera: Equatable {
         case .front: self.init(yaw: 0, pitch: Self.tilt, distance: Self.defaultDistance)
         case .back: self.init(yaw: .pi, pitch: Self.tilt, distance: Self.defaultDistance)
         case .side: self.init(yaw: .pi / 2, pitch: Self.tilt, distance: Self.defaultDistance)
+        case .threeQuarter: self.init(yaw: Self.opening.yaw, pitch: Self.opening.pitch, distance: Self.opening.distance)
         }
+    }
+
+    /// The window's first view, as the web viewer opens (step 76e; the Mac's since step 79b): the
+    /// whole case from the front right and a little above, far enough back to fit it. The web
+    /// steps back further in a window narrower than 5:4 (a phone, `camera.js`'s `opening`);
+    /// a Mac window is wide. Chosen: not published (step 76e).
+    static let opening = (yaw: 0.6, pitch: -0.3, distance: 850.0)
+
+    /// How long a move between views takes, eased in and out as the exploded view is. Chosen:
+    /// quick enough not to wait for, slow enough to follow (step 78, the web's).
+    static let easeSeconds = 0.6
+
+    /// Part of the way from here to `other`, `t` from 0 to 1: yaw the short way round, the rest
+    /// straight across (the web's `between`).
+    func between(_ other: OrbitCamera, _ t: Double) -> OrbitCamera {
+        let yawTurn = remainder(other.yaw - yaw, 2 * .pi)
+        return OrbitCamera(yaw: yaw + yawTurn * t, pitch: pitch + (other.pitch - pitch) * t,
+                           distance: distance + (other.distance - distance) * t,
+                           target: target + (other.target - target) * t).limited
+    }
+
+    /// How far Explode or an opening cut turns the camera from a face seen straight on, and how
+    /// near the face counts as straight on (step 78 on the web, the Mac's since step 79b): seen
+    /// straight on, the layers hide one another and a cut is edge-on. Chosen: the plan's "about
+    /// 35°", and a margin that leaves the opening three-quarter view alone.
+    static let faceTurn = 35 * Double.pi / 180
+    static let straightOn = 15 * Double.pi / 180
+
+    /// Within `straightOn` of a face, turned `faceTurn` towards the crank's side (the side view,
+    /// `towardsCrank`) or the other; otherwise as it is. The back is at yaw ±π, and π − 35°
+    /// is towards the side view from there.
+    func angledFromFace(towardsCrank: Bool = true) -> OrbitCamera {
+        let towards: Double = towardsCrank ? 1 : -1
+        for (face, side) in [(0.0, 1.0), (Double.pi, -1.0), (-Double.pi, -1.0)] where abs(yaw - face) < Self.straightOn {
+            var camera = self
+            camera.yaw = face + side * towards * Self.faceTurn
+            return camera.limited
+        }
+        return self
     }
 
     /// The named views look up at the face from a little below, so the parts' thickness and the

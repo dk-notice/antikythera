@@ -192,7 +192,7 @@ window (4080 × 2316). The iPhone: an iPhone 18 Pro on battery, Low Power Mode o
 - **Every move sends a command.** Each control that moves the date, runs, turns the view,
   explodes or changes the lettering calls the page's `perform` with the Mac's command words (`ControlCommand`): `date`, `step 1 day`, `now`, `epoch`,
   `run 7`, `run 1461/4`, `stop`, `crank 5/720`, `view back`, `explode 1`, `lettering english`,
-  `moment full-moon` (the next one after the date shown; web only for now; the Mac takes up the Moments in a later step, owner, 2026-12-15),
+  `moment full-moon` (the next one after the date shown), `jump moon-motion` (a whole line of the Moments list), `view three-quarter` (the opening view),
   and the Views drawer's `plates back,main`, `colors evidence`, `hypothetical hidden`,
   `train saros` (`train all`) and `labels on`.
   Live is the core's now, then a run at 1/86400 days a second (web only for now; the Mac takes it up in a later step (owner, 2026-12-15)).
@@ -247,7 +247,9 @@ window (4080 × 2316). The iPhone: an iPhone 18 Pro on battery, Low Power Mode o
   choices back into names through the same table of commands the drawer sends.
 - **Moments are commands too.** A line runs the commands a visitor could give (`moment
   lunar-eclipse` then `view back`; `epoch`, `anchor faithful`, `view front`), with keeping
-  turned off while they run. The core finds each next date with Mechanism's `NotableMoment`,
+  turned off while they run. The list and each line's commands are the core's (Scene's
+  `MomentLine`, step 79b), so the Mac's Moments menu runs the same lines; the page adds only
+  Today's Live. The core finds each next date with Mechanism's `NotableMoment`,
   which runs the mechanism forward a few days to a month at a time and halves the step the event fell in,
   to the minute: the Moon phase sphere passing full or new, the Games dial entering year 1, the
   Mars pointer turning westward; the eclipses are the Saros glyphs' days as the readings card
@@ -266,8 +268,8 @@ window (4080 × 2316). The iPhone: an iPhone 18 Pro on battery, Low Power Mode o
   core's calls in `core.js`.
 - `ShownMoment`, `ShownSettings`, `ShownView` and their exports, in WebCore; `Setting` and `Credits`, in
   Mechanism, shared with the Mac's panels; `Readings`, `DateEntry`, `ShownDates`, `Run` and
-  `NotableMoment` (the moments), in Mechanism, shared with the Mac; the Moments in
-  `Web/index.html`'s `MOMENTS`; `Plate`, `EvidenceView` and `Trains.Output`'s words, shared
+  `NotableMoment` (the moments), in Mechanism, and the Moments list, `MomentLine`, and the Layers
+  presets' plates (`Plate.Layers`, `Plate.fromFront`), in Scene, shared with the Mac; `Plate`, `EvidenceView` and `Trains.Output`'s words, shared
   with the Mac's View menu.
 - Tests: `ShownMomentTests` (each move lands where the Mac's command does; refusals leave the
   date), `NotableMomentTests` (each moment lands on its event, and the next is the one after), `ShownSettingsTests` (a by-hand reset and an anchor stay as the date moves; refusals
@@ -339,8 +341,9 @@ window (4080 × 2316). The iPhone: an iPhone 18 Pro on battery, Low Power Mode o
 - **The drawers' words** (recommended, owner OK'd, 2026-12-15): words that describe the
   reconstruction (an option's name, its plain line, its source) come from Mechanism, shared
   with the Mac, as the readings do; the interface's own words (Close, Views) stay in each app.
-- **The first open's camera and Live are web-only** (step 76e): the Mac opens at the front view,
-  not live, and takes up the camera behavior in a later step (owner, 2026-12-15); the command line and `--render` keep the Mac's.
+- **Live is web-only** (step 76e): the Mac opens at the moment it starts, not following the
+  clock (owner, 2026-12-15). The first open's three-quarter camera is the Mac window's too since
+  step 79b; the command line and `--render` keep the front.
 - **A portrait window's face views step back** (step 76e): Front and Back from 400 mm fill a
   phone with half a face; narrower than 3:4, the distance grows until the face's width fits.
 - **No crank on a phone** (step 76e): a 30 px knob is too small to drag round with a finger; the
@@ -378,14 +381,13 @@ window (4080 × 2316). The iPhone: an iPhone 18 Pro on battery, Low Power Mode o
   Mac's `SavedSettings`, named as its options (`plates`, `colors`, `hypothetical`, `labels`);
   not one train or Explode, which the Mac doesn't keep either. Copy Link writes all four, as it
   writes every dial setting.
-- **Explode turns the camera 35° from a face seen straight on, on the web only** (recommended,
-  owner OK'd, 2026-12-15): straight on, the layers hide one another. Within 15° of a face, so the
-  opening three-quarter view stays; towards the crank's side. The Mac's Explode doesn't turn
-  yet; the Mac takes it up in a later step (owner, 2026-12-15).
+- **Explode turns the camera 35° from a face seen straight on** (recommended, owner OK'd,
+  2026-12-15; the Mac's window too since step 79b): straight on, the layers hide one another.
+  Within 15° of a face, so the opening three-quarter view stays; towards the crank's side.
 - **Opening a cut turns the camera the same way** (recommended, owner OK'd, 2026-12-15, step
   78c): seen straight on, the cut plane is edge-on. Towards the side the wedge faces (the
   crank's side for Facing 0° to 180°, the other side past it); only when a cut opens, not when
-  Facing moves. Web only for now; the Mac takes it up in a later step (owner, 2026-12-15).
+  Facing moves. The Mac's window too since step 79b.
 - **Moments count from the date shown** (recommended, owner OK'd, 2026-12-15, step 78b): a
   second click goes to the one after, and they work at any date, not only from today. Each line
   shows the day it goes to (Mars: the day it turns).
@@ -397,8 +399,7 @@ window (4080 × 2316). The iPhone: an iPhone 18 Pro on battery, Low Power Mode o
   turns would show nothing. Already within that month, the line goes to the station itself, and
   from a month before, asked again, to the station, so it never passes over one to the next.
 - **Found by the mechanism, in Mechanism** (in the step-78b plan the owner approved, 2026-12-15): no eclipse table or
-  ephemeris ships, and the Mac can use the same search; no Mac command or menu yet;
-  the Mac takes it up in a later step (owner, 2026-12-15).
+  ephemeris ships, and the Mac uses the same search (its Moments menu, step 79b).
 - **The eclipse moments and the readings card count the glyph in the current cell** while its
   full or new moon is still to come (step 78b; the card since step 79): skipping it would send
   "next lunar eclipse" past one a week away (`ReadingsTests`).
@@ -412,10 +413,9 @@ window (4080 × 2316). The iPhone: an iPhone 18 Pro on battery, Low Power Mode o
   (which covers b1's gearing); from the back only the back plate, as the back gearing sits in
   front of the Main Plate. Each preset starts from the default plates: No case takes away only
   the case, and a cover or plate switched by hand goes back to its default.
-- **A new plate reaches the web in two places** (step 78): `core.js`'s `PLATES`, held to
-  `Plate.allCases` by `CoreLayoutTests`, and `Web/index.html`'s `PLATES_FROM_FRONT`, its place
-  from the outside in, which no test holds: missing there, the page says "Plates not laid out" on
-  load.
+- **A new plate reaches the web through `core.js`'s `PLATES`** (step 78), held to
+  `Plate.allCases` by `CoreLayoutTests`; its place from the outside in is Scene's
+  `Plate.fromFront` (since step 79b), held to every plate by `PlateLayersTests`.
 - **A stamp crosses as a part of its own** (step 78): the Mac's window draws each label as a
   draw item after its gear (`EvidenceView.items`), and the core does the same, so the renderer
   draws it with no new code; a stamp's name is its part's plus " stamp".

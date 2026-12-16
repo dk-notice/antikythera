@@ -64,18 +64,12 @@ worth keeping goes in the feature page's "Decisions".
   from the same CI. Neither needed now.
 
 - **Screen callouts** (step 20b; owner, 2026-12-10: asked at batch 12's proposal, Explained,
-  after guide mode; written into the plan there, recommended, owner OK'd, 2026-12-12): each part's name in screen-sized text beside it, joined to it by
+  after guide mode; asked again at 79b and left parked until after step 80, recommended, owner OK'd, 2026-12-15): each part's name in screen-sized text beside it, joined to it by
   a leader line, as in a technical drawing: readable at any zoom, unlike the stamped gear labels
   ([labels.md](features/labels.md)), whose letters are 0.6 to 1 mm (up to 3 mm on the plates). With about 70 gears they would
   crowd the view, so best for one train, or the parts near the pointer. The renderer has no 2D
   overlay yet; text drawn over the frame as the date caption is (`DateCaption`) is one way.
 - **Ray tracing** (not scheduled, Mac only: `docs/plan.md`, owner, 2026-12-10)**,** as in Lepine: bronze reflecting bronze, the stones' sparkle. The only way to get it: a reflection capture from the mechanism's center was planned for step 59 and dropped (owner, 2026-12-13), since from there it sees only the inside of b1 and the plates.
-- **Reading a cover on its own** (step 25c; owner, 2026-12-10: asked at batch 12's proposal,
-  Explained; written into the plan there, recommended, owner OK'd, 2026-12-12): the Back Cover Inscription faces the back plate, so
-  from the front the gearing hides part of it, and from the back it can't be seen
-  ([back-cover-inscription.md](features/back-cover-inscription.md)). A flat drawing of a cover's
-  inscribed face (`--layout --face back-cover`, as the back face's), or the cover shown on its
-  own taken off and turned round, would let it be read whole.
 - **More of the engraver's letter forms** (step 27c): IAM2016 §2.4 notes the Front Cover's two
   forms of Ξ (three strokes, or three crossed by a vertical, used for numerals and on the
   zodiac), sigmas with diverging or parallel strokes, small raised omicrons, imitation serifs, and
@@ -145,7 +139,7 @@ Debugging and picture tools parked when the design was locked (owner, 2026-12-12
   capture and compare. To do: find out whether a hidden window eases slower than its second,
   and either make `capture` wait for the easing or say so in `docs/howto.md`, "Checking it
   works".
-- **`--render` can't look closely at a part** (tools session dropped at the design lock, owner, 2026-12-12; 2026-12-11, step 38a's check): it takes `--view front|back|side` only, so a
+- **`--render` can't look closely at a part** (tools session dropped at the design lock, owner, 2026-12-12; 2026-12-11, step 38a's check): it takes `--view front|back|side|three-quarter` only, so a
   close-up of one small part (the D-plate's letters, 2 mm high) needs a window, `camera` and
   `capture`. To do: a `--camera <yaw> <pitch> <distance> [<x> <y> <z>]` option for `--render`,
   read as the `camera` command is.

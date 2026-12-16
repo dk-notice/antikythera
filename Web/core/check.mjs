@@ -261,6 +261,8 @@ core.readout('2026-12-14'); // still alive after them
     // refused, leaving the date (`NotableMomentTests`, `ShownMomentTests`).
     const moments = core.moments();
     expect('moments', moments.find(m => m.name === 'lunar-eclipse').day, 'AD 2026 Dec 31');
+    expect('moment lines', moments.find(m => m.name === 'moon-motion').commands.join('|'),
+           'view back|plates circular,cylinder,display,dome,front,main|run 1');
     expect('moment', core.moment('lunar-eclipse').field.startsWith('AD 2026 Dec 31'), true);
     try { core.moment('sirius'); wrong.push('moment sirius: accepted'); } catch (error) { if (!(error instanceof CoreError)) wrong.push(`moment sirius: ${error}`); }
     expect('moment refused', core.shown().field.startsWith('AD 2026 Dec 31'), true);
@@ -304,6 +306,8 @@ core.readout('2026-12-14'); // still alive after them
     const words = core.viewWords();
     expect('view words', words.plates.length === PLATES.length && words.looks.length === LOOKS.length
         && words.trains.length === TRAINS.length && Object.values(words.legends).every(l => l[0] && l[1]), true);
+    expect('plates order', words.order.length === PLATES.length && words.order.every(n => PLATES.includes(n)), true);
+    expect('gears preset from the back', words.layers.gears.back, 'circular,cylinder,display,dome,front,main');
     core.setting('dragon-hand off');
     refused('the nodes without the Dragon Hand', () => core.shownParts({ train: 'nodes' }));
     expect('trains without the Dragon Hand', core.viewWords().trains.some(t => t.name === 'nodes'), false);

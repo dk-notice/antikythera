@@ -40,6 +40,8 @@ struct ShownView: Equatable {
     ///     look    <name> <label>                       every look, in its codes' order
     ///     legend  <look> <0 shown | 1 hidden> <text>   the key under the title, for each
     ///     train   <name> <label>                       each output the options fit, in its codes' order
+    ///     order   <names>                              the plates from the outside in, seen from the front (`Plate.fromFront`)
+    ///     layers  <name> <front plates> <back plates>  each Layers preset, seen from each face (`Plate.Layers`)
     static func words(options: ReconstructionOptions) -> String {
         var lines = Plate.allCases.map { "plate\t\($0.rawValue)\t\($0.label)" }
         lines += EvidenceView.Colors.allCases.map { "look\t\($0.rawValue)\t\($0.label)" }
@@ -49,6 +51,10 @@ struct ShownView: Equatable {
             }
         }
         lines += Trains.Output.allCases.filter { $0.isFitted(options) }.map { "train\t\($0.rawValue)\t\($0.label(options: options))" }
+        lines.append("order\t" + Plate.fromFront.map(\.rawValue).joined(separator: ","))
+        lines += Plate.Layers.allCases.map {
+            "layers\t\($0.rawValue)\t\(Plate.text($0.plates(seenFromBack: false)))\t\(Plate.text($0.plates(seenFromBack: true)))"
+        }
         return lines.joined(separator: "\n")
     }
 }

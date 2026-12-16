@@ -5,8 +5,8 @@
 The app shows the mechanism in a window, lit by a photographed studio, at a chosen moment, with
 the date and b1's angle in the bottom left corner. Drag to orbit, shift-drag or right-drag to pan,
 scroll or pinch to zoom. A
-control bar along the bottom picks the face or the Side, moves the date, turns the crank
-([crank.md](crank.md)) and runs the mechanism on by itself, and its Settings
+control bar along the bottom picks the face or the Side, moves the date, jumps to a moment worth
+seeing, turns the crank ([crank.md](crank.md)) and runs the mechanism on by itself, and its Settings
 button opens a panel down the window's right side, in two tabs: View (the evidence look and hiding the hypothetical parts, the plates,
 the one train shown, the part stamps, the lettering, the light: ambient occlusion, shadows, finishes
 and age, and the ways of looking inside) and Mechanism (every reconstruction
@@ -36,7 +36,7 @@ Everything it does can also be done without the window, or sent to a running win
 
 Every Settings panel choice (below) is also a command-line option and a control-channel command
 of the same name (`--dragon-hand off`, `dragon-hand off`), and each feature's page gives its
-own. The window also takes `--date`, `--view front|back|side`, `--run <days a second>` (at most
+own. The window also takes `--date`, `--view front|back|side|three-quarter`, `--run <days a second>` (at most
 3652.5, ten years a second, either way), `--settings` (the panel shown), `--no-bar` (the bar
 hidden) and `--defaults` (below, "Saved settings"). The full list is the usage text a bad option
 prints (`LaunchOptions.usage`).
@@ -50,6 +50,7 @@ prints (`LaunchOptions.usage`).
 | the date field | type a date in UT and press Return; Escape or a click elsewhere drops it; a date it can't read turns its border red | `date <date>` |
 | Now | the clock's moment | `now` |
 | Epoch | the epoch, 205 BC May 12 13:21 UT: the first full moon of the Saros dial, where the dials start | `epoch` |
+| Moments | a menu of dates worth seeing (below, "Moments") | `jump <line>` |
 | the crank knob | drag round it, clockwise to go forward: a turn is 78.6 days ([crank.md](crank.md)) | `crank <turns>` |
 | ◀ ❚❚ ▶ | run backwards, stop, run forwards | `run -<speed>`, `stop`, `run <speed>` |
 | the speed menu | 1 hour, 1 day, 1 week, 30 days or 1 year a second; picking one runs at it, in the last run's direction | `run <days a second>` |
@@ -65,7 +66,7 @@ itself (step 55). Every item runs the command beside it.
 
 | Menu | Items | Commands |
 |---|---|---|
-| View | Front (⌘1), Back (⌘2), Side (⌘3) | `view front\|back\|side` |
+| View | Front (⌘1), Back (⌘2), Side (⌘3), Three-Quarter (⌘4) | `view front\|back\|side\|three-quarter` |
 | View | Evidence: Bronze, Mark Hypothetical, By Evidence; Hypothetical Parts: Show, Hide ([evidence-view.md](evidence-view.md)) | `colors bronze\|marked\|evidence`, `hypothetical shown\|hidden` |
 | View | Plates, Show Train, Part Stamps (⌥⌘L), English Lettering, Ambient Occlusion, Shadows ([lighting.md](lighting.md)), Finishes ([finishes.md](finishes.md)), Age: Freshly Polished, Lightly Toned, Used ([age.md](age.md)) | `plates …`, `train …`, `labels on\|off`, `lettering greek\|english`, `occlusion on\|off`, `shadows on\|off`, `finishes on\|off`, `age polished\|toned\|used` |
 | View | Exploded View (⌥⌘X), Cutaway (⌥⌘K), the cut last picked (half at first) | `explode 1\|0`, `cutaway <last kind>\|off` |
@@ -74,6 +75,7 @@ itself (step 55). Every item runs the command beside it.
 | Mechanism | Day, Month and Year Back and Forward | `step ±1 day\|month\|year` |
 | Mechanism | Run or Stop, at the last speed | `run <last speed>`, `stop` |
 | Mechanism | Reset Spiral Pointers (⇧⌘R), Step Calendar Ring, each enabled only by hand | `reset`, `step-ring` |
+| Moments | the Moments list (below) | `jump <line>` |
 
 The Mechanism menu's steps and Run have no keys of their own: the arrows and space above do them
 in the window, and a menu key would take the arrows from the date field.
@@ -87,6 +89,24 @@ the command-line form; it also takes `May 12 205 BC`, `BCE`/`CE`, and month name
 letters (`DateEntry`). Dates run from 4713 BC January 1 to AD 999,999 December 31 23:59:59
 (`ShownDates`): a step or crank past either end is refused, and a run stops
 there. Far past the latest year the gear trains' 128-bit arithmetic would overflow.
+
+### Moments
+
+The Moments menu, in the menu bar and on the control bar, is the web viewer's list
+([web-viewer.md](web-viewer.md)), each found line with its day: Today; the next full moon and new
+moon (front); the next lunar and solar eclipse (back); 205 BC, the epoch (front, the time set
+Faithful); the next Olympic Games (back); Mars turning retrograde (front, a month before, running
+at 1 week a second); the Moon's fast and slow motion (back, with the back plate and case off,
+running at 1 day a second). Each "next" counts from the date shown, so picking it again goes to
+the one after. The dates are the mechanism's own, found by running it forward (`NotableMoment`),
+so Faithful they are days from the real sky. A line with none to go to is grayed out, its day
+saying why. Nothing a line changes is kept for the next launch.
+
+| Command | Does |
+|---|---|
+| `moment <name>` | only the date: the next full-moon, new-moon, lunar-eclipse, solar-eclipse, olympia or mars-retrograde after the date shown, as the web's `moment` |
+| `jump <line>` | a whole line, as its menu item does: `today`, `epoch`, `moon-motion`, or a moment's name with its face and run |
+| `moments` | the list from the date shown, one line each: `full-moon: Next full moon, AD 2026 Dec 31` |
 
 ### The Settings panel
 
@@ -203,7 +223,7 @@ scripts/control.sh defaults                  # every setting back to its default
 ```
 
 The commands are the ones in the tables above, plus `now`, `epoch`, `crank <turns>`,
-`view front|back|side`, `capture`, `readout`, `video` ([video.md](video.md)), `parts`
+`view front|back|side|three-quarter`, `capture`, `readout`, `video` ([video.md](video.md)), `parts`
 ([single-parts.md](single-parts.md)) and `about`; the
 full list is in `ControlCommand`. Each prints the window's reply, one line such as
 `date -0204-08-11 20:51:00` (one line per reading for `readout`; `run 30` answers `running 30 days a second from <date>`,
@@ -226,8 +246,14 @@ field of view; dragging turns the view about the vertical and tilts it up to str
 below; zooming goes from 40 to 1200 mm. Shift-dragging or right-dragging pans: the mechanism
 follows the pointer, the point in the middle of the picture moving exactly with it at any zoom, and the view then turns and
 zooms about the point panned to. Panning stops 200 mm from b1's center (`OrbitCamera.panLimit`),
-so some of the mechanism is always in view. The Front, Back and Side buttons (`view`) look at b1's
-center again. In `camera`, yaw 0 is the front and 180 the back; positive pitch puts the camera
+so some of the mechanism is always in view. The named views (`view`: the bar's Front, Back and
+Side, and the View menu's Three-Quarter) look at b1's center again, easing there over 0.6 s; a drag, scroll or pan stops the move where it has got to.
+The window opens at the web's three-quarter view, `three-quarter`: from the front right (yaw
+0.6 rad) and a little above (pitch −0.3 rad), 850 mm away, so the whole case fits; `--render`
+and `--video` still look at the front unless `--view` says otherwise. Explode, and opening a
+cut, turn the camera 35° when it looks at a face within 15° of straight on: towards the crank's
+side, or for a cut, towards the side the wedge faces ([exploded-view.md](exploded-view.md),
+[cutaway-view.md](cutaway-view.md)). In `camera`, yaw 0 is the front and 180 the back; positive pitch puts the camera
 below b1, looking up; the three numbers after the distance are the point looked at, in mm from
 b1's center (+X right seen from the front, +Y up, +Z towards the front), and the reply adds
 `at <x> <y> <z>` once panned. A movie made from the window starts from its camera, panned too,
@@ -281,10 +307,11 @@ and orbits about the point panned to.
 
 - In App: `AntikytheraMain` (the entry and the command-line outputs), `LaunchOptions`,
   `AntikytheraApp` (the window, the date label and the menus), `MechanismView`, `Viewer`,
-  `ControlCommand`, `ControlChannel`, `OrbitCamera`, `ControlBar`, `CrankKnob`, `SettingsPanel`,
+  `ControlCommand`, `ControlChannel`, `OrbitCamera`, `ControlBar`, `MomentsMenu`, `CrankKnob`, `SettingsPanel`,
   `SavedSettings`, `DateKeys`, `Running`, `AboutPanel` (the version, the About
   panel, `--version`; the credits are Mechanism's `Credits`); the Settings panel's words and the
-  rules for switching to by hand are Mechanism's (`Setting`), shared with the web's drawer; the scene as one frame for the renderer (an extension of
+  rules for switching to by hand are Mechanism's (`Setting`), shared with the web's drawer; the
+  Moments list is Scene's `MomentLine`, with Mechanism's `NotableMoment`, shared with the web; the scene as one frame for the renderer (an extension of
   `MechanismScene`); the clock's date as a moment (`Moment(Date)`); `--layout` in
   `LayoutDrawing`, `FrontLayoutDrawing` and `TrainDrawing`; `--connections` in `ConnectionAudit`
   ([connections.md](connections.md)).
@@ -298,7 +325,8 @@ and orbits about the point panned to.
 - `scripts/control.sh`, `scripts/make-app.sh` (the icon: [releases.md](releases.md)).
 - Tests (what each covers: [docs/testing.md](../testing.md)): `ControlChannelTests`,
   `LaunchOptionsTests`, `SavedSettingsTests`, `SettingsPanelTests`, `OrbitCameraTests`,
-  `RunningTests`, `DateEntryTests` (in MechanismTests), `IdleWindowTests`, `ReadoutTests` (in MechanismTests), `AppReadoutTests` (the clock's date), `ReferenceImageTests`,
+  `RunningTests`, `DateEntryTests` (in MechanismTests), `IdleWindowTests`, `CameraMoveTests`,
+  `MomentsCommandTests`, `MomentLineTests` (in SceneTests), `ReadoutTests` (in MechanismTests), `AppReadoutTests` (the clock's date), `ReferenceImageTests`,
   and `ReconstructionOptionsTests` (the defaults pure 2021).
 
 ## Known limits
@@ -323,8 +351,9 @@ and orbits about the point panned to.
   2026-12-13: view, lettering and explode reached the screen); clicking the Settings panel's controls other than the
   Alternative reconstructions row (Restore Defaults among them), and how the panel and its two
   tabs look and read; how dragging, shift-dragging, right-dragging, scrolling and pinching feel (the crank knob
-  too); the date label's look ("Reset needed" and "Calendar ring off" included); the View and
-  Mechanism menus' items (each runs a command the tests cover); whether the bronze and the studio
+  too), and how a camera move's easing feels; the date label's look ("Reset needed" and "Calendar
+  ring off" included); the View, Mechanism and Moments menus' items and the bar's Moments button
+  (each runs a command the tests cover); whether the bronze and the studio
   light look right to the eye.
 
 ## Decisions
@@ -339,6 +368,19 @@ and orbits about the point panned to.
 - Every action runs without the window, from the command line or over the control channel, a
   local socket driven by `scripts/control.sh`; no MCP server (owner, 2026-12-06).
 - The named views 400 mm from b1, to fit the gearing.
+- **The window opens at the web's three-quarter view, eases between views, and turns for
+  Explode and an opening cut** (owner, 2026-12-15, the plan's step 79b): the two apps look
+  and move alike. `--render` and `--video` keep the front, so stored pictures and every
+  reference image stay as they were. The control channel's `view` eases as a click does, as
+  `explode` always has; `CameraMoveTests` drives it with the test's clock.
+- **`view three-quarter`** (recommended, owner OK'd, 2026-12-15, step 79b): without it, once
+  Front is clicked the opening view is reached only by dragging; the web takes the same word.
+- **Moments are lines of commands, shared** (step 79b, from the step-79 review): the list,
+  each line's commands as the control channel's words, and the Layers presets' plate sets are
+  Scene's (`MomentLine`, `Plate.Layers`, `Plate.fromFront`), so the Mac and the web run the
+  same list; `MomentsCommandTests` checks every line's words parse. `moment` moves only the
+  date, as the web's does, and `jump` runs a line; a jump's commands are not saved
+  (`SavedSettings`), as the web keeps none of them.
 - The Settings panel is a side panel in the window (an inspector), not macOS's separate Settings
   window: these settings change what the machine shows, so it stays in view beside them. The plates
   are in it too, so every switch is in one place (owner, 2026-12-07).

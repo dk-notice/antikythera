@@ -5,8 +5,8 @@ result), committed. How a finished feature works, which tests guard it and why i
 is on its page in `docs/features/`; what a step did and how it was checked is in its merge commit
 (`git log --grep "Step 7c"`).
 
-**Status:** batches 1 to 11 done, `v1.1` released: the Mac app and the web version. Next,
-batch 12 (Explained), once the owner has used v1.1 and re-read its outline with Claude. The
+**Status:** batches 1 to 11 done, `v1.1` released: the Mac app and the web version. Batch 12
+(Explained) under way: 79b done; next, 79c. The
 design is locked from step 53 on (owner, 2026-12-12): no later step changes a part's shape,
 size or place ([design-lock.md](features/design-lock.md)).
 
@@ -55,19 +55,15 @@ Part 1 (steps 0–9b) built a first working version; Part 2 improves it in batch
 ### Batch 12 (v1.2) — Explained
 
 Right after the web version, so the public site explains its dials from early on (owner,
-2026-12-10). Its proposal also asks (recommended, owner OK'd, 2026-12-12) about two parked
-ideas: screen callouts, and reading a cover on its own (`docs/ideas.md`).
+2026-12-10). The two parked ideas its proposal asked about (recommended, owner OK'd,
+2026-12-15, at 79b): screen callouts stay parked until after guide mode (step 80); reading a
+cover on its own goes to a light session (`docs/tweaks.md`).
 
-- **79b — Moments and the camera on the Mac** (owner, 2026-12-15): the web's Moments (78b) in
-  the Mac's window, from the same `NotableMoment`, with a command for the control channel; the
-  web's default three-quarter framing, eased camera moves, and Explode's and the cutaway's
-  camera turns. Estimated one session. The Moments' command lists and the Layers presets'
-  plate order and gears-under sets live only in `Web/index.html` today: they move into Scene
-  or Mechanism (a `Plate.covering(face:)`, the moments' commands as words) for both apps to use
-  (fresh-eyes review, step 79).
 - **79c — The web's layout on the Mac** (owner, 2026-12-15): the Mac's window takes up the web
   interface's layout and words (the floating panels, Views and Settings drawers, the time bar,
-  the readings card) in SwiftUI, every control still a `ControlCommand`. Probably more than
+  the readings card) in SwiftUI, every control still a `ControlCommand`. The Layers preset buttons
+  (Whole, No case, Gears) join the Mac here, from Scene's `Plate.Layers` (agreed at 79b,
+  recommended, owner OK'd, 2026-12-15). Probably more than
   one session; its proposal splits it.
 - **80 — Guide mode:** a spotlight and cards (owner, 2026-12-08, replacing "each dial region
   tinted its own color").
@@ -332,6 +328,7 @@ One line each; the feature page has the detail, the merge commit the record.
 | 78c | The cutaway on the web: the cut's three shader functions ported to WGSL, the core handing the cut and each part's hatching; Views → Cutaway (None, Half, Quarter, Facing), eased, the camera turning off a face seen straight on; two cut cases in `check.py`, within their own limit ([cutaway-view.md](features/cutaway-view.md), [web-renderer.md](features/web-renderer.md)) |
 | 78b | Moments on the web: Mechanism's `NotableMoment` finds the next full and new moon, lunar and solar eclipse, Olympic Games and Mars station by running the mechanism forward; a popover in the time bar and a strip in the phone's Time sheet, each line setting the date, the face and for two a run; 205 BC sets Faithful; nothing kept ([web-viewer.md](features/web-viewer.md)) |
 | 79 | Batch 11's end and v1.1: the two tracks written into `CLAUDE.md` and `docs/howto.md`; the readings card's eclipse skip, the drawer's overlap and the Mars moment's skipped station fixed; the anchor's years shared from Mechanism; `Web/check-site.mjs` in the CI; the owner's choices for the Mac planned as 79b and 79c |
+| 79b | Moments and the camera on the Mac: the Moments menu and bar button, `moment`, `jump` and `moments`, from Scene's `MomentLine` the web now runs too; the Layers presets' plates in Scene; the window opening at the three-quarter view, views easing, Explode and an opening cut turning the camera; `view three-quarter` in both apps ([window-and-commands.md](features/window-and-commands.md)) |
 
 ## Batch-end checks
 

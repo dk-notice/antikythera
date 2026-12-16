@@ -120,7 +120,9 @@ doesn't cover, so a change there is checked another way.
   sphere full or new, the Games dial entering year 1), the Mars pointer turning back at its
   station, a month after its moment or at once from within that month, the
   eclipses on the readings card's glyph days, none past the latest date or with the Saros
-  pointer stopped (`NotableMomentTests`).
+  pointer stopped (`NotableMomentTests`); the Moments list both apps run has a line for each,
+  and the Moon's motion takes away what the Gears preset takes from the back (`MomentLineTests`,
+  in SceneTests, with `PlateLayersTests` for the plates' order and the presets).
 - **Against the sky, two-sided** (the model must be wrong in its published ways, not more and not
   less): Sun and Moon (`SkyTests`), the planets in both windows (`PlanetSkyTests`,
   `PlanetRingSkyTests`), NASA's eclipse canon (`EclipseRecordTests`), re-anchored on the modern
@@ -207,8 +209,10 @@ doesn't cover, so a change there is checked another way.
 - **Commands and options:** `LaunchOptionsTests`, `RunningTests`,
   `AppReadoutTests` (the readout's parts that need the App: `Anchoring`, the clock's date),
   `StoredReadoutTests` (`Web/core/readouts.txt` against `--readout`), `SettingsPanelTests`, `SavedSettingsTests`, `OrbitCameraTests` (with the views
-  and limits the web's `camera.js` copies),
-  `CrankKnobTests`, `IdleWindowTests`, and `ControlChannelTests` (commands over a real socket,
+  and limits the web's `camera.js` copies, the opening view, the moves' time and the 35° turn among them),
+  `CrankKnobTests`, `IdleWindowTests`, `CameraMoveTests` (a view eases there and a drag stops it;
+  Explode and an opening cut turn the camera from a face), `MomentsCommandTests` (every Moments
+  line is the window's own commands; `moment`, `jump` and `moments`, a jump keeping nothing), and `ControlChannelTests` (commands over a real socket,
   refusals, only whole lines in time run, the socket's folder and its `0600` mode).
 - **Pictures:** stored frames, all bronze since step 60, with a pixel's change and the whole
   picture's mean change both bounded (`ReferenceImageTests`); the studio image held exactly in

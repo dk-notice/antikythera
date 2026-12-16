@@ -53,6 +53,26 @@ public enum NotableMoment: String, CaseIterable, Sendable {
         return ShownDates.problem(with: shown) == nil ? shown : nil
     }
 
+    /// What a list of moments shows for this one after `moment`: the day of the event (`AD 2026
+    /// Dec 31`; Mars, the day it turns, not the day shown a month before), offered only where its
+    /// moment can be shown; or, when there is none, why (`found` false). Worded once for the Mac's
+    /// Moments menu and the web's (step 79b).
+    public func day(after moment: Moment, options: ReconstructionOptions = .standard) -> (text: String, found: Bool) {
+        if let event = event(after: moment, options: options), shown(for: event, after: moment) != nil {
+            return (Readings.day(event), true)
+        }
+        return (none(after: moment, options: options), false)
+    }
+
+    /// Why no such moment comes after `moment`: the Saros pointer, reset by hand, stopped by
+    /// then, or the end of the dates shown.
+    public func none(after moment: Moment, options: ReconstructionOptions) -> String {
+        let eclipse = self == .lunarEclipse || self == .solarEclipse
+        guard eclipse, case .manual = options.pointerReset else { return "None before the latest date shown" }
+        return BackDials(at: moment, options: options).sarosStop != nil
+            ? "None until the pointer is reset" : "None before the pointer stops for its reset"
+    }
+
     /// The next such event itself after `moment`, nil past the latest date shown. Searched from
     /// `moment`, not from `moment` plus the lead, so a station under a month away isn't passed.
     public func event(after moment: Moment, options: ReconstructionOptions = .standard) -> Moment? {
