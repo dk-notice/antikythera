@@ -52,7 +52,7 @@ The Mac side has no CI: `scripts/test.sh` on a Mac gates every merge into `main`
 - **Analytics.** The published page counts visits with GoatCounter (dashboard:
   dk-notice.goatcounter.com). Two script tags at the top of `Web/index.html`: a setting that
   sends only `location.pathname`, since the query holds a shared link's settings
-  ([web-viewer.md](web-viewer.md)), and GoatCounter's `count.v5.js`, pinned by its integrity
+  ([web-viewer.md](web-viewer.md)), and GoatCounter's count.v5.js, pinned by its integrity
   hash so the browser refuses it if it ever changes. GoatCounter sets no cookies; it also sends
   the referrer, browser, screen size and rough country. It ignores visits from localhost, so
   local runs and the checks aren't counted, and a visitor's blocker that stops it changes
