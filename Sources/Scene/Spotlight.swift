@@ -7,22 +7,22 @@ import Mechanism
 /// see-through is step 82's. Which parts a card lights is `GuideCard.spotlit`, kept by
 /// `MechanismScene.spotlit` while the card and options stay the same.
 ///
-/// A dial is engraved lines on a plate, so the plate stays lit with it, and the plate's other
-/// engraving (`GuideCard.Spotlit.engraved`) takes the plate's own color rather than darkening:
-/// dark lines on a darkened plate would hide the card's own dial, and darker lines on the lit
-/// plate would stand out more, not less.
+/// A dial is engraved lines on a plate, so the plate stays lit with it, and a marking that isn't
+/// the card's on a lit plate or ring (`GuideCard.Spotlit.faded`) takes that part's color rather
+/// than darkening: dark lines on a darkened plate would hide the card's own dial, and darker lines
+/// on the lit plate would stand out more, not less.
 public enum Spotlight {
     /// The parts as the spotlight draws them. A part's stamp follows its part (`labelItem`).
     public static func parts(_ parts: [ScenePart], _ spotlit: GuideCard.Spotlit) -> [ScenePart] {
-        let ground = parts.first { $0.name == spotlit.ground }?.item.material
+        // Each holder's color as drawn; one that isn't drawn (its plate hidden) has none, and
+        // its markings are dimmed with the rest.
+        let holders = Set(spotlit.faded.values)
+        var colors: [String: Material] = [:]
+        for part in parts where holders.contains(part.name) && colors[part.name] == nil { colors[part.name] = part.item.material }
         return parts.map { part in
             guard !spotlit.lit.contains(part.name) else { return part }
             var part = part
-            if let ground, spotlit.engraved.contains(part.name) {
-                part.item.material = ground
-            } else {
-                part.item.material = dimmed(part.item.material)
-            }
+            part.item.material = spotlit.faded[part.name].flatMap { colors[$0] } ?? dimmed(part.item.material)
             return part
         }
     }

@@ -57,16 +57,17 @@ public enum GuideCard: String, CaseIterable, Sendable {
     }
 
     /// What the spotlight does to each part, by `Connections` name (`Spotlight` in Scene draws it).
+    /// A part in neither list is dimmed.
     public struct Spotlit: Sendable, Equatable {
         /// Drawn in their own colors: the dial's scale and markings, the train that turns its
-        /// pointer, and the plate it is engraved on.
+        /// pointer, and the plate it is engraved on (for the Moon card, also the true Sun's ring
+        /// its scale is on).
         public let lit: Set<String>
-        /// The plate the dial is engraved on (`ground`).
-        public let ground: String
-        /// What else is fixed to that plate, all of it engraving (the other dials' scales, glyphs
-        /// and inscriptions; on the Dial Plate, its holes): the spotlight fades it into the plate,
-        /// so only the card's dial reads. What turns on the plate (an arbor) is dimmed instead.
-        public let engraved: Set<String>
+        /// Markings that aren't the card's, each with the lit part it is engraved on: the
+        /// spotlight gives it that part's color, so it fades into it and only the card's dial
+        /// reads. The other dials' scales on the card's plate; the Age of the Moon scale on the
+        /// true Sun's ring with the Sun card.
+        public let faded: [String: String]
     }
 
     /// The parts the spotlight lights and fades for this card, nil for General help, which lights
@@ -74,12 +75,23 @@ public enum GuideCard: String, CaseIterable, Sendable {
     /// (`Trains.drawn`, step 17's selection), so a visitor sees both what is read and what drives
     /// it, and the plate it is engraved on. A name not drawn with these options does no harm:
     /// nothing carries it.
+    ///
+    /// Faded: every marking (`Connections.markings`) not lit whose holder is. Dark lines dimmed
+    /// on a lit plate or ring would stand out more, not less, so they take its color instead.
+    /// Only markings: a solid part fixed to a lit plate (the Front Cover's molding, the
+    /// Sub-Plate's bar) is dimmed like the rest. The sink floor's reconstructed half is the plate
+    /// itself, so it goes with the plate.
     public func spotlit(options: ReconstructionOptions = .standard) -> Spotlit? {
         guard let ground, let parts = lit(options: options) else { return nil }
         let lit = parts.union([ground])
-        let engraved = Set(Connections.all(options).filter { $0.heldBy == ground && $0.drive == .fixed }.map(\.part))
-            .subtracting(lit)
-        return Spotlit(lit: lit, ground: ground, engraved: engraved)
+        var faded: [String: String] = [:]
+        for connection in Connections.all(options) where !lit.contains(connection.part) {
+            guard let holder = connection.heldBy, lit.contains(holder),
+                  Connections.markings.contains(connection.part) || connection.part == Connections.reconstructedSinkFloor
+            else { continue }
+            faded[connection.part] = holder
+        }
+        return Spotlit(lit: lit, faded: faded)
     }
 
     /// The card's own parts, without its plate.
@@ -107,7 +119,9 @@ public enum GuideCard: String, CaseIterable, Sendable {
         case .moon:
             // The Age of the Moon scale is read by the Moon pointer; the Dragon Hand, when fitted,
             // shows where on the Moon's path eclipses can happen.
-            return trains(.moon, .nodes).union(zodiac).union(["Age of the Moon scale", "eclipse limits"])
+            // Both are engraved on the true Sun's ring, lit with them: on a dimmed ring
+            // their dark lines could not be read.
+            return trains(.moon, .nodes).union(zodiac).union(["Age of the Moon scale", "eclipse limits", "true Sun ring"])
         case .planets:
             return trains(.mercury, .venus, .mars, .jupiter, .saturn).union(zodiac)
                 .union(Planet.Name.allCases.map { Connections.planetPart($0, "synodic scale") })

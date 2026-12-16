@@ -109,7 +109,9 @@ doesn't cover, so a change there is checked another way.
   readings card: the readout's numbers in its words, a stopped pointer, the setting line).
 - **Guide mode:** the cards file has one short paragraph for every card and no unknown heading,
   its reader keeps only the cards' text, each card's reading matches the readout, and each card
-  lights its own dial and no other back dial's, fading theirs (`GuideCardTests`).
+  lights its own dial and no other back dial's, fading theirs; only markings fade, each into
+  the lit part that holds it, and every marking is a part held by one that isn't
+  (`GuideCardTests`).
 - **The trains:** every ratio against its period relation (`BackGearingTests`,
   `FrontGearingTests`, `PlanetTests` with the pins and calibration), each output's train from the
   crank link by link (`TrainsTests`), a1's turns and clearances (`CrankTests`), k1/k2's pin and
@@ -177,7 +179,10 @@ doesn't cover, so a change there is checked another way.
   `PartLabelTests`); clearances (`CoverClearanceTests`, `CrankMeshTests`, `PhaseDeviceTests`,
   `FrontDialStackTests`, `StrapHoleTests`); sizes on the drawn meshes (`PublishedSizesTests`,
   `CTRedrawsTests`); each part's finish from how it was made (`FinishTests`); guide mode's spotlight keeping the
-  card's parts, fading its plate's other engraving and dimming the rest, nothing moved
+  card's parts, fading other engraving on a lit plate or ring and dimming the rest, nothing
+  moved; over every card and the options that change parts, only engraving fades (but the sink
+  floor's reconstructed half) and the Front Cover's molding and Sub-Plate's bar are dimmed with a
+  front card; the list of markings is what the scene draws as engraving, both ways
   (`SpotlightTests`).
 - **Doesn't guard:** how those parts look drawn, and the commands that reach them: AppTests keeps
   a suite of the same name for the views, `GearLabelTests`, `FinishTests` and
