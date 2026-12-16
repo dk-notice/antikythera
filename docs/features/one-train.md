@@ -51,6 +51,7 @@ years.
 - In the window: the Settings panel's **One train** group, or View → Show Train. "All parts"
   shows the whole machine again. The label in the window's corner names the train shown.
 - Over the control channel: `scripts/control.sh train saros`, `… train all`.
+- In the web viewer: Views → One train ([web-viewer.md](web-viewer.md)).
 - Pictures and movies: `--render out.png --train moon`, `--video … --train venus`; `--train all`
   draws every part.
 - As text: `--train <output>`, with `--moon-phase` (and `--sun-distance`), `--calendar-ring`,

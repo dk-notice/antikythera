@@ -139,7 +139,7 @@ page's multisampling check also runs on the first case and must keep Chrome at 4
 
 ## Known limits
 
-- No cut, so no cutaway (step 78). Occlusion and shadows are switched in the Settings drawer
+- No cut, so no cutaway (step 78c). Occlusion and shadows are switched in the Settings drawer
   (step 77a), kept between visits, or off from the start by a link (`?shadows=off`, `?occlusion=off`:
   [web-viewer.md](web-viewer.md#links)).
 - The three shadow maps take 192 MB of GPU memory, made at load (with `?shadows=off`, only when

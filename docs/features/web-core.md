@@ -13,8 +13,8 @@ part, run in a browser as one WebAssembly file, `core.wasm`. JavaScript calls it
 - the moment the web viewer shows, held as an exact fraction, and the moves that change it: a
   typed date, a step, the crank, the epoch, now and a run, each as the Mac's command of that
   name moves it ([web-viewer.md](web-viewer.md)); the parts there, pulled apart by any amount of
-  the exploded view; and what the dials read there in a visitor's words, for the readings card
-  (`Readings`).
+  the exploded view, in any of the Views drawer's looks, one train alone or with the part stamps;
+  and what the dials read there in a visitor's words, for the readings card (`Readings`).
 
 A check compares all of it with the Mac app. A small page shows the readout and the scene's size
 for a typed date. The WebGPU renderer draws what it gives ([web-renderer.md](web-renderer.md)).
@@ -44,6 +44,7 @@ lettering: nothing left off                              same
 arrays: 333 parts, 312 meshes, against the manifest      same  252 names
 refusals: 9 bad inputs                                   same
 the moment shown: typed, cranked, stepped, run, refused, exploded, read, settings same
+views: one train, stamps, looks, hidden, refused         same
 core.wasm: 12.0 MB, 3.28 MB gzipped, limit 10 MB         same
 ```
 
@@ -73,6 +74,10 @@ core.wasm: 12.0 MB, 3.28 MB gzipped, limit 10 MB         same
   same date, and come apart when exploded. Re-anchored there, the readings say so; a refused
   setting leaves the anchor; every setting has its words and choices, and the credits carry the
   CC BY-NC 4.0 line.
+- **Views:** one train draws fewer parts, all among the whole machine's, the Saros pointer in
+  the Saros train; each stamp follows its part as `<part> stamp`; By Evidence recolors; hidden,
+  no hypothetical part is left; the drawer's words name every plate, look and train; without the
+  Dragon Hand the nodes' train is neither offered nor drawn.
 - **Lettering:** none left off (below).
 - **Size:** fails above 10 MB gzipped.
 
@@ -98,15 +103,18 @@ readout, the number of parts and meshes, and how long the scene took to build.
 - **The layouts:**
   - A mesh (`MeshWords`) is its vertex and index counts, then its points, normals and indices,
     ready for GPU buffers.
-  - A part (`PartWords`) is a fixed run of 68 words: mesh, label, evidence class, sixteen-number
-    transform, material as aged, finish, whether it shows wear and the rubbed metal's color, and
-    up to four wood boards with their grain. The parts' names follow the words in the same
-    answer, one a line, so they can't belong to another call's parts.
+  - A part (`PartWords`) is a fixed run of 68 words: mesh, its stamp's mesh, evidence class,
+    sixteen-number transform, material as aged, finish, whether it shows wear and the rubbed
+    metal's color, and up to four wood boards with their grain. The parts' names follow the words
+    in the same answer, one a line, so they can't belong to another call's parts. A part's stamp
+    (the Mac's label) follows it as a part of its own, "<part> stamp", in the order the Mac's
+    window draws them (`EvidenceView.items`), so the renderer draws a stamp like any part
+    (step 78).
   - The age (`OptionCodes.age`) is one more number beside the options: a look, not a
     reconstruction choice, so the Mac's renderer and the core apply `Age.aged` alike. The
-    parts come in the window's default look (`EvidenceView.standard`: all bronze, the restored
-    letters drawn), recolored in the core as the Mac's window recolors them; choosing another
-    is step 78's.
+    parts come recolored in the core as the Mac's window recolors them: `parts` in the window's
+    default look (`EvidenceView.standard`: all bronze, the restored letters drawn), `shownParts`
+    in the look the page asks for.
   - The options (`OptionCodes`) are eight whole numbers in a fixed order, each range-checked, so
     a value out of range is refused rather than read as the nearest setting. Only the exports
     given a date take them (`wc_readout`, `wc_parts`); the moment shown is drawn with the
@@ -114,6 +122,14 @@ readout, the number of parts and meshes, and how long the scene took to build.
     refuses anything but a whole 32-bit number, since WebAssembly would wrap it into one, and
     WebCore refuses a wrong count of options or a date over 64 bytes before reading them. The plates shown are
     one bit each.
+- **The Views drawer's choices are the page's** (`ShownView`, step 78): the look, hidden
+  hypotheticals, one train (by its place in `Trains.Output.allCases`, or -1) and the stamps cross
+  as whole numbers with each `wc_shown_parts`, range-checked, as the plates and the lettering do;
+  they move nothing, so the core keeps nothing for them. A train the settings don't fit (the
+  nodes' without the Dragon Hand) is refused, as the Mac's `train` command refuses it.
+  `wc_view_words` gives the drawer's words, shared with the Mac: each plate's name
+  (`Plate.label`), each look's and its key (`EvidenceView.legend`), and the trains the settings
+  fit (`Trains.Output.label`).
 - **The settings are held by the core** (`ShownSettings`, step 77a), as the Mac's `Viewer`
   holds its options, beside the moment shown: a by-hand pointer reset or leap step keeps the
   moment it was made, and a re-anchoring its anchor, while the date moves on. Codes couldn't:
@@ -130,10 +146,10 @@ readout, the number of parts and meshes, and how long the scene took to build.
   those few lines; `readouts.txt`'s re-anchored cases, written by the App, hold the two equal.
 - **`core.js`** is the only JavaScript that knows those layouts. The page, `check.mjs` and the
   renderer read plain objects from it (`readout`, `buildScene`, `mesh`, `parts`,
-  `designManifest`, the moment's moves, `shownParts`, `shownReadings` and `shownReadout`, and
-  the settings, `setting`, `settings`, `settingWords` and `credits`). It checks each answer's length against what it decodes, so a layout that
+  `designManifest`, the moment's moves, `shownParts`, `shownReadings` and `shownReadout`, the
+  settings, `setting`, `settings`, `settingWords` and `credits`, and `viewWords`). It checks each answer's length against what it decodes, so a layout that
   drifted from Swift's is refused rather than read. Its constants (the plates' order, the
-  default plates, the evidence classes, the ages, the standard options, the part stride) are
+  default plates, the evidence classes, the ages, the looks, the trains, the standard options, the part stride) are
   copied from Swift by hand, and `CoreLayoutTests` reads `core.js` as text to hold them to it. `parts` also returns the scene's mesh count
   after drawing (lettering is built the first time it is drawn) and every piece of lettering the
   scene couldn't build. The scene says that once, on standard error; `core.js` keeps it, so every
@@ -162,7 +178,8 @@ readout, the number of parts and meshes, and how long the scene took to build.
 
 - In WebCore: the exported functions (`Exports.swift`), `Handoff` (how answers cross),
   `MeshWords` and `PartWords` (the layouts), `OptionCodes` (the options' numbers), `ShownMoment`
-  (the moment shown and its moves), `ShownSettings` (the settings held) and `Anchoring` (the
+  (the moment shown and its moves), `ShownSettings` (the settings held), `ShownView` (the Views
+  drawer's choices) and `Anchoring` (the
   App's, copied); the target and
   library product in the root `Package.swift`.
 - In `Web/core/`: the wrapper package (`Package.swift` and its `main.swift`); `build.sh` (the
@@ -175,7 +192,7 @@ readout, the number of parts and meshes, and how long the scene took to build.
   as a moment (`Moment(Date)`), in App, the one App-only part of the readout.
 - Tests: `OptionCodesTests` (the option codes and their refusals), `CoreLayoutTests` (what
   `core.js` copies, and the words read back), `ArchitectureTests` (no
-  Foundation in the portable modules or WebCore), `ShownMomentTests`, `ShownSettingsTests`, `ReadoutDecimalsTests`,
+  Foundation in the portable modules or WebCore), `ShownMomentTests`, `ShownSettingsTests`, `ShownViewTests`, `ReadoutDecimalsTests`,
   `ReadoutTests`, `StoredReadoutTests`.
 
 ## Known limits
@@ -186,8 +203,7 @@ readout, the number of parts and meshes, and how long the scene took to build.
   ([web-renderer.md](web-renderer.md)), which compares pictures, not the readout.
 - `Anchoring` is in two copies, the App's and WebCore's: a change to one that skips the other
   shows only in `check.sh`, which `scripts/test.sh` doesn't run.
-- The parts as `MechanismScene.parts` gives them: no labels, exploded view, one train or parts
-  filter yet (step 78).
+- No parts filter (`PartFilter`, the Mac's debugging aid) and no cutaway (step 78c).
 - A trap, Swift stopping on a broken precondition, ends the core: JavaScript gets WebAssembly's
   `RuntimeError` and must load the file again.
 - Load times are from this Mac, not a measurement over a real network.

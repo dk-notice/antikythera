@@ -40,28 +40,36 @@ import Testing
         #expect(Set(try Self.list("DEFAULT_PLATES", in: js)) == Set(Plate.shownByDefault.map(\.rawValue)))
         #expect(try Self.list("EVIDENCE", in: js) == Evidence.allCases.map { "\($0)" }, "PartWords writes Evidence.allCases' index")
         #expect(try Self.list("AGES", in: js) == Age.allCases.map(\.rawValue), "OptionCodes.age reads Age.allCases' index")
+        #expect(try Self.list("LOOKS", in: js) == EvidenceView.Colors.allCases.map(\.rawValue), "ShownView reads the look's index")
+        #expect(try Self.list("TRAINS", in: js) == Trains.Output.allCases.map(\.rawValue), "ShownView reads the train's index")
         let standard = try Self.list("STANDARD_OPTIONS", in: js).map { try #require(Int32($0)) }
         #expect(try OptionCodes.options(standard, at: Epoch.moment).get() == .standard)
         let stride = try #require(js.firstMatch(of: /const PART_STRIDE = (\d+);/)).1
         #expect(Int(stride) == PartWords.stride)
     }
 
-    /// Every part's words read back at the offsets `core.js`'s `#readParts` uses give the part:
-    /// its mesh, label, class, place, aged material, finish with its boards, and wear. With the
-    /// labels shown and every plate, so labels, boards and worn bronze all appear; `check.mjs`
+    /// Every part's words read back at the offsets `core.js`'s `#readParts` uses give what the
+    /// Mac's window draws (`EvidenceView.items`): each part, then its stamp as a part of its own,
+    /// with its mesh, class, place, aged material, finish with its boards, and wear. With the
+    /// stamps shown and every plate, so stamps, boards and worn bronze all appear; `check.mjs`
     /// compares only the places, so a material or finish moved in the words would go unseen.
     @Test func partWordsReadBackAtCoreJSsOffsets() throws {
         let scene = try Self.scene()
-        let parts = scene.shownParts(at: Epoch.moment, plates: Set(Plate.allCases), exploded: .assembled, labels: true)
+        let look = EvidenceView.standard
+        let parts = look.parts(scene.shownParts(at: Epoch.moment, plates: Set(Plate.allCases), exploded: .assembled, labels: true))
+        let items = look.items(parts)
         let words = PartWords.words(of: parts, age: .used)
-        #expect(words[0] == UInt32(parts.count) && words.count == 1 + PartWords.stride * parts.count)
+        #expect(words[0] == UInt32(items.count) && words.count == 1 + PartWords.stride * items.count)
         func float(_ i: Int) -> Float { Float(bitPattern: words[i]) }
         func floats(_ i: Int, _ n: Int) -> [Float] { (i..<i + n).map(float) }
-        var labeled = 0, boarded = 0, worn = 0
-        for (index, part) in parts.enumerated() {
-            let at = 1 + index * PartWords.stride, item = part.item
+        // The class and name each drawn item is written with: a stamp takes its part's.
+        let owners = parts.flatMap { part in [(part, false)] + (part.label == nil ? [] : [(part, true)]) }
+        var stamps = 0, boarded = 0, worn = 0
+        for (index, item) in items.enumerated() {
+            let at = 1 + index * PartWords.stride, (part, isStamp) = owners[index]
             #expect(words[at] == UInt32(item.mesh.index))
-            #expect(Int32(bitPattern: words[at + 1]) == Int32(part.label?.index ?? -1))
+            #expect(Int32(bitPattern: words[at + 1]) == Int32(isStamp ? -1 : part.label?.index ?? -1),
+                    "a part names its stamp's mesh, drawn next")
             #expect(Evidence.allCases[Int(words[at + 2])] == part.evidence)
             let c = item.transform.columns
             #expect(floats(at + 3, 16) == [c.0, c.1, c.2, c.3].flatMap { [$0.x, $0.y, $0.z, $0.w] })
@@ -76,13 +84,14 @@ import Testing
                 let g = Finish.grain(of: board), s = at + 32 + 9 * b
                 #expect(floats(s, 9) == [board.min.x, board.min.y, board.min.z, board.max.x, board.max.y, board.max.z, g.x, g.y, g.z])
             }
-            labeled += part.label == nil ? 0 : 1
+            stamps += isStamp ? 1 : 0
             boarded += item.finish.boards.isEmpty ? 0 : 1
             worn += isWorn ? 1 : 0
         }
-        #expect(labeled > 0 && boarded > 0 && worn > 0, "labels, boards and wear were all read")
+        #expect(stamps > 0 && boarded > 0 && worn > 0, "stamps, boards and wear were all read")
         let names = String(decoding: PartWords.answer(of: parts, age: .used).dropFirst(4 * words.count), as: UTF8.self)
-        #expect(names.split(separator: "\n", omittingEmptySubsequences: false).map(String.init) == parts.map(\.name))
+        #expect(names.split(separator: "\n", omittingEmptySubsequences: false).map(String.init)
+                == owners.map { $0.1 ? $0.0.name + " stamp" : $0.0.name })
     }
 
     /// A mesh's words read back as `core.js`'s `mesh` reads them: the two counts, the positions,

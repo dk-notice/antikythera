@@ -101,7 +101,7 @@ private struct ViewMenu: View {
         Button("Back") { run(.view(.back)) }.keyboardShortcut("2", modifiers: .command)
         Button("Side") { run(.view(.side)) }.keyboardShortcut("3", modifiers: .command)
         Divider()
-        Menu("Colors") { ColorsChoice(viewer: viewer) }
+        Menu("Evidence") { ColorsChoice(viewer: viewer) }
         Menu("Hypothetical Parts") {
             Toggle("Show", isOn: Binding(get: { !viewer.evidence.hidesHypothetical }, set: { _ in run(.hypothetical(true)) }))
             Toggle("Hide", isOn: Binding(get: { viewer.evidence.hidesHypothetical }, set: { _ in run(.hypothetical(false)) }))
@@ -109,7 +109,7 @@ private struct ViewMenu: View {
         Divider()
         PlatesMenu(viewer: viewer)
         Menu("Show Train") { TrainPicker(viewer: viewer).pickerStyle(.inline).labelsHidden() }
-        Toggle("Labels", isOn: Binding(get: { viewer.labels }, set: { run(.labels($0)) }))
+        Toggle("Part Stamps", isOn: Binding(get: { viewer.labels }, set: { run(.labels($0)) }))
             .keyboardShortcut("l", modifiers: [.command, .option])
         Toggle("English Lettering", isOn: Binding(get: { viewer.lettering == .english },
                                                   set: { run(.lettering($0 ? .english : .greek)) }))
@@ -229,7 +229,7 @@ private struct MomentLabel: View {
                     .foregroundStyle(.orange)
             }
             if let train = viewer.train {
-                Text("One train shown: \(TrainListing.label(train, options: viewer.options)), from the crank (View → Show Train)")
+                Text("One train shown: \(train.label(options: viewer.options)), from the crank (View → Show Train)")
             }
             Text(viewer.evidence.legend)
         }

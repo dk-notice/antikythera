@@ -21,7 +21,7 @@ check('a link gives its known settings, date and face',
       { 'dragon-hand': 'off', shadows: 'off', date: '205 BC May 12', view: 'back' });
 check('a link\'s unknown names are ignored', fromLink('?colour=red&bench&dpr=1.5'), {});
 check('a link\'s empty, long, padded or control-character values are ignored',
-      fromLink(`?knob=&anchor=${'9'.repeat(65)}&lettering=%20english&shadows=off%0Areset&dragon-hand=%3Cb%3E`),
+      fromLink(`?knob=&anchor=${'9'.repeat(97)}&lettering=%20english&shadows=off%0Areset&dragon-hand=%3Cb%3E`),
       { 'dragon-hand': '<b>' });
 check('the address keeps the test settings when the link\'s are taken out',
       withoutLink('?dragon-hand=off&bench&dpr=1.5&date=2026-12-15'), '?bench=&dpr=1.5');
@@ -76,5 +76,16 @@ check('the defaults give an empty link', linkFor({ knob: 'bronze' }, { knob: 'br
 check('a link read back gives what was written',
       fromLink(linkFor({ anchor: 'AD 2026 Dec 15 13:21:00', 'sun-distance': '40' }, {})),
       { 'sun-distance': '40', anchor: 'AD 2026 Dec 15 13:21:00' });
+
+// The Views drawer's choices (step 78): kept and linked as the Mac keeps them; one train isn't.
+const everyPlate = 'back,back-cover,case,circular,cylinder,display,dome,front,front-cover,main';
+check('a link carries the views, every plate\'s name in one list',
+      fromLink(`?plates=${everyPlate}&colors=evidence&hypothetical=hidden&labels=on&train=saros`),
+      { plates: everyPlate, colors: 'evidence', hypothetical: 'hidden', labels: 'on' });
+check('the views are kept; one train isn\'t', ['plates none', 'colors marked', 'labels on', 'train saros']
+      .reduce(remembered, {}), { plates: 'none', colors: 'marked', labels: 'on' });
+check('the views come after the dial text, as the Mac\'s words',
+      commands({ labels: 'on', plates: 'none', lettering: 'english', colors: 'evidence', hypothetical: 'hidden' }),
+      ['lettering english', 'plates none', 'colors evidence', 'hypothetical hidden', 'labels on']);
 
 process.exit(differing ? 1 : 0);

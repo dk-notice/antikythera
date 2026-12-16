@@ -5,7 +5,8 @@
 // reads like the Mac's command line, and each turns into the Mac's command for it
 // (`dragon-hand off`), which the page runs through the same checks as a click.
 //
-// Kept between visits: every setting below. The time is kept only as Faithful: a visitor who
+// Kept between visits: every setting below, the Views drawer's plates, look, hidden hypotheticals
+// and part stamps among them, as the Mac keeps them (step 78); not one train or Explode. The time is kept only as Faithful: a visitor who
 // leaves it re-anchored is re-anchored to the day of each visit (docs/plan.md, batch 11), so the
 // anchor's date is never kept. A link also carries the date shown and the face in view.
 //
@@ -18,16 +19,16 @@
 // The settings, in the order they're applied: the machine, then its calibration, then the look.
 // `moon-phase` and `sun-distance` go together as one command.
 export const SETTINGS = ['calendar-ring', 'moon-phase', 'sun-distance', 'moon-cylinder', 'dragon-hand', 'knob',
-                         'planet-calibration', 'pointer-reset', 'leap-step', 'anchor', 'lettering', 'shadows',
-                         'occlusion', 'b1'];
+                         'planet-calibration', 'pointer-reset', 'leap-step', 'anchor', 'lettering', 'plates',
+                         'colors', 'hypothetical', 'labels', 'shadows', 'occlusion', 'b1'];
 // Carried only by a link: the date shown (`date` takes any form `DateEntry` reads) and the face.
 export const LINK_ONLY = ['date', 'view'];
 // The page's own switches, with no command in the core or the Mac (Settings' b1 angle).
 const PAGE_ONLY = ['b1'];
 
-// Long enough for any date the date field writes; chosen (step 77b), as the core's `anchor`
-// refuses a date over 64 bytes.
-const LONGEST = 64;
+// Long enough for every plate's name in one `plates` list (74 characters) and any date the date
+// field writes; chosen (steps 77b, 78): the core's `anchor` refuses a date over 64 bytes anyway.
+const LONGEST = 96;
 const plain = value => typeof value === 'string' && value.length > 0 && value.length <= LONGEST
     && /^[\x20-\x7e]+$/.test(value) && value.trim() === value;
 

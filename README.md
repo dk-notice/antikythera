@@ -29,8 +29,10 @@ What each version adds: [CHANGELOG.md](CHANGELOG.md).
 
 **In a browser:** [dk-notice.github.io/antikythera](https://dk-notice.github.io/antikythera/), a
 web version in progress, in a browser with WebGPU (checked in Chrome): the same mechanism,
-opening live at today and set to today's sky, with a time bar, a readings card, a phone layout
-and every reconstruction setting, kept between visits and shared by link, not yet most views ([the web viewer](docs/features/web-viewer.md)).
+opening live at today and set to today's sky, with a time bar, a readings card, a phone layout,
+every reconstruction setting, kept between visits and shared by link, and the views: the
+plates peeled back, the evidence colors, one train, the exploded view and the part stamps; not
+yet the cutaway ([the web viewer](docs/features/web-viewer.md)).
 
 **Status:** an update of the first full release (v1.0.1). The whole mechanism works, front and back, and the
 inscriptions are drawn: the Front Cover, Back Cover, Parapegma and Back Plate inscriptions, the
@@ -102,14 +104,14 @@ days); and runs the mechanism on, forwards or backwards, from an hour to a year 
   spiral pointers' reset or the calendar ring's leap step set to manual, Mechanism → Reset Spiral
   Pointers (⇧⌘R) and Mechanism → Step Calendar Ring do what the original's user did; the date
   label says when one is due.
-- **View menu:** Front, Back and Side (⌘1–⌘3). View → Colors picks Bronze (every metal part in bronze, the pins iron,
+- **View menu:** Front, Back and Side (⌘1–⌘3). View → Evidence picks Bronze (every metal part in bronze, the pins iron,
   as the machine might have looked new, with the inscriptions' restored letters; the default), Mark
   Hypothetical (hypothetical parts pale) or By Evidence (bronze survives, blue is
   reconstructed, pale is hypothetical, the restored letters in blue); View → Hypothetical Parts →
   Hide leaves only what the evidence supports. View → Plates shows or hides the front and back
   plates, the Circular Plate, the Main Plate, the front's ring display, the case, the Earth's
   dome and the Moon phase cylinder (to see the phase gearing under it), and puts on the Front and Back Covers; View → Show Train shows one output's train alone,
-  from the crank; View → Labels (⌥⌘L) stamps each gear's name, teeth and source on it, and each
+  from the crank; View → Part Stamps (⌥⌘L) stamps each gear's name, teeth and source on it, and each
   plate's and bracket's name and source; View → English Lettering engraves the dials' words and
   the four long inscriptions in English, as the editions translate them
   ([lettering](docs/features/english-lettering.md)); View → Ambient Occlusion darkens the light

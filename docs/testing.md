@@ -61,12 +61,12 @@ the new one.
 merging a change to the portable modules and by the Linux CI on every push (the Mac's readouts
 stored in `Web/core/readouts.txt`, kept true by `StoredReadoutTests`): the readout on nine dates and option sets, the design
 manifest, every part's box, triangles and volume recomputed in JavaScript from the exported
-arrays, the web viewer's date moves, its exploded parts and its readings
+arrays, the web viewer's date moves, its exploded parts, its readings and its views
 ([web-core.md](features/web-core.md)). The web viewer's controls and gestures have no
 automated check: they were tried by hand in the browser. Its kept and shared settings have one:
 `node Web/check-kept-settings.mjs` (step 77b) checks which settings a link or a browser's kept
-text gives (unknown names and odd values left out), what each command keeps, and what Copy Link
-writes; not what the page then does with them, which was tried by hand
+text gives (unknown names and odd values left out), what each command keeps (the views but
+one train), and what Copy Link writes; not what the page then does with them, which was tried by hand
 ([web-viewer.md](features/web-viewer.md)). `scripts/test.sh` doesn't run it (it needs the
 WebAssembly toolchain), so it is run by hand.
 
@@ -177,14 +177,17 @@ doesn't cover, so a change there is checked another way.
   now or run, lands where the Mac's command does, and a refused move leaves it (`ShownMomentTests`);
   the settings it holds keep a by-hand reset and an anchor where they were made as the date moves,
   a refused setting changes nothing, and the drawer's words and state cover every setting
-  (`ShownSettingsTests`);
+  (`ShownSettingsTests`); the Views drawer's codes pick the look, train and stamps the Mac's
+  commands pick, the nodes' train is refused without the Dragon Hand, and its words cover every
+  plate, look and fitted train (`ShownViewTests`);
   what `core.js` copies by hand: its plates' order, default plates, evidence classes, ages,
-  standard options and part stride, read from the file as text, and the parts' and meshes'
-  words read back at the offsets it uses, material and finish included (`CoreLayoutTests`).
+  looks, trains, standard options and part stride, read from the file as text, and the parts'
+  and meshes' words read back at the offsets it uses, each stamp after its part, material and
+  finish included (`CoreLayoutTests`).
 - **Doesn't guard:** what crosses to JavaScript in WebAssembly, which `Web/core/check.sh` checks,
   by hand and in the Linux CI (above), including each setting word's effect and WebCore's copy of
-  `Anchoring`, through the stored readouts. The Settings drawer itself has no test: its controls
-  were checked by hand in the browser. `CoreLayoutTests` reads the words at the offsets
+  `Anchoring`, through the stored readouts. The Settings and Views drawers themselves have no test:
+  their controls were checked by hand in the browser. `CoreLayoutTests` reads the words at the offsets
   `PartWords` documents, not `core.js`'s own code: a typo in `core.js`'s reader shows only in
   `check.mjs` (the places) or the renderer's pictures (material and finish).
 

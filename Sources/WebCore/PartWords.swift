@@ -3,10 +3,12 @@ import Scene
 
 /// Parts placed for a moment, as 32-bit words for JavaScript (step 73; aged materials and
 /// names since step 75a): the part count, then `stride` words a part, in the order Scene drew
-/// them, then their names as UTF-8 text, one a line, to the answer's end:
+/// them, then their names as UTF-8 text, one a line, to the answer's end. A part's stamp (its
+/// label, step 78) follows it as a part of its own, named "<part> stamp", as the Mac's draw list
+/// has it (`EvidenceView.items`), so a renderer draws it like any other part:
 ///
 ///      0  mesh            its place in the scene's `MeshList` (`wc_mesh`)
-///      1  label mesh      the gear's or plate's label, or -1 (none until labels are shown, step 78)
+///      1  stamp mesh      the stamp drawn as the next part, or -1
 ///      2  evidence        0 survives, 1 reconstructed, 2 hypothetical (`Evidence`)
 ///      3  transform       16 Floats, column by column: part frame to world (`Transform`)
 ///     19  material        aged (`Age.aged`): base color r g b (linear), metallic, roughness,
@@ -21,14 +23,24 @@ import Scene
 enum PartWords {
     static let stride = 32 + 9 * Finish.maxBoards
 
+    /// What is drawn, in order: each part, then its stamp if it has one, with the stamp's mesh
+    /// (or none), the class and the name each entry is written with.
+    static func entries(of parts: [ScenePart]) -> [(item: DrawItem, stamp: MeshHandle?, evidence: Evidence, name: String)] {
+        parts.flatMap { part in
+            [(part.item, part.label, part.evidence, part.name)]
+                + (part.labelItem.map { [($0, nil, part.evidence, part.name + " stamp")] } ?? [])
+        }
+    }
+
     static func words(of parts: [ScenePart], age: Age) -> [UInt32] {
-        var words: [UInt32] = [UInt32(parts.count)]
-        words.reserveCapacity(1 + stride * parts.count)
-        for part in parts {
-            let item = part.item
+        let entries = entries(of: parts)
+        var words: [UInt32] = [UInt32(entries.count)]
+        words.reserveCapacity(1 + stride * entries.count)
+        for entry in entries {
+            let item = entry.item
             words.append(UInt32(item.mesh.index))
-            words.append(UInt32(bitPattern: Int32(part.label?.index ?? -1)))
-            words.append(UInt32(Evidence.allCases.firstIndex(of: part.evidence)!))
+            words.append(UInt32(bitPattern: Int32(entry.stamp?.index ?? -1)))
+            words.append(UInt32(Evidence.allCases.firstIndex(of: entry.evidence)!))
             let c = item.transform.columns
             for column in [c.0, c.1, c.2, c.3] {
                 words += [column.x.bitPattern, column.y.bitPattern, column.z.bitPattern, column.w.bitPattern]
@@ -54,6 +66,6 @@ enum PartWords {
 
     /// The answer's bytes: the words, little-endian, then the names.
     static func answer(of parts: [ScenePart], age: Age) -> [UInt8] {
-        Handoff.littleEndian(words(of: parts, age: age)) + Array(parts.map(\.name).joined(separator: "\n").utf8)
+        Handoff.littleEndian(words(of: parts, age: age)) + Array(entries(of: parts).map(\.name).joined(separator: "\n").utf8)
     }
 }

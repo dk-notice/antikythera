@@ -136,7 +136,7 @@ enum TrainDrawing {
 
         var y = border + panelsHeight + 4
         let date = CalendarDate(moment)
-        let caption = ["\(TrainListing.label(output, options: options)): its train from the crank, at \(date) UT.",
+        let caption = ["\(output.label(options: options)): its train from the crank, at \(date) UT.",
                        "Bronze: the train's gears' pitch circles (dashed: hypothetical), each with its name and teeth;",
                        "a1 and q1, on axles across the face, edge on. Pale: the face's other gears.",
                        "Red: the output's pointer or ring. Dashed red: a pin in a slot.",

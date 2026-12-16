@@ -10,7 +10,7 @@ enum TrainListing {
         let rows = rows(chain)
         let widths = (0..<6).map { column in rows.map { $0[column].count }.max()! }
         func pad(_ text: String, _ width: Int) -> String { text.padding(toLength: width, withPad: " ", startingAt: 0) }
-        var lines = ["\(label(output, options: options)): its train from the crank (docs/features/one-train.md)", turnsExplained, ""]
+        var lines = ["\(output.label(options: options)): its train from the crank (docs/features/one-train.md)", turnsExplained, ""]
         lines += rows.map { row in
             (0..<6).map { pad(row[$0], widths[$0]) }.joined(separator: "  ").appending("  " + row[6]).trimmingCharacters(in: .whitespaces)
         }
@@ -26,11 +26,6 @@ enum TrainListing {
             [link.part, link.teeth.map(String.init) ?? "", link.drive?.text ?? "nothing drawn", link.heldBy ?? "nothing drawn",
              link.turnsPerYear.map(turns) ?? "?", link.turnsPerYear.map(days) ?? "?", note(link)]
         }
-    }
-
-    /// The output's name, marked when a gear in its train is hypothetical: "Mars (hypothetical)".
-    static func label(_ output: Trains.Output, options: ReconstructionOptions) -> String {
-        output.title + (Trains.isHypothetical(output, options: options) ? " (hypothetical)" : "")
     }
 
     /// "-133/284 (-0.4683)", or "0" for a part that stands still.

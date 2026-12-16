@@ -8,12 +8,20 @@ today's sky ([re-anchor.md](re-anchor.md)), at a gentle three-quarter angle that
 case. Every gear, pointer and dial is where the Mac
 app puts it, drawn and lit the same way ([web-renderer.md](web-renderer.md)), in the Mac's
 default look: all bronze, the inscriptions' restored letters drawn
-([evidence-view.md](evidence-view.md)).
+([evidence-view.md](evidence-view.md)), until the Views drawer picks another.
 
 - **Top left:** the title, a line saying how the dials are set ("Set to the sky of AD 2026 Dec
   15", or "As the 2021 model sets them: geared on from 205 BC, drifting from the sky" when
-  Faithful), and that the hypothetical parts are shown in bronze.
+  Faithful), and the look's key, the Mac's corner text ("Hypothetical parts shown in bronze"),
+  or By Evidence's three colors while it is on. While one train is shown, a pill naming it, whose
+  ✕ shows every part again.
 - **Top right:** Views and Settings, each opening a drawer on the right.
+- **The Views drawer:** Explode, with a slider for how far apart while apart; Dial text (Greek
+  or English); Layers, three presets (Whole, No case, Gears) over the plates one by one, folded;
+  Evidence (Bronze, Mark Hypothetical, By Evidence, Hide hypothetical parts, and By Evidence's
+  key: Survives, Reconstructed, Hypothetical); One train; Part stamps (the Mac's labels). The
+  words are the Mac's View menu's (`Plate`, `EvidenceView`, `Trains`). The cutaway joins it in
+  step 78c.
 - **The Settings drawer:** the reconstruction (calendar ring, Moon phase gearing with the Sun's
   distance while Carman & Di Cocco is picked, Moon phase cylinder, Dragon Hand, crank knob),
   each with its plain line; Display (Shadows, Ambient occlusion); then folded, Calibration and
@@ -62,15 +70,19 @@ opens at now, Live. Stop the server when done.
 | Run | Play/Pause or space; the slider picks the speed, 1 day, 1 week, 30 days or 1 year a second either way, Paused in the middle. Play starts at 1 week a second forward, or the last speed picked, in its direction. A run at another speed (`run 1/24` from the console) leaves the slider in the middle, reading "Running" |
 | Turn the crank | Drag round the knob, clockwise to go forward: one turn is 78.6 days. Focused (Tab), ←/→ or ↑/↓ turn it a quarter |
 | Look | Front or Back (a portrait window steps back so the face's width fits); drag to orbit; shift-drag or right-drag to pan; scroll or pinch to zoom. On a touch screen one finger orbits, two pinch and pan |
-| Pull it apart | Explode, here or in Views: the layers ease apart along b1's axis over a second, and back |
+| Pull it apart | Explode, here or in Views: the layers ease apart along b1's axis over a second, and back. From a face seen straight on, the camera also turns 35° towards the crank's side, so the layers read. Views' slider, shown while apart, sets how far |
+| Peel it back | Views → Layers: Whole; No case; Gears, which also takes away what covers the gearing on the face in view (from the front the dial plate, the ring display, the Moon phase cylinder with the Earth's dome and the Circular Plate; from the back the back plate). Plates one by one lists them from the face in view inwards, the covers among them |
+| See what is evidence | Views → Evidence: Mark Hypothetical draws the guesses pale; By Evidence colors each part survives, reconstructed or hypothetical, with the key under the title; Hide hypothetical parts leaves only what the evidence supports |
+| Follow one train | Views → One train: only the parts that turn one pointer or ring, from the crank; the pill under the title names it, and its ✕ shows every part again. The nodes' train is offered only with the Dragon Hand fitted, and goes when it is taken off |
+| Read the parts' names | Views → Part stamps: each gear's name, teeth and source, and each plate's, engraved as a modern maker's mark; zoom in to read them |
 | Read the dials in English | Greek | English, here or in Views: the dials' words and the four long inscriptions |
 | Close a drawer | Its ✕, its word again, or Escape. The mechanism still turns beside it |
 | Change the reconstruction | Settings: pick a choice; the mechanism redraws at once. Carman & Di Cocco shows a field for the Sun's distance, 2 to 1000 Moon distances (Return; refused, it is outlined red) |
 | Set the dials to the sky | Settings → Calibration and resets → Time: Re-anchored sets them to the date shown, Re-anchor to Date Shown again on a later date, Faithful runs on from 205 BC. Outside 3000 BC to AD 3000 they are grayed out, with a note |
 | Run the machine by hand | Calibration and resets: the spiral pointers' reset and the leap step By hand, then Reset Spiral Pointers Now or Set Ring Right Now when the date has moved on; the line beside says when it was last done |
 | Draw faster | Settings → Display: Shadows off (its 192 MB of shadow maps let go until it is on again) or Ambient occlusion off |
-| Keep the settings | Nothing to do: the browser keeps each choice in the drawer, and the dial text, for the next visit. The time is kept only as Faithful: left re-anchored, each visit is set to that day's sky |
-| Share what you see | Settings → Copy Link: a link with every setting that changes the dials, the dial text and the time, b1's angle if shown, the date unless Live, and Front or Back if one was pressed; not Shadows or Occlusion (see "Links" below). Where copying is refused, the link is shown below the button, selected |
+| Keep the settings | Nothing to do: the browser keeps each choice in the Settings drawer, the dial text and the plates, look, hidden hypotheticals and part stamps, as the Mac keeps them, for the next visit; not one train or Explode. The time is kept only as Faithful: left re-anchored, each visit is set to that day's sky |
+| Share what you see | Settings → Copy Link: a link with every setting that changes the dials, the dial text, the views kept (plates, look, hidden hypotheticals, part stamps) and the time, b1's angle if shown, the date unless Live, and Front or Back if one was pressed; not Shadows or Occlusion (see "Links" below). Where copying is refused, the link is shown below the button, selected |
 | Start again | Settings → Restore Defaults: everything as a first visit opens it, re-anchored to the date shown, and nothing kept |
 
 A step, crank or date past 4713 BC or AD 999,999 is refused and the date stays; a run stops at
@@ -97,6 +109,10 @@ setting, or the default.
 | `pointer-reset`, `leap-step` | `auto`, `manual` (by hand, counting as set right at the date opened) |
 | `anchor` | `faithful`, or a date to re-anchor to (absent: the opener's kept time, else re-anchored to the date opened) |
 | `lettering` | `greek`, `english` |
+| `plates` | The plates shown, as the Mac's `--plates` takes them: `back,main`, `none` (names: `front`, `back`, `circular`, `display`, `main`, `case`, `front-cover`, `back-cover`, `dome`, `cylinder`) |
+| `colors` | `bronze`, `marked` (Mark Hypothetical), `evidence` |
+| `hypothetical` | `shown`, `hidden` |
+| `labels` | `on`, `off`: the part stamps |
 | `shadows` | `on`, `off`: off, the shadow maps (192 MB) aren't made unless Shadows is turned on |
 | `occlusion` | `on`, `off` |
 | `b1` | `on`, `off`: b1's angle in the readings (the page's own; the Mac has no option for it) |
@@ -166,7 +182,9 @@ window (4080 × 2316). The iPhone: an iPhone 18 Pro on battery, Low Power Mode o
 
 - **Every move sends a command.** Each control that moves the date, runs, turns the view,
   explodes or changes the lettering calls the page's `perform` with the Mac's command words (`ControlCommand`): `date`, `step 1 day`, `now`, `epoch`,
-  `run 7`, `run 1461/4`, `stop`, `crank 5/720`, `view back`, `explode 1`, `lettering english`.
+  `run 7`, `run 1461/4`, `stop`, `crank 5/720`, `view back`, `explode 1`, `lettering english`,
+  and the Views drawer's `plates back,main`, `colors evidence`, `hypothetical hidden`,
+  `train saros` (`train all`) and `labels on`.
   Live is the core's now, then a run at 1/86400 days a second (no Mac command: step 79 decides).
   The settings send theirs too: `dragon-hand off`, `moon-phase carman-di-cocco 40`,
   `anchor AD 2026 Dec 15 13:21:00`, `reset`, `step-ring`, `shadows off`, `occlusion off`.
@@ -189,6 +207,14 @@ window (4080 × 2316). The iPhone: an iPhone 18 Pro on battery, Low Power Mode o
 - **Explode is the Mac's**: the core places the parts at the amount (`ExplodedView`, laid out
   once at the epoch so nothing jumps as the date runs), and the page eases the amount with the
   Mac's smoothstep over a second a whole amount.
+- **The views are the Mac's**: the page holds the plates, the look, hidden hypotheticals, one
+  train and the stamps, and passes them with each call for the parts; the core draws them with
+  the Mac's own `MechanismScene.shownParts` and `EvidenceView`, each stamp a part of its own
+  after its gear, so the renderer needed no change ([web-core.md](web-core.md)). After each
+  setting the page asks for the drawer's words again: the trains offered follow the Dragon Hand.
+- **Camera moves ease** (Front, Back, Explode's turn) over 0.6 s with the same smoothstep; a
+  drag, a pinch or the wheel stops one where it has got to. A visit opening at a link's face
+  goes straight there.
 - **A run is timed by the page.** It reads its own clock (`performance.now()`) and passes the
   milliseconds since the run started; the core works the moment out from the run's start each
   frame, never adding steps up. Any other move during a run starts it again from the new date,
@@ -214,34 +240,41 @@ window (4080 × 2316). The iPhone: an iPhone 18 Pro on battery, Low Power Mode o
 
 ## Files
 
-- The page, `Web/index.html` (its commands in `perform`, the drawer in `buildSettings` and
-  `showSettings`, Copy Link in `copyLink`); the settings kept and shared, `Web/kept-settings.js`,
+- The page, `Web/index.html` (its commands in `perform`, the Settings drawer in `buildSettings`
+  and `showSettings`, the Views drawer in `buildViews` and `showViews`, Copy Link in `copyLink`); the settings kept and shared, `Web/kept-settings.js`,
   checked by `Web/check-kept-settings.mjs`; the benchmark and test settings,
   `Web/bench.js`; the camera, `Web/renderer/camera.js` (the opening view in `opening`); the
   core's calls in `core.js`.
-- `ShownMoment`, `ShownSettings` and their exports, in WebCore; `Setting` and `Credits`, in
+- `ShownMoment`, `ShownSettings`, `ShownView` and their exports, in WebCore; `Setting` and `Credits`, in
   Mechanism, shared with the Mac's panels; `Readings`, `DateEntry`, `ShownDates` and `Run`, in
-  Mechanism, shared with the Mac.
+  Mechanism, shared with the Mac; `Plate`, `EvidenceView` and `Trains.Output`'s words, shared
+  with the Mac's View menu.
 - Tests: `ShownMomentTests` (each move lands where the Mac's command does; refusals leave the
   date), `ShownSettingsTests` (a by-hand reset and an anchor stay as the date moves; refusals
-  change nothing), `ReadingsTests`, `DateEntryTests`, `OrbitCameraTests` (the views and limits `camera.js`
-  copies). The core check (`Web/core/check.sh`) runs the moves, the exploded parts and the
-  readings in WebAssembly.
+  change nothing), `ShownViewTests` (the views' codes and refusals), `ReadingsTests`, `DateEntryTests`, `OrbitCameraTests` (the views and limits `camera.js`
+  copies). The core check (`Web/core/check.sh`) runs the moves, the exploded parts, the
+  readings and the views in WebAssembly.
 
 ## Known limits
 
-- Views holds only Explode and the dial text (step 78), and the look is always Bronze.
+- No cutaway yet (step 78c).
+- The plates' list and the Gears preset follow the face the camera looks at when the drawer is
+  shown or a drag ends, not while dragging.
+- The evidence key's swatches are colors picked by eye, not the materials as drawn: under the
+  studio light the hypothetical parts read whiter than their swatch.
 - A visit is re-anchored to the moment it opens, so a page left open overnight stays anchored
   to the day before.
 - The settings are kept per browser: another browser, a private window, or one that refuses
   storage opens at the defaults (and keeps nothing, with no message).
 - A link's refused value is ignored without a word; a link's date refused opens Live.
-- A link carries Front or Back, not the angle the visitor orbited to, and not Explode.
+- A link carries Front or Back, not the angle the visitor orbited to, and not Explode or one
+  train.
 - Kept settings, links, Copy Link and Restore Defaults checked in the in-app browser (Chrome) at
   desktop and phone sizes; copying to the clipboard only by its fallback there (the pane refuses
   it); not in Safari or on a phone.
 - Settings checked in the in-app browser (Chrome) at desktop and phone sizes, each control
-  driven and read back; not in Safari or on a phone.
+  driven and read back; not in Safari or on a phone. Views likewise (step 78): each section
+  driven, kept views read back after a reload, a link's views opened and Restore Defaults.
 - Checked in Chrome on this Mac, with a mouse, keys and simulated touches and pointer drags, at
   1400 × 860, 1200 × 750, 1100 × 720 and a 375 × 812 phone. Step 76e's interface reported
   working in Chrome and Safari on a MacBook and on an iPhone (the owner, 2026-12-15), by hand,
@@ -260,14 +293,16 @@ window (4080 × 2316). The iPhone: an iPhone 18 Pro on battery, Low Power Mode o
 - **The web interface** (agreed 2026-12-15, step 76e; recommended, owner OK'd, but the speed
   slider's stops, owner): a museum instrument, full-window, floating frosted panels; words, not
   icons; no modal dialogs, drawers that never block the mechanism; the layout under "What it
-  does". Its later steps fill it: Settings (77a, 77b), Views (78), Moments (78b), Guide (80), with no
+  does". Its later steps fill it: Settings (77a, 77b), Views (78, 78c), Moments (78b), Guide (80), with no
   button before its step.
 - **Explode and the dial text in the Views drawer from 76e** (recommended, owner OK'd,
   2026-12-15): on a phone they have no other place, and step 78 puts them there anyway, so no
   drawer opens empty.
-- **"Hypothetical parts shown in bronze" stays under the title** (recommended, owner OK'd,
-  2026-12-15): the plan shows the evidence legend only while in use, but the bronze look hides
-  which parts are guesses, and the Mac always says so.
+- **The look's key stays under the title** (recommended, owner OK'd, 2026-12-15; following
+  the look since step 78): the plan shows the evidence legend only while in use, but the bronze
+  look hides which parts are guesses, and the Mac always says so. The line is the Mac's corner
+  text (`EvidenceView.legend`); By Evidence shows its three colors instead. Mark Hypothetical's
+  text no longer names a menu path ("View → Colors → By Evidence"), so both apps share it.
 - **The drawers' words** (recommended, owner OK'd, 2026-12-15): words that describe the
   reconstruction (an option's name, its plain line, its source) come from Mechanism, shared
   with the Mac, as the readings do; the interface's own words (Close, Views) stay in each app.
@@ -305,6 +340,27 @@ window (4080 × 2316). The iPhone: an iPhone 18 Pro on battery, Low Power Mode o
   place in `Web/index.html`'s `SETTING_COMMANDS` and `MACHINE` or `CALIBRATION`, and its link
   name in `Web/kept-settings.js`'s `SETTINGS`. Missing from the page, it shows "Settings not
   shown: …" on load; missing from `SETTINGS`, it is neither kept nor linked, and no test fails.
+- **The views kept and linked as the Mac keeps them** (step 78, in the plan the owner
+  approved, 2026-12-15): the plates, the look, hidden hypotheticals and the part stamps, the
+  Mac's `SavedSettings`, named as its options (`plates`, `colors`, `hypothetical`, `labels`);
+  not one train or Explode, which the Mac doesn't keep either. Copy Link writes all four, as it
+  writes every dial setting.
+- **Explode turns the camera 35° from a face seen straight on, on the web only** (recommended,
+  owner OK'd, 2026-12-15): straight on, the layers hide one another. Within 15° of a face, so the
+  opening three-quarter view stays; towards the crank's side. The Mac's Explode doesn't turn
+  until step 79 decides.
+- **The Gears preset follows the face in view** (step 78): from the front it takes the dial
+  plate, the ring display, the Moon phase cylinder with the Earth's dome and the Circular Plate
+  (which covers b1's gearing); from the back only the back plate, as the back gearing sits in
+  front of the Main Plate. Each preset starts from the default plates: No case takes away only
+  the case, and a cover or plate switched by hand goes back to its default.
+- **A new plate reaches the web in two places** (step 78): `core.js`'s `PLATES`, held to
+  `Plate.allCases` by `CoreLayoutTests`, and `Web/index.html`'s `PLATES_FROM_FRONT`, its place
+  from the outside in, which no test holds: missing there, the page says "Plates not laid out" on
+  load.
+- **A stamp crosses as a part of its own** (step 78): the Mac's window draws each label as a
+  draw item after its gear (`EvidenceView.items`), and the core does the same, so the renderer
+  draws it with no new code; a stamp's name is its part's plus " stamp".
 - **A link carries the date and the face** (owner, 2026-12-15, step 77b): the date unless Live
   (a live link opens live at the opener's now), Front or Back once one was pressed, and the
   time as Faithful or as its anchor's date, so the opener sees the same dials. Not
