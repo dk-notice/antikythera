@@ -40,8 +40,10 @@ with the date under the cut.
 - Movies: `--video … --cutaway half --cut-open 0:1` opens over the movie; the options, and the
   `video` command's `cutaway` and `cut-open`: [video.md](video.md#how-to-use-it).
 - On the web (step 78c): the Views drawer's **Cutaway**, None, Half or Quarter, with **Facing**
-  while cut; it eases open as the window's does, and from a face seen straight on the camera
-  turns towards the cut ([web-viewer.md](web-viewer.md#how-to-use-it)).
+  while cut; it eases open as the window's does ([web-viewer.md](web-viewer.md#how-to-use-it)).
+- Opening a cut from a face seen straight on turns the camera 35° towards the side the wedge
+  faces, in the window and on the web; changing Facing doesn't
+  ([window-and-commands.md](window-and-commands.md#how-to-use-it)).
 
 Look at an angle to the cut: straight at the cut plane, little but cut faces shows; along it,
 little is cut.

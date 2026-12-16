@@ -89,9 +89,16 @@ What comes next: [the plan](docs/plan.md).
 
 The bar along the window's bottom picks the face (Front, Back) or the Side, where the crank comes
 out; steps the date a day, a month or a year either way; takes a typed date (`205 BC May 12
-13:21` or `-204-05-12T13:21`); jumps to Now or to the epoch (205 BC May 12, where the dials start); turns the crank (drag round its knob: a turn is 78.6
+13:21` or `-204-05-12T13:21`); jumps to Now, to the epoch (205 BC May 12, where the dials start) or to a
+moment worth seeing (Moments, below); turns the crank (drag round its knob: a turn is 78.6
 days); and runs the mechanism on, forwards or backwards, from an hour to a year a second. Keys:
-←/→ a day, ⇧←/⇧→ a month, space runs or stops. Drag to orbit, shift-drag or right-drag to pan, scroll or pinch to zoom.
+←/→ a day, ⇧←/⇧→ a month, space runs or stops. The window opens at a three-quarter view of the
+whole case; drag to orbit, shift-drag or right-drag to pan, scroll or pinch to zoom.
+
+- **Moments:** the bar's Moments button or the Moments menu, as on the web: Today, the next full
+  and new moon, the next lunar and solar eclipse, 205 BC, the next Olympic Games, Mars turning
+  retrograde, and the Moon's fast and slow motion, each found by running the mechanism forward
+  and shown from the face it is seen on.
 
 - **Settings:** the bar's Settings button, or View → Show Settings (⌃⌘I), opens a panel in two
   tabs. View: Evidence and hiding the hypothetical parts, the plates, one train shown alone,
@@ -108,7 +115,7 @@ days); and runs the mechanism on, forwards or backwards, from an hour to a year 
   spiral pointers' reset or the calendar ring's leap step set to manual, Mechanism → Reset Spiral
   Pointers (⇧⌘R) and Mechanism → Step Calendar Ring do what the original's user did; the date
   label says when one is due.
-- **View menu:** Front, Back and Side (⌘1–⌘3). View → Evidence picks Bronze (every metal part in bronze, the pins iron,
+- **View menu:** Front, Back, Side and Three-Quarter (⌘1–⌘4), each eased to. View → Evidence picks Bronze (every metal part in bronze, the pins iron,
   as the machine might have looked new, with the inscriptions' restored letters; the default), Mark
   Hypothetical (hypothetical parts pale) or By Evidence (bronze survives, blue is
   reconstructed, pale is hypothetical, the restored letters in blue); View → Hypothetical Parts →
