@@ -141,12 +141,17 @@ which 76e built and 77a, 77b, 78, 78c and 78b fill, so no step writes throwaway 
   Mars turning retrograde, running at 1 week a second; the Moon's fast and slow motion, with
   the gears uncovered, at 1 day a second. Pick a date at the foot opens the date popover. The
   rising of Sirius waits for step 80's readout of the index letters.
+  Agreed at its proposal (recommended, owner OK'd, 2026-12-15): "next" counts from the date
+  shown, so a second click goes to the one after; each line shows the date it goes to; Mars
+  starts about a month before it turns; 205 BC switches the time to Faithful (owner,
+  2026-12-15), the others keep it (Today re-anchors to now if re-anchored); no Mac command or
+  menu, step 79 decides.
 - **79 — Batch-end checks and v1.1:** the two tracks written into `CLAUDE.md`'s project
   sections and `docs/howto.md` (not into `/next-step`, which comes from the template). The outside
   review of Scene, WebCore and `Web/`, put off at 75a (owner, 2026-12-14), offered again here.
   The owner decides, after using the web version, which of its choices the Mac takes up: the
-  re-anchored first open, the default framing, the layout, Explode's and the cutaway's camera turns and the eased
-  camera moves.
+  re-anchored first open, the default framing, the layout, Explode's and the cutaway's camera turns, the eased
+  camera moves and the Moments (78b).
 
 ## Later batches
 
