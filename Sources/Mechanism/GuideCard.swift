@@ -60,7 +60,8 @@ public enum GuideCard: String, CaseIterable, Sendable {
     /// A part in neither list is dimmed.
     public struct Spotlit: Sendable, Equatable {
         /// Drawn in their own colors: the dial's scale and markings, the train that turns its
-        /// pointer, and the plate it is engraved on.
+        /// pointer, and the plate it is engraved on (for the Moon card, also the true Sun's ring
+        /// its scale is on).
         public let lit: Set<String>
         /// Markings that aren't the card's, each with the lit part it is engraved on: the
         /// spotlight gives it that part's color, so it fades into it and only the card's dial

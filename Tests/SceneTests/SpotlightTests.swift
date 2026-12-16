@@ -38,10 +38,9 @@ import Scene
         }
     }
 
-    /// The reconstruction options that change which parts are drawn.
-    static let options = [ReconstructionOptions.standard, ReconstructionOptions(dragonHand: false),
-                          ReconstructionOptions(calendarRing: .lunar354), ReconstructionOptions(moonPhase: .carmanDiCocco(sunDistanceInMoonDistances: Fraction(19))),
-                          ReconstructionOptions(moonCylinder: .arborBehind)]
+    /// The reconstruction options that change which parts are drawn: the project's one list, so
+    /// a new such option reaches these tests too.
+    static let options = PartLabels.optionSets
 
     /// Mechanism's list of engraved markings is what the scene draws as engraving, both ways,
     /// before any look: every plate shown, the restored letters too, in each language.

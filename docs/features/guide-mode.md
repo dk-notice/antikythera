@@ -98,7 +98,9 @@ the drawer turning it off, `--guide`, the bundled file).
 - The back dials' inscriptions are one part, so the Metonic, Games and Exeligmos cards light all
   of them: the Games card shows the Metonic months' names lit too.
 - A marking whose holder is dimmed is dimmed with it, dark on dark: the Parapegma's lines with
-  every card but its own, the planets' synodic scales with every card but Planets.
+  every card but its own, the planets' synodic scales with every card but Planets, the calendar
+  scale with every card but Calendar, the Age of the Moon scale and eclipse limits with every card but
+  Moon, Sun and Parapegma, and the covers' inscriptions with every card.
 - The Planets card lights Fragment D's plate in Venus's train and fades the letters on it, as
   any marking that isn't the card's.
 - A card lights its pointer's whole train from the crank, so the crank's knob and b1 are lit with
@@ -132,13 +134,13 @@ the drawer turning it off, `--guide`, the bundled file).
 - **Cards light parts by name** (step 80a): a part renamed in `Connections` drops out of the
   card that names it, unseen. A new card or title changes `GuideCard` and `guide.md` together
   (`GuideCardTests`).
-- **Only engraved markings fade; solid parts fixed to a plate are dimmed** (owner, 2026-12-15).
+- **Only engraved markings fade; solid parts fixed to a plate are dimmed** (recommended, owner OK'd, 2026-12-15).
   Step 80a faded every fixed part of the card's plate, on the claim that only engraving is
   fixed there. It isn't: the Front Cover's molding and the Sub-Plate's bar are fixed to the Dial
-  Plate, and were drawn bright with every front card. The markings are now named
+  Plate, and were drawn bright with every front card (the molding when the Front Cover is shown). The markings are now named
   (`Connections.markings`); a new engraved part is added there, or `SpotlightTests` fails. The
   sink floor's reconstructed half stays the plate's color.
-- **The Moon card lights the true Sun's ring** (owner, 2026-12-15): its Age of the Moon scale is
+- **The Moon card lights the true Sun's ring** (recommended, owner OK'd, 2026-12-15): its Age of the Moon scale is
   engraved on that ring, and on the dimmed ring it could not be read.
 - **A marking that isn't the card's fades into whatever lit part holds it, a ring as a plate**
   (recommended, owner OK'd, 2026-12-15): with the Sun and Parapegma cards the Moon's scale and
