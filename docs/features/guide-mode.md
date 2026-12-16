@@ -5,8 +5,8 @@
 A card for each dial, front and back, plus General help. Picking a card:
 
 - **spotlights its dial:** its scale and markings, the train that turns its pointer (from the
-  crank), and the plate it is engraved on keep their colors; the plate's other engraving fades
-  into the plate; everything else is drawn dark;
+  crank), and the plate it is engraved on keep their colors; another dial's engraving on that
+  plate, or on a lit ring, fades into it; everything else is drawn dark;
 - **turns the view** to the dial's face, front or back (at Explode's angle while the parts are
   apart or cut, so the layers still read);
 - **shows a short paragraph** on what the dial is and how it was read, then the dial's live
@@ -51,9 +51,20 @@ The card names: `help`, `calendar`, `zodiac`, `sun`, `moon`, `planets`, `parapeg
   can share it: the dial's scale, markings and inscriptions, the trains of the pointers that
   read it (`Trains.drawn`, as One train draws them), and the plate it is engraved on (the Dial
   Plate or the Back Plate). The Sun, Moon, Planets and Parapegma cards light the zodiac too, as
-  their pointers (and the Parapegma's index letters) are read against it.
+  their pointers (and the Parapegma's index letters) are read against it. The Moon card lights
+  the true Sun's ring, which its Age of the Moon scale and the eclipse limits are engraved on.
+- **What a card fades** is there too (`GuideCard.Spotlit.faded`): every engraved marking that is
+  not the card's but whose holder in `Connections` is lit, with that holder. Which parts are
+  markings is an explicit list, `Connections.markings` (scales, glyphs, inscriptions, the
+  letters on Fragment D's plate), held by `SpotlightTests` to what the scene draws as engraving.
+  So a back card fades the other dials' scales into the Back Plate, the Calendar card fades the
+  zodiac into the Dial Plate, and the Sun and Parapegma cards, which light the true Sun's ring
+  with the Sun's train, fade the Moon's scale and the eclipse limits into the ring. The
+  reconstructed half of the Dial Plate's sink floor is the plate itself, named apart for the
+  evidence view, and keeps the plate's color. A solid part fixed to a lit plate (the Front
+  Cover's molding, the Sub-Plate's bar) is not a marking, and is dimmed.
 - **How it is drawn** is Scene's (`Spotlight`), after the look (`EvidenceView`) has colored each
-  part: lit parts as they are; engraving fixed to the card's plate takes the plate's own color, so
+  part: lit parts as they are; a faded marking takes the color of the part it is engraved on, so
   it fades into it; every other part keeps a twentieth of its color and turns rougher. A dial is
   dark lines on a plate, so darkening the plate would hide the card's own scale, and darkening
   the other scales' lines would make them stand out more, not less. Dimmed parts are solid: they
@@ -78,13 +89,18 @@ App, the cards file, `GuideFile` (reading it from the bundle), the drawer, `Guid
 `scripts/make-app.sh` copies the bundle that holds the cards file into the app.
 
 Tests: `GuideCardTests` (the cards file, the reader, each card lighting its own dial),
-`SpotlightTests` (lit, faded and dimmed parts, nothing moved), `GuideCommandTests` (the command,
+`SpotlightTests` (lit, faded and dimmed parts, nothing moved, only engraving faded),
+`GuideCommandTests` (the command,
 the drawer turning it off, `--guide`, the bundled file).
 
 ## Known limits
 
 - The back dials' inscriptions are one part, so the Metonic, Games and Exeligmos cards light all
   of them: the Games card shows the Metonic months' names lit too.
+- A marking whose holder is dimmed is dimmed with it, dark on dark: the Parapegma's lines with
+  every card but its own, the planets' synodic scales with every card but Planets.
+- The Planets card lights Fragment D's plate in Venus's train and fades the letters on it, as
+  any marking that isn't the card's.
 - A card lights its pointer's whole train from the crank, so the crank's knob and b1 are lit with
   every card but Zodiac and General help.
 - Dimmed parts aren't see-through: from the front, the Dial Plate and the rings cover the gears
@@ -113,9 +129,19 @@ the drawer turning it off, `--guide`, the bundled file).
 - **Closing the drawer turns the guide off** (step 80a): a spotlight with no card on screen would
   leave the machine dimmed for no reason the window shows. The guide isn't kept between launches,
   as One train isn't.
-- **Cards light parts by name, and fade what their plate holds fixed** (step 80a): a part
-  renamed in `Connections` drops out of the card that names it, unseen; the spotlight fades
-  every fixed part of the Dial Plate or the Back Plate into it, so only engraving may be fixed
-  there. A new card or title changes `GuideCard` and `guide.md` together (`GuideCardTests`).
+- **Cards light parts by name** (step 80a): a part renamed in `Connections` drops out of the
+  card that names it, unseen. A new card or title changes `GuideCard` and `guide.md` together
+  (`GuideCardTests`).
+- **Only engraved markings fade; solid parts fixed to a plate are dimmed** (owner, 2026-12-15).
+  Step 80a faded every fixed part of the card's plate, on the claim that only engraving is
+  fixed there. It isn't: the Front Cover's molding and the Sub-Plate's bar are fixed to the Dial
+  Plate, and were drawn bright with every front card. The markings are now named
+  (`Connections.markings`); a new engraved part is added there, or `SpotlightTests` fails. The
+  sink floor's reconstructed half stays the plate's color.
+- **The Moon card lights the true Sun's ring** (owner, 2026-12-15): its Age of the Moon scale is
+  engraved on that ring, and on the dimmed ring it could not be read.
+- **A marking that isn't the card's fades into whatever lit part holds it, a ring as a plate**
+  (recommended, owner OK'd, 2026-12-15): with the Sun and Parapegma cards the Moon's scale and
+  the eclipse limits take the true Sun ring's color, instead of standing out dark on it.
 - **The rising of Sirius isn't a Moment** (recommended, owner OK'd, 2026-12-15): its index letter
   Ξ doesn't survive on the zodiac ([ideas.md](../ideas.md)).

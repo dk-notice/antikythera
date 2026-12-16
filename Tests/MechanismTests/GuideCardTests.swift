@@ -91,17 +91,17 @@ import Testing
         let back: [GuideCard] = [.metonic, .saros, .games, .callippic, .exeligmos]
         for card in back {
             let spotlit = try #require(card.spotlit())
-            #expect(spotlit.ground == "Back Plate" && spotlit.lit.contains("Back Plate"))
+            #expect(card.ground == "Back Plate" && spotlit.lit.contains("Back Plate"))
             for other in back {
                 let dial = other.rawValue
                 #expect(spotlit.lit.contains(Connections.scale(dial)) == (other == card), "\(card): \(dial) scale")
                 #expect(spotlit.lit.contains(Connections.pointer(dial)) == (other == card), "\(card): \(dial) pointer")
-                #expect(spotlit.engraved.contains(Connections.scale(dial)) == (other != card), "\(card): \(dial) scale faded")
+                #expect((spotlit.faded[Connections.scale(dial)] == "Back Plate") == (other != card), "\(card): \(dial) scale faded")
             }
         }
         let calendar = try #require(GuideCard.calendar.spotlit())
         #expect(calendar.lit.isSuperset(of: ["Egyptian calendar ring", "Egyptian Calendar Scale", "Date pointer", "Dial Plate"]))
-        #expect(!calendar.lit.contains("Moon pointer") && calendar.engraved.contains("Zodiac Scale"))
+        #expect(!calendar.lit.contains("Moon pointer") && calendar.faded["Zodiac Scale"] == "Dial Plate")
         let moon = try #require(GuideCard.moon.spotlit())
         #expect(moon.lit.isSuperset(of: ["Moon pointer", "Moon phase sphere", "Zodiac Scale"]) && !moon.lit.contains("Mercury ring"))
         let planets = try #require(GuideCard.planets.spotlit())
@@ -109,9 +109,64 @@ import Testing
         #expect(GuideCard.zodiac.spotlit()?.lit == ["Zodiac Scale", "Zodiac Scale, reconstructed", "Zodiac Scale, restored", "Dial Plate"])
         #expect(GuideCard.parapegma.spotlit()?.lit.isSuperset(of: ["Parapegma Inscription", "Parapegma Plate", "true Sun pointer"]) == true)
         // What turns on the plate is dimmed, not faded.
-        #expect(!(try #require(GuideCard.saros.spotlit()).engraved.contains(Connections.pointerArbor("metonic"))))
+        #expect(try #require(GuideCard.saros.spotlit()).faded[Connections.pointerArbor("metonic")] == nil)
         #expect(GuideCard.help.spotlit() == nil)
         // Under the 354-day ring, its lunar-day pointer reads it.
         #expect(GuideCard.calendar.spotlit(options: ReconstructionOptions(calendarRing: .lunar354))?.lit.contains("lunar-day pointer") == true)
+    }
+
+    /// Only engraved markings fade, each into the lit part it is engraved on. A back card fades
+    /// everything else fixed to the Back Plate, all of it engraving. A front card fades the
+    /// Dial Plate's other scale and keeps the sink floor's reconstructed half the plate's color,
+    /// and dims the solid parts fixed to the plate, the Front Cover's molding and the Sub-Plate's
+    /// bar. The Moon card lights the true Sun's ring, which carries its Age of the Moon scale;
+    /// the Sun and Parapegma cards light that ring with the Sun's train and fade the Moon's scale
+    /// and the eclipse limits into it. No other ring is lit without its scale; the Planets card
+    /// fades the letters on Fragment D's plate, lit in Venus's train.
+    @Test func fadesOnlyMarkingsIntoWhatHoldsThem() throws {
+        let floor = Connections.reconstructedSinkFloor
+        let options = [ReconstructionOptions.standard, ReconstructionOptions(dragonHand: false), ReconstructionOptions(calendarRing: .lunar354)]
+        for options in options {
+            let table = Connections.all(options)
+            let fixedToBackPlate = Set(table.filter { $0.heldBy == "Back Plate" && $0.drive == .fixed }.map(\.part))
+            for card in GuideCard.allCases where card != .help {
+                let spotlit = try #require(card.spotlit(options: options))
+                #expect(spotlit.lit.isDisjoint(with: spotlit.faded.keys), "\(card)")
+                #expect(spotlit.lit.isSuperset(of: spotlit.faded.values), "\(card)")
+                #expect(Set(spotlit.faded.keys).isSubset(of: Connections.markings.union([floor])), "\(card)")
+                #expect(spotlit.faded["Front Cover molding"] == nil && spotlit.faded["Sub-Plate bar"] == nil, "\(card)")
+                #expect(!spotlit.lit.contains("Front Cover molding") && !spotlit.lit.contains("Sub-Plate bar"), "\(card)")
+                if card.face == .back {
+                    #expect(Set(spotlit.faded.keys) == fixedToBackPlate.subtracting(spotlit.lit), "\(card)")
+                    #expect(Set(spotlit.faded.values) == ["Back Plate"], "\(card)")
+                }
+            }
+        }
+        let onTheSunRing = ["Age of the Moon scale": "true Sun ring", "eclipse limits": "true Sun ring"]
+        let front: [GuideCard: [String: String]] = [
+            .calendar: ["Zodiac Scale": "Dial Plate", "Zodiac Scale, reconstructed": "Dial Plate"],
+            .zodiac: [floor: "Dial Plate"],
+            .sun: onTheSunRing.merging([floor: "Dial Plate"]) { a, _ in a },
+            .moon: [floor: "Dial Plate"],
+            // Venus's train lights Fragment D's plate; the letters on it aren't the card's.
+            .planets: [floor: "Dial Plate", Connections.dPlateLetters: "D-plate"],
+            .parapegma: onTheSunRing.merging([floor: "Dial Plate"]) { a, _ in a },
+        ]
+        for (card, faded) in front { #expect(card.spotlit()?.faded == faded, "\(card)") }
+        let moon = try #require(GuideCard.moon.spotlit())
+        #expect(moon.lit.isSuperset(of: ["true Sun ring", "Age of the Moon scale", "eclipse limits"]))
+        #expect(!moon.lit.contains("true Sun pointer"))
+    }
+
+    /// Every marking is a part in the table, held by a part that is not itself a marking, so a
+    /// renamed scale can't drop out of the list unseen; the sink floor's half is the Dial Plate's.
+    @Test func everyMarkingIsEngravedOnAPart() {
+        let table = Dictionary(uniqueKeysWithValues: Connections.all().map { ($0.part, $0) })
+        for marking in Connections.markings.sorted() {
+            let holder = table[marking]?.heldBy
+            #expect(holder != nil && !Connections.markings.contains(holder ?? ""), "\(marking)")
+        }
+        #expect(table[Connections.reconstructedSinkFloor]?.heldBy == "Dial Plate")
+        #expect(!Connections.markings.contains(Connections.reconstructedSinkFloor))
     }
 }

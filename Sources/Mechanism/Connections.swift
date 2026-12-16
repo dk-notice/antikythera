@@ -135,6 +135,31 @@ public enum Connections {
     public static let dPlateLetters = "D-plate letters"
     /// A Parapegma Plate's rivet: the lower plate's survives, in Fragment 20 (step 45).
     public static func parapegmaRivet(lowerPlate: Bool) -> String { lowerPlate ? "Parapegma rivet, lower plate" : "Parapegma rivet" }
+    /// The reconstructed half of the Dial Plate's sink floor, with the holes no fragment keeps:
+    /// part of the plate itself, named apart only so the evidence view can tell it from the
+    /// surviving half. Guide mode's spotlight keeps it the plate's color (`GuideCard.spotlit`).
+    public static let reconstructedSinkFloor = "Dial Plate holes, reconstructed"
+
+    /// The engraved markings: scale lines, glyphs and letters cut into the part that holds them,
+    /// with no body of their own. Guide mode's spotlight fades one that isn't its card's into
+    /// its holder (`GuideCard.spotlit`); a solid part fixed to a plate (the Front Cover's
+    /// molding, the Sub-Plate's bar) is not one, and is dimmed. An explicit list, since the
+    /// evidence classes don't tell a ring from its scale; `SpotlightTests` holds it to what the
+    /// scene draws as engraving, both ways.
+    public static let markings: Set<String> = {
+        var names: Set<String> = ["eclipse limits", "Age of the Moon scale", dPlateLetters, "Saros fiducial marks, reconstructed"]
+        for name in ["Zodiac Scale", "Egyptian Calendar Scale", "eclipse glyphs", "back dial inscriptions"] {
+            names.formUnion([name, "\(name), reconstructed"])
+        }
+        // Each inscription, and its restored letters, drawn by the looks that restore them.
+        for plate in ["Parapegma", "Back Plate", "Back Cover", "Front Cover"] {
+            names.formUnion(["\(plate) Inscription", "\(plate) Inscription, restored"])
+        }
+        names.formUnion(["metonic", "saros", "games", "exeligmos", "callippic"].map(scale))
+        names.formUnion(Planet.Name.allCases.map { planetPart($0, "synodic scale") })
+        return names
+    }()
+
     /// The retaining pin through a pillar's pierced end (step 36).
     public static func pillarPin(long: Bool) -> String { "\(long ? "long" : "short") pillar pin" }
 

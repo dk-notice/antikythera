@@ -174,8 +174,9 @@ its page's Decisions (`docs/features/`); read the page before changing that feat
   a new picture output adds the credit and record through `ExportRecord`
   ([export-credit.md](docs/features/export-credit.md)), and a new departure from the 2021 model
   gets a line in `ReconstructionCredit.departures`.
-- Guide cards name their parts (`GuideCard.lit`): a renamed part leaves its spotlight unseen;
-  only engraving is fixed to the Dial or Back Plate (`guide-mode.md`).
+- Guide cards name their parts (`GuideCard.lit`): a renamed part leaves its spotlight unseen.
+  A new engraved part goes in `Connections.markings`, which says what the spotlight may fade
+  (`guide-mode.md`).
 - Every reconstruction switch is a field of `ReconstructionOptions`, passed in with the moment
   (`PointerResetTests`, `CalendarRingTests`, `MoonPhaseTests`), with a group in the Settings
   drawer (`SettingsDrawerTests`); a new option that changes which parts are drawn goes in
