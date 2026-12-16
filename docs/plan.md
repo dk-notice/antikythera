@@ -6,7 +6,7 @@ is on its page in `docs/features/`; what a step did and how it was checked is in
 (`git log --grep "Step 7c"`).
 
 **Status:** batches 1 to 10 done, `v1.0.1` released. Batch 11, the web version: steps 75a, 75b,
-76a to 76f, 77a and 77b done, the viewer published in the web interface's shell with its Settings, kept and shared by link; next, 78 (views caught up). The
+76a to 76f, 77a and 77b done, the viewer published in the web interface's shell with its Settings, kept and shared by link; next, 78 (views caught up), then 78c (the cutaway) and 78b. The
 design is locked from step 53 on (owner, 2026-12-12): no later step changes a part's shape,
 size or place ([design-lock.md](features/design-lock.md)).
 
@@ -95,7 +95,7 @@ lines and the stale comments: recommended, owner OK'd, 2026-12-14):
 ### Batch 11 (v1.1) — The web version
 
 The web interface (agreed 2026-12-15; recommended, owner OK'd, except where marked "owner"),
-which 76e built and 77a, 77b, 78 and 78b fill, so no step writes throwaway HTML or CSS:
+which 76e built and 77a, 77b, 78, 78c and 78b fill, so no step writes throwaway HTML or CSS:
 
 - A museum instrument, not a web page: the mechanism full-window on a dark ground, with quiet
   floating controls and no page chrome. Plain HTML, CSS and JavaScript, no libraries.
@@ -134,16 +134,20 @@ which 76e built and 77a, 77b, 78 and 78b fill, so no step writes throwaway HTML 
   are frosted glass, the blur costing nothing measurable on the Mac or an iPhone (owner,
   2026-12-15); phones start at full quality, shadows and full density, since 76f draws Safari
   without multisampling.
-- **78 — Views caught up:** plates, evidence, one train, exploded, cutaway and labels (the
-  cutaway with the cut's shader, `meshCutFragment`, which step 75a left unported). Video
+- **78 — Views caught up:** plates, evidence, one train, exploded and labels. Video
   stays Mac-only (`docs/ideas.md`). In the Views drawer (which has Explode and Dial text since
   76e): Explode also turning the camera about 35° off a straight-on face so the layers read,
-  its slider shown only while exploded; Dial text; Layers (the presets, then the plates, the Moon phase cylinder
+  on the web only until step 79 (recommended, owner OK'd, 2026-12-15), its slider shown only
+  while exploded; Dial text; Layers (the presets, then the plates, the Moon phase cylinder
   among them); Evidence (Bronze, Mark Hypothetical, By Evidence, Hide hypothetical parts, and the
-  legend: Survives, Reconstructed, Hypothetical); Cutaway (its Facing slider only while cut);
-  One train; Part stamps, with a line saying they are engraved on the metal. The renames above
-  in both apps. Camera moves are short eases in JavaScript; `--render` and the control channel
-  go straight to where they end.
+  legend: Survives, Reconstructed, Hypothetical); One train; Part stamps, with a line saying
+  they are engraved on the metal. The renames above in both apps. Camera moves are short eases
+  in JavaScript. The plates, the evidence look, hidden hypotheticals and the part stamps kept
+  and linked, as the Mac keeps them; one train and Explode not.
+- **78c — Cutaway on the web:** split from 78 (recommended, owner OK'd, 2026-12-15: the cut
+  needs its shader, `meshCutFragment`, which step 75a left unported, and cut versions of the
+  shadow and occlusion passes, a renderer step of its own), built before 78b. In the Views
+  drawer, Cutaway (None, Half, Quarter), its Facing slider only while cut.
 - **78b — Moments:** a popover of dates that set the date, the calibration and the face in
   view: Today; the next full moon, new moon, lunar eclipse and solar eclipse, each "by the
   mechanism" (found by stepping its own Moon phase and Saros glyphs forward in Mechanism, so the
