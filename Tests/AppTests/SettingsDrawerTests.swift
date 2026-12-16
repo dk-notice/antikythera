@@ -4,9 +4,9 @@ import Mechanism
 import Scene
 import Renderer
 
-/// The Settings panel covers every reconstruction option, and each of its commands changes only
+/// The Settings drawer covers every reconstruction option, and each of its commands changes only
 /// the option it is for.
-@MainActor @Suite struct SettingsPanelTests {
+@MainActor @Suite struct SettingsDrawerTests {
     /// The options' fields by name, each written out so two values can be compared field by field.
     static func fields(_ options: ReconstructionOptions) -> [String: String] {
         Dictionary(uniqueKeysWithValues: Mirror(reflecting: options).children.map {
@@ -15,9 +15,24 @@ import Renderer
     }
 
     /// A new option added to `ReconstructionOptions` (as Re-anchor was in step 8d) fails here until
-    /// the panel has a group for it.
+    /// the drawer has a group for it: a `Setting`, placed in one of the drawer's two groups, the
+    /// web's (step 79d).
     @Test func everyReconstructionOptionHasAGroupInThePanel() {
         #expect(Set(Self.fields(.standard).keys) == Set(Setting.allCases.map(\.rawValue)))
+        let placed = SettingsDrawer.machine + SettingsDrawer.calibration
+        #expect(placed.count == Setting.allCases.count && Set(placed) == Set(Setting.allCases))
+    }
+
+    /// The folded "Calibration and resets" names on its closed row each of its settings moved off
+    /// its default, and nothing at the defaults, so nothing is changed unseen (step 79d).
+    @Test func theFoldedCalibrationNamesWhatIsOffItsDefault() throws {
+        let (renderer, scene) = try SharedScene.get()
+        #expect(SettingsDrawer.calibrationAway(.standard) == nil)
+        for setting in SettingsDrawer.calibration {
+            let viewer = Viewer(renderer: renderer, scene: scene, moment: Epoch.moment, view: .front)
+            _ = try viewer.perform(try #require(Self.commands[setting]))
+            #expect(SettingsDrawer.calibrationAway(viewer.options) != nil, "\(setting)")
+        }
     }
 
     /// A command for each group that moves it off its default.
@@ -54,7 +69,7 @@ import Renderer
     @Test func alternativesAreTheNon2021Choices() throws {
         let (renderer, scene) = try SharedScene.get()
         #expect(Set(Setting.allCases.filter(\.isAlternative)) == [.calendarRing, .moonPhase, .moonCylinder, .planetCalibration, .time])
-        // The 2021 model's groups come first in the panel.
+        // The 2021 model's groups come first in Mechanism's list.
         let order = Setting.allCases.map(\.isAlternative)
         #expect(order == order.sorted { !$0 && $1 })
         for (setting, command) in Self.commands {

@@ -466,11 +466,17 @@ import Renderer
             #expect(try await Self.send("age \(age)", to: path) == "age \(age)\n")
             #expect(viewer.age.rawValue == age && viewer.currentScene().age.rawValue == age)
         }
+        // b1's angle on the readings card (step 79d): off by default, as on the web.
+        #expect(!viewer.showsB1)
+        #expect(try await Self.send("b1 on", to: path) == "b1 on\n")
+        #expect(viewer.showsB1)
+        #expect(try await Self.send("b1 off", to: path) == "b1 off\n")
+        #expect(!viewer.showsB1)
         for refused in ["anchor", "anchor someday", "anchor 3001-01-01", "anchor 3001 BC May 1", "leap-step sometimes", "step-ring now", "moon-phase", "moon-phase carman-di-cocco 1",
                         "moon-phase differential 19", "moon-phase wright", "calendar-ring", "calendar-ring 360",
                         "dragon-hand", "dragon-hand maybe", "moon-cylinder", "moon-cylinder 2006", "planet-calibration", "planet-calibration rounded",
                         "colors", "colors maybe", "evidence on", "hypothetical", "hypothetical off", "labels", "labels maybe",
-                        "lettering", "lettering latin", "occlusion", "occlusion maybe", "shadows", "shadows maybe", "finishes", "finishes maybe", "age", "age old", "age new"] {
+                        "lettering", "lettering latin", "occlusion", "occlusion maybe", "shadows", "shadows maybe", "finishes", "finishes maybe", "age", "age old", "age new", "b1", "b1 maybe"] {
             #expect(try await Self.send(refused, to: path).hasPrefix("error"), "\(refused)")
         }
     }

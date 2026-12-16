@@ -4,8 +4,8 @@ import Scene
 import Renderer
 import SwiftUI
 
-/// The window app: one window showing the mechanism at a moment, with the date and b1's angle in
-/// a corner. Drag to orbit, scroll or pinch to zoom. With `--control`, commands sent to the
+/// The window app: one window showing the mechanism at a moment, with the web viewer's floating
+/// panels and drawers over it (`FloatingPanels`). Drag to orbit, scroll or pinch to zoom. With `--control`, commands sent to the
 /// control channel change what it shows.
 struct AntikytheraApp: App {
     /// The window's size on first launch, in points; also `--render`'s default size in pixels.
@@ -26,7 +26,8 @@ struct AntikytheraApp: App {
                             options: options.reconstruction(at: moment), evidence: options.evidence, labels: options.labels,
                             lettering: options.lettering)
         if let speed = options.run { _ = try viewer.perform(.run(daysPerSecond: speed)) }
-        viewer.settingsShown = options.settings
+        viewer.drawer = options.drawer
+        viewer.showsB1 = options.b1
         viewer.barShown = options.bar
         viewer.credit = options.credit
         viewer.occlusion = options.occlusion
@@ -44,10 +45,6 @@ struct AntikytheraApp: App {
                 MechanismView(viewer: viewer)
                     .ignoresSafeArea()
                     .overlay { FloatingPanels(viewer: viewer) }
-                    .inspector(isPresented: Bindable(viewer).settingsShown) {
-                        SettingsPanel(viewer: viewer)
-                            .inspectorColumnWidth(min: 260, ideal: 300, max: 420)
-                    }
                     .sheet(isPresented: Bindable(viewer).videoSheetShown) { VideoExportSheet(viewer: viewer) }
                     .task { appDelegate.startControlChannel(for: viewer) }
             case .failure(let error):
@@ -126,7 +123,9 @@ private struct ViewMenu: View {
                                         set: { run(.cutaway(kind: $0 ? viewer.cutaway.kind : nil, angle: nil, open: nil)) }))
             .keyboardShortcut("k", modifiers: [.command, .option])
         Divider()
-        Button(viewer.settingsShown ? "Hide Settings" : "Show Settings") { viewer.settingsShown.toggle() }
+        Button(viewer.drawer == .views ? "Hide Views" : "Show Views") { viewer.toggle(.views) }
+            .keyboardShortcut("v", modifiers: [.command, .control])
+        Button(viewer.drawer == .settings ? "Hide Settings" : "Show Settings") { viewer.toggle(.settings) }
             .keyboardShortcut("i", modifiers: [.command, .control])
         Button(viewer.barShown ? "Hide Control Bar" : "Show Control Bar") { viewer.barShown.toggle() }
             .keyboardShortcut("b", modifiers: [.command, .option])
@@ -135,7 +134,7 @@ private struct ViewMenu: View {
     private func run(_ command: ControlCommand) { _ = try? viewer.perform(command) }
 }
 
-/// The three looks as checked items, in the View menu and the Settings panel (step 55). All three
+/// The three looks as checked items, in the View menu (step 55). All three
 /// stay enabled while hypothetical parts are hidden: Mark Hypothetical then still draws the
 /// inferred parts pale and leaves out the restored letters, so it isn't Bronze (it was grayed out
 /// from 2026-12-10 on that belief; enabled again, recommended, owner OK'd, 2026-12-13).

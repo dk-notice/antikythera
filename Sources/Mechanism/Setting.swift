@@ -1,10 +1,11 @@
-/// One group of the Settings panel: one for each field of `ReconstructionOptions`, named as the
-/// field is, so `SettingsPanelTests` can check that no option is left without a control. In the
-/// Mac panel's order: the 2021 model's own settings first, then the alternatives.
+/// One group of the Settings drawer, the Mac's and the web's: one for each field of
+/// `ReconstructionOptions`, named as the field is, so `SettingsDrawerTests` can check that no
+/// option is left without a control. Listed the 2021 model's own settings first, then the
+/// alternatives; each drawer places them in its own two groups (step 79d).
 ///
 /// Its words (a title, the choices, a plain line) describe the reconstruction, so both apps show
 /// them from here, as they show the readings (step 77a; the drawers' words, recommended, owner
-/// OK'd, 2026-12-15): the Mac's Settings panel and the web's Settings drawer.
+/// OK'd, 2026-12-15): both Settings drawers.
 public enum Setting: String, CaseIterable, Sendable {
     case leapStep, pointerReset, dragonHand, knob, calendarRing, moonPhase, moonCylinder, planetCalibration, time
 

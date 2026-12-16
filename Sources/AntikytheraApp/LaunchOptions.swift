@@ -5,9 +5,9 @@ import Renderer
 
 /// What the command line asks for:
 ///
-///     Antikythera [--date <date>] [--run <days a second>] [--settings] [--no-bar] [--defaults] [--view front|back|side|three-quarter] [--plates <list>] [<evidence>] [--labels on|off] [--lettering greek|english] [--occlusion on|off] [--shadows on|off] [--finishes on|off] [--age polished|toned|used] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--moon-cylinder 2021|wright] [--knob wood|bronze] [--anchor faithful|<date>] [--credit on|off] [--control [<socket path>]]
+///     Antikythera [--date <date>] [--run <days a second>] [--views|--settings] [--no-bar] [--defaults] [--view front|back|side|three-quarter] [--plates <list>] [<evidence>] [--labels on|off] [--lettering greek|english] [--occlusion on|off] [--shadows on|off] [--finishes on|off] [--age polished|toned|used] [--b1 on|off] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--moon-cylinder 2021|wright] [--knob wood|bronze] [--anchor faithful|<date>] [--credit on|off] [--control [<socket path>]]
 ///         opens the window, running from the date if --run says how fast (`Running.speed`),
-///         with its Settings panel shown if --settings asks and its control bar hidden if --no-bar does;
+///         with its Views or Settings drawer open if --views or --settings asks and its control bar hidden if --no-bar does;
 ///         starting from the settings saved at its last use (`SavedSettings`), the options given
 ///         here replacing them for this launch, or from the defaults with --defaults;
 ///         --control also listens for commands (`ControlChannel`)
@@ -159,6 +159,8 @@ struct LaunchOptions: Equatable {
     var finishes = true
     /// `--age`: how old the bronze looks (step 63); used by default (owner, 2026-12-13).
     var age = Age.used
+    /// `--b1 on`: the window's readings card shows b1's angle (step 79d); off by default.
+    var b1 = false
     /// `--train <output>`: only that train drawn; nil, every part.
     var train: Trains.Output?
     /// `--parts`: the single parts drawn or left out (`PartFilter`); all by default.
@@ -190,8 +192,8 @@ struct LaunchOptions: Equatable {
     /// `--credit off`: no credit line or record in the pictures made (`ExportCredit`, step 56):
     /// `--render`, `--video`, `--layout` and the window's `capture`. On by default.
     var credit = true
-    /// Open the window with its Settings panel shown.
-    var settings = false
+    /// Open the window with a drawer open: `--views` or `--settings` (step 79d).
+    var drawer: Drawer?
     /// Open the window with its control bar; `--no-bar` hides it (View → Hide Control Bar).
     var bar = true
     /// The window starts from the settings saved at its last use and saves what changes
@@ -199,7 +201,7 @@ struct LaunchOptions: Equatable {
     var savedSettings = true
 
     static let usage = """
-        usage: Antikythera [--date <date>] [--run <days a second>] [--settings] [--no-bar] [--defaults] [--view front|back|side|three-quarter] [--plates \(Plate.usageList)] [<evidence>] [--labels on|off] [--lettering greek|english] [--occlusion on|off] [--shadows on|off] [--finishes on|off] [--age polished|toned|used] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--moon-cylinder 2021|wright] [--knob wood|bronze] [--anchor faithful|<date>] [--credit on|off] [--control [<socket path>]]
+        usage: Antikythera [--date <date>] [--run <days a second>] [--views|--settings] [--no-bar] [--defaults] [--view front|back|side|three-quarter] [--plates \(Plate.usageList)] [<evidence>] [--labels on|off] [--lettering greek|english] [--occlusion on|off] [--shadows on|off] [--finishes on|off] [--age polished|toned|used] [--b1 on|off] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--moon-cylinder 2021|wright] [--knob wood|bronze] [--anchor faithful|<date>] [--credit on|off] [--control [<socket path>]]
                Antikythera --render <file.png> [--date <date>] [--view front|back|side|three-quarter] [--plates \(Plate.usageList)] [--train <output>|all] [--parts "only <names>"|"hide <names>"|all] [--explode <0 to 1>] [--cutaway half|quarter [--cut-angle <degrees>] [--cut-open <0 to 1>]] [<evidence>] [--labels on|off] [--lettering greek|english] [--occlusion on|off] [--shadows on|off] [--finishes on|off] [--age polished|toned|used] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--moon-cylinder 2021|wright] [--knob wood|bronze] [--anchor faithful|<date>] [--size <width>x<height>] [--credit on|off]
                Antikythera --video <file.mp4|file.mov|folder> --from <date> --to <date> [--duration <seconds>] [--fps <1...120>] [--format h264|hevc|prores|png] [--view front|back|side|three-quarter] [--orbit <turns>] [--caption on|off] [--credit on|off] [--size <width>x<height>] [--plates …] [--train <output>|all] [--parts "only <names>"|"hide <names>"|all] [--explode <amount>|<from>:<to>] [--cutaway half|quarter [--cut-angle <degrees>] [--cut-open <amount>|<from>:<to>]] [<evidence>] [--labels on|off] [--lettering greek|english] [--occlusion on|off] [--shadows on|off] [--finishes on|off] [--age polished|toned|used] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--moon-cylinder 2021|wright] [--knob wood|bronze] [--anchor faithful|<date>]
                Antikythera --readout [--date <date>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>]
@@ -357,8 +359,12 @@ struct LaunchOptions: Equatable {
                     return .failure(CommandError("--run needs days a second, not 0, at most 3652.5 (ten years) either way: e.g. --run 1, --run -1/24"))
                 }
                 options.run = speed
-            case "--settings":
-                options.settings = true
+            case "--settings", "--views":
+                let drawer: Drawer = argument == "--views" ? .views : .settings
+                if options.drawer != nil && options.drawer != drawer {
+                    return .failure(CommandError("--views and --settings: one drawer is open at a time"))
+                }
+                options.drawer = drawer
             case "--no-bar":
                 options.bar = false
             case "--defaults":
@@ -408,6 +414,11 @@ struct LaunchOptions: Equatable {
                     return .failure(CommandError("--finishes needs on or off"))
                 }
                 options.finishes = on
+            case "--b1":
+                guard let text = rest.popFirst(), let on = onOff(text) else {
+                    return .failure(CommandError("--b1 needs on or off"))
+                }
+                options.b1 = on
             case "--age":
                 guard let text = rest.popFirst(), let age = Age(rawValue: text) else {
                     return .failure(CommandError("--age needs polished, toned or used"))
@@ -520,8 +531,11 @@ struct LaunchOptions: Equatable {
         if opensNoWindow && options.run != nil {
             return .failure(CommandError("--run is for the window only"))
         }
-        if opensNoWindow && options.settings {
-            return .failure(CommandError("--settings is for the window only"))
+        if opensNoWindow, let drawer = options.drawer {
+            return .failure(CommandError("--\(drawer.rawValue) is for the window only"))
+        }
+        if (opensNoWindow || video != nil) && arguments.contains("--b1") {
+            return .failure(CommandError("--b1 is for the window only: the readings card"))
         }
         if opensNoWindow && !options.bar {
             return .failure(CommandError("--no-bar is for the window only"))
@@ -560,8 +574,8 @@ struct LaunchOptions: Equatable {
             return .failure(CommandError("\(option) is for --video only"))
         }
         if video != nil {
-            if options.run != nil || options.settings || !options.bar {
-                return .failure(CommandError("--run, --settings and --no-bar are for the window only"))
+            if options.run != nil || options.drawer != nil || !options.bar {
+                return .failure(CommandError("--run, --views, --settings and --no-bar are for the window only"))
             }
             if options.date != nil {
                 return .failure(CommandError("--video takes --from and --to, not --date"))

@@ -39,7 +39,7 @@ import Renderer
         let viewer = try Self.viewer(saving: store)
         for command: ControlCommand in [
             .plates([.back, .circular]), .colors(.evidence), .hypothetical(false), .labels(true), .lettering(.english), .occlusion(false), .shadows(false),
-            .finishes(false), .age(.polished),
+            .finishes(false), .age(.polished), .b1(true),
             .pointerReset(manual: true), .leapStep(manual: true),
             .moonPhase(.carmanDiCocco(sunDistanceInMoonDistances: Fraction(12))), .calendarRing(.lunar354),
             .planetCalibration(.exact), .dragonHand(false), .moonCylinder(.arborBehind), .knob(.bronze),
@@ -54,6 +54,7 @@ import Renderer
         #expect(next.lettering == .english)
         #expect(!next.occlusion && !next.shadows && !next.finishes)
         #expect(next.age == .polished)  // not the default, so a setting never read back fails
+        #expect(next.b1)
         // Manual counts as set right at the launch's moment: here the moment the viewer was at.
         #expect(next.reconstruction(at: Epoch.moment) == viewer.options)
         #expect(viewer.options != .standard)
@@ -130,13 +131,14 @@ import Renderer
         _ = try viewer.perform(.shadows(false))
         _ = try viewer.perform(.finishes(false))
         _ = try viewer.perform(.age(.polished))
+        _ = try viewer.perform(.b1(true))
         #expect(try viewer.perform(.defaults) == "settings at their defaults")
         #expect(viewer.options == .standard && viewer.evidence == .standard && viewer.plates == Plate.shownByDefault)
         // The look comes back as a launch with no options has it: the window's and the command
         // line's defaults are written in two places (fresh-eyes review, step 64).
         let launch = try LaunchOptions.parse([]).get()
         #expect(viewer.occlusion == launch.occlusion && viewer.shadows == launch.shadows
-                && viewer.finishes == launch.finishes && viewer.age == launch.age)
+                && viewer.finishes == launch.finishes && viewer.age == launch.age && viewer.showsB1 == launch.b1)
         #expect(store.saved.arguments(except: []).isEmpty)
         #expect(try ControlCommand.parse("defaults").get() == .defaults)
     }
