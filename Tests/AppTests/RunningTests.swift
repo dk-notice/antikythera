@@ -36,4 +36,21 @@ import Mechanism
             #expect(86_400_000 % from.julianDay.denominator == 0, "\(text)")
         }
     }
+
+    /// The time bar's speed slider (step 79c): the web's stops, `Run.presets` without 1 hour;
+    /// a run's stop and words, and the middle for Paused, Live and a speed off the stops.
+    @Test func speedSliderStops() {
+        #expect(TimeBar.speeds.map(\.daysPerSecond) == Run.presets.dropFirst().map(\.daysPerSecond))
+        let start = ContinuousClock.now
+        func run(_ speed: Fraction) -> Running { Running(from: Epoch.moment, startedAt: start, daysPerSecond: speed) }
+        #expect(TimeBar.stop(running: nil, live: false) == 0)
+        #expect(TimeBar.stop(running: run(Fraction(7)), live: false) == 2)
+        #expect(TimeBar.stop(running: run(-Fraction(1461, 4)), live: false) == -4)
+        #expect(TimeBar.stop(running: run(Fraction(1, 24)), live: false) == 0)
+        #expect(TimeBar.stop(running: run(Viewer.liveSpeed), live: true) == 0)
+        #expect(TimeBar.speedName(stop: -2, running: true, live: false) == "−1 week/s")
+        #expect(TimeBar.speedName(stop: 0, running: true, live: false) == "Running")
+        #expect(TimeBar.speedName(stop: 0, running: false, live: false) == "Paused")
+        #expect(TimeBar.speedName(stop: 0, running: true, live: true) == "Live")
+    }
 }

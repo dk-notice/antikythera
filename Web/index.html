@@ -530,6 +530,8 @@ function perform(line) {
         return move(() => core.step(Number(count), unit));
     }
     case 'now': return move(() => core.now());
+    // Follow the clock, as the Live button and the Mac's `live` (step 79c).
+    case 'live': goLive(); return live;
     case 'epoch': return move(() => core.epoch());
     // The next notable moment after the date shown, found by the mechanism (`NotableMoment`), as
     // the Mac's `moment`; `jump` runs a whole line of the Moments list, as its button does.

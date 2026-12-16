@@ -51,8 +51,12 @@ final class Viewer {
     var options: ReconstructionOptions
     /// Set while the window runs on by itself (`run`); nil while it stands still.
     var running: Running?
-    /// The speed the window last ran at, or 1 day a second: what Play starts at.
-    var speed = Fraction(1)
+    /// The speed the window last ran at, or 1 week a second: what Play starts at, as the web's
+    /// Play (step 79c).
+    var speed = Fraction(7)
+    /// Whether the window follows the clock (`live`): running a second a second from now. Any
+    /// other move of the date, a run or a stop ends it, as the web's Live (step 79c).
+    private(set) var live = false
     /// Whether the window shows its Settings panel. Only how the window looks, not what it shows,
     /// so not a command: every setting in the panel is one.
     var settingsShown = false
@@ -98,6 +102,9 @@ final class Viewer {
         ShownDates.problem(with: target).map(CommandError.init)
     }
 
+    /// Live's pace: a second a second, in days.
+    nonisolated static let liveSpeed = Fraction(1, 86_400)
+
     /// While running, brings the moment up to where the run has got to: the window calls this
     /// before each frame, and `perform` before each command.
     func advance() {
@@ -115,11 +122,15 @@ final class Viewer {
         }
     }
 
-    /// Shows `target`; a run carries on from there at the same speed.
+    /// Shows `target`; a run carries on from there at the same speed, but Live ends: the date
+    /// no longer follows the clock.
     private func show(_ target: Moment) throws -> String {
         if let problem = Self.outOfRange(target) { throw problem }
         moment = target
-        if let running {
+        if live {
+            live = false
+            running = nil
+        } else if let running {
             self.running = Running(from: target, startedAt: clock(), daysPerSecond: running.daysPerSecond)
         }
         return "date \(CalendarDate(target))"
@@ -234,13 +245,20 @@ final class Viewer {
             }
         case .now:
             return try show(Moment(Date()))
+        case .live:
+            _ = try show(Moment(Date()))
+            running = Running(from: moment, startedAt: clock(), daysPerSecond: Self.liveSpeed)
+            live = true
+            return "live from \(CalendarDate(moment))"
         case .epoch:
             return try show(Epoch.moment)
         case .run(let daysPerSecond):
+            live = false
             running = Running(from: moment, startedAt: clock(), daysPerSecond: daysPerSecond)
             speed = daysPerSecond
             return "running \(daysPerSecond) days a second from \(CalendarDate(moment))"
         case .stop:
+            live = false
             guard running != nil else { return "not running; date \(CalendarDate(moment))" }
             running = nil
             return "stopped at \(CalendarDate(moment))"

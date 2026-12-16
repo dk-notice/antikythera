@@ -82,10 +82,10 @@ import Scene
         #expect(viewer.moment == Epoch.moment && viewer.options.time == .faithful)
         #expect(store.saved.arguments(except: []).isEmpty)  // a jump, not a choice: nothing kept
 
-        // Today re-anchored: the time is re-anchored to the moment it shows.
+        // Today goes Live (step 79c); re-anchored, the time is re-anchored to the moment it shows.
         _ = try run("anchor 2026-12-15")
         _ = try run("jump today")
-        #expect(viewer.options.time == .reanchored(Anchoring.reanchor(at: viewer.moment)))
+        #expect(viewer.live && viewer.options.time == .reanchored(Anchoring.reanchor(at: viewer.moment)))
         #expect(viewer.moments.count == MomentLine.all.count)
 
         let list = try run("moments")

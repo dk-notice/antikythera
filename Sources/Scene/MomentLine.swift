@@ -40,7 +40,7 @@ public struct MomentLine: Equatable, Sendable {
 
     /// Every line, in the list's order.
     public static let all: [MomentLine] = [
-        MomentLine(name: "today", title: "Today", day: nil, commands: ["now"]),
+        MomentLine(name: "today", title: "Today", day: nil, commands: ["live"]),
         MomentLine(.fullMoon, face: "front"), MomentLine(.newMoon, face: "front"),
         MomentLine(.lunarEclipse, face: "back"), MomentLine(.solarEclipse, face: "back"),
         MomentLine(name: "epoch", title: "205 BC, the epoch", day: "May 12", commands: ["epoch", "anchor faithful", "view front"]),

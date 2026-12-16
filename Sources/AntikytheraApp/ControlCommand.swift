@@ -13,6 +13,8 @@ import Renderer
 ///     step <n> day|month|year   move by whole days, or by calendar months or years keeping the
 ///                          day and time; negative moves back
 ///     now                  show the moment the clock reads now
+///     live                 follow the clock: now, then running on a second a second, until
+///                          the date is moved any other way (the time bar's Live)
 ///     epoch                show the epoch, 205 BC May 12 13:21 UT, the moment the dials count
 ///                          from (`Epoch`)
 ///     run <days a second>  run on at that speed (`1`, `0.5`, `1/24`; negative runs backwards;
@@ -105,6 +107,7 @@ enum ControlCommand: Equatable {
     case date(CalendarDate)
     case step(count: Int, unit: StepUnit)
     case now
+    case live
     case epoch
     case run(daysPerSecond: Fraction)
     case stop
@@ -165,7 +168,7 @@ enum ControlCommand: Equatable {
         case day, month, year
     }
 
-    static let usage = "commands: date <date>, step <n> day|month|year, now, epoch, run <days a second>, stop, crank <turns>, moment <name>, moments, jump <name>, view front|back|side|three-quarter, camera <yaw°> <pitch°> <distance mm> [<x> <y> <z> mm], plates \(Plate.usageList), colors bronze|marked|evidence, hypothetical shown|hidden, labels on|off, lettering greek|english, occlusion on|off, shadows on|off, finishes on|off, age polished|toned|used, train <output>|all, parts all|only <names>|hide <names>, explode <0 to 1>, cutaway off|half|quarter [<angle°> [<0 to 1>]], capture <absolute path.png>, readout, pointer-reset auto|manual, reset, leap-step auto|manual, step-ring, moon-phase differential|carman-di-cocco [<sun distance>], calendar-ring 365|354, planet-calibration whole-tooth|exact, dragon-hand on|off, moon-cylinder 2021|wright, knob wood|bronze, anchor faithful|<date>, defaults, video <absolute path> from <date> to <date> [seconds <n>] [fps <n>] [format h264|hevc|prores|png] [size <w>x<h>] [view front|back|side|three-quarter] [orbit <turns>] [caption on|off] [credit on|off] [explode <amount>|<from>:<to>] [cutaway half|quarter [<angle°>]] [cut-open <amount>|<from>:<to>], video status, video cancel, about"
+    static let usage = "commands: date <date>, step <n> day|month|year, now, live, epoch, run <days a second>, stop, crank <turns>, moment <name>, moments, jump <name>, view front|back|side|three-quarter, camera <yaw°> <pitch°> <distance mm> [<x> <y> <z> mm], plates \(Plate.usageList), colors bronze|marked|evidence, hypothetical shown|hidden, labels on|off, lettering greek|english, occlusion on|off, shadows on|off, finishes on|off, age polished|toned|used, train <output>|all, parts all|only <names>|hide <names>, explode <0 to 1>, cutaway off|half|quarter [<angle°> [<0 to 1>]], capture <absolute path.png>, readout, pointer-reset auto|manual, reset, leap-step auto|manual, step-ring, moon-phase differential|carman-di-cocco [<sun distance>], calendar-ring 365|354, planet-calibration whole-tooth|exact, dragon-hand on|off, moon-cylinder 2021|wright, knob wood|bronze, anchor faithful|<date>, defaults, video <absolute path> from <date> to <date> [seconds <n>] [fps <n>] [format h264|hevc|prores|png] [size <w>x<h>] [view front|back|side|three-quarter] [orbit <turns>] [caption on|off] [credit on|off] [explode <amount>|<from>:<to>] [cutaway half|quarter [<angle°>]] [cut-open <amount>|<from>:<to>], video status, video cancel, about"
 
     /// The command a line asks for, or why it can't be run.
     static func parse(_ line: String) -> Result<ControlCommand, CommandError> {
@@ -189,6 +192,8 @@ enum ControlCommand: Equatable {
             return .success(.step(count: count, unit: unit))
         case "now" where argument.isEmpty:
             return .success(.now)
+        case "live" where argument.isEmpty:
+            return .success(.live)
         case "epoch" where argument.isEmpty:
             return .success(.epoch)
         case "run":

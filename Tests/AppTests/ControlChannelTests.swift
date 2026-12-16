@@ -149,7 +149,24 @@ import Renderer
         #expect(viewer.moment == Epoch.moment && viewer.running?.daysPerSecond == Fraction(1))
         _ = try await Self.send("stop", to: path)
 
-        for bad in ["step 0 day", "step 1 week", "step day", "step 1.5 day", "run 0", "run fast", "run 4000", "stop now", "now please", "epoch 1"] {
+        // Live (step 79c): now, then a second a second; any other move of the date ends it,
+        // and Play's speed stays the last one picked.
+        let liveFrom = Moment(Date())
+        #expect(try await Self.send("live", to: path).hasPrefix("live from "))
+        #expect(viewer.live && viewer.running?.daysPerSecond == Viewer.liveSpeed && !(viewer.moment < liveFrom))
+        time += .seconds(90)
+        viewer.advance()
+        #expect(viewer.moment == viewer.running?.from.adding(days: Fraction(90, 86_400)))
+        _ = try await Self.send("step 1 day", to: path)
+        #expect(!viewer.live && viewer.running == nil && viewer.speed == Fraction(1))
+        _ = try await Self.send("live", to: path)
+        _ = try await Self.send("run 7", to: path)
+        #expect(!viewer.live && viewer.running?.daysPerSecond == Fraction(7))
+        _ = try await Self.send("live", to: path)
+        _ = try await Self.send("stop", to: path)
+        #expect(!viewer.live && viewer.running == nil)
+
+        for bad in ["step 0 day", "step 1 week", "step day", "step 1.5 day", "run 0", "run fast", "run 4000", "stop now", "now please", "epoch 1", "live now"] {
             #expect(try await Self.send(bad, to: path).hasPrefix("error"), "\(bad)")
         }
     }

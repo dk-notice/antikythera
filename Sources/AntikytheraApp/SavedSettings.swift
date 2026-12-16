@@ -96,7 +96,7 @@ struct SavedSettings {
         // exploded view: it opens assembled (owner, 2026-12-08, step 19a); nor the cutaway: it
         // opens with nothing cut (owner, 2026-12-08, step 19b); nor the single parts shown or
         // hidden, a debugging aid (recommended, owner OK'd, 2026-12-11, step 38a).
-        case .date, .step, .now, .epoch, .run, .stop, .crank, .moment, .moments, .jump, .view, .camera, .train, .parts, .explode, .cutaway, .capture, .readout, .reset,
+        case .date, .step, .now, .live, .epoch, .run, .stop, .crank, .moment, .moments, .jump, .view, .camera, .train, .parts, .explode, .cutaway, .capture, .readout, .reset,
              .stepRing, .video, .videoStatus, .videoCancel, .about:
             break
         }
