@@ -39,16 +39,6 @@ bugs: they are under "Known limits" on the feature's page in
   `Spotlight.dimmed` only scales the base color and reflectance, and a metal's mirror reflection
   rises to full at a grazing angle whatever its color. A per-item light scale in the shader
   would dim it at any angle; in both renderers once the web has the guide (step 80b).
-- **The Calendar card says 365 days under the 354-day ring** (2026-12-15, review of step 80a;
-  read in the code, not run): the card's paragraph in `guide.md` is fixed text, while its reading
-  and what it lights follow `options.calendarRing`. With `calendar-ring 354` the card reads "365
-  in all, with no leap day" above "(lunar ring, hypothetical pointer)". A line `GuideCard` adds
-  under that option would fix it.
-- **A cards file with Windows line endings reads as empty** (2026-12-15, review of step 80a; read
-  in the code, not run): `GuideText` splits on `"\n"`, and Swift takes `"\r\n"` as one character
-  that isn't `"\n"`, so nothing splits and no card is found; the `\r` trimming beside it never
-  runs. `cardsFileHasOneParagraphForEveryCard` would fail without pointing at the cause. Split
-  with `whereSeparator: \.isNewline` and add a CRLF case to `readsOnlyTheCardsParagraphs`.
 - **`--guide` with `--explode` or `--cutaway` draws the face straight on** (2026-12-15, review of
   step 80a; read in the code, not run): the window turns a card to Explode's angle while apart
   or cut (`GuideCommandTests/guideCommand`), but `LaunchOptions.parse` sets the plain face, so

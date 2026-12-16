@@ -25,8 +25,9 @@ public struct GuideText: Sendable, Equatable {
             if let card, !current.isEmpty { paragraphs[card, default: []].append(current.joined(separator: " ")) }
             current = []
         }
-        for raw in markdown.split(separator: "\n", omittingEmptySubsequences: false) {
-            let line = raw.drop { $0 == " " }.reversed().drop { $0 == " " || $0 == "\r" }.reversed()
+        // Any line ending: Swift takes Windows' "\r\n" as one character, which isn't "\n".
+        for raw in markdown.split(omittingEmptySubsequences: false, whereSeparator: \.isNewline) {
+            let line = raw.drop { $0 == " " }.reversed().drop { $0 == " " }.reversed()
             let text = String(line)
             if text.hasPrefix("## ") {
                 endParagraph()
@@ -59,6 +60,6 @@ public struct GuideText: Sendable, Equatable {
     /// The whole card as the `guide` command replies and the panel shows it: title, paragraphs,
     /// then the live reading, one line each.
     public func card(_ card: GuideCard, at moment: Moment, options: ReconstructionOptions = .standard) -> String {
-        [card.label, text(of: card), card.reading(at: moment, options: options).joined(separator: "\n")].filter { !$0.isEmpty }.joined(separator: "\n\n")
+        [card.label, text(of: card), card.note(options: options) ?? "", card.reading(at: moment, options: options).joined(separator: "\n")].filter { !$0.isEmpty }.joined(separator: "\n\n")
     }
 }
