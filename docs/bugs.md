@@ -33,3 +33,24 @@ bugs: they are under "Known limits" on the feature's page in
   record with them; it changes the date format the command line, the control channel and the web
   version's links share. Left for a step of its own (recommended, owner OK'd, 2026-12-14: only a
   reset within half a second of a spiral's end shows it).
+- **Dimmed metal looks lit from the side in guide mode** (2026-12-15, review of step 80a; seen in
+  a render): `--render x.png --guide zodiac --view side` draws the dimmed Back Plate's face as
+  pale and bright as the lit Dial Plate; from `--view back` it is dark as meant. First guess:
+  `Spotlight.dimmed` only scales the base color and reflectance, and a metal's mirror reflection
+  rises to full at a grazing angle whatever its color. A per-item light scale in the shader
+  would dim it at any angle; in both renderers once the web has the guide (step 80b).
+- **The Calendar card says 365 days under the 354-day ring** (2026-12-15, review of step 80a;
+  read in the code, not run): the card's paragraph in `guide.md` is fixed text, while its reading
+  and what it lights follow `options.calendarRing`. With `calendar-ring 354` the card reads "365
+  in all, with no leap day" above "(lunar ring, hypothetical pointer)". A line `GuideCard` adds
+  under that option would fix it.
+- **A cards file with Windows line endings reads as empty** (2026-12-15, review of step 80a; read
+  in the code, not run): `GuideText` splits on `"\n"`, and Swift takes `"\r\n"` as one character
+  that isn't `"\n"`, so nothing splits and no card is found; the `\r` trimming beside it never
+  runs. `cardsFileHasOneParagraphForEveryCard` would fail without pointing at the cause. Split
+  with `whereSeparator: \.isNewline` and add a CRLF case to `readsOnlyTheCardsParagraphs`.
+- **`--guide` with `--explode` or `--cutaway` draws the face straight on** (2026-12-15, review of
+  step 80a; read in the code, not run): the window turns a card to Explode's angle while apart
+  or cut (`GuideCommandTests/guideCommand`), but `LaunchOptions.parse` sets the plain face, so
+  the picture's layers hide one another. Use `angledFromFace` there, or say on
+  [guide-mode.md](features/guide-mode.md) that pictures stay straight on.
