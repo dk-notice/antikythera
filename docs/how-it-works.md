@@ -140,6 +140,8 @@ papers behind them), see [research.md](research.md).
 - **Connection:** what drives a drawn part (fixed, by hand, a meshing gear, a part it turns with,
   a pin in its slot) and what holds it, by the part's name (`Connections`); where nothing drawn
   does, a gap names the step that adds it ([features/connections.md](features/connections.md)).
+- **Guide card:** one dial's card in guide mode, with what it spotlights (its scale, markings,
+  train and plate) and what it reads (`GuideCard`, [features/guide-mode.md](features/guide-mode.md)).
 - **Train:** everything that turns one output (a pointer, ring or sphere), from the crank's knob:
   its drives and what carries it round, without bearings or fixed holders (`Trains`,
   [features/one-train.md](features/one-train.md)).

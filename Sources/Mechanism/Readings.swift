@@ -29,9 +29,7 @@ public struct Readings: Sendable, Equatable {
         setting = Self.setting(options.time)
         let phase = moon.phaseName
         self.moon = phase == "new" || phase == "full" ? Self.capitalized(phase) + " moon" : Self.capitalized(phase)
-        let longitude = Moon.degrees(sun.longitude)
-        let sign = min(Int(longitude / 30), 11)
-        self.sun = "\(Self.signNames[sign]), \(Self.tenths(longitude - Double(sign * 30)))°"
+        self.sun = Self.place(sun.longitude)
         let month = dials.metonicMonth
         metonic = "Year \(month.year), \(month)" + (dials.metonicStop == nil ? "" : "; reset needed")
         games = "Year \(dials.gamesYear), \(dials.gamesFestivals.joined(separator: " and "))"
@@ -85,6 +83,13 @@ public struct Readings: Sendable, Equatable {
     /// the Claws, is Libra [IAM2016 §3.4]. Latin for a visitor; the dial keeps the Greek.
     public static let signNames = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo",
                                    "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"]
+
+    /// A longitude as its sign and how far into it: "Sagittarius, 6.6°".
+    static func place(_ longitude: Double) -> String {
+        let degrees = Moon.degrees(longitude)
+        let sign = min(Int(degrees / 30), 11)
+        return "\(signNames[sign]), \(tenths(degrees - Double(sign * 30)))°"
+    }
 
     /// "AD 2026 Dec 31": a moment's day, as the date field writes it, without the time.
     public static func day(_ moment: Moment) -> String {

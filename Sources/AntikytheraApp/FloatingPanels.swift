@@ -1,8 +1,8 @@
 import SwiftUI
 
 /// The panels floating over the mechanism, laid out as the web viewer's (step 79c): the title
-/// corner at the top left; at the top right Views, Settings and the Mac's Export Video, the first
-/// two opening their drawer down the right side (step 79d); and along the bottom the view
+/// corner at the top left; at the top right Guide (step 80a), Views, Settings and the Mac's Export
+/// Video, the first three opening their drawer down the right side (step 79d); and along the bottom the view
 /// buttons, the time bar and the readings card. An open drawer takes the right edge, and the
 /// bottom row lays itself out in what is left, so the card steps aside and the bar centers there,
 /// as on the web. When the three don't fit on one line, the side ones step up above the time
@@ -28,6 +28,9 @@ struct FloatingPanels: View {
                 TitleCorner(viewer: viewer)
                 Spacer(minLength: Self.gap)
                 HStack(spacing: 2) {
+                    PanelButton(title: "Guide", isOn: viewer.drawer == .guide, help: "Show or hide the Guide drawer (⌃⌘G)") {
+                        viewer.toggle(.guide)
+                    }
                     PanelButton(title: "Views", isOn: viewer.drawer == .views, help: "Show or hide the Views drawer (⌃⌘V)") {
                         viewer.toggle(.views)
                     }
@@ -47,6 +50,7 @@ struct FloatingPanels: View {
                     bottomRow
                 }
                 switch viewer.drawer {
+                case .guide: GuideDrawer(viewer: viewer)
                 case .views: ViewsDrawer(viewer: viewer, showsPlates: $platesOpen)
                 case .settings: SettingsDrawer(viewer: viewer, showsCalibration: $calibrationOpen, showsAbout: $aboutOpen)
                 case nil: EmptyView()

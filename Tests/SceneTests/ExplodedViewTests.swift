@@ -326,7 +326,7 @@ import Mechanism
             #expect(together(a.moved, b.moved), "\(a.label) meshes with \(b.label)")
         }
         #expect(meshing > 10)
-        for name in ["back dial scales", "Back Plate Inscription", "Metonic pointer", "Saros pointer"] {
+        for name in ["Metonic Scale", "Saros Scale", "Games Scale", "Exeligmos Scale", "Back Plate Inscription", "Metonic pointer", "Saros pointer"] {
             #expect(try together(moved(name), moved("Back Plate")), "\(name)")
         }
         #expect(try together(moved("Front Cover Inscription"), moved("Front Cover")))

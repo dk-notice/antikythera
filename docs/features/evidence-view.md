@@ -167,7 +167,7 @@ draws each marking as two parts, the surviving half under its old name ("Zodiac 
 glyphs") and the lost half as "…, reconstructed" (class `lostMarkings`); the sink's floor is split
 round the holes the same way ("Dial Plate holes, reconstructed"). Both halves are always drawn in
 the same material, so the plain look is exactly as before. The Saros dial's fiducial marks are
-split likewise: the one read at 3 o'clock is part of "back dial scales", the three presumed ones
+split likewise: the one read at 3 o'clock is part of the "Saros Scale", the three presumed ones
 are "Saros fiducial marks, reconstructed" [J2020 §2] (step 37).
 
 ## Files

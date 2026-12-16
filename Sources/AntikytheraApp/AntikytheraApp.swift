@@ -123,6 +123,8 @@ private struct ViewMenu: View {
                                         set: { run(.cutaway(kind: $0 ? viewer.cutaway.kind : nil, angle: nil, open: nil)) }))
             .keyboardShortcut("k", modifiers: [.command, .option])
         Divider()
+        Button(viewer.drawer == .guide ? "Hide Guide" : "Show Guide") { viewer.toggle(.guide) }
+            .keyboardShortcut("g", modifiers: [.command, .control])
         Button(viewer.drawer == .views ? "Hide Views" : "Show Views") { viewer.toggle(.views) }
             .keyboardShortcut("v", modifiers: [.command, .control])
         Button(viewer.drawer == .settings ? "Hide Settings" : "Show Settings") { viewer.toggle(.settings) }

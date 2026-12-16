@@ -96,8 +96,9 @@ struct SavedSettings {
         // The train shown isn't kept: the window opens on the whole machine (step 17); nor is the
         // exploded view: it opens assembled (owner, 2026-12-08, step 19a); nor the cutaway: it
         // opens with nothing cut (owner, 2026-12-08, step 19b); nor the single parts shown or
-        // hidden, a debugging aid (recommended, owner OK'd, 2026-12-11, step 38a).
-        case .date, .step, .now, .live, .epoch, .run, .stop, .crank, .moment, .moments, .jump, .view, .camera, .train, .parts, .explode, .cutaway, .capture, .readout, .reset,
+        // hidden, a debugging aid (recommended, owner OK'd, 2026-12-11, step 38a); nor the guide
+        // card, a tour rather than a setting, as the train (step 80a).
+        case .date, .step, .now, .live, .epoch, .run, .stop, .crank, .moment, .moments, .jump, .view, .camera, .train, .guide, .parts, .explode, .cutaway, .capture, .readout, .reset,
              .stepRing, .video, .videoStatus, .videoCancel, .about:
             break
         }

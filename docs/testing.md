@@ -107,6 +107,9 @@ doesn't cover, so a change there is checked another way.
   decimal writing, which replaced `String(format:)`), `ReadoutTests` (what `--readout` prints,
   moved here from AppTests in step 76b so the Linux CI runs it), `ReadingsTests` (the web's
   readings card: the readout's numbers in its words, a stopped pointer, the setting line).
+- **Guide mode:** the cards file has one short paragraph for every card and no unknown heading,
+  its reader keeps only the cards' text, each card's reading matches the readout, and each card
+  lights its own dial and no other back dial's, fading theirs (`GuideCardTests`).
 - **The trains:** every ratio against its period relation (`BackGearingTests`,
   `FrontGearingTests`, `PlanetTests` with the pins and calibration), each output's train from the
   crank link by link (`TrainsTests`), a1's turns and clearances (`CrankTests`), k1/k2's pin and
@@ -173,7 +176,9 @@ doesn't cover, so a change there is checked another way.
   pin iron, pale only where hypothetical); labels on their own metal (`GearLabelTests`,
   `PartLabelTests`); clearances (`CoverClearanceTests`, `CrankMeshTests`, `PhaseDeviceTests`,
   `FrontDialStackTests`, `StrapHoleTests`); sizes on the drawn meshes (`PublishedSizesTests`,
-  `CTRedrawsTests`); each part's finish from how it was made (`FinishTests`).
+  `CTRedrawsTests`); each part's finish from how it was made (`FinishTests`); guide mode's spotlight keeping the
+  card's parts, fading its plate's other engraving and dimming the rest, nothing moved
+  (`SpotlightTests`).
 - **Doesn't guard:** how those parts look drawn, and the commands that reach them: AppTests keeps
   a suite of the same name for the views, `GearLabelTests`, `FinishTests` and
   `ConnectionAuditTests` (below). The connection audit's printout and its marks for what
@@ -215,7 +220,8 @@ doesn't cover, so a change there is checked another way.
   Explode and an opening cut turn the camera from a face), `MomentsCommandTests` (every Moments
   line is the window's own commands; `moment`, `jump` and `moments`, a jump keeping nothing), and `ControlChannelTests` (commands over a real socket,
   Live and what ends it, refusals, only whole lines in time run, the socket's folder and its `0600` mode).
-- The floating panels' layout and look have no test: they were checked by screenshot (step 79c).
+- The floating panels' layout and look have no test: they were checked by screenshot (step 79c),
+  the Guide drawer too (step 80a).
 - **Pictures:** stored frames, all bronze since step 60, with a pixel's change and the whole
   picture's mean change both bounded (`ReferenceImageTests`); the studio image held exactly in
   half floats, so M1 and M2 get the light the tests use (`StudioLightTests`, reading the `.hdr`
@@ -238,7 +244,8 @@ doesn't cover, so a change there is checked another way.
 - **Views through the window and the command line:** each view's command, its easing in the
   window, `--render` and `--video`, and that it isn't kept between launches (`ExplodedViewTests`,
   `CutawayTests` with the cut faces in a picture, `OneTrainTests` with `--train`'s printout,
-  `PartFilterTests` with every drawn part nameable, `EvidenceViewTests`); a label carried into the
+  `PartFilterTests` with every drawn part nameable, `EvidenceViewTests`, `GuideCommandTests` with the
+  drawer turning it off and the bundled cards file); a label carried into the
   Mac's frame (`GearLabelTests`); the `--connections` printout and what hiding hypothetical parts
   leaves unheld (`ConnectionAuditTests`). Where the parts go is in SceneTests.
 - **Doesn't guard:** there is no `RendererTests`: the renderer is tested only through the

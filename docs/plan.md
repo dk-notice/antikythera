@@ -6,7 +6,7 @@ is on its page in `docs/features/`; what a step did and how it was checked is in
 (`git log --grep "Step 7c"`).
 
 **Status:** batches 1 to 11 done, `v1.1` released: the Mac app and the web version. Batch 12
-(Explained) under way: 79d done; next, 80 (guide mode). The
+(Explained) under way: 80a done; next, 80b (guide mode on the web). The
 design is locked from step 53 on (owner, 2026-12-12): no later step changes a part's shape,
 size or place ([design-lock.md](features/design-lock.md)).
 
@@ -59,35 +59,17 @@ Right after the web version, so the public site explains its dials from early on
 2026-12-15, at 79b): screen callouts stay parked until after guide mode (step 80); reading a
 cover on its own goes to a light session (`docs/tweaks.md`).
 
-- **80 — Guide mode:** a spotlight and cards (owner, 2026-12-08, replacing "each dial region
-  tinted its own color").
-  - A side panel lists one card per dial, front (calendar ring, zodiac, Sun and Date pointer,
-    Moon, planets, Parapegma) and back (Metonic, Saros, Games, Callippic marked hypothetical,
-    Exeligmos), plus General help.
-  - Picking a card spotlights its dial (its parts in their own colors, the rest dimmed), turns
-    the view to its side, and shows a short plain paragraph with the dial's live reading from
-    `--readout`. The spotlight builds on step 17's train selection rather than doing it again.
-  - The cards' text is data: one Markdown file the app loads, readable on GitHub.
-  - The Guide button joins the web viewer's top right and the phone's dock (76e), and the
-    rising of Sirius joins the Moments (78b) once the index letters are read.
-  - Commands `guide <dial>|off` (the reply gives the card) and `--guide <dial>` for `--render`
-    and `--video`. Clicking a part to open a card: not wanted (owner, 2026-12-08).
-  - Models: Skoulatos & Brandl's digital model, the help menus the owner liked in
-    [BRU2020 Figs. 12–13, PDF p.10]; its sidebar "Structure of the Antikythera Mechanism" (PDF
-    p.17) is a plain outline of the dials, a base for the cards' wording. Tone: one short plain
-    paragraph per dial, and a history timeline that could become an "about" card, as in
-    [AUTH2019], whose wording is copyrighted: a model, not a source. The education outline can
-    feed the cards' wording.
-  - A proposal was agreed on 2026-12-08 but no code was kept; its "Is there a better way?" check
-    is done.
+- **80b — Guide on the web** (80a built it on the Mac: [guide-mode.md](features/guide-mode.md)):
+  the Guide button at the web viewer's top right and in the phone's dock (76e), its drawer, the
+  same cards (the Mac's `guide.md`, served with the site) and spotlight through WebCore
+  (`MechanismScene.spotlit` after the look, as the Mac's frame does), with its live reading.
+- **80c — The readout following the index letters** (owner asked 2026-12-10; its own step after
+  80b, owner, 2026-12-15): as the machine was read, the Saros glyph under the pointer to its Back
+  Plate Inscription paragraph, the zodiac letter by the Sun to its Parapegma line, a planet near a
+  synodic mark to the Front Cover's text, live as the date moves, the lookup in Mechanism.
 
-  To settle:
-  - Owner asked (2026-12-10), not yet agreed: the readout following the index letters, as the
-    machine was read: the Saros glyph under the pointer to its Back Plate Inscription paragraph,
-    the zodiac letter by the Sun to its Parapegma line, a planet near a synodic mark to the Front
-    Cover's text, live as the date moves, the lookup in Mechanism. To settle: summaries in our
-    own words (the editions' translations are copyrighted), and how a mostly restored line shows
-    that only some of its letters survive.
+  To settle: summaries in our own words (the editions' translations are copyrighted), and how a
+  mostly restored line shows that only some of its letters survive.
 - **81 — Gear-train schematic:** every train from b1 to each output as a flat diagram, as in Lin
   & Yan's models [BRU2020 Fig. 14], from the same tooth counts as the model, in a panel and as an
   SVG from the command line. Builds on step 18's single-train layout and step 17's text rather
@@ -325,6 +307,7 @@ One line each; the feature page has the detail, the merge commit the record.
 | 79b | Moments and the camera on the Mac: the Moments menu and bar button, `moment`, `jump` and `moments`, from Scene's `MomentLine` the web now runs too; the Layers presets' plates in Scene; the window opening at the three-quarter view, views easing, Explode and an opening cut turning the camera; `view three-quarter` in both apps ([window-and-commands.md](features/window-and-commands.md)) |
 | 79c | The web's corners, time bar and readings card on the Mac: the title corner with By Evidence's swatches and the train pill, the view buttons with Side and ¾, the time bar with Live (`live`, which the shared Moments' Today now runs on both), the date's steps and the web's speed slider, the readings card from Mechanism's `Readings`, folding, stepping up when narrow ([window-and-commands.md](features/window-and-commands.md)) |
 | 79d | The web's Views and Settings drawers on the Mac: floating over the picture in the web's order and words, the Layers presets from Scene's `Plate.Layers`, Finishes and Age in Views, Export Video beside the two buttons, b1's angle a kept setting (`b1`, off by default), `--views` ([window-and-commands.md](features/window-and-commands.md#the-drawers)) |
+| 80a | Guide mode on the Mac: a card per dial in one Markdown file the app loads, the dial spotlit (its scale, train and plate lit, the plate's other engraving faded, the rest dimmed), the view turned to its face, the live reading; the Guide drawer, `guide`, `--guide`; the back dial scales split by dial ([guide-mode.md](features/guide-mode.md)) |
 
 ## Batch-end checks
 

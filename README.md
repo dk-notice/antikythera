@@ -104,8 +104,13 @@ whole case; drag to orbit, shift-drag or right-drag to pan, scroll or pinch to z
   retrograde, and the Moon's fast and slow motion, each found by running the mechanism forward
   and shown from the face it is seen on.
 
+- **Guide:** the Guide button at the top right (or View → Show Guide, ⌃⌘G) lists a card for each
+  dial. Pick one and its dial is spotlit, the rest of the machine dimmed, the view turns to its
+  face, and a short paragraph explains it with its live reading for the date shown
+  ([guide mode](docs/features/guide-mode.md)). On the Mac for now; the web version gets it next.
+
 - **Views and Settings:** the buttons at the top right (or View → Show Views, ⌃⌘V, and Show
-  Settings, ⌃⌘I) open the web's two drawers down the window's right side, floating over the
+  Settings, ⌃⌘I) open the web's Views and Settings drawers down the window's right side, floating over the
   mechanism, which still turns beside them. Views: Explode, the dial text, the Layers presets
   (Whole, No case, Gears) and the plates one by one, the evidence look and hiding the
   hypothetical parts, the cutaway, one train shown alone, Part stamps, and the Mac's finishes and

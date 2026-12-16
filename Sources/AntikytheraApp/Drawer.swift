@@ -1,14 +1,15 @@
 import SwiftUI
 
-/// The two drawers opened from the window's top right, as the web viewer's (step 79d): Views,
-/// how the machine is seen, and Settings, the reconstruction and the display. One is open at a
-/// time. Only how the window looks, not what it shows, so not a command: every control in them is
-/// one.
+/// The drawers opened from the window's top right, as the web viewer's (step 79d): Guide, a card
+/// for each dial (step 80a); Views, how the machine is seen; and Settings, the reconstruction and
+/// the display. One is open at a time. Only how the window looks, not what it shows, so not a
+/// command: every control in them is one.
 enum Drawer: String, Sendable {
-    case views, settings
+    case guide, views, settings
 
     var title: String {
         switch self {
+        case .guide: "Guide"
         case .views: "Views"
         case .settings: "Settings"
         }
@@ -30,7 +31,7 @@ struct DrawerPanel<Content: View>: View {
             HStack {
                 Text(drawer.title).font(.system(size: 15, weight: .semibold))
                 Spacer()
-                Button { viewer.drawer = nil } label: { Image(systemName: "xmark") }
+                Button { viewer.show(nil) } label: { Image(systemName: "xmark") }
                     .buttonStyle(.plain)
                     .help("Close")
             }
