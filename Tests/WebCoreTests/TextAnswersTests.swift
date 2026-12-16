@@ -17,14 +17,14 @@ import Testing
         }
     }
 
-    @Test func everyFieldHoldsNoTabOrNewline() {
+    @Test func everyFieldHoldsNoTabOrNewline() throws {
         Self.expectFields(ShownSettings.words, ["setting": 6, "choice": 3, "alternativesNote": 2, "anchorRangeNote": 2], "settings' words")
         let options = [ReconstructionOptions.standard, ReconstructionOptions(dragonHand: false)]
         for option in options {
             Self.expectFields(ShownView.words(options: option), ["plate": 3, "look": 3, "legend": 4, "train": 3, "order": 2, "layers": 4], "views' words")
         }
         // The guide's cards and each card's lines (step 80b), with the 354-day ring's note.
-        let guide = GuideText(markdown: ShownGuideTests.cardsMarkdown)
+        let guide = try ShownGuideTests.cardsFile()
         Self.expectFields(ShownGuide.cards(guide), ["card": 4, "unknown": 2], "guide cards")
         for option in options + [ReconstructionOptions(calendarRing: .lunar354)] {
             for card in GuideCard.allCases {

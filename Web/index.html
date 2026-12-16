@@ -520,7 +520,7 @@ const view = { plates: DEFAULT_PLATES, look: 'bronze', hideHypothetical: false, 
 let viewWords = null;
 // Guide mode (step 80b): the card shown (`GUIDE_CARDS`' names) or null, its dial spotlit; and the
 // cards' list from the core (`core.guideText`). Not kept between visits, as on the Mac.
-let guide = null, guideCards = [];
+let guide = null, guideCards = [], guideShownAt = 0;
 // A camera move under way: eased from `from` to `to` over `seconds` (step 78).
 let cameraEase = null;
 // The speed in days a second ({ numerator, denominator }) while running, and when the run
@@ -671,7 +671,8 @@ function perform(line) {
                 const towards = cutaway.to === 0 || Math.sin(cutaway.angle * Math.PI / 180) >= -1e-9 ? 1 : -1;
                 const to = apart ? angledFromFace(straight, towards) : straight;
                 if (restoring) camera = to; else easeCamera(to);
-                face = card.face;
+                // As a press of Front or Back, so Copy Link names the face shown.
+                face = facePicked = card.face;
                 updateControls();
             }
         }
@@ -933,7 +934,9 @@ function moved(answer, frame = true) {
     refreshParts(frame);
     showDate();
     showReadings();
-    showGuide();
+    // During a run, the card's reading four times a second at most: the Planets card works out
+    // five planets each time.
+    if (frame || performance.now() - guideShownAt > 250) { showGuide(); guideShownAt = performance.now(); }
     showSettings();
     const degrees = answer.a1 * 180 / Math.PI;
     $('crank-grip').setAttribute('transform', `rotate(${degrees} 15 15)`);

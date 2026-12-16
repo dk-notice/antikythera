@@ -7,11 +7,12 @@ import Testing
 /// `guide` reply, every card listed with its face, and codes out of range refused.
 @Suite struct ShownGuideTests {
     /// The cards file the Mac app ships and the site publishes, read by path.
-    static func cardsFile() throws -> GuideText { GuideText(markdown: cardsMarkdown) }
-    static var cardsMarkdown: String {
+    /// A file that can't be read throws, so no test passes against an empty one.
+    static func cardsFile() throws -> GuideText { GuideText(markdown: try cardsMarkdown()) }
+    static func cardsMarkdown() throws -> String {
         let url = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
             .deletingLastPathComponent().appendingPathComponent("Sources/AntikytheraApp/Resources/guide.md")
-        return (try? String(contentsOf: url, encoding: .utf8)) ?? ""
+        return try String(contentsOf: url, encoding: .utf8)
     }
 
     /// Each card's lines, put together as the page shows them (title, paragraphs, note, reading),

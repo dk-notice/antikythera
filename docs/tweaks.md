@@ -33,6 +33,9 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
   Settings drawer took the web's order, neither app shows the line once under "Alternative
   reconstructions"; WebCore's `ShownSettings` still hands it out. Remove both (and run
   `Web/core/check.sh`).
+- **The Moon card describes the Dragon Hand when it is switched off** (2026-12-16, step 80b's
+  fact-check): its paragraph names the hand whatever the Dragon Hand setting; a note for "Dragon
+  Hand off" in `GuideCard.note`, as the 354-day ring has, or a line saying it can be switched off.
 - **Fragment D's letters fade on the Planets card** (2026-12-15, the guide spotlight fix): the
   card lights the D-plate, so its letters fade into it by the rule for markings; the owner hasn't
   said whether they should stay lit instead (one line in `GuideCard.lit`).
