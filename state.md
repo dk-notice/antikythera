@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-15 (step 77b done; 78 next)
+Updated: 2026-12-15 (step 78 done; 78c next)
 
 Last workflow retro: 2026-12-14.
 
@@ -27,8 +27,9 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Batch 11, the web version: 75a to 76f, 77a and 77b done; next 78, then 78b.
-  77a and 77b unchecked in Safari and on an iPhone (web-viewer.md, Known limits).
+- Batch 11, the web version: 75a to 76f, 77a, 77b and 78 done; next 78c (the cutaway on the
+  web, split from 78), then 78b. 77a, 77b and 78 unchecked in Safari and on an iPhone
+  (web-viewer.md, Known limits).
 
 ## Decisions that steer future work
 
@@ -177,6 +178,8 @@ its page's Decisions (`docs/features/`); read the page before changing that feat
   panel (`SettingsPanelTests`); a new option that changes which parts are drawn goes in
   `PartLabels.optionSets`, so the label tests cover it.
   The web needs it in three more places ([web-viewer.md](docs/features/web-viewer.md#decisions)).
+  A new plate also goes in `Web/index.html`'s `PLATES_FROM_FRONT` (the page says "Plates not
+  laid out" on load if not) and `core.js`'s `PLATES` (`CoreLayoutTests`).
 - The window keeps every Settings panel choice between launches (`SavedSettings`, kept as the
   command-line option and value); a new setting gets a line in `SavedSettings.remember` and
   `SavedSettings.options`, and a command in
