@@ -11,7 +11,8 @@
 public struct GuideText: Sendable, Equatable {
     /// Each card's paragraphs, blank lines between them dropped.
     public let paragraphs: [GuideCard: [String]]
-    /// Headings that name no card, in the file's order: a misspelt title, which a test catches.
+    /// Headings that name no card, in the file's order: a misspelt title, or a smaller heading
+    /// inside a card (`### …`), which would cut the card short. A test catches both.
     public let unknownHeadings: [String]
 
     public init(markdown: String) {
@@ -35,6 +36,7 @@ public struct GuideText: Sendable, Equatable {
                 inSection = true
             } else if text.hasPrefix("#") {
                 endParagraph()
+                if inSection { unknown.append(text) }
                 card = nil
                 inSection = false
             } else if text.isEmpty {
@@ -56,7 +58,7 @@ public struct GuideText: Sendable, Equatable {
 
     /// The whole card as the `guide` command replies and the panel shows it: title, paragraphs,
     /// then the live reading, one line each.
-    public func card(_ card: GuideCard, readings: Readings) -> String {
-        [card.label, text(of: card), card.reading(readings).joined(separator: "\n")].filter { !$0.isEmpty }.joined(separator: "\n\n")
+    public func card(_ card: GuideCard, at moment: Moment, options: ReconstructionOptions = .standard) -> String {
+        [card.label, text(of: card), card.reading(at: moment, options: options).joined(separator: "\n")].filter { !$0.isEmpty }.joined(separator: "\n\n")
     }
 }

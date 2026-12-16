@@ -8,8 +8,9 @@ import Mechanism
 /// `MechanismScene.spotlit` while the card and options stay the same.
 ///
 /// A dial is engraved lines on a plate, so the plate stays lit with it, and the plate's other
-/// engraving fades into the plate rather than darkening: dark lines on a darkened plate would
-/// hide the card's own dial, and darker lines on the lit plate would stand out more, not less.
+/// engraving (`GuideCard.Spotlit.engraved`) takes the plate's own color rather than darkening:
+/// dark lines on a darkened plate would hide the card's own dial, and darker lines on the lit
+/// plate would stand out more, not less.
 public enum Spotlight {
     /// The parts as the spotlight draws them. A part's stamp follows its part (`labelItem`).
     public static func parts(_ parts: [ScenePart], _ spotlit: GuideCard.Spotlit) -> [ScenePart] {
@@ -17,7 +18,7 @@ public enum Spotlight {
         return parts.map { part in
             guard !spotlit.lit.contains(part.name) else { return part }
             var part = part
-            if let ground, spotlit.onGround.contains(part.name), engraving.contains(part.item.material) {
+            if let ground, spotlit.engraved.contains(part.name) {
                 part.item.material = ground
             } else {
                 part.item.material = dimmed(part.item.material)
@@ -25,10 +26,6 @@ public enum Spotlight {
             return part
         }
     }
-
-    /// The materials of lines cut into a plate (`Material.engraving`, the pale and blue ones the
-    /// evidence looks give).
-    static let engraving: [Material] = [.engraving, .paleEngraving, .darkBlueSteel, .darkPaleBronze]
 
     /// A material dimmed: its own color at a twentieth, rougher, so a dimmed part still reads as
     /// bronze, wood or steel but drops back into shadow. Chosen by eye (step 80a).

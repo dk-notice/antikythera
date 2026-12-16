@@ -329,7 +329,7 @@ window (4080 × 2316). The iPhone: an iPhone 18 Pro on battery, Low Power Mode o
   slider's stops, owner): a museum instrument, full-window, floating frosted panels; words, not
   icons; no modal dialogs, drawers that never block the mechanism; the layout under "What it
   does". Its later steps filled it: Settings (77a, 77b), Views (78, 78c), Moments (78b); Guide
-  (80) comes with no button before its step. Age stays Used and Finishes on, with no switch
+  (80b) comes with no button before its step. Age stays Used and Finishes on, with no switch
   on the web.
 - **Explode and the dial text in the Views drawer from 76e** (recommended, owner OK'd,
   2026-12-15): on a phone they have no other place, and step 78 puts them there anyway, so no

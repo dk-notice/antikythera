@@ -7,7 +7,8 @@ A card for each dial, front and back, plus General help. Picking a card:
 - **spotlights its dial:** its scale and markings, the train that turns its pointer (from the
   crank), and the plate it is engraved on keep their colors; the plate's other engraving fades
   into the plate; everything else is drawn dark;
-- **turns the view** to the dial's face, front or back;
+- **turns the view** to the dial's face, front or back (at Explode's angle while the parts are
+  apart or cut, so the layers still read);
 - **shows a short paragraph** on what the dial is and how it was read, then the dial's live
   reading, which follows the date as it moves.
 
@@ -23,7 +24,7 @@ The Mac app has it from step 80a; the web viewer gets it in 80b ([plan.md](../pl
   Pick a card; pick it again to turn the guide off, as does closing the drawer or opening
   another. Not kept between launches.
 - **Over the control channel:** `scripts/control.sh guide saros` replies with the card and its
-  reading, and opens the drawer with it; `guide off` turns the spotlight off.
+  reading, and opens the drawer with it; `guide off` turns the spotlight off (`--guide off` likewise for pictures).
 - **Pictures and movies:** `--render out.png --guide saros`, `--video … --guide moon`. The
   picture turns to the card's face unless `--view` is given, and its record keeps `--guide`.
 
@@ -49,8 +50,8 @@ The card names: `help`, `calendar`, `zodiac`, `sun`, `moon`, `planets`, `parapeg
 - **What a card lights** is Mechanism's (`GuideCard.spotlit`), by `Connections` names, so the web
   can share it: the dial's scale, markings and inscriptions, the trains of the pointers that
   read it (`Trains.drawn`, as One train draws them), and the plate it is engraved on (the Dial
-  Plate or the Back Plate). The Sun, Moon and Planets cards light the zodiac too, as their
-  pointers are read against it.
+  Plate or the Back Plate). The Sun, Moon, Planets and Parapegma cards light the zodiac too, as
+  their pointers (and the Parapegma's index letters) are read against it.
 - **How it is drawn** is Scene's (`Spotlight`), after the look (`EvidenceView`) has colored each
   part: lit parts as they are; engraving fixed to the card's plate takes the plate's own color, so
   it fades into it; every other part keeps a twentieth of its color and turns rougher. A dial is
@@ -58,9 +59,10 @@ The card names: `help`, `calendar`, `zodiac`, `sun`, `moon`, `planets`, `parapeg
   the other scales' lines would make them stand out more, not less. Dimmed parts are solid: they
   still cover what is behind them. Which parts a card lights is worked out once per card and
   options (`MechanismScene.spotlit`), not every frame.
-- **The readings** are the readings card's (`Readings`), with the calendar's day, the Moon's
-  sign, each planet's sign, the Callippic period and the Exeligmos sector added for the cards
-  (`GuideCard.reading`).
+- **The readings** use the readings card's words (`Readings`); what only a card shows (the
+  calendar's day, the Moon's and each planet's sign, the Callippic period, the Exeligmos sector)
+  is worked out by `GuideCard.reading` for the card picked, so the readings card, built every
+  frame, doesn't pay for it.
 
 ![The Saros card from the back: the Saros dial lit, the Metonic spiral's lines faded into the
 Back Plate, the Metonic pointer and the case dark](guide-mode.png)
@@ -77,7 +79,7 @@ App, the cards file, `GuideFile` (reading it from the bundle), the drawer, `Guid
 
 Tests: `GuideCardTests` (the cards file, the reader, each card lighting its own dial),
 `SpotlightTests` (lit, faded and dimmed parts, nothing moved), `GuideCommandTests` (the command,
-the drawer turning it off, `--guide`, the bundled file), and `ReadingsTests` for the new readings.
+the drawer turning it off, `--guide`, the bundled file).
 
 ## Known limits
 
@@ -91,8 +93,8 @@ the drawer turning it off, `--guide`, the bundled file), and `ReadingsTests` for
   lookup is step 80c.
 - The drawer itself is checked by hand (computer use on the window), not by a test: the tests
   drive the commands it sends.
-- The cards' wording is this project's own, checked against `docs/research.md`, not reviewed by
-  a specialist.
+- The cards' wording is this project's own, checked against `docs/research.md`, the feature
+  pages and `docs/history.md`, not reviewed by a specialist.
 
 ## Decisions
 

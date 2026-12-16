@@ -110,7 +110,7 @@ whole case; drag to orbit, shift-drag or right-drag to pan, scroll or pinch to z
   ([guide mode](docs/features/guide-mode.md)). On the Mac for now; the web version gets it next.
 
 - **Views and Settings:** the buttons at the top right (or View → Show Views, ⌃⌘V, and Show
-  Settings, ⌃⌘I) open the web's two drawers down the window's right side, floating over the
+  Settings, ⌃⌘I) open the web's Views and Settings drawers down the window's right side, floating over the
   mechanism, which still turns beside them. Views: Explode, the dial text, the Layers presets
   (Whole, No case, Gears) and the plates one by one, the evidence look and hiding the
   hypothetical parts, the cutaway, one train shown alone, Part stamps, and the Mac's finishes and

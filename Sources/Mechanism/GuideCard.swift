@@ -63,9 +63,10 @@ public enum GuideCard: String, CaseIterable, Sendable {
         public let lit: Set<String>
         /// The plate the dial is engraved on (`ground`).
         public let ground: String
-        /// The other parts fixed to that plate, its other dials' engraving among them: the
-        /// spotlight fades engraving among them into the plate, so only the card's dial reads.
-        public let onGround: Set<String>
+        /// What else is fixed to that plate, all of it engraving (the other dials' scales, glyphs
+        /// and inscriptions; on the Dial Plate, its holes): the spotlight fades it into the plate,
+        /// so only the card's dial reads. What turns on the plate (an arbor) is dimmed instead.
+        public let engraved: Set<String>
     }
 
     /// The parts the spotlight lights and fades for this card, nil for General help, which lights
@@ -76,8 +77,9 @@ public enum GuideCard: String, CaseIterable, Sendable {
     public func spotlit(options: ReconstructionOptions = .standard) -> Spotlit? {
         guard let ground, let parts = lit(options: options) else { return nil }
         let lit = parts.union([ground])
-        let onGround = Set(Connections.all(options).filter { $0.heldBy == ground }.map(\.part)).subtracting(lit)
-        return Spotlit(lit: lit, ground: ground, onGround: onGround)
+        let engraved = Set(Connections.all(options).filter { $0.heldBy == ground && $0.drive == .fixed }.map(\.part))
+            .subtracting(lit)
+        return Spotlit(lit: lit, ground: ground, engraved: engraved)
     }
 
     /// The card's own parts, without its plate.
@@ -127,21 +129,37 @@ public enum GuideCard: String, CaseIterable, Sendable {
     }
 
     /// The dial's live reading at a moment, one line each, in the readings card's words
-    /// (`Readings`); none for General help.
-    public func reading(_ readings: Readings) -> [String] {
+    /// (`Readings`); none for General help. What only a card shows (the calendar's day, the
+    /// Moon's and planets' signs, the Callippic period, the Exeligmos sector) is worked out here,
+    /// for the card picked, not in `Readings`, which the readings card builds every frame.
+    public func reading(at moment: Moment, options: ReconstructionOptions = .standard) -> [String] {
+        guard self != .help else { return [] }
+        let readings = Readings(at: moment, options: options)
         switch self {
-        case .help: []
-        case .calendar: ["Calendar: \(readings.calendar)"]
-        case .zodiac: ["The Sun in \(readings.sun)"]
-        case .sun: ["The Sun in \(readings.sun)", "Calendar: \(readings.calendar)"]
-        case .moon: ["\(readings.moon), in \(readings.moonPosition)"]
-        case .planets: readings.planets
-        case .parapegma: ["The Sun in \(readings.sun)"]
-        case .metonic: [readings.metonic]
-        case .saros: [readings.saros, "Next eclipse: \(readings.nextEclipse)"]
-        case .games: [readings.games]
-        case .callippic: [readings.callippic]
-        case .exeligmos: [readings.exeligmos]
+        case .help: return []
+        case .calendar: return ["Calendar: \(Self.calendar(at: moment, options: options))"]
+        case .zodiac, .parapegma: return ["The Sun in \(readings.sun)"]
+        case .sun: return ["The Sun in \(readings.sun)", "Calendar: \(Self.calendar(at: moment, options: options))"]
+        case .moon: return ["\(readings.moon), in \(Readings.place(Moon(at: moment, options: options).longitude))"]
+        case .planets:
+            // Inside out, as the readout lists them: "Mercury: Sagittarius, 8.7°".
+            return Planet.Name.allCases.map { "\($0.title): \(Readings.place(Planet($0, at: moment, options: options).longitude))" }
+        case .metonic: return [readings.metonic]
+        case .saros: return [readings.saros, "Next eclipse: \(readings.nextEclipse)"]
+        case .games: return [readings.games]
+        case .callippic: return ["Period \(BackDials(at: moment, options: options).callippicPeriod) of 4 (19 years each)"]
+        case .exeligmos:
+            let dials = BackDials(at: moment, options: options)
+            return ["Sector \(dials.exeligmosSector) of 3: add \(dials.exeligmosHours) hours to the glyph's time"]
+        }
+    }
+
+    /// The calendar ring's day under the Date pointer: "Pachon 2"; on the 354-day ring, the
+    /// lunar-day pointer's day, labeled hypothetical.
+    static func calendar(at moment: Moment, options: ReconstructionOptions) -> String {
+        switch options.calendarRing {
+        case .egyptian365: "\(CalendarRing(at: moment, options: options).date)"
+        case .lunar354: "\(LunarRing(at: moment, options: options).description) (lunar ring, hypothetical pointer)"
         }
     }
 }

@@ -79,7 +79,7 @@ prints (`LaunchOptions.usage`).
 | ⌄ on the time bar or the readings card | fold it to a pill; the pill's ⌃ opens it again | none |
 | ←, → (⇧ for a month) | step a day (a month) | `step ±1 day`, `step ±1 month` |
 | space | run at the last speed, or stop | `run <last speed>`, `stop` |
-| Views (⌃⌘V, View → Show Views), Settings (⌃⌘I, View → Show Settings) | open that drawer, closing the other, or close it; its ✕ closes it too | none: `--views`, `--settings` at launch |
+| Guide (⌃⌘G, View → Show Guide), Views (⌃⌘V, View → Show Views), Settings (⌃⌘I, View → Show Settings) | open that drawer, closing the others, or close it; its ✕ closes it too; closing the Guide drawer runs `guide off` | `guide <card>` opens the Guide drawer; `--views`, `--settings` at launch |
 | Export Video (⌘E, File → Export Video) | open the movie sheet ([video.md](video.md)) | `video …` |
 | View → Hide Control Bar (⌥⌘B) | hide or show the time bar; the date moves to the top left, the other panels, the menus and keys still work, and the bar comes back at the next launch | none: `--no-bar` at launch |
 
@@ -165,7 +165,7 @@ each card runs `guide <card>`, and closing the drawer runs `guide off`.
 | Readings | Show b1's angle on the readings card, off by default | `b1 on\|off` |
 | *Then:* | | |
 | About and credits (folded) | The credits and license line (Mechanism's `Credits`), and About Antikythera | `about` |
-| Restore Defaults | Every setting in both drawers back to its default, the saved ones forgotten | `defaults` |
+| Restore Defaults | Every setting in the Views and Settings drawers back to its default, the saved ones forgotten, and the guide off | `defaults` |
 
 "Calibration and resets" is closed at each launch; while closed, its row names what in it is off
 its default ("· re-anchored, pointers by hand"), so nothing there is on unseen.
@@ -212,7 +212,7 @@ value for that launch only, and isn't saved:
 scripts/control.sh defaults                      # "settings at their defaults"; the saved ones forgotten
 ```
 
-Not kept: the date (the window opens at the moment it starts, or `--date`), the camera, running, the one train shown, the single parts shown or hidden, the exploded view, the cutaway,
+Not kept: the date (the window opens at the moment it starts, or `--date`), the camera, running, the guide card, the one train shown, the single parts shown or hidden, the exploded view, the cutaway,
 which drawer is open, whether the bar is shown, and a Sun distance typed without Return. The manual
 spiral pointer reset and leap step are kept as "by hand", but count as set right at the moment
 the window opens, as `--pointer-reset manual` does. Only the window reads the saved settings: `--render`, `--video`, `--readout` and the other
@@ -251,7 +251,8 @@ scripts/control.sh defaults                  # every setting back to its default
 ```
 
 The commands are the ones in the tables above, plus `now`, `epoch`, `crank <turns>`,
-`view front|back|side|three-quarter`, `capture`, `readout`, `video` ([video.md](video.md)), `parts`
+`view front|back|side|three-quarter`, `capture`, `readout`, `video` ([video.md](video.md)),
+`guide <card>|off` ([guide-mode.md](guide-mode.md)), `parts`
 ([single-parts.md](single-parts.md)) and `about`; the
 full list is in `ControlCommand`. Each prints the window's reply, one line such as
 `date -0204-08-11 20:51:00` (one line per reading for `readout`; `run 30` answers `running 30 days a second from <date>`,

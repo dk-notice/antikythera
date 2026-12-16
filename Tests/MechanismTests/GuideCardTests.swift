@@ -26,9 +26,9 @@ import Testing
         }
     }
 
-    /// The reader: the introduction before the first card and any other heading's text are left
-    /// out, a paragraph's lines are joined with a space, blank lines part paragraphs, and an
-    /// unknown title is listed.
+    /// The reader: the introduction before the first card is left out, a paragraph's lines are
+    /// joined with a space, blank lines part paragraphs, and an unknown title or a smaller heading
+    /// inside a card (which would cut it short) is listed.
     @Test func readsOnlyTheCardsParagraphs() {
         let text = GuideText(markdown: """
             # Guide cards
@@ -43,11 +43,13 @@ import Testing
             A second paragraph.
             ## Sarros dial
             Misspelt.
-            # Notes
-            Not a card.
+            ## Games dial
+            Olympiads.
+            ### How to read it
+            Left out.
             """)
-        #expect(text.paragraphs == [.saros: ["The spiral at the bottom, four turns.", "A second paragraph."]])
-        #expect(text.unknownHeadings == ["Sarros dial"])
+        #expect(text.paragraphs == [.saros: ["The spiral at the bottom, four turns.", "A second paragraph."], .games: ["Olympiads."]])
+        #expect(text.unknownHeadings == ["Sarros dial", "### How to read it"])
         #expect(text.text(of: .saros) == "The spiral at the bottom, four turns.\n\nA second paragraph.")
         #expect(text.text(of: .metonic) == "")
     }
@@ -55,11 +57,32 @@ import Testing
     /// The whole card, as the `guide` command replies: title (marked when hypothetical), text, and
     /// the reading's lines, one each.
     @Test func cardReadsTitleTextAndReading() throws {
-        let readings = Readings(at: try #require(CalendarDate("2026-12-15")).moment)
+        let moment = try #require(CalendarDate("2026-12-15")).moment
         let text = GuideText(markdown: "## Saros dial\nEclipses repeat.\n## Callippic dial\nFour cycles.")
-        #expect(text.card(.saros, readings: readings) == "Saros dial\n\nEclipses repeat.\n\nCell 160 of 223\nNext eclipse: Lunar, AD 2026 Dec 31")
-        #expect(text.card(.callippic, readings: readings).hasPrefix("Callippic dial (hypothetical)\n\nFour cycles.\n\nPeriod 2 of 4"))
-        #expect(text.card(.help, readings: readings) == "General help")
+        #expect(text.card(.saros, at: moment) == "Saros dial\n\nEclipses repeat.\n\nCell 160 of 223\nNext eclipse: Lunar, AD 2026 Dec 31")
+        #expect(text.card(.callippic, at: moment).hasPrefix("Callippic dial (hypothetical)\n\nFour cycles.\n\nPeriod 2 of 4"))
+        #expect(text.card(.help, at: moment) == "General help")
+    }
+
+    /// The cards' own readings, from the same numbers as the readout on 2026 Dec 15: egyptian date
+    /// Pachon 2, moon 232.7807°, mercury 248.7231°, saturn 338.1384°, callippic period 2,
+    /// exeligmos sector 1, add 0 hours.
+    @Test func readsAsTheReadoutDoes() throws {
+        let moment = try #require(CalendarDate("2026-12-15")).moment
+        let readout = Readout.text(at: moment)
+        #expect(readout.contains("egyptian date: Pachon 2") && readout.contains("mercury: 248.7231°"))
+        #expect(GuideCard.calendar.reading(at: moment) == ["Calendar: Pachon 2"])
+        #expect(GuideCard.moon.reading(at: moment) == ["New moon, in Scorpio, 22.7°"])
+        let planets = GuideCard.planets.reading(at: moment)
+        #expect(planets.count == 5 && planets.first == "Mercury: Sagittarius, 8.7°" && planets.last == "Saturn: Pisces, 8.1°")
+        #expect(GuideCard.callippic.reading(at: moment) == ["Period 2 of 4 (19 years each)"])
+        #expect(GuideCard.exeligmos.reading(at: moment) == ["Sector 1 of 3: add 0 hours to the glyph's time"])
+        #expect(GuideCard.sun.reading(at: moment) == ["The Sun in Sagittarius, 6.6°", "Calendar: Pachon 2"])
+        #expect(GuideCard.help.reading(at: moment) == [])
+        // The 354-day ring reads its own day, by its hypothetical lunar-day pointer.
+        let lunar = ReconstructionOptions(calendarRing: .lunar354)
+        #expect(GuideCard.calendar.reading(at: moment, options: lunar)
+                == ["Calendar: \(LunarRing(at: moment, options: lunar).description) (lunar ring, hypothetical pointer)"])
     }
 
     /// Each back card lights its own scale and pointer and no other back dial's, and fades the
@@ -73,18 +96,20 @@ import Testing
                 let dial = other.rawValue
                 #expect(spotlit.lit.contains(Connections.scale(dial)) == (other == card), "\(card): \(dial) scale")
                 #expect(spotlit.lit.contains(Connections.pointer(dial)) == (other == card), "\(card): \(dial) pointer")
-                #expect(spotlit.onGround.contains(Connections.scale(dial)) == (other != card), "\(card): \(dial) scale faded")
+                #expect(spotlit.engraved.contains(Connections.scale(dial)) == (other != card), "\(card): \(dial) scale faded")
             }
         }
         let calendar = try #require(GuideCard.calendar.spotlit())
         #expect(calendar.lit.isSuperset(of: ["Egyptian calendar ring", "Egyptian Calendar Scale", "Date pointer", "Dial Plate"]))
-        #expect(!calendar.lit.contains("Moon pointer") && calendar.onGround.contains("Zodiac Scale"))
+        #expect(!calendar.lit.contains("Moon pointer") && calendar.engraved.contains("Zodiac Scale"))
         let moon = try #require(GuideCard.moon.spotlit())
         #expect(moon.lit.isSuperset(of: ["Moon pointer", "Moon phase sphere", "Zodiac Scale"]) && !moon.lit.contains("Mercury ring"))
         let planets = try #require(GuideCard.planets.spotlit())
         #expect(planets.lit.isSuperset(of: Planet.Name.allCases.map { Connections.planetPart($0, "ring") }))
         #expect(GuideCard.zodiac.spotlit()?.lit == ["Zodiac Scale", "Zodiac Scale, reconstructed", "Zodiac Scale, restored", "Dial Plate"])
         #expect(GuideCard.parapegma.spotlit()?.lit.isSuperset(of: ["Parapegma Inscription", "Parapegma Plate", "true Sun pointer"]) == true)
+        // What turns on the plate is dimmed, not faded.
+        #expect(!(try #require(GuideCard.saros.spotlit()).engraved.contains(Connections.pointerArbor("metonic"))))
         #expect(GuideCard.help.spotlit() == nil)
         // Under the 354-day ring, its lunar-day pointer reads it.
         #expect(GuideCard.calendar.spotlit(options: ReconstructionOptions(calendarRing: .lunar354))?.lit.contains("lunar-day pointer") == true)

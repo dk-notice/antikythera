@@ -131,6 +131,7 @@ public func wcViewWords() -> Int32 {
 
 /// What the dials show at the moment shown with the settings held, for the readings card
 /// (`Readings`, step 76e): one `name<tab>value` line a field, in the order `Readings` lists them.
+/// The guide's own readings (`GuideCard.reading`, step 80a) aren't among them.
 @_expose(wasm, "wc_shown_readings")
 @_cdecl("wc_shown_readings")
 public func wcShownReadings() -> Int32 {

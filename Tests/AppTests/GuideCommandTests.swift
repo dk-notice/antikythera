@@ -39,10 +39,13 @@ import Renderer
         #expect(throws: CommandError.self) { try ControlCommand.parse("guide pluto").get() }
     }
 
-    /// The window reads the cards file from its own bundle, as the built app does.
-    @Test func cardsFileIsBundled() {
-        #expect(GuideFile.text.unknownHeadings == [])
-        #expect(GuideCard.allCases.allSatisfy { !GuideFile.text.text(of: $0).isEmpty })
+    /// The window reads the cards file from its own bundle, as the built app does: the same text
+    /// as the file in the repository (whose cards `GuideCardTests` checks).
+    @Test func cardsFileIsBundled() throws {
+        let url = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+            .deletingLastPathComponent().appendingPathComponent("Sources/AntikytheraApp/Resources/guide.md")
+        #expect(GuideFile.text == GuideText(markdown: try String(contentsOf: url, encoding: .utf8)))
+        #expect(!GuideFile.text.paragraphs.isEmpty)
     }
 
     /// `--guide` with `--render` or `--video` turns to the card's face unless `--view` says

@@ -344,8 +344,14 @@ final class Viewer {
             // the drawer's own list does; off leaves the drawer as it is, its list still there.
             guard let card else { return "guide off" }
             drawer = .guide
-            if let face = card.face { ease(to: OrbitCamera(face == .front ? .front : .back)) }
-            return GuideFile.text.card(card, readings: Readings(at: moment, options: options))
+            if let face = card.face {
+                // Apart or cut, the face is seen at Explode's angle, as turning there would.
+                let straight = OrbitCamera(face == .front ? .front : .back)
+                ease(to: exploded.amount > 0 || cutaway.open > 0
+                     ? straight.angledFromFace(towardsCrank: cutaway.open == 0 || sin(cutaway.angle * .pi / 180) >= -1e-9)
+                     : straight)
+            }
+            return GuideFile.text.card(card, at: moment, options: options)
         case .parts(let filter):
             parts = filter
             // What the other settings draw, so the reply can say which names take nothing away

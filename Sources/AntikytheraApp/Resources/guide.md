@@ -8,8 +8,8 @@ project's own words; how each dial is reconstructed and the sources behind it ar
 
 ## General help
 
-The Antikythera Mechanism is a Greek astronomical calculator from the 2nd or early 1st century
-BC, found in a shipwreck in 1901. Turning a crank on its side moved every pointer at once: one
+The Antikythera Mechanism is a Greek astronomical calculator, found in 1900–1901 in a ship that
+sank off the island of Antikythera around 70–60 BC. Turning a crank on its side moved every pointer at once: one
 turn of the big four-spoked wheel is one year. Pick a card to light up one dial, turn the model
 to its face and read what it shows for the date in the time bar. Change the date and the reading
 follows. Parts called hypothetical have no surviving trace: they are the 2021 reconstruction's
@@ -46,13 +46,13 @@ Moon's phase.
 
 Five rings, one per planet known to the Greeks, carry a stone that moves round the zodiac and
 sometimes stops and turns back, as the planets seem to from Earth. The Front Cover's inscription
-gives the cycles the gearing used. None of the planet gears survives, so these trains are the
-2021 reconstruction's: hypothetical.
+gives the cycles the gearing used. At most one planet gear survives, probably Venus's in
+Fragment D, so these trains are the 2021 reconstruction's: hypothetical.
 
 ## Parapegma
 
-A star calendar on the plates above and below the front dial. Each line says that a star or
-star group rises or sets at dawn or dusk, and starts with a letter. The same letters are engraved
+A star calendar on the plates above and below the front dial. Most lines say that a star or
+star group rises or sets at dawn or dusk, and each starts with a letter. The same letters are engraved
 on the zodiac: when the Sun pointer reaches a letter, its line in the Parapegma is what the sky
 shows that day.
 
@@ -60,7 +60,7 @@ shows that day.
 
 The big spiral at the top of the back: 235 months in 19 years, after which the Moon's phases fall
 on the same days of the year again. A pointer follows the spiral round five turns and has to be
-reset at its end. The cells carry the months of a Greek calendar, probably Corinth's.
+reset at its end. The cells carry the months of a Greek calendar of the Corinthian family.
 
 ## Saros dial
 
@@ -72,12 +72,12 @@ Moon, Η for the Sun, with the hour it was expected.
 
 The small dial inside the Metonic spiral counts the four years between the Olympic Games. Each
 quarter names the games held that year, among them Olympia, Nemea, Isthmia and Pythia. Its
-pointer turns backwards, anticlockwise, once every four years.
+pointer turns counterclockwise, once every four years.
 
 ## Callippic dial
 
 A small dial for the 76-year cycle of Callippus, four Metonic cycles less one day. Nothing of it
-survives: it is the 2021 reconstruction's guess at what the Metonic gearing would have driven,
+survives: it is the reconstruction's guess at what the Metonic gearing would have driven,
 so it is hypothetical.
 
 ## Exeligmos dial

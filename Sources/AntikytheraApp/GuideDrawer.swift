@@ -24,7 +24,7 @@ struct GuideDrawer: View {
             ForEach(Array((GuideFile.text.paragraphs[card] ?? []).enumerated()), id: \.offset) { _, paragraph in
                 Text(paragraph).fixedSize(horizontal: false, vertical: true)
             }
-            let reading = card.reading(Readings(at: viewer.moment, options: viewer.options))
+            let reading = card.reading(at: viewer.moment, options: viewer.options)
             if !reading.isEmpty {
                 VStack(alignment: .leading, spacing: 3) {
                     ForEach(reading, id: \.self) { Text($0).monospacedDigit() }

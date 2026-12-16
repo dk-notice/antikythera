@@ -106,11 +106,10 @@ doesn't cover, so a change there is checked another way.
   `DateEntry` in step 76a), `MainDriveTests`, `EpochTests`, `ReadoutDecimalsTests` (the readout's own
   decimal writing, which replaced `String(format:)`), `ReadoutTests` (what `--readout` prints,
   moved here from AppTests in step 76b so the Linux CI runs it), `ReadingsTests` (the web's
-  readings card: the readout's numbers in its words, a stopped pointer, the setting line, and the
-  guide's readings).
+  readings card: the readout's numbers in its words, a stopped pointer, the setting line).
 - **Guide mode:** the cards file has one short paragraph for every card and no unknown heading,
-  its reader keeps only the cards' text, and each card lights its own dial and no other back
-  dial's, fading theirs (`GuideCardTests`).
+  its reader keeps only the cards' text, each card's reading matches the readout, and each card
+  lights its own dial and no other back dial's, fading theirs (`GuideCardTests`).
 - **The trains:** every ratio against its period relation (`BackGearingTests`,
   `FrontGearingTests`, `PlanetTests` with the pins and calibration), each output's train from the
   crank link by link (`TrainsTests`), a1's turns and clearances (`CrankTests`), k1/k2's pin and
