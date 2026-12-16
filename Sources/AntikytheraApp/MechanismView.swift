@@ -97,7 +97,7 @@ final class OrbitingMTKView: MTKView {
 
     private func move(_ change: (OrbitCamera) -> OrbitCamera) {
         guard let viewer else { return }
-        _ = try? viewer.perform(.camera(change(viewer.camera)))  // a camera change can't fail
+        _ = try? viewer.perform(.camera(change(viewer.shownCamera)))  // a camera change can't fail
     }
 }
 

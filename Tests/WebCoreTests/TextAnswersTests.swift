@@ -1,4 +1,5 @@
 import Mechanism
+import Scene
 import Testing
 @testable import WebCore
 
@@ -20,13 +21,13 @@ import Testing
         Self.expectFields(ShownSettings.words, ["setting": 6, "choice": 3, "alternativesNote": 2, "anchorRangeNote": 2], "settings' words")
         let options = [ReconstructionOptions.standard, ReconstructionOptions(dragonHand: false)]
         for option in options {
-            Self.expectFields(ShownView.words(options: option), ["plate": 3, "look": 3, "legend": 4, "train": 3], "views' words")
+            Self.expectFields(ShownView.words(options: option), ["plate": 3, "look": 3, "legend": 4, "train": 3, "order": 2, "layers": 4], "views' words")
         }
-        // The notables' lines are named by their command words, each three fields.
-        let notables = Dictionary(uniqueKeysWithValues: NotableMoment.allCases.map { ($0.rawValue, 3) })
-        Self.expectFields(ShownMoment().notables(options: .standard), notables, "moments")
+        // The Moments' lines are named by their names, each five fields.
+        let moments = Dictionary(uniqueKeysWithValues: MomentLine.all.map { ($0.name, 5) })
+        Self.expectFields(ShownMoment().moments(options: .standard), moments, "moments")
         let stopped = ReconstructionOptions(pointerReset: .manual(lastReset: Epoch.moment))
-        Self.expectFields(ShownMoment(Epoch.moment.adding(days: Fraction(20_000))).notables(options: stopped), notables, "moments, stopped")
+        Self.expectFields(ShownMoment(Epoch.moment.adding(days: Fraction(20_000))).moments(options: stopped), moments, "moments, stopped")
         // The readings, at a date a glyph is near and with both spiral pointers stopped.
         for (moment, option) in [(CalendarDate("2026-12-20")!.moment, ReconstructionOptions.standard),
                                  (Epoch.moment.adding(days: Fraction(20_000)), stopped)] {

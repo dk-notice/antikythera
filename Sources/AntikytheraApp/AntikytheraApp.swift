@@ -22,7 +22,7 @@ struct AntikytheraApp: App {
         let options = AntikytheraApp.launchOptions
         let moment = options.moment
         let viewer = Viewer(renderer: renderer, scene: try MechanismScene(),
-                            moment: moment, view: options.view, plates: options.plates,
+                            moment: moment, view: options.view ?? .threeQuarter, plates: options.plates,
                             options: options.reconstruction(at: moment), evidence: options.evidence, labels: options.labels,
                             lettering: options.lettering)
         if let speed = options.run { _ = try viewer.perform(.run(daysPerSecond: speed)) }
@@ -86,6 +86,9 @@ struct AntikytheraApp: App {
             CommandMenu("Mechanism") {
                 if case .success(let viewer) = viewer { MechanismMenu(viewer: viewer) }
             }
+            CommandMenu("Moments") {
+                if case .success(let viewer) = viewer { MomentsMenu(viewer: viewer) }
+            }
         }
     }
 }
@@ -100,6 +103,7 @@ private struct ViewMenu: View {
         Button("Front") { run(.view(.front)) }.keyboardShortcut("1", modifiers: .command)
         Button("Back") { run(.view(.back)) }.keyboardShortcut("2", modifiers: .command)
         Button("Side") { run(.view(.side)) }.keyboardShortcut("3", modifiers: .command)
+        Button("Three-Quarter") { run(.view(.threeQuarter)) }.keyboardShortcut("4", modifiers: .command)
         Divider()
         Menu("Evidence") { ColorsChoice(viewer: viewer) }
         Menu("Hypothetical Parts") {

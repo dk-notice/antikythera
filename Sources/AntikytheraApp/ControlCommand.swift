@@ -21,7 +21,15 @@ import Renderer
 ///     crank <turns>        turn the crank: one turn moves the date 17532/223 days, about 78.6
 ///                          (`Crank.daysPerTurn`); `1`, `-0.25`, `1/4`; negative turns it back;
 ///                          at most 100,000 turns either way
-///     view front|back|side   look at a face, or at the right side where the crank is
+///     view front|back|side|three-quarter|three-quarter   look at a face, at the right side where the crank
+///                          is, or from the front right and a little above, as the window opens;
+///                          the window eases there over 0.6 s (`OrbitCamera.easeSeconds`)
+///     moment <name>        go to the next such moment after the date shown, as the mechanism
+///                          finds it (`NotableMoment`): full-moon, new-moon, lunar-eclipse,
+///                          solar-eclipse, olympia, mars-retrograde (a month before it turns)
+///     moments              the Moments list from the date shown: each line's name, title and day
+///     jump <name>          run a line of the Moments list, as its menu item does (`MomentLine`):
+///                          today, epoch, moon-motion, or a moment's name with its face and run
 ///     camera <yaw> <pitch> <distance> [<x> <y> <z>]   orbit, zoom and pan: degrees, degrees,
 ///                          millimeters, and the point looked at in millimeters from b1's center
 ///                          (b1's center if left out; what dragging, scrolling and shift-dragging
@@ -80,7 +88,7 @@ import Renderer
 ///     defaults             every setting in the Settings panel back to its default, and the
 ///                          saved settings forgotten (`SavedSettings`)
 ///     video <path> from <date> to <date> [seconds <n>] [fps <n>] [format h264|hevc|prores|png]
-///                          [size <w>x<h>] [view front|back|side] [orbit <turns>] [caption on|off]
+///                          [size <w>x<h>] [view front|back|side|three-quarter|three-quarter] [orbit <turns>] [caption on|off]
 ///                          [credit on|off] [explode <amount>|<from>:<to>] [cutaway half|quarter [<angle>]]
 ///                          [cut-open <amount>|<from>:<to>]
 ///                          write a movie of the date range (`Movie`) with the settings and
@@ -101,6 +109,9 @@ enum ControlCommand: Equatable {
     case run(daysPerSecond: Fraction)
     case stop
     case crank(turns: Fraction)
+    case moment(NotableMoment)
+    case moments
+    case jump(MomentLine)
     case view(OrbitCamera.View)
     case camera(OrbitCamera)
     case plates(Set<Plate>)
@@ -154,7 +165,7 @@ enum ControlCommand: Equatable {
         case day, month, year
     }
 
-    static let usage = "commands: date <date>, step <n> day|month|year, now, epoch, run <days a second>, stop, crank <turns>, view front|back|side, camera <yaw°> <pitch°> <distance mm> [<x> <y> <z> mm], plates \(Plate.usageList), colors bronze|marked|evidence, hypothetical shown|hidden, labels on|off, lettering greek|english, occlusion on|off, shadows on|off, finishes on|off, age polished|toned|used, train <output>|all, parts all|only <names>|hide <names>, explode <0 to 1>, cutaway off|half|quarter [<angle°> [<0 to 1>]], capture <absolute path.png>, readout, pointer-reset auto|manual, reset, leap-step auto|manual, step-ring, moon-phase differential|carman-di-cocco [<sun distance>], calendar-ring 365|354, planet-calibration whole-tooth|exact, dragon-hand on|off, moon-cylinder 2021|wright, knob wood|bronze, anchor faithful|<date>, defaults, video <absolute path> from <date> to <date> [seconds <n>] [fps <n>] [format h264|hevc|prores|png] [size <w>x<h>] [view front|back|side] [orbit <turns>] [caption on|off] [credit on|off] [explode <amount>|<from>:<to>] [cutaway half|quarter [<angle°>]] [cut-open <amount>|<from>:<to>], video status, video cancel, about"
+    static let usage = "commands: date <date>, step <n> day|month|year, now, epoch, run <days a second>, stop, crank <turns>, moment <name>, moments, jump <name>, view front|back|side|three-quarter, camera <yaw°> <pitch°> <distance mm> [<x> <y> <z> mm], plates \(Plate.usageList), colors bronze|marked|evidence, hypothetical shown|hidden, labels on|off, lettering greek|english, occlusion on|off, shadows on|off, finishes on|off, age polished|toned|used, train <output>|all, parts all|only <names>|hide <names>, explode <0 to 1>, cutaway off|half|quarter [<angle°> [<0 to 1>]], capture <absolute path.png>, readout, pointer-reset auto|manual, reset, leap-step auto|manual, step-ring, moon-phase differential|carman-di-cocco [<sun distance>], calendar-ring 365|354, planet-calibration whole-tooth|exact, dragon-hand on|off, moon-cylinder 2021|wright, knob wood|bronze, anchor faithful|<date>, defaults, video <absolute path> from <date> to <date> [seconds <n>] [fps <n>] [format h264|hevc|prores|png] [size <w>x<h>] [view front|back|side|three-quarter] [orbit <turns>] [caption on|off] [credit on|off] [explode <amount>|<from>:<to>] [cutaway half|quarter [<angle°>]] [cut-open <amount>|<from>:<to>], video status, video cancel, about"
 
     /// The command a line asks for, or why it can't be run.
     static func parse(_ line: String) -> Result<ControlCommand, CommandError> {
@@ -194,9 +205,21 @@ enum ControlCommand: Equatable {
             return .success(.crank(turns: turns))
         case "view":
             guard let view = OrbitCamera.View(rawValue: argument) else {
-                return .failure(CommandError("not a view: \"\(argument)\" (front, back or side)"))
+                return .failure(CommandError("not a view: \"\(argument)\" (\(OrbitCamera.View.names))"))
             }
             return .success(.view(view))
+        case "moment":
+            guard let kind = NotableMoment(rawValue: argument) else {
+                return .failure(CommandError("moment needs one of \(NotableMoment.allCases.map(\.rawValue).joined(separator: ", ")), not \"\(argument)\""))
+            }
+            return .success(.moment(kind))
+        case "moments" where argument.isEmpty:
+            return .success(.moments)
+        case "jump":
+            guard let line = MomentLine.named(argument) else {
+                return .failure(CommandError("jump needs one of \(MomentLine.all.map(\.name).joined(separator: ", ")), not \"\(argument)\""))
+            }
+            return .success(.jump(line))
         case "camera":
             let words = argument.split(separator: " ")
             let numbers = words.compactMap { Double($0) }.filter(\.isFinite)
@@ -418,7 +441,7 @@ extension ControlCommand {
         var view: OrbitCamera.View?
         if let text = values["view"] {
             guard let named = OrbitCamera.View(rawValue: text) else {
-                return .failure(CommandError("video's view must be front, back or side"))
+                return .failure(CommandError("video's view must be \(OrbitCamera.View.names)"))
             }
             view = named
         }

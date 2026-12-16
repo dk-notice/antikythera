@@ -1,4 +1,5 @@
 import Mechanism
+import Scene
 
 /// The date the web viewer shows, and the moves that change it (step 76a): a typed date, a step,
 /// the crank, the epoch, now, and running on. Each moves the moment as the Mac's `Viewer.perform`
@@ -66,29 +67,20 @@ struct ShownMoment {
             throw Refusal("moment needs one of \(NotableMoment.allCases.map(\.rawValue).joined(separator: ", ")), not \(name)")
         }
         guard let found = kind.next(after: moment, options: options) else {
-            throw Refusal(none(kind, options: options))
+            throw Refusal(kind.none(after: moment, options: options))
         }
         moment = found
     }
 
-    /// Each notable moment, one line each: its command word, its title and the day of its event
-    /// after the moment shown (`AD 2026 Dec 31`), or why there is none.
-    func notables(options: ReconstructionOptions) -> String {
-        NotableMoment.allCases.map { kind in
-            // The event's own day, offered only where its moment can be shown.
-            let event = kind.event(after: moment, options: options)
-            let day = event.flatMap { kind.shown(for: $0, after: moment) == nil ? nil : Readings.day($0) }
-            return "\(kind.rawValue)\t\(kind.title)\t\(day ?? none(kind, options: options))"
+    /// The Moments list after the moment shown (`MomentLine`), one line each: its name, title,
+    /// day (`AD 2026 Dec 31`, a fixed text, or why there is none), 1 if it can be gone to or 0,
+    /// and its commands with `|` between them.
+    func moments(options: ReconstructionOptions) -> String {
+        MomentLine.all.map { line in
+            let shown = line.shown(after: moment, options: options)
+            return [line.name, shown.title, shown.day, shown.available ? "1" : "0",
+                    line.commands.joined(separator: "|")].joined(separator: "\t")
         }.joined(separator: "\n")
-    }
-
-    /// Why no such moment comes after `moment`: the Saros pointer, reset by hand, stopped by
-    /// then, or the end of the dates shown.
-    func none(_ kind: NotableMoment, options: ReconstructionOptions) -> String {
-        let eclipse = kind == .lunarEclipse || kind == .solarEclipse
-        guard eclipse, case .manual = options.pointerReset else { return "None before the latest date shown" }
-        return BackDials(at: moment, options: options).sarosStop != nil
-            ? "None until the pointer is reset" : "None before the pointer stops for its reset"
     }
 
     mutating func epoch() {

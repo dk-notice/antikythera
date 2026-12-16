@@ -1,4 +1,5 @@
 import Mechanism
+import Scene
 import Testing
 @testable import WebCore
 
@@ -107,10 +108,10 @@ import Testing
         var shown = ShownMoment(start)
         try shown.notable("lunar-eclipse", options: .standard)
         #expect(shown.moment == NotableMoment.lunarEclipse.next(after: start))
-        #expect(shown.notables(options: .standard).split(separator: "\n").count == NotableMoment.allCases.count)
-        let marsLine = ShownMoment(start).notables(options: .standard).split(separator: "\n").first { $0.hasPrefix("mars-retrograde\t") }
+        #expect(shown.moments(options: .standard).split(separator: "\n").count == MomentLine.all.count)
+        let marsLine = ShownMoment(start).moments(options: .standard).split(separator: "\n").first { $0.hasPrefix("mars-retrograde\t") }
         let mars = try #require(NotableMoment.marsRetrograde.event(after: start))
-        #expect(marsLine == "mars-retrograde\tMars turns retrograde\t\(Readings.day(mars))")
+        #expect(marsLine == "mars-retrograde\tMars turns retrograde\t\(Readings.day(mars))\t1\tmoment mars-retrograde|view front|run 7")
         let before = shown.moment
         #expect(throws: Refusal.self) { try shown.notable("sirius", options: .standard) }
         let stopped = ReconstructionOptions(pointerReset: .manual(lastReset: Epoch.moment))
