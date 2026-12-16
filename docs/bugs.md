@@ -54,3 +54,12 @@ bugs: they are under "Known limits" on the feature's page in
   or cut (`GuideCommandTests/guideCommand`), but `LaunchOptions.parse` sets the plain face, so
   the picture's layers hide one another. Use `angledFromFace` there, or say on
   [guide-mode.md](features/guide-mode.md) that pictures stay straight on.
+- **With Part Stamps on, the window is blank for seconds at launch** (2026-12-15, seen by the
+  owner and reproduced): the window opens blank with a beachball until `PartLabels` has fitted
+  every stamp clear of the engraved lettering, which builds all four long inscriptions in both
+  languages for each of `PartLabels.optionSets`, on the main thread, before the first frame.
+  The app built by `scripts/make-app.sh` took about 8 s; the unoptimized `swift run` copy was
+  still fitting after more than 3 minutes (sampled: `PartLabels.fit` → `MechanismScene.inscription`
+  → `LetteringShape` and `Triangulation`). With Part Stamps off the window draws at once. First
+  guess at a fix: fit the stamps off the main thread and draw without them until they are ready,
+  or cache the fit.
