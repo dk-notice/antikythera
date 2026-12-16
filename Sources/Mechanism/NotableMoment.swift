@@ -43,18 +43,20 @@ public enum NotableMoment: String, CaseIterable, Sendable {
         let from = moment.adding(days: Fraction(lead))
         let event: Moment?
         switch self {
-        case .fullMoon: event = Self.firstMinute(after: from, maxDays: 40) { Self.phaseFrom(180, at: $0, options) }
-        case .newMoon: event = Self.firstMinute(after: from, maxDays: 40) { Self.phaseFrom(0, at: $0, options) }
+        // Steps short enough that the sign can't turn and turn back within one: the phase moves
+        // about 50° in 4 days, the Games year changes yearly, Mars stays retrograde two months.
+        case .fullMoon: event = Self.firstMinute(after: from, stepDays: 4, maxDays: 40) { Self.phaseFrom(180, at: $0, options) }
+        case .newMoon: event = Self.firstMinute(after: from, stepDays: 4, maxDays: 40) { Self.phaseFrom(0, at: $0, options) }
         case .lunarEclipse, .solarEclipse: event = eclipse(after: from, options: options)
         case .olympia:
             // Olympia is year 1 of the Games dial [J2020 Table 4]: the moment it begins.
-            event = Self.firstMinute(after: from, maxDays: 1470) {
+            event = Self.firstMinute(after: from, stepDays: 30, maxDays: 1470) {
                 BackDials(at: $0, options: options).gamesYear == 1 ? 1 : -1
             }
         case .marsRetrograde:
             // The Mars pointer's motion over the next hour: it stations where that turns from
             // eastward to westward. Retrograde comes round every synodic period, about 780 days.
-            event = Self.firstMinute(after: from, maxDays: 800) { Self.westward(.mars, at: $0, options) }
+            event = Self.firstMinute(after: from, stepDays: 10, maxDays: 800) { Self.westward(.mars, at: $0, options) }
         }
         guard let event, !(ShownDates.latest < event) else { return nil }
         let shown = event.adding(days: Fraction(-lead))
@@ -62,15 +64,15 @@ public enum NotableMoment: String, CaseIterable, Sendable {
     }
 
     /// The first whole minute after `moment` at which `sign` turns from negative to zero or
-    /// more, found by stepping a day at a time and halving the day it turned in. A turn within
-    /// the first minute after `moment` is passed over: `moment` is then taken to be at it.
-    /// `sign` must not turn back and forth within one day.
-    static func firstMinute(after moment: Moment, maxDays: Int, _ sign: (Moment) -> Double) -> Moment? {
+    /// more, within `maxDays`, found by stepping `stepDays` at a time and halving the step it
+    /// turned in. A turn within the first minute after `moment` is passed over: `moment` is then
+    /// taken to be at it. `sign` must not turn back and forth within one step.
+    static func firstMinute(after moment: Moment, stepDays: Int, maxDays: Int, _ sign: (Moment) -> Double) -> Moment? {
         func at(_ minute: Int128) -> Moment { Moment(julianDay: Fraction(minute, minutesPerDay)) }
         var low = (moment.julianDay * Fraction(minutesPerDay)).floor + 1
         var lowSign = sign(at(low))
-        for _ in 0..<maxDays {
-            let high = low + minutesPerDay
+        for _ in 0..<(maxDays + stepDays - 1) / stepDays {
+            let high = low + minutesPerDay * Int128(stepDays)
             guard !(ShownDates.latest < at(high)) else { return nil }
             let highSign = sign(at(high))
             if lowSign < 0 && highSign >= 0 {

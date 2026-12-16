@@ -133,6 +133,19 @@
     #typed { grid-column: 1 / -1; font-variant-numeric: tabular-nums; }
     input.refused { outline: 1.5px solid #ff453a; }
 
+    /* Moments (step 78b): a popover above the time bar's right end; on a phone, a strip in the
+       Time sheet. Each line sets the date, the face and sometimes a run. */
+    #moments-popover { position: fixed; bottom: 70px; width: 330px; max-width: calc(100vw - 2 * var(--gap));
+                       padding: 10px; display: flex; flex-direction: column; gap: 2px; }
+    #moments-popover button.moment, #moments-strip button.moment { display: flex; justify-content: space-between; gap: 10px;
+                       text-align: left; background: none; border-color: transparent; }
+    #moments-popover button.moment:hover:not(:disabled) { background: rgba(255,255,255,.08); }
+    .moment .day { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .moment:disabled { opacity: .55; }
+    .moments-note { color: var(--muted); font-size: 11px; margin: 6px 8px 2px; }
+    #moments-popover hr { border: none; border-top: 1px solid rgba(255,255,255,.12); margin: 4px 0; }
+    #moments-strip { display: none; }
+
     /* Bottom right: the readings card, folding to a pill. */
     #readings { position: fixed; right: var(--gap); bottom: var(--gap); width: 290px; padding: 10px 12px; }
     #readings header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
@@ -189,6 +202,11 @@
         #speed { flex: 1; }
         #play { min-height: 40px; min-width: 56px; }
         #date-popover { left: var(--gap); right: var(--gap); transform: none; bottom: calc(var(--gap) + env(safe-area-inset-bottom) + 260px); }
+        #moments-button, #moments-popover { display: none !important; }
+        #moments-strip { display: flex; flex: 1 1 100%; flex-direction: column; min-width: 0; }
+        #moments-strip .row { overflow-x: auto; gap: 6px; padding-bottom: 2px; scrollbar-width: none; }
+        #moments-strip button.moment { flex: none; flex-direction: column; gap: 0; min-height: 44px; background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.14); }
+        #moments-strip .moments-note { margin: 4px 2px 0; text-align: center; }
         .drawer { top: auto; left: 0; right: 0; bottom: 0; width: auto; height: 50vh; border-radius: 14px 14px 0 0;
                   padding-bottom: calc(14px + env(safe-area-inset-bottom)); }
     }
@@ -364,6 +382,9 @@
         <input id="speed" type="range" min="-4" max="4" step="1" value="0" aria-label="Speed">
         <span id="speed-name">Paused</span>
     </div>
+    <div class="divider"></div>
+    <button id="moments-button" aria-haspopup="dialog" aria-expanded="false" title="Jump to a moment">Moments</button>
+    <div id="moments-strip" aria-label="Moments"><div class="row"></div><div class="moments-note"></div></div>
     <button id="time-pill" class="bare" hidden></button>
     <button id="fold" class="bare symbol" aria-label="Fold the time bar" title="Fold">⌄</button>
 </div>
@@ -395,6 +416,8 @@
         <dt class="b1" hidden>b1</dt><dd class="b1" id="r-b1" hidden></dd>
     </dl>
 </div>
+
+<div id="moments-popover" class="glass" role="dialog" aria-label="Moments" hidden></div>
 
 <div id="strip" class="glass">
     <div class="lines"><div id="strip-1"></div><div id="strip-2"></div></div>
@@ -438,6 +461,8 @@ let look = { shadows: lookOf('shadows'), occlusion: lookOf('occlusion'), dpr: te
 // While the visit's opening settings are applied, nothing is kept: a link's settings last only
 // for this visit, as the Mac's command-line options last only for that launch.
 let restoring = false;
+// While a moment's commands run: nothing they change is kept (step 78b).
+let jumping = false;
 // Told of each frame drawn, while the benchmark measures one.
 const benchPage = { onFrame: null };
 // The view's choices the core draws with: the dials' language, and how far apart (eased
@@ -500,6 +525,9 @@ function perform(line) {
     }
     case 'now': return move(() => core.now());
     case 'epoch': return move(() => core.epoch());
+    // The next notable moment after the date shown, found by the mechanism (`NotableMoment`; no
+    // Mac command: step 79 decides).
+    case 'moment': return move(() => core.moment(argument));
     case 'crank': {
         const turns = fraction(argument);
         return !!turns && move(() => core.crank(turns.numerator, turns.denominator));
@@ -634,6 +662,7 @@ function perform(line) {
         showReadings();
         showSettings();
         showViews();
+        showMoments();
         return true;
     }
 }
@@ -660,7 +689,7 @@ function plateList(text) {
 
 // Keeps what a command the visitor gave chose, for the next visit (kept-settings.js).
 function keep(line) {
-    if (restoring) return;
+    if (restoring || jumping) return;
     try { localStorage.setItem(KEPT, JSON.stringify(remembered(fromKept(localStorage.getItem(KEPT)), line))); }
     catch { /* storage refused: nothing is kept */ }
 }
@@ -694,6 +723,9 @@ function frame() {
             const reached = core.runTo(performance.now() - running.startedAt, running.speed);
             moved(reached, false);
             if (reached.stopped) { live = false; stopRunning(); }
+            // The moments in view (the phone's strip) follow the run, twice a second at most:
+            // finding them all takes about 17 ms.
+            if (performance.now() - momentsShownAt > 500) showMoments();
         } catch (error) {
             stopRunning();
             say(`Failed: ${error.message}`, true);
@@ -870,6 +902,7 @@ function move(change) {
     if (running) { core.runStart(); running.startedAt = performance.now(); }
     moved(answer);
     updateControls();
+    showMoments();
     return true;
 }
 
@@ -1015,10 +1048,85 @@ $('typed').addEventListener('input', () => $('typed').classList.remove('refused'
 function setPopover(open) {
     $('date-popover').hidden = !open;
     $('date-button').setAttribute('aria-expanded', String(open));
+    if (open) setMoments(false);
 }
 $('date-button').addEventListener('click', () => setPopover($('date-popover').hidden));
 document.addEventListener('pointerdown', event => {
     if (!$('date-popover').hidden && !event.target.closest('#date-popover, #date-button')) setPopover(false);
+}, true);
+
+// Moments (docs/plan.md, step 78b): each sets the date, the face and, for two, a run. The next
+// full moon and the rest are found by the core from the date shown, so a second click goes to
+// the one after; 205 BC also sets the time Faithful, the gearing's own start (owner, 2026-12-15);
+// Today re-anchors to now if re-anchored, as a first visit opens.
+const MOMENTS = [
+    { name: 'today', title: 'Today', act: () => { goLive(); if (settings.choices.time !== 0) perform(`anchor ${shown.field}`); } },
+    { name: 'full-moon', face: 'front' }, { name: 'new-moon', face: 'front' },
+    { name: 'lunar-eclipse', face: 'back' }, { name: 'solar-eclipse', face: 'back' },
+    { name: 'epoch', title: '205 BC, the epoch', day: 'May 12', commands: ['epoch', 'anchor faithful', 'view front'] },
+    { name: 'olympia', face: 'back' },
+    // A month before the pointer turns, run at a week a second, so it slows, stops and turns back.
+    { name: 'mars-retrograde', face: 'front', after: ['run 7'] },
+    { name: 'moon-motion', title: "The Moon's fast and slow motion", day: '1 day a second',
+      commands: () => ['view back', `plates ${plateText(layers('gears', 'back'))}`, 'run 1'] },
+];
+const MOMENTS_NOTE = "Found by running the mechanism: its own predictions, days from the real sky when Faithful.";
+
+function momentButton(m) {
+    const button = element('button', { className: 'moment' }, element('span', { className: 'title' }),
+                           element('span', { className: 'day' }));
+    button.dataset.moment = m.name;
+    button.addEventListener('click', () => {
+        setMoments(false);
+        if (m.act) return m.act();
+        const commands = typeof m.commands === 'function' ? m.commands() : m.commands
+            ?? [`moment ${m.name}`, `view ${m.face}`, ...(m.after ?? [])];
+        // A refused moment (none to be found) leaves everything as it was. Nothing it changes is
+        // kept for the next visit (the Moon's motion takes the back plate off): a jump, not a choice.
+        jumping = true;
+        try { if (perform(commands[0])) for (const command of commands.slice(1)) perform(command); }
+        finally { jumping = false; }
+    });
+    return button;
+}
+function buildMoments() {
+    const popover = $('moments-popover');
+    popover.append(...MOMENTS.map(momentButton), element('hr'),
+                   element('button', { className: 'moment', id: 'moments-pick' }, 'Pick a date…'),
+                   element('div', { className: 'moments-note', textContent: MOMENTS_NOTE }));
+    $('moments-pick').addEventListener('click', () => setPopover(true));
+    $('moments-strip').querySelector('.row').append(...MOMENTS.map(momentButton));
+    $('moments-strip').querySelector('.moments-note').textContent = MOMENTS_NOTE;
+}
+// The lines as the date shown and the settings stand: each found moment's day, or why there's none.
+let momentsShownAt = 0;
+function showMoments() {
+    if (!shown || ($('moments-popover').hidden && !$('timebar').classList.contains('open'))) return;
+    momentsShownAt = performance.now();
+    const found = Object.fromEntries(core.moments().map(m => [m.name, m]));
+    for (const button of all('[data-moment]')) {
+        const m = MOMENTS.find(x => x.name === button.dataset.moment), f = found[m.name];
+        button.querySelector('.title').textContent = m.title ?? f.title;
+        const none = !!f && f.day.startsWith('None');
+        button.querySelector('.day').textContent = m.day ?? f?.day ?? '';
+        button.disabled = none;
+    }
+}
+function setMoments(open) {
+    $('moments-popover').hidden = !open;
+    $('moments-button').setAttribute('aria-expanded', String(open));
+    if (!open) return;
+    setPopover(false);
+    showMoments();
+    // Above the Moments button, its right edges lined up, kept within the window.
+    const button = $('moments-button').getBoundingClientRect(), popover = $('moments-popover');
+    const gap = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--gap')) || 16;
+    popover.style.left = `${Math.max(gap, button.right - popover.offsetWidth)}px`;
+    popover.style.bottom = `${innerHeight - button.top + 12}px`;
+}
+$('moments-button').addEventListener('click', () => setMoments($('moments-popover').hidden));
+document.addEventListener('pointerdown', event => {
+    if (!$('moments-popover').hidden && !event.target.closest('#moments-popover, #moments-button')) setMoments(false);
 }, true);
 
 // The drawers: its word opens it, and pressed again, its ✕ or Escape close it. Only one is open.
@@ -1337,7 +1445,7 @@ function setTimeSheet(open) {
     $('time-button').setAttribute('aria-expanded', String(open));
     $('time-button').setAttribute('aria-pressed', String(open));
     if (!open) setPopover(false);
-    else setDrawer(null);
+    else { setDrawer(null); showMoments(); }
 }
 $('time-button').addEventListener('click', () => setTimeSheet(!$('timebar').classList.contains('open')));
 
@@ -1359,6 +1467,7 @@ $('ui').addEventListener('click', event => {
 window.addEventListener('keydown', event => {
     if (event.key === 'Escape') {
         if (!$('date-popover').hidden) setPopover(false);
+        else if (!$('moments-popover').hidden) setMoments(false);
         else if (openDrawer()) setDrawer(null);
         else if ($('timebar').classList.contains('open')) setTimeSheet(false);
         return;
@@ -1523,6 +1632,7 @@ try {
     settings = core.settings();
     viewWords = core.viewWords();
     buildViews();
+    buildMoments();
     moved(core.now());
     showViews();
     // The visit's opening settings: the link's date first, so a by-hand reset counts as made
