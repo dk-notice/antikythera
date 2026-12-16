@@ -9,7 +9,7 @@ Moon's longitude to the front. Meshing gears' teeth sit in each
 other's gaps at every date. Each axis has a shaft (b's is the central arbor, drawn with the front's parts). The back plate and the front plates can be
 shown or hidden, so the gearing behind them can be seen. Hypothetical gears (no physical
 evidence) and the three lost gears the surviving trains force (m3, n1, n3, class reconstructed in
-`Evidence`) are drawn in a paler bronze (`EvidenceView`), and the window's corner label says so.
+`Evidence`) are drawn in a paler bronze (`EvidenceView`), and the window's top left says so.
 
 ![The mechanism from the back, 92 days after the epoch](back-gearing-3d.png)
 
@@ -141,7 +141,7 @@ table's parts `LunarTable`, the depths and shafts `BackLayout`, the front plates
 `FrontLayout`, and the gears' sizes (n1's cut-back tips among them) `GearSpec`. Shaped, in
 Geometry, by `GearShape` (teeth, k2's slot, and `SpokeLayout`'s rings such as e4), `PlateShape`
 and `ShaftShape`. Placed for a moment by `MechanismScene`, in Scene; Scene also holds `Plate`
-(the plates setting), `EvidenceView` (the corner label's text) and `Material` (`paleBronze`).
+(the plates setting), `EvidenceView` (the top left's key) and `Material` (`paleBronze`).
 View → Plates, `--plates` and the `plates` command are in App (`Viewer`, `LaunchOptions`,
 `ControlCommand`, `AntikytheraApp`).
 

@@ -43,15 +43,7 @@ struct AntikytheraApp: App {
             case .success(let viewer):
                 MechanismView(viewer: viewer)
                     .ignoresSafeArea()
-                    .overlay(alignment: .bottom) {
-                        VStack(alignment: .leading, spacing: 0) {
-                            // The label sits above the bar's left end; with the bar hidden, at
-                            // the window's bottom left rather than centered on its own.
-                            MomentLabel(viewer: viewer)
-                                .frame(maxWidth: viewer.barShown ? nil : .infinity, alignment: .leading)
-                            if viewer.barShown { ControlBar(viewer: viewer) }
-                        }
-                    }
+                    .overlay { FloatingPanels(viewer: viewer) }
                     .inspector(isPresented: Bindable(viewer).settingsShown) {
                         SettingsPanel(viewer: viewer)
                             .inspectorColumnWidth(min: 260, ideal: 300, max: 420)
@@ -204,49 +196,6 @@ private struct PlatesMenu: View {
                     }))
             }
         }
-    }
-}
-
-/// The moment shown and b1's angle, in the window's corner; under the manual pointer reset, which
-/// spiral pointers are stopped waiting for one, and under the manual leap step, how far the
-/// calendar ring (or the lunar ring) is off.
-private struct MomentLabel: View {
-    let viewer: Viewer
-
-    var body: some View {
-        let date = CalendarDate(viewer.moment)
-        let degrees = MainDrive.angle(at: viewer.moment) * 180 / .pi
-        VStack(alignment: .leading, spacing: 2) {
-            Text("\(date.description) UT · \(date.historicalYear)")
-            // Cut, not rounded, so 359.999° never reads 360.00°.
-            Text("b1 \(String(format: "%.2f", (degrees * 100).rounded(.down) / 100))°")
-            if let waiting = Self.resetNeeded(viewer.dials) {
-                Text("Reset needed: \(waiting) (Mechanism → Reset Spiral Pointers)")
-                    .foregroundStyle(.orange)
-            }
-            if viewer.options.calendarRing == .egyptian365, viewer.calendarRing.stepsDue != 0 {
-                Text("Calendar ring off by \(abs(viewer.calendarRing.stepsDue)) day(s) (Mechanism → Step Calendar Ring)")
-                    .foregroundStyle(.orange)
-            }
-            if viewer.options.calendarRing == .lunar354, viewer.lunarRing.intercalationsDue != 0 {
-                Text("Lunar ring off by \(abs(viewer.lunarRing.intercalationsDue)) month(s) (Mechanism → Step Calendar Ring)")
-                    .foregroundStyle(.orange)
-            }
-            if let train = viewer.train {
-                Text("One train shown: \(train.label(options: viewer.options)), from the crank (View → Show Train)")
-            }
-            Text(viewer.evidence.legend)
-        }
-        .font(.system(size: 12).monospacedDigit())
-        .foregroundStyle(.white.opacity(0.85))
-        .padding(10)
-        .allowsHitTesting(false)
-    }
-
-    /// "Metonic", "Saros" or "Metonic and Saros" while stopped; nil while both run.
-    static func resetNeeded(_ dials: BackDials) -> String? {
-        let names = [dials.metonicStop.map { _ in "Metonic" }, dials.sarosStop.map { _ in "Saros" }].compactMap { $0 }
-        return names.isEmpty ? nil : names.joined(separator: " and ")
     }
 }
 

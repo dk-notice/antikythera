@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-15 (step 79b done)
+Updated: 2026-12-16 (step 79c done)
 
 Last workflow retro: 2026-12-14.
 
@@ -27,8 +27,8 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Batch 12 (Explained) under way: 79b done (Moments and the camera on the Mac). Next: 79c,
-  the web's layout on the Mac, whose proposal splits it.
+- Batch 12 (Explained) under way: 79b and 79c done (the web's Moments, camera, corners, time
+  bar and readings card on the Mac). Next: 79d, the Views and Settings drawers.
 
 ## Decisions that steer future work
 

@@ -124,7 +124,7 @@ permission; computer use is the last resort.
 3. **The live window:** start the app with `--control`, then `scripts/control.sh <command>` sends
    it commands (`date`, `view`, `camera`, `plates`, `capture <file.png>`, `readout`, `step`, `now`, `epoch`, `run`, `stop`, `video`, and one for each setting: all are listed in [Window, render and commands](features/window-and-commands.md), `crank` among them) over a local socket; `capture`
    draws the window's current scene at its size, so the window's state and look are checked
-   without screen access (it leaves out the date label). `camera <yaw> <pitch> <distance> [<x> <y> <z>]` does
+   without screen access (it leaves out the floating panels). `camera <yaw> <pitch> <distance> [<x> <y> <z>]` does
    what dragging, zooming and panning do. A part that others cover is looked at with `parts only <names>` or `parts hide <names>`
    (`--parts` for `--render` and `--video`; [single-parts.md](features/single-parts.md)); `parts all` draws everything again. Start the window as the app (`open build/Antikythera.app --args
    --control`) or as `.build/release/Antikythera --control &` (from Claude's shell use `open`: a

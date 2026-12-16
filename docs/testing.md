@@ -206,14 +206,16 @@ doesn't cover, so a change there is checked another way.
 
 ### The app as a user drives it (AppTests)
 
-- **Commands and options:** `LaunchOptionsTests`, `RunningTests`,
+- **Commands and options:** `LaunchOptionsTests`, `RunningTests` (with the time bar's speed slider: its
+  stops and words),
   `AppReadoutTests` (the readout's parts that need the App: `Anchoring`, the clock's date),
   `StoredReadoutTests` (`Web/core/readouts.txt` against `--readout`), `SettingsPanelTests`, `SavedSettingsTests`, `OrbitCameraTests` (with the views
   and limits the web's `camera.js` copies, the opening view, the moves' time and the 35° turn among them),
   `CrankKnobTests`, `IdleWindowTests`, `CameraMoveTests` (a view eases there and a drag stops it;
   Explode and an opening cut turn the camera from a face), `MomentsCommandTests` (every Moments
   line is the window's own commands; `moment`, `jump` and `moments`, a jump keeping nothing), and `ControlChannelTests` (commands over a real socket,
-  refusals, only whole lines in time run, the socket's folder and its `0600` mode).
+  Live and what ends it, refusals, only whole lines in time run, the socket's folder and its `0600` mode).
+- The floating panels' layout and look have no test: they were checked by screenshot (step 79c).
 - **Pictures:** stored frames, all bronze since step 60, with a pixel's change and the whole
   picture's mean change both bounded (`ReferenceImageTests`); the studio image held exactly in
   half floats, so M1 and M2 get the light the tests use (`StudioLightTests`, reading the `.hdr`
