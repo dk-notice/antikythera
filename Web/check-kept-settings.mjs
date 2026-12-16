@@ -7,6 +7,7 @@
 // do is the core's and the page's checks; this covers which settings a link or a browser's kept
 // text gives, and what Copy Link writes.
 import { fromLink, withoutLink, fromKept, opening, commands, remembered, linkFor } from './kept-settings.js';
+import { PLATES } from './core/core.js';
 
 let differing = 0;
 function check(what, got, wanted) {
@@ -78,7 +79,9 @@ check('a link read back gives what was written',
       { 'sun-distance': '40', anchor: 'AD 2026 Dec 15 13:21:00' });
 
 // The Views drawer's choices (step 78): kept and linked as the Mac keeps them; one train isn't.
-const everyPlate = 'back,back-cover,case,circular,cylinder,display,dome,front,front-cover,main';
+// Every plate, from core.js's list (held to Swift's `Plate` by CoreLayoutTests), so a new plate
+// that makes the longest list pass the values' length cap fails here (fresh-eyes review, step 79).
+const everyPlate = [...PLATES].sort().join(',');
 check('a link carries the views, every plate\'s name in one list',
       fromLink(`?plates=${everyPlate}&colors=evidence&hypothetical=hidden&labels=on&train=saros`),
       { plates: everyPlate, colors: 'evidence', hypothetical: 'hidden', labels: 'on' });

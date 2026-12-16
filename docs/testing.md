@@ -29,7 +29,8 @@ Tests took 42.3 s: WebCoreTests 3.8 s, SceneTests 22.0 s, ModernSkyTests 0.0 s, 
 A Linux CI on GitHub (step 76b, [ci-and-site.md](features/ci-and-site.md)) runs, on every push:
 the tests of Mechanism, ModernSky, Geometry, Scene, WebCore and `ArchitectureTests`;
 `check-docs.py` and `check-tests.py`; the WebAssembly core's check (`Web/core/check.mjs`); and the
-web viewer's kept and shared settings (`Web/check-kept-settings.mjs`).
+web viewer's kept and shared settings (`Web/check-kept-settings.mjs`); and, on the assembled
+site, that every script parses and finds the modules it imports (`Web/check-site.mjs`).
 AppTests needs Metal and AppKit, so it runs only on a Mac: GitHub's Macs are slow, virtual and
 have no real GPU (owner, 2026-12-06). The gate is still a full `scripts/test.sh` pass on a Mac
 that covers each push to `main` (`docs/howto.md`, "Guards"); the CI is an independent second check.
@@ -66,7 +67,8 @@ arrays, the web viewer's date moves, its exploded parts, its readings, its views
 automated check: they were tried by hand in the browser. Its kept and shared settings have one:
 `node Web/check-kept-settings.mjs` (step 77b) checks which settings a link or a browser's kept
 text gives (unknown names and odd values left out), what each command keeps (the views but
-one train), and what Copy Link writes; not what the page then does with them, which was tried by hand
+one train), what Copy Link writes, and that a link naming every plate is taken (the plates
+read from `core.js`, so a new plate is counted); not what the page then does with them, which was tried by hand
 ([web-viewer.md](features/web-viewer.md)). `scripts/test.sh` doesn't run it (it needs the
 WebAssembly toolchain), so it is run by hand.
 
