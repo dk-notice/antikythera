@@ -33,10 +33,3 @@ bugs: they are under "Known limits" on the feature's page in
   record with them; it changes the date format the command line, the control channel and the web
   version's links share. Left for a step of its own (recommended, owner OK'd, 2026-12-14: only a
   reset within half a second of a spiral's end shows it).
-- **With a drawer open, the web viewer's bottom-left controls overlap the time bar** (2026-12-15,
-  seen in Chrome at 1400 × 860 while checking step 78): the open drawer moves the time bar's
-  center left (`body.drawer-open #timebar`), but the side groups step up above the bar only
-  below 1440 px wide (1240 before step 78b's Moments widened the bar), so from there to about
-  1800 px the Explode button sits under Live. Not caused
-  by step 78; reproduced by opening Views at that width. First guess: the step-up media query
-  needs the drawer's 352 px counted, e.g. a `drawer-open` rule that steps them up too.

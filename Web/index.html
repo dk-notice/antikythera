@@ -171,6 +171,12 @@
         #date-popover { bottom: 70px; }
     }
 
+    /* An open drawer takes 320 px and two gaps from the right, so the bar, centered in what is
+       left, meets the bottom-left group in a window under 1440 + 352 px: it steps up too. */
+    @media (max-width: 1792px) and (min-width: 601px), (max-width: 1792px) and (orientation: landscape) {
+        body.drawer-open #view-controls { bottom: 76px; }
+    }
+
     /* A window too narrow for the whole bar at its fixed widths: a shorter slider. */
     @media (max-width: 700px) { #speed { width: 60px; } }
 

@@ -43,7 +43,7 @@ default look: all bronze, the inscriptions' restored letters drawn
   year and month, the Games year and festivals, the Saros cell and the next eclipse glyph's
   date, and b1's angle when switched on in Settings. ⌄ folds it to a pill.
 
-Below 1440 px wide, the bottom-left controls and the readings card step up above the time bar.
+At 1440 px wide or less, the bottom-left controls and the readings card step up above the time bar; with a drawer open, the bottom-left controls step up at 1792 px or less, as the drawer's 352 px move the bar left.
 On a portrait window 600 px wide or less (a phone): Settings at top right; a two-line readings strip with
 Live; a dock of Front/Back, Time and Views, each at least 44 px tall. Time opens the time bar as
 a low sheet with a strip of Moments (no crank: dragging a small knob on a phone isn't usable); the drawers open as
