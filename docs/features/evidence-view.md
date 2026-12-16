@@ -79,9 +79,8 @@ middle and scaled to 800 × 600.)
 ## How to use it
 
 - In the window: View → Evidence (Bronze, Mark Hypothetical, By Evidence; "Colors" until step
-  78, the command still `colors`) and View → Hypothetical Parts (Show, Hide), or the Evidence
-  group in the Settings panel's View tab. On the web: the Views drawer's Evidence
-  ([web-viewer.md](web-viewer.md)). The label in the
+  78, the command still `colors`) and View → Hypothetical Parts (Show, Hide), or the Views drawer's Evidence,
+  as on the web ([web-viewer.md](web-viewer.md)). The label in the
   corner gives the key.
 - The command line, for the window, `--render` and `--video`: `--colors bronze|marked|evidence`
   and `--hypothetical shown|hidden`.
@@ -181,7 +180,7 @@ are "Saros fiducial marks, reconstructed" [J2020 §2] (step 37).
   `FrontGearTrains`, `CircularPlate`, `CrankParts`, `BackDialPointers`); the looks, hiding,
   recoloring and legend in `EvidenceView`; `Material.blueSteel` and `darkBlueSteel`.
 - In App: View → Evidence in `ColorsChoice`, View → Hypothetical Parts in the View menu
-  (`AntikytheraApp`), the panel's group in `SettingsPanel`.
+  (`AntikytheraApp`), the drawer's section in `ViewsDrawer`.
 
 - Tests: `EvidenceTests` (the surviving and reconstructed gears, the named parts' classes,
   nothing surviving held by a hypothetical part but q1 on the 2021 rod), `EvidenceViewTests`

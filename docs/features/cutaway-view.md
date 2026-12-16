@@ -94,8 +94,8 @@ little is cut.
   function `meshCutFragment`, with the cut in `RenderScene`, in Renderer.
 - In App: the `cutaway` command and the easing in `Viewer`, read by `ControlCommand`,
   `LaunchOptions` and `AntikytheraMain`; written as text by `Cutaway.text`; a movie's ramp in
-  `Movie` and `Ramp`; the menu item in `AntikytheraApp` and the panel's group in
-  `SettingsPanel`; `SavedSettings` keeps none of it.
+  `Movie` and `Ramp`; the menu item in `AntikytheraApp` and the Views drawer's section in
+  `ViewsDrawer`; `SavedSettings` keeps none of it.
 - On the web: `CutWords`, in WebCore; the WGSL twins in `mesh.wgsl` and `shadow-maps.wgsl`; the
   drawer's section in `Web/index.html`.
 
@@ -115,7 +115,7 @@ little is cut.
   change (one train, the evidence view's hidden parts); two neighbors can still get similar
   angles.
 - From exactly along the cut plane the cut faces are edge-on and hard to see.
-- No test covers the window's menu item and Settings panel controls, nor the look of the easing
+- No test covers the window's menu item and Views drawer controls, nor the look of the easing
   and hatching; they were checked once by hand (owner, 2026-12-08). The web's drawer likewise,
   in the in-app browser at desktop and phone sizes (step 78c).
 

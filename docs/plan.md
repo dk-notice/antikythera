@@ -6,7 +6,7 @@ is on its page in `docs/features/`; what a step did and how it was checked is in
 (`git log --grep "Step 7c"`).
 
 **Status:** batches 1 to 11 done, `v1.1` released: the Mac app and the web version. Batch 12
-(Explained) under way: 79c done; next, 79d. The
+(Explained) under way: 79d done; next, 80 (guide mode). The
 design is locked from step 53 on (owner, 2026-12-12): no later step changes a part's shape,
 size or place ([design-lock.md](features/design-lock.md)).
 
@@ -59,15 +59,6 @@ Right after the web version, so the public site explains its dials from early on
 2026-12-15, at 79b): screen callouts stay parked until after guide mode (step 80); reading a
 cover on its own goes to a light session (`docs/tweaks.md`).
 
-- **The web's layout on the Mac** (owner, 2026-12-15): the Mac's window takes up the web
-  interface's layout and words in SwiftUI, every control still a `ControlCommand`. Split in two
-  at 79c's proposal (recommended, owner OK'd, 2026-12-15). The Mac-only controls go on the
-  panels too, not only in the menus (owner, 2026-12-15).
-  - **79d — Views and Settings drawers:** the web's two drawers replace the Settings
-    inspector, with the Mac's Finishes and Age in Views and Export Video beside the two
-    buttons; the Layers preset buttons (Whole, No case, Gears) from Scene's `Plate.Layers`
-    (agreed at 79b, recommended, owner OK'd, 2026-12-15); the web's switch for b1's angle on
-    the readings card, which the Mac's card shows always since 79c.
 - **80 — Guide mode:** a spotlight and cards (owner, 2026-12-08, replacing "each dial region
   tinted its own color").
   - A side panel lists one card per dial, front (calendar ring, zodiac, Sun and Date pointer,
@@ -333,6 +324,7 @@ One line each; the feature page has the detail, the merge commit the record.
 | 79 | Batch 11's end and v1.1: the two tracks written into `CLAUDE.md` and `docs/howto.md`; the readings card's eclipse skip, the drawer's overlap and the Mars moment's skipped station fixed; the anchor's years shared from Mechanism; `Web/check-site.mjs` in the CI; the owner's choices for the Mac planned as 79b and 79c |
 | 79b | Moments and the camera on the Mac: the Moments menu and bar button, `moment`, `jump` and `moments`, from Scene's `MomentLine` the web now runs too; the Layers presets' plates in Scene; the window opening at the three-quarter view, views easing, Explode and an opening cut turning the camera; `view three-quarter` in both apps ([window-and-commands.md](features/window-and-commands.md)) |
 | 79c | The web's corners, time bar and readings card on the Mac: the title corner with By Evidence's swatches and the train pill, the view buttons with Side and ¾, the time bar with Live (`live`, which the shared Moments' Today now runs on both), the date's steps and the web's speed slider, the readings card from Mechanism's `Readings`, folding, stepping up when narrow ([window-and-commands.md](features/window-and-commands.md)) |
+| 79d | The web's Views and Settings drawers on the Mac: floating over the picture in the web's order and words, the Layers presets from Scene's `Plate.Layers`, Finishes and Age in Views, Export Video beside the two buttons, b1's angle a kept setting (`b1`, off by default), `--views` ([window-and-commands.md](features/window-and-commands.md#the-drawers)) |
 
 ## Batch-end checks
 

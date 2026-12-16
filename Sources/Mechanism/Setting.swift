@@ -10,7 +10,8 @@ public enum Setting: String, CaseIterable, Sendable {
     case leapStep, pointerReset, dragonHand, knob, calendarRing, moonPhase, moonCylinder, planetCalibration, time
 
     /// A group whose only 2021 choice is its default, every other choice departing from the 2021
-    /// model: these go under "Alternative reconstructions", closed by default (owner, 2026-12-08).
+    /// model (owner, 2026-12-08). The web's drawer names those in use (`alternativeInUse`); the Mac
+    /// grouped them under "Alternative reconstructions" until both took the web's order (step 79d).
     /// The others are ways of running the 2021 machine (by hand or not), or the Dragon Hand, which
     /// the 2021 model offers as an option [F2021-SI §6.2.5], or the crank's knob, which no
     /// reconstruction describes, so neither material departs from one (step 48).
@@ -115,7 +116,7 @@ public enum Setting: String, CaseIterable, Sendable {
         }
     }
 
-    /// The line under "Alternative reconstructions".
+    /// The line once under the Mac's "Alternative reconstructions"; WebCore still hands it out.
     public static let alternativesNote = "The settings above are the 2021 model (Freeth et al. 2021). These are other reconstructions, corrections and idealizations, each departing from it."
 
     /// Shown under Time while the date shown can't be an anchor (`Reanchor.years`).

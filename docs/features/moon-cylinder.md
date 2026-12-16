@@ -43,7 +43,7 @@ cylinder spacer, b0, q1, Moon phase sphere arbor, Moon phase sphere, mean Sun ou
 
 It is drawn by default and hidden by its own plates entry (View → Plates → Moon phase cylinder;
 `cylinder` in `--plates`); the Moon pointer and the phase sphere stay either way. The arrangement is the Settings
-panel's "Moon phase cylinder" group, under Alternative reconstructions, and it is kept between
+drawer's "Moon phase cylinder", and it is kept between
 launches:
 
 ```
@@ -177,10 +177,10 @@ groove behind the disc and nothing on the front ([evidence-view.md](evidence-vie
   pointer and the sphere, in `Trains`. Shaped by `MoonCylinderShape` and `SphereShape` (the dome
   with its collar), in Geometry; placed, with the depths, by `FrontDial`, and anchored in the
   exploded view by `ExplodedView`, in Scene; the setting taken and kept by `LaunchOptions`,
-  `ControlCommand`, `Viewer`, `SettingsPanel` and `SavedSettings`, in App.
+  `ControlCommand`, `Viewer`, `SettingsDrawer` and `SavedSettings`, in App.
 - Tests: `FrontDialStackTests` (the stack under and inside the drum), `PhaseDeviceTests` (q1, b0
   and the rod), `FrontDialShapeTests`, `CutawayTests`, `GearLabelTests`, `ExplodedViewTests`, and
-  the settings' `SettingsPanelTests`, `SavedSettingsTests`, `ControlChannelTests` and
+  the settings' `SettingsDrawerTests`, `SavedSettingsTests`, `ControlChannelTests` and
   `LaunchOptionsTests`.
 
 ## Known limits

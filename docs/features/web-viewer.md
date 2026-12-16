@@ -27,8 +27,8 @@ default look: all bronze, the inscriptions' restored letters drawn
   each with its plain line; Display (Shadows, Ambient occlusion); then folded, Calibration and
   resets (Time, planet calibration, the spiral pointers' reset and the leap step, b1's angle),
   its summary naming what is away from the default; About and credits; at the foot, Copy Link
-  and Restore Defaults. The words are the Mac's Settings panel's, from Mechanism (`Setting`,
-  `Credits`). The browser keeps every choice for the next visit, as the Mac keeps its panel's.
+  and Restore Defaults. The words are the Mac's Settings drawer's, from Mechanism (`Setting`,
+  `Credits`). The browser keeps every choice for the next visit, as the Mac keeps its own.
 - **Bottom left:** Front | Back, Explode, Greek | English. No Side button: orbit to it.
 - **Bottom center:** the time bar: Live, the date, Play/Pause, the crank knob, the speed slider
   and Moments. ⌄ folds it to a pill with the date.
@@ -364,8 +364,8 @@ window (4080 × 2316). The iPhone: an iPhone 18 Pro on battery, Low Power Mode o
 - **The Settings drawer's order** (planned, recommended, owner OK'd, 2026-12-15; built step 77a):
   what the machine is first (the alternatives with the Dragon Hand and the knob), Display, then
   folded how it was set (Time, planet calibration, the two by-hand choices, b1's angle), so a
-  visitor meets the reconstruction's choices before its calibration. The Mac's panel groups them
-  by 2021 or not; the words are the same.
+  visitor meets the reconstruction's choices before its calibration. The Mac's drawer takes the
+  same order since step 79d.
 - **The first open re-anchored to the moment it opens** (planned, 2026-12-15; built step 77a), on
   the web only: the Mac, the command line and the tests keep opening Faithful (Pure 2021)
   (owner, 2026-12-15).

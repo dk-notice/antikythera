@@ -48,7 +48,7 @@ years.
 
 ## How to use it
 
-- In the window: the Settings panel's **One train** group, or View → Show Train. "All parts"
+- In the window: the Views drawer's **One train**, or View → Show Train. "All parts"
   shows the whole machine again. The label in the window's corner names the train shown.
 - Over the control channel: `scripts/control.sh train saros`, `… train all`.
 - In the web viewer: Views → One train ([web-viewer.md](web-viewer.md)).
@@ -119,7 +119,7 @@ Plate and its ring, so from either face the plate or the ring covers them: hide 
 The outputs, each train's parts in order, their turns and which trains are hypothetical are
 `Trains`, in Mechanism (`Trains.drawn` for what is drawn with a train). `MechanismScene`, in
 Scene, keeps only those parts. In App, `TrainListing` writes the `--train` text, its rows (which
-the flat drawing reuses) and the labels; `TrainPicker` is the Settings panel's group and the View → Show Train menu; `Viewer`,
+the flat drawing reuses) and the labels; `TrainPicker` is the Views drawer's One train and the View → Show Train menu; `Viewer`,
 `ControlCommand`, `LaunchOptions`, `Movie` and `AntikytheraApp` carry the train to the window,
 the commands, the pictures and movies and View → Show Train.
 

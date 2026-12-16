@@ -3,7 +3,7 @@ import Mechanism
 import Scene
 import Renderer
 
-/// The Settings panel's choices kept for the next launch (step 12): every reconstruction option,
+/// The drawers' choices kept for the next launch (step 12): every reconstruction option,
 /// the evidence view, the labels, the lettering, the occlusion, the shadows, the finishes, the age, b1's angle on the readings card and the plates. Each is kept as the command-line option that sets it, with
 /// its value (`--dragon-hand` → `on`), so a launch reads them back through `LaunchOptions.parse`,
 /// the same checks as anything typed; the options given on the command line replace those saved

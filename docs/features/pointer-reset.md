@@ -55,9 +55,9 @@ automatic`, `reset spiral pointers at -0185-09-01 00:00:00 UT`, and in automatic
 is automatic: nothing to reset`.
 
 In the window, Mechanism → Reset Spiral Pointers (⇧⌘R) does what `reset` does, and an orange line
-at the top left names the pointers that need it. The Settings panel's "Spiral pointers' reset" group
+at the top left names the pointers that need it. The Settings drawer's "Spiral pointers' reset", under Calibration and resets,
 switches between automatic and by hand, and in manual has a Reset Spiral Pointers Now button
-([window-and-commands.md](window-and-commands.md#the-settings-panel)).
+([window-and-commands.md](window-and-commands.md#the-drawers)).
 
 ## How it works
 

@@ -87,7 +87,7 @@ import Renderer
 ///                          (`ReconstructionOptions.KnobMaterial`)
 ///     anchor faithful|<date>   run the gearing on from the epoch, or re-anchor the dials: set
 ///                          up again to the sky on that date (`Reanchor`)
-///     defaults             every setting in the Settings panel back to its default, and the
+///     defaults             every setting in the drawers back to its default, and the
 ///                          saved settings forgotten (`SavedSettings`)
 ///     video <path> from <date> to <date> [seconds <n>] [fps <n>] [format h264|hevc|prores|png]
 ///                          [size <w>x<h>] [view front|back|side|three-quarter] [orbit <turns>] [caption on|off]

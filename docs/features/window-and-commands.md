@@ -11,20 +11,26 @@ web viewer's layout and words ([web-viewer.md](web-viewer.md), step 79c):
   Evidence's three colors as swatches; under the manual reset or leap step, a warning when a
   pointer waits for its reset or a ring is off; while one train is shown, a pill naming it, whose
   ✕ shows every part again.
-- **Top right:** Settings.
+- **Top right:** Views, Settings and Export Video. Views and Settings each open their drawer
+  down the window's right side (below); Export Video opens File → Export Video's sheet
+  ([video.md](video.md)).
 - **Bottom left:** Front, Back, Side, ¾ (three-quarter), Explode, Greek | English.
 - **Bottom center:** the time bar (below): Live, the date with its steps, Play/Pause, the crank
   ([crank.md](crank.md)), the speed slider and Moments. ⌄ folds it to a pill with the date.
 - **Bottom right:** the readings card: the Moon's phase, the Sun's sign and degree, the Metonic
-  year and month, the Games year and festivals, the Saros cell, the next eclipse glyph's date
-  and b1's angle, in the web's words (Mechanism's `Readings`). ⌄ folds it to a pill.
+  year and month, the Games year and festivals, the Saros cell, the next eclipse glyph's date,
+  and b1's angle when switched on in Settings, in the web's words (Mechanism's `Readings`). ⌄
+  folds it to a pill.
 
 When the bottom three don't fit on one line, the side ones step up above the time bar, as on the
-web. Settings opens a panel down the window's right side, in two tabs: View (the evidence look and hiding the hypothetical parts, the plates,
-the one train shown, the part stamps, the lettering, the light: ambient occlusion, shadows, finishes
-and age, and the ways of looking inside) and Mechanism (every reconstruction
-option). The View menu has the same view settings, and the Mechanism menu the date and the
-machine's own actions (below). What is chosen there, but for one train, the exploded
+web. The drawers (step 79d) float over the mechanism's right side, as the web's: the picture
+keeps its size and still turns when dragged beside them, and the time bar and readings card
+move into the room left. One is open at a time. **Views** holds how the machine is seen: Explode,
+the dial text, the Layers presets and the plates one by one, the evidence look, the cutaway, one
+train, the part stamps, and the Mac's own finishes and age. **Settings** holds the
+reconstruction options, Display (shadows and ambient occlusion), then folded the calibration and
+resets with the switch for b1's angle, About and credits, and Restore Defaults. The View menu has
+the same view settings, and the Mechanism menu the date and the machine's own actions (below). What is chosen there, but for one train, the exploded
 view and the cutaway, is kept for the next launch (below, "Saved settings").
 Everything it does can also be done without the window, or sent to a running window:
 
@@ -47,10 +53,10 @@ Everything it does can also be done without the window, or sent to a running win
 - `--control` makes the window listen for commands on a local socket, which `scripts/control.sh`
   sends.
 
-Every Settings panel choice (below) is also a command-line option and a control-channel command
+Every drawer choice but one train, Explode and the cutaway (below) is also a command-line option and a control-channel command
 of the same name (`--dragon-hand off`, `dragon-hand off`), and each feature's page gives its
 own. The window also takes `--date`, `--view front|back|side|three-quarter`, `--run <days a second>` (at most
-3652.5, ten years a second, either way), `--settings` (the panel shown), `--no-bar` (the bar
+3652.5, ten years a second, either way), `--views` or `--settings` (that drawer open), `--b1 on` (b1's angle on the readings card), `--no-bar` (the bar
 hidden) and `--defaults` (below, "Saved settings"). The full list is the usage text a bad option
 prints (`LaunchOptions.usage`).
 
@@ -71,7 +77,8 @@ prints (`LaunchOptions.usage`).
 | ⌄ on the time bar or the readings card | fold it to a pill; the pill's ⌃ opens it again | none |
 | ←, → (⇧ for a month) | step a day (a month) | `step ±1 day`, `step ±1 month` |
 | space | run at the last speed, or stop | `run <last speed>`, `stop` |
-| Settings (⌃⌘I, View → Show Settings) | show or hide the Settings panel | none: `--settings` at launch |
+| Views (⌃⌘V, View → Show Views), Settings (⌃⌘I, View → Show Settings) | open that drawer, closing the other, or close it; its ✕ closes it too | none: `--views`, `--settings` at launch |
+| Export Video (⌘E, File → Export Video) | open the movie sheet ([video.md](video.md)) | `video …` |
 | View → Hide Control Bar (⌥⌘B) | hide or show the time bar; the date moves to the top left, the other panels, the menus and keys still work, and the bar comes back at the next launch | none: `--no-bar` at launch |
 
 ### The menus
@@ -85,7 +92,7 @@ itself (step 55). Every item runs the command beside it.
 | View | Evidence: Bronze, Mark Hypothetical, By Evidence; Hypothetical Parts: Show, Hide ([evidence-view.md](evidence-view.md)) | `colors bronze\|marked\|evidence`, `hypothetical shown\|hidden` |
 | View | Plates, Show Train, Part Stamps (⌥⌘L), English Lettering, Ambient Occlusion, Shadows ([lighting.md](lighting.md)), Finishes ([finishes.md](finishes.md)), Age: Freshly Polished, Lightly Toned, Used ([age.md](age.md)) | `plates …`, `train …`, `labels on\|off`, `lettering greek\|english`, `occlusion on\|off`, `shadows on\|off`, `finishes on\|off`, `age polished\|toned\|used` |
 | View | Exploded View (⌥⌘X), Cutaway (⌥⌘K), the cut last picked (half at first) | `explode 1\|0`, `cutaway <last kind>\|off` |
-| View | Show Settings (⌃⌘I), Hide Control Bar (⌥⌘B) | none |
+| View | Show Views (⌃⌘V), Show Settings (⌃⌘I), Hide Control Bar (⌥⌘B) | none |
 | Mechanism | Now, Epoch | `now`, `epoch` |
 | Mechanism | Day, Month and Year Back and Forward | `step ±1 day\|month\|year` |
 | Mechanism | Run or Stop, at the last speed | `run <last speed>`, `stop` |
@@ -123,41 +130,43 @@ saying why. Nothing a line changes is kept for the next launch.
 | `jump <line>` | a whole line, as its menu item does: `today`, `epoch`, `moon-motion`, or a moment's name with its face and run |
 | `moments` | the list from the date shown, one line each: `full-moon: Next full moon, AD 2026 Dec 31` |
 
-### The Settings panel
+### The drawers
 
-Two tabs (step 55). **View**: the evidence look, the plates, the one train shown, the part stamps, the
-lettering, the light, the exploded view and the cutaway, in the View menu's order. **Mechanism**: one group
-for each reconstruction option. Each group has a line saying what it is and where it comes from;
-every control runs the command beside it. Both tabs end with Restore Defaults. In the Mechanism
-tab the 2021 model's own settings come first; the groups whose every other choice departs from it are under **Alternative
-reconstructions**, a row closed at each launch that opens and closes with a click. While closed, it
-names any alternative in use in orange ("In use: 354 ring, re-anchored"), so none is on unseen:
+Both follow the web's drawers in order and words (step 79d); every control runs the command
+beside it, and each section ends with a plain line saying what it does.
 
-| Group | Choices | Command |
+| Drawer, section | Choices | Command |
 |---|---|---|
-| *View tab:* | | |
-| Evidence | Bronze, Mark Hypothetical, By Evidence; Hide hypothetical parts ([evidence-view.md](evidence-view.md)) | `colors bronze\|marked\|evidence`, `hypothetical shown\|hidden` |
-| Show | Front plate, Back plate, Circular Plate, Ring display, Main Plate, Case, Front Cover, Back Cover, Earth's dome, Moon phase cylinder; which are shown by default: [back-gearing-3d.md](back-gearing-3d.md#decisions) | `plates …` |
+| *Views:* | | |
+| Explode | Explode; while apart, an Apart slider from 0.1 to 1 ([exploded-view.md](exploded-view.md)); not kept between launches | `explode <0 to 1>` |
+| Dial text | Greek or English, the dials' words and the four long inscriptions ([english-lettering.md](english-lettering.md)) | `lettering greek\|english` |
+| Layers | Whole, No case, Gears (Scene's `Plate.Layers`, seen from the face in view; pressed while the plates are exactly that preset); folded, Plates one by one, from the outside in from the face in view; which are shown by default: [back-gearing-3d.md](back-gearing-3d.md#decisions) | `plates …` |
+| Evidence | Bronze, Mark Hypothetical, By Evidence; Hide hypothetical parts; By Evidence's key ([evidence-view.md](evidence-view.md)) | `colors bronze\|marked\|evidence`, `hypothetical shown\|hidden` |
+| Cutaway | None, Half or Quarter; while cut, Facing, 0° to 360° in 15° steps ([cutaway-view.md](cutaway-view.md)); not kept between launches | `cutaway off\|half\|quarter [<angle> [<0 to 1>]]` |
 | One train | All parts, or one output's train ([one-train.md](one-train.md)); not kept between launches | `train <output>\|all` |
 | Part stamps | Gear, plate and bracket labels ([labels.md](labels.md)) | `labels on\|off` |
-| Lettering | The dials' words and the four long inscriptions in Greek or English ([english-lettering.md](english-lettering.md)) | `lettering greek\|english` |
-| Light | Ambient occlusion, Shadows and Finishes, all on by default ([lighting.md](lighting.md), [finishes.md](finishes.md)); Age, Used by default ([age.md](age.md)) | `occlusion on\|off`, `shadows on\|off`, `finishes on\|off`, `age polished\|toned\|used` |
-| Exploded view | A slider from Assembled to Exploded ([exploded-view.md](exploded-view.md)); not kept between launches | `explode <0 to 1>` |
-| Cutaway | Cut: None, Half or Quarter; Facing, 0° to 360° in 15° steps ([cutaway-view.md](cutaway-view.md)); not kept between launches | `cutaway off\|half\|quarter [<angle> [<0 to 1>]]` |
-| *Mechanism tab:* | | |
-| Leap step | Automatic; By hand, with Set Ring Right Now | `leap-step auto\|manual`, `step-ring` |
-| Spiral pointers' reset | Automatic; By hand, with Reset Spiral Pointers Now | `pointer-reset auto\|manual`, `reset` |
-| Dragon Hand | Fitted (hypothetical) | `dragon-hand on\|off` |
-| Crank knob | Turned wood; Turned bronze, the same shape, both hypothetical ([crank.md](crank.md)) | `knob wood\|bronze` |
-| *Alternative reconstructions:* | | |
+| Finish and age | Finishes, on by default ([finishes.md](finishes.md)); Age, Used by default ([age.md](age.md)); the Mac's own, the web has neither | `finishes on\|off`, `age polished\|toned\|used` |
+| *Settings:* | | |
 | Calendar ring | 365 days, Egyptian (2021 model); 354 days, lunar (correction) | `calendar-ring 365\|354` |
 | Moon phase gearing | 2021 differential; Carman & Di Cocco (hypothetical), with the Sun distance (2 to 1000, read on Return) | `moon-phase …` |
 | Moon phase cylinder | Rod across the front (2021 model); Arbor behind the disc (Fragment C, Wright 2006) ([moon-cylinder.md](moon-cylinder.md)) | `moon-cylinder 2021\|wright` |
-| Planet calibration | Pin gears to a whole tooth (2021 model); Pin gears exactly (idealized) | `planet-calibration whole-tooth\|exact` |
+| Dragon Hand | Fitted (hypothetical) | `dragon-hand on\|off` |
+| Crank knob | Turned wood; Turned bronze, the same shape, both hypothetical ([crank.md](crank.md)) | `knob wood\|bronze` |
+| Display | Shadows, Ambient occlusion, both on by default ([lighting.md](lighting.md)) | `shadows on\|off`, `occlusion on\|off` |
+| *Calibration and resets (folded):* | | |
 | Time | Faithful (2021 model); Re-anchored (modern sky), anchored to the date shown, with the anchor date and Re-anchor to Date Shown; for a date shown outside 3000 BC to AD 3000, Re-anchored grayed out while faithful and Re-anchor to Date Shown grayed out, with a note | `anchor faithful\|<date>` |
-| (each tab's last) | Restore Defaults: every setting in both tabs back to its default, the saved ones forgotten | `defaults` |
+| Planet calibration | Pin gears to a whole tooth (2021 model); Pin gears exactly (idealized) | `planet-calibration whole-tooth\|exact` |
+| Spiral pointers' reset | Automatic; By hand, with Reset Spiral Pointers Now | `pointer-reset auto\|manual`, `reset` |
+| Leap step | Automatic; By hand, with Set Ring Right Now | `leap-step auto\|manual`, `step-ring` |
+| Readings | Show b1's angle on the readings card, off by default | `b1 on\|off` |
+| *Then:* | | |
+| About and credits (folded) | The credits and license line (Mechanism's `Credits`), and About Antikythera | `about` |
+| Restore Defaults | Every setting in both drawers back to its default, the saved ones forgotten | `defaults` |
 
-A setting changed over the control channel shows in the panel at once. Switching to Carman & Di
+"Calibration and resets" is closed at each launch; while closed, its row names what in it is off
+its default ("· re-anchored, pointers by hand"), so nothing there is on unseen.
+
+A setting changed over the control channel shows in its drawer at once. Switching to Carman & Di
 Cocco starts at Aristarchus's 19, and picking it again keeps the distance in use; a Sun distance
 outside 2 to 1000 turns the field's border red and isn't used; one typed and left without Return
 is dropped, as in the date field.
@@ -187,8 +196,8 @@ one, and it comes from Freeth 2014 [F2014], the same lead author.
 
 ### Saved settings
 
-Each reconstruction option, the evidence look and hiding the hypothetical parts, the part stamps, the lettering, the ambient occlusion, the shadows, the finishes, the age and the plates are kept for the next
-launch, however it was changed (the panel, the menus or the control
+Each reconstruction option, the evidence look and hiding the hypothetical parts, the part stamps, the lettering, the ambient occlusion, the shadows, the finishes, the age, b1's angle on the readings card and the plates are kept for the next
+launch, however it was changed (the drawers, the menus or the control
 channel). The window opens with them; an option given on the command line replaces its saved
 value for that launch only, and isn't saved:
 
@@ -200,7 +209,7 @@ scripts/control.sh defaults                      # "settings at their defaults";
 ```
 
 Not kept: the date (the window opens at the moment it starts, or `--date`), the camera, running, the one train shown, the single parts shown or hidden, the exploded view, the cutaway,
-whether the panel and the bar are shown, and a Sun distance typed without Return. The manual
+which drawer is open, whether the bar is shown, and a Sun distance typed without Return. The manual
 spiral pointer reset and leap step are kept as "by hand", but count as set right at the moment
 the window opens, as `--pointer-reset manual` does. Only the window reads the saved settings: `--render`, `--video`, `--readout` and the other
 command-line outputs never do: each draws or prints what its command line says, on any Mac.
@@ -211,7 +220,7 @@ command-line outputs never do: each draws or prints what its command line says, 
 .build/release/Antikythera                                   # the window, now, from the front
 .build/release/Antikythera --date -204-05-12T13:21 --view back     # at the epoch, from the back
 .build/release/Antikythera --date -204-05-12T13:21 --run 365.25    # at the epoch, b1 turning once a second
-.build/release/Antikythera --settings --dragon-hand off      # the Settings panel open, the Dragon Hand taken off
+.build/release/Antikythera --settings --dragon-hand off      # the Settings drawer open, the Dragon Hand taken off
 .build/release/Antikythera --render out.png --date -204-05-12 --view back --plates back --size 1920x1080
 .build/release/Antikythera --readout --date -204-05-12 --calendar-ring 354
 .build/release/Antikythera --control                         # the window, listening for commands
@@ -325,9 +334,9 @@ and orbits about the point panned to.
   `ControlCommand`, `ControlChannel`, `OrbitCamera`, the floating panels (`FloatingPanels`,
   `TitleCorner`, `ViewButtons`, `TimeBar`, `ReadingsCard`, their look in `GlassPanel` and
   `PanelButton`),
-  `MomentsMenu`, `CrankKnob`, `SettingsPanel`,
+  the drawers (`Drawer`, `ViewsDrawer`, `SettingsDrawer`), `MomentsMenu`, `CrankKnob`,
   `SavedSettings`, `DateKeys`, `Running`, `AboutPanel` (the version, the About
-  panel, `--version`; the credits are Mechanism's `Credits`); the Settings panel's words and the
+  panel, `--version`; the credits are Mechanism's `Credits`); the Settings drawer's words and the
   rules for switching to by hand are Mechanism's (`Setting`), shared with the web's drawer; the
   Moments list is Scene's `MomentLine`, with Mechanism's `NotableMoment`, shared with the web; the scene as one frame for the renderer (an extension of
   `MechanismScene`); the clock's date as a moment (`Moment(Date)`); `--layout` in
@@ -342,7 +351,7 @@ and orbits about the point panned to.
   (`StudioEnvironment`, with the `.hdr` file in `Resources/`).
 - `scripts/control.sh`, `scripts/make-app.sh` (the icon: [releases.md](releases.md)).
 - Tests (what each covers: [docs/testing.md](../testing.md)): `ControlChannelTests`,
-  `LaunchOptionsTests`, `SavedSettingsTests`, `SettingsPanelTests`, `OrbitCameraTests`,
+  `LaunchOptionsTests`, `SavedSettingsTests`, `SettingsDrawerTests`, `OrbitCameraTests`,
   `RunningTests`, `DateEntryTests` (in MechanismTests), `IdleWindowTests`, `CameraMoveTests`,
   `MomentsCommandTests`, `MomentLineTests` (in SceneTests), `ReadoutTests` (in MechanismTests), `AppReadoutTests` (the clock's date), `ReferenceImageTests`,
   and `ReconstructionOptionsTests` (the defaults pure 2021).
@@ -350,11 +359,10 @@ and orbits about the point panned to.
 ## Known limits
 
 - One window.
-- The Settings panel and the time bar can't be shown or hidden over the control channel, only
-  at launch (`--settings`, `--no-bar`) and in the window; `capture` shows neither, nor any
+- The drawers and the time bar can't be shown or hidden over the control channel, only at launch
+  (`--views`, `--settings`, `--no-bar`) and in the window; `capture` shows neither, nor any
   floating panel, and the folds are not kept between launches.
-- The readings card always shows b1's angle; the web shows it only when switched on in Settings,
-  a switch the Mac takes up with the Views and Settings drawers (step 79d).
+- The web's Copy Link has no place on the Mac, which has no address to share.
 - With the manual pointer reset saved, `--last-reset <date>` on its own is refused: the command
   line is checked alone first, so it still needs `--pointer-reset manual` (`--last-leap-step` the
   same, and `--sun-distance` with Carman & Di Cocco saved still needs `--moon-phase
@@ -369,9 +377,11 @@ and orbits about the point panned to.
   picture ([export-credit.md](export-credit.md)), unless the window was started with `--credit off` (which covers `capture` only, not the
   window's movies).
 - Not verified by a test, only by hand: the idle window drawing again after a change (checked
-  2026-12-13: view, lettering and explode reached the screen); clicking the Settings panel's controls other than the
-  Alternative reconstructions row (Restore Defaults among them), and how the panel and its two
-  tabs look and read; how dragging, shift-dragging, right-dragging, scrolling and pinching feel (the crank knob
+  2026-12-13: view, lettering and explode reached the screen); how the drawers look and read, and
+  their clicks (checked by screenshot at step 79d: both drawers, Explode and its slider, Gears from
+  the front and the back, Half and Facing, the calibration fold and its "pointers by hand", b1's
+  switch, Export Video's button, a drag beside an open drawer; Restore Defaults, About and the
+  Sun distance not clicked); how dragging, shift-dragging, right-dragging, scrolling and pinching feel (the crank knob
   too), and how a camera move's easing feels; the floating panels' look and clicks (checked by
   screenshot at step 79c: Live, the slider, Play/Pause, folding, the train pill's ✕, Explode,
   the narrow layout; "Reset needed" and "Calendar ring off" not seen); the View, Mechanism and
@@ -405,8 +415,17 @@ and orbits about the point panned to.
   replaced the speed menu and three play buttons, and Play starts at 1 week a second, as the
   web's (recommended, owner OK'd, 2026-12-15). Now and Epoch left the bar for Live and the
   Moments' 205 BC (both still in the Mechanism menu). The side panels step up by their own
-  sizes (SwiftUI's ViewThatFits), not a fixed width as the web's 1440 px, so the Settings panel open
-  is allowed for. The Views and Settings drawers are step 79d.
+  sizes (SwiftUI's ViewThatFits), not a fixed width as the web's 1440 px, so an open drawer is allowed
+  for.
+- **The web's drawers on the Mac** (step 79d, in the plan the owner approved, 2026-12-15): the
+  two-tab Settings inspector became the web's Views and Settings drawers, floating over the
+  picture rather than a column beside it, so the mechanism keeps its size, as on the web. The
+  Mac-only Finishes and Age went to Views and Export Video beside the two buttons (owner,
+  2026-12-15). The Settings drawer takes the web's order, the machine first and folded how it was
+  set, in place of the 2021 model first and Alternative reconstructions folded (recommended,
+  owner OK'd, 2026-12-15): the choices still say "2021 model", "correction" or "hypothetical". b1's
+  angle on the readings card is a setting, `b1`, off by default as on the web (recommended,
+  owner OK'd, 2026-12-15), kept between launches as the web keeps it.
 - **Live is a command** (step 79c): `live` shows now and runs a second a second, and any other
   move of the date ends it, as the web's Live; the shared Moments' Today runs it, so Today goes
   Live on both, and the web takes the same word.
@@ -416,9 +435,8 @@ and orbits about the point panned to.
   same list; `MomentsCommandTests` checks every line's words parse. `moment` moves only the
   date, as the web's does, and `jump` runs a line; a jump's commands are not saved
   (`SavedSettings`), as the web keeps none of them.
-- The Settings panel is a side panel in the window (an inspector), not macOS's separate Settings
-  window: these settings change what the machine shows, so it stays in view beside them. The plates
-  are in it too, so every switch is in one place (owner, 2026-12-07).
+- The drawers are in the window, not macOS's separate Settings window: these settings change what
+  the machine shows, so it stays in view beside them (owner, 2026-12-07).
 - Settings are kept between launches, the command line winning for one launch and never saved, so
   where a setting came from is always plain: the command line, else the last window. Only the
   window reads them, so `--render`, `--video` and `--readout` give the same result on any Mac
@@ -427,20 +445,17 @@ and orbits about the point panned to.
   reset and leap step don't keep their last moment: restored, it would often show "Reset needed"
   at once, since the window opens at now (owner, 2026-12-08).
 - The defaults are pure 2021, the model of Freeth et al. 2021 and its supplement; every other
-  choice is an alternative, grouped under Alternative reconstructions, closed at each launch so the
-  panel shows the 2021 model first (owner, 2026-12-08). The leap step, the pointer reset and the
-  Dragon Hand stay above it: the first two are ways of running the 2021 machine, the third is part
-  of the 2021 model. Opening the row is not a command or a saved setting, as showing the panel isn't.
-- Showing or hiding the panel is not a command: it changes how the window looks, not what it shows,
-  and every setting inside it is one (step 8b). `--settings` opens it at launch, so the panel can
-  be looked at without clicking. Hiding the time bar is the same kind of switch, with
-  `--no-bar` at launch; the Settings button is at the top right, and also reached by View → Show
-  Settings or ⌃⌘I, the shortcut Foldscape uses (owner, 2026-12-07).
-- **Two menus and two tabs** (owner, 2026-12-10; step 55): the View menu holds how the machine is
+  choice is an alternative, labeled so in its words (owner, 2026-12-08). Opening a fold is not a
+  command or a saved setting, as opening a drawer isn't.
+- Opening or closing a drawer is not a command: it changes how the window looks, not what it
+  shows, and every setting inside it is one (step 8b). `--views` and `--settings` open one at
+  launch, so a drawer can be looked at without clicking. Hiding the time bar is the same kind of
+  switch, with `--no-bar` at launch; Settings is also reached by View → Show Settings or ⌃⌘I, the
+  shortcut Foldscape uses (owner, 2026-12-07), and Views by ⌃⌘V.
+- **Two menus** (owner, 2026-12-10; step 55): the View menu holds how the machine is
   seen, in groups (faces; evidence and hypothetical parts; what is drawn; the ways inside; the
-  window's panel and bar), and a Mechanism menu the actions on the machine (the date, running,
-  the hand resets). The Settings panel splits the same way, View and Mechanism, the reconstruction
-  options unchanged. The Mechanism menu gives the steps and Run no keys, so the date field keeps
+  window's drawers and bar), and a Mechanism menu the actions on the machine (the date, running,
+  the hand resets); the drawers split the same way since step 79d. The Mechanism menu gives the steps and Run no keys, so the date field keeps
   its arrows.
 - Lepine's studio-lit drawing, its ambient occlusion and its shadow maps are adapted; its ray tracing and depth of
   field are not (owner, 2026-12-06; ray tracing under "Not scheduled" in `docs/plan.md`).

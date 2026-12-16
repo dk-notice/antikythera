@@ -135,8 +135,8 @@ plain `swift build` has no `Info.plist`, so its record says "commit unknown".
 - A one-train picture names its crank knob: one-train view draws the crank, and the knob is
   hypothetical. The plan expected no line for `--train metonic`, but leaving the knob out would
   hide a hypothetical part (step 56).
-- Only departures from the 2021 model get a line, the same list as the Settings panel's
-  "Alternative reconstructions". The settings that aren't departures are in the record only
+- Only departures from the 2021 model get a line, the same list as Mechanism's
+  alternatives (`Setting.isAlternative`). The settings that aren't departures are in the record only
   (step 56).
 - The record lists every setting, defaults included, so it reads the same whatever later
   versions choose as defaults (step 56).

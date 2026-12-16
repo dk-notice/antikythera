@@ -209,7 +209,7 @@ doesn't cover, so a change there is checked another way.
 - **Commands and options:** `LaunchOptionsTests`, `RunningTests` (with the time bar's speed slider: its
   stops and words),
   `AppReadoutTests` (the readout's parts that need the App: `Anchoring`, the clock's date),
-  `StoredReadoutTests` (`Web/core/readouts.txt` against `--readout`), `SettingsPanelTests`, `SavedSettingsTests`, `OrbitCameraTests` (with the views
+  `StoredReadoutTests` (`Web/core/readouts.txt` against `--readout`), `SettingsDrawerTests` (every option placed in the drawer, the folded calibration naming what is off), `SavedSettingsTests`, `OrbitCameraTests` (with the views
   and limits the web's `camera.js` copies, the opening view, the moves' time and the 35° turn among them),
   `CrankKnobTests`, `IdleWindowTests`, `CameraMoveTests` (a view eases there and a drag stops it;
   Explode and an opening cut turn the camera from a face), `MomentsCommandTests` (every Moments
