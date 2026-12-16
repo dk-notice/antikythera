@@ -172,7 +172,7 @@ extension Movie {
     /// 1280 × 720 (eight passes with shadows), and the loop yields between frames so a window stays responsive.
     @MainActor
     func write(scene: MechanismScene, renderer: FrameRenderer, plates: Set<Plate>, options: ReconstructionOptions,
-               evidence: EvidenceView = .standard, train: Trains.Output? = nil, labels: Bool = false,
+               evidence: EvidenceView = .standard, train: Trains.Output? = nil, guide: GuideCard? = nil, labels: Bool = false,
                lettering: LetteringLanguage = .greek, occlusion: Bool = true, shadows: Bool = true, finishes: Bool = true,
                age: Age = .used, parts: PartFilter = .all,
                progress: (Int) -> Void = { _ in }) async throws {
@@ -183,7 +183,7 @@ extension Movie {
                                      exploded: exploded(ofFrame: 0), lettering: lettering, only: parts).map(\.name)
         let credit = ExportCredit(drawn: names, options: options)
         let record = ExportRecord(settings: arguments + ExportRecord.arguments(plates: plates, evidence: evidence, labels: labels,
-                                                                               lettering: lettering, train: train, parts: parts,
+                                                                               lettering: lettering, train: train, guide: guide, parts: parts,
                                                                                options: options, occlusion: occlusion, shadows: shadows,
                                                                                finishes: finishes, age: age),
                                   dates: "\(CalendarDate(from).description) UT to \(CalendarDate(to).description) UT", credit: credit,
@@ -194,7 +194,7 @@ extension Movie {
                 try Task.checkCancellation()
                 let moment = moment(ofFrame: index)
                 var drawn = scene.scene(at: moment, camera: camera(ofFrame: index).camera, plates: plates, options: options,
-                                        evidence: evidence, train: train, exploded: exploded(ofFrame: index),
+                                        evidence: evidence, train: train, guide: guide, exploded: exploded(ofFrame: index),
                                         cutaway: cutaway(ofFrame: index), labels: labels, lettering: lettering, only: parts)
                 drawn.occlusion = occlusion
                 drawn.shadows = shadows

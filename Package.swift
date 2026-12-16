@@ -43,7 +43,9 @@ targets += [
     // The studio image lighting the scene is copied into the module's bundle as it is.
     .target(name: "Renderer", dependencies: ["Geometry", "Scene"],
             resources: [.copy("Resources/studio_small_09_2k.hdr")]),
-    .executableTarget(name: "AntikytheraApp", dependencies: ["Mechanism", "ModernSky", "Geometry", "Scene", "Renderer"]),
+    // The guide's cards (step 80a), Markdown read at launch, copied into the module's bundle.
+    .executableTarget(name: "AntikytheraApp", dependencies: ["Mechanism", "ModernSky", "Geometry", "Scene", "Renderer"],
+                      resources: [.copy("Resources/guide.md")]),
     // The whole app as `--render`, `--readout` and the control channel run it. Stored
     // reference images are read from References/ by path, not bundled.
     .testTarget(name: "AppTests", dependencies: ["AntikytheraApp", "Mechanism", "ModernSky", "Scene", "Renderer"],

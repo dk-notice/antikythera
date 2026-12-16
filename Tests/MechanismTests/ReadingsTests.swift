@@ -20,6 +20,19 @@ import Testing
         #expect(readings.nextEclipse == "Lunar, AD 2026 Dec 31")
         #expect(readings.b1 == "216.55°")
         #expect(readings.setting.hasPrefix("As the 2021 model sets them"))
+        // The guide's readings (step 80a): the readout's egyptian date Pachon 2, moon 232.7807°,
+        // mercury 248.7231°, saturn 338.1384°, callippic period 2, exeligmos sector 1, add 0 hours.
+        #expect(readout.contains("egyptian date: Pachon 2") && readout.contains("mercury: 248.7231°"))
+        #expect(readings.calendar == "Pachon 2")
+        #expect(readings.moonPosition == "Scorpio, 22.7°")
+        #expect(readings.planets.first == "Mercury: Sagittarius, 8.7°" && readings.planets.last == "Saturn: Pisces, 8.1°")
+        #expect(readings.planets.count == 5)
+        #expect(readings.callippic == "Period 2 of 4 (19 years each)")
+        #expect(readings.exeligmos == "Sector 1 of 3: add 0 hours to the glyph's time")
+        // The 354-day ring reads its own day, by its hypothetical lunar-day pointer.
+        let lunar = Readings(at: moment, options: ReconstructionOptions(calendarRing: .lunar354))
+        #expect(lunar.calendar == LunarRing(at: moment, options: ReconstructionOptions(calendarRing: .lunar354)).description
+                + " (lunar ring, hypothetical pointer)")
     }
 
     /// 2026 Dec 20, faithful: the pointer stands in cell 161 already, whose lunar glyph's full

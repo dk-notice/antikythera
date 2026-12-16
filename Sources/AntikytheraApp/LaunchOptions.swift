@@ -163,6 +163,9 @@ struct LaunchOptions: Equatable {
     var b1 = false
     /// `--train <output>`: only that train drawn; nil, every part.
     var train: Trains.Output?
+    /// `--guide <card>` with `--render` or `--video`: that guide card's spotlight (step 80a), and
+    /// its face unless `--view` says otherwise; nil, none.
+    var guide: GuideCard?
     /// `--parts`: the single parts drawn or left out (`PartFilter`); all by default.
     var parts = PartFilter.all
     /// `--explode <amount>` with `--render`: how far apart the parts are drawn (`ExplodedView`).
@@ -202,8 +205,8 @@ struct LaunchOptions: Equatable {
 
     static let usage = """
         usage: Antikythera [--date <date>] [--run <days a second>] [--views|--settings] [--no-bar] [--defaults] [--view front|back|side|three-quarter] [--plates \(Plate.usageList)] [<evidence>] [--labels on|off] [--lettering greek|english] [--occlusion on|off] [--shadows on|off] [--finishes on|off] [--age polished|toned|used] [--b1 on|off] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--moon-cylinder 2021|wright] [--knob wood|bronze] [--anchor faithful|<date>] [--credit on|off] [--control [<socket path>]]
-               Antikythera --render <file.png> [--date <date>] [--view front|back|side|three-quarter] [--plates \(Plate.usageList)] [--train <output>|all] [--parts "only <names>"|"hide <names>"|all] [--explode <0 to 1>] [--cutaway half|quarter [--cut-angle <degrees>] [--cut-open <0 to 1>]] [<evidence>] [--labels on|off] [--lettering greek|english] [--occlusion on|off] [--shadows on|off] [--finishes on|off] [--age polished|toned|used] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--moon-cylinder 2021|wright] [--knob wood|bronze] [--anchor faithful|<date>] [--size <width>x<height>] [--credit on|off]
-               Antikythera --video <file.mp4|file.mov|folder> --from <date> --to <date> [--duration <seconds>] [--fps <1...120>] [--format h264|hevc|prores|png] [--view front|back|side|three-quarter] [--orbit <turns>] [--caption on|off] [--credit on|off] [--size <width>x<height>] [--plates …] [--train <output>|all] [--parts "only <names>"|"hide <names>"|all] [--explode <amount>|<from>:<to>] [--cutaway half|quarter [--cut-angle <degrees>] [--cut-open <amount>|<from>:<to>]] [<evidence>] [--labels on|off] [--lettering greek|english] [--occlusion on|off] [--shadows on|off] [--finishes on|off] [--age polished|toned|used] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--moon-cylinder 2021|wright] [--knob wood|bronze] [--anchor faithful|<date>]
+               Antikythera --render <file.png> [--date <date>] [--view front|back|side|three-quarter] [--plates \(Plate.usageList)] [--train <output>|all] [--guide <card>] [--parts "only <names>"|"hide <names>"|all] [--explode <0 to 1>] [--cutaway half|quarter [--cut-angle <degrees>] [--cut-open <0 to 1>]] [<evidence>] [--labels on|off] [--lettering greek|english] [--occlusion on|off] [--shadows on|off] [--finishes on|off] [--age polished|toned|used] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--moon-cylinder 2021|wright] [--knob wood|bronze] [--anchor faithful|<date>] [--size <width>x<height>] [--credit on|off]
+               Antikythera --video <file.mp4|file.mov|folder> --from <date> --to <date> [--duration <seconds>] [--fps <1...120>] [--format h264|hevc|prores|png] [--view front|back|side|three-quarter] [--orbit <turns>] [--caption on|off] [--credit on|off] [--size <width>x<height>] [--plates …] [--train <output>|all] [--guide <card>] [--parts "only <names>"|"hide <names>"|all] [--explode <amount>|<from>:<to>] [--cutaway half|quarter [--cut-angle <degrees>] [--cut-open <amount>|<from>:<to>]] [<evidence>] [--labels on|off] [--lettering greek|english] [--occlusion on|off] [--shadows on|off] [--finishes on|off] [--age polished|toned|used] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--moon-cylinder 2021|wright] [--knob wood|bronze] [--anchor faithful|<date>]
                Antikythera --readout [--date <date>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>]
                Antikythera --glyphs [--date <date>]
                Antikythera --layout <file.svg> [--face back|front] [--date <date>] [--credit on|off]
@@ -430,6 +433,11 @@ struct LaunchOptions: Equatable {
                 }
                 options.train = Trains.Output(rawValue: text)
                 givenTrain = true
+            case "--guide":
+                guard let text = rest.popFirst(), text == "off" || GuideCard(rawValue: text) != nil else {
+                    return .failure(CommandError("--guide needs off or one of \(GuideCard.names)"))
+                }
+                options.guide = GuideCard(rawValue: text)
             case "--parts":
                 guard let text = rest.popFirst() else { return .failure(CommandError(PartFilter.optionNeeds)) }
                 switch PartFilter.parse(text) {
@@ -635,6 +643,11 @@ struct LaunchOptions: Equatable {
             }
             guard options.train != nil else { return .failure(CommandError("--layout --train needs one output, not all")) }
         }
+        if arguments.contains("--guide") && render == nil && video == nil {
+            return .failure(CommandError("--guide is for --render and --video; in the window, the Guide drawer or the guide command"))
+        }
+        // A card turns the picture to its dial's face, as picking it in the window does.
+        if options.view == nil, let face = options.guide?.face { options.view = face == .front ? .front : .back }
         let actions = [render != nil, video != nil, readout, glyphs, layout != nil, control != nil, connections, printsTrain].filter { $0 }.count
         guard actions <= 1 else {
             return .failure(CommandError("--render, --video, --readout, --glyphs, --layout, --connections, --train on its own and --control can't be combined"))

@@ -36,6 +36,9 @@ final class Viewer {
     /// The one output whose train alone is drawn (`Trains`, step 17); nil draws every part. Not
     /// kept between launches: the window opens on the whole machine.
     var train: Trains.Output?
+    /// The guide card shown (`GuideCard`, step 80a): its dial spotlit, the rest dimmed. As the
+    /// train, not kept between launches.
+    var guide: GuideCard?
     /// Which single parts are drawn (`PartFilter`, step 38a), a debugging aid. As the train, not
     /// kept between launches.
     var parts = PartFilter.all
@@ -210,7 +213,7 @@ final class Viewer {
     /// The scene as the window draws it now.
     func currentScene() -> RenderScene {
         var drawn = scene.scene(at: moment, camera: shownCamera.camera, plates: plates, options: options, evidence: evidence,
-                                train: train, exploded: shownExploded, cutaway: shownCutaway, labels: labels,
+                                train: train, guide: guide, exploded: shownExploded, cutaway: shownCutaway, labels: labels,
                                 lettering: lettering, only: parts)
         drawn.occlusion = occlusion
         drawn.shadows = shadows
@@ -295,8 +298,8 @@ final class Viewer {
                                                      width: drawableSize.width, height: drawableSize.height)
             let record = credit ? ExportRecord.still(
                 of: scene, at: moment, camera: shownCamera, width: image.width, height: image.height, plates: plates,
-                options: options, evidence: evidence, train: train, exploded: shownExploded, cutaway: shownCutaway,
-                labels: labels, lettering: lettering, parts: parts, occlusion: occlusion, shadows: shadows,
+                options: options, evidence: evidence, train: train, guide: guide, exploded: shownExploded,
+                cutaway: shownCutaway, labels: labels, lettering: lettering, parts: parts, occlusion: occlusion, shadows: shadows,
                 finishes: finishes, age: age) : nil
             try ExportRecord.writePNG(image, to: URL(fileURLWithPath: path), record: record)
             return "captured \(image.width)x\(image.height) to \(path)"
@@ -335,6 +338,14 @@ final class Viewer {
             if let output, !output.isFitted(options) { throw CommandError("the nodes' train needs the Dragon Hand fitted: dragon-hand on") }
             train = output
             return "train \(output?.rawValue ?? "all")"
+        case .guide(let card):
+            guide = card
+            // Picking a card opens the Guide drawer with it and turns the view to its dial, as
+            // the drawer's own list does; off leaves the drawer as it is, its list still there.
+            guard let card else { return "guide off" }
+            drawer = .guide
+            if let face = card.face { ease(to: OrbitCamera(face == .front ? .front : .back)) }
+            return GuideFile.text.card(card, readings: Readings(at: moment, options: options))
         case .parts(let filter):
             parts = filter
             // What the other settings draw, so the reply can say which names take nothing away
@@ -420,6 +431,7 @@ final class Viewer {
             showsB1 = false
             plates = Plate.shownByDefault
             train = nil
+            guide = nil
             parts = .all
             exploded = .assembled
             easing = nil
@@ -449,9 +461,17 @@ final class Viewer {
     }
 
     /// Opens a drawer, or closes it if it is the one open: the top-right buttons and View → Show
-    /// Views or Show Settings. Opening one closes the other, as on the web.
+    /// Views or Show Settings. Opening one closes the other, as on the web. Closing the Guide
+    /// drawer, by any way, turns the guide off (step 80a): a spotlight with no card shown would
+    /// leave the machine dimmed for no reason the window shows.
     func toggle(_ drawer: Drawer) {
-        self.drawer = self.drawer == drawer ? nil : drawer
+        show(self.drawer == drawer ? nil : drawer)
+    }
+
+    /// Opens `drawer`, or closes the one open with nil.
+    func show(_ drawer: Drawer?) {
+        if self.drawer == .guide, drawer != .guide, guide != nil { _ = try? perform(.guide(nil)) }
+        self.drawer = drawer
     }
 
     /// A line of the Moments list as the date shown and the settings stand.
@@ -493,13 +513,13 @@ final class Viewer {
     /// frames. Settings changed while it runs don't reach it: a movie is drawn as it was asked for.
     private func startVideo(_ movie: Movie) {
         let export = VideoExport(movie: movie)
-        let (plates, options, evidence, train, labels, lettering, parts) = (plates, options, evidence, train, labels, lettering, parts)
+        let (plates, options, evidence, train, guide, labels, lettering, parts) = (plates, options, evidence, train, guide, labels, lettering, parts)
         let (occlusion, shadows, finishes, age) = (occlusion, shadows, finishes, age)
         video = export
         export.task = Task { [scene, renderer] in
             do {
                 try await movie.write(scene: scene, renderer: renderer, plates: plates, options: options, evidence: evidence,
-                                     train: train, labels: labels, lettering: lettering, occlusion: occlusion, shadows: shadows,
+                                     train: train, guide: guide, labels: labels, lettering: lettering, occlusion: occlusion, shadows: shadows,
                                      finishes: finishes, age: age, parts: parts) { done in
                     export.framesDone = done
                 }

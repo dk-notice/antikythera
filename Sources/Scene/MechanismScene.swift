@@ -376,6 +376,21 @@ public final class MechanismScene {
         return exploded.parts(parts, laidOut: explodedLayout!.layout, bounds: meshes.bounds).filter(filter.shows)
     }
 
+    /// The parts as guide mode shows them for `card` (`Spotlight`): unchanged with none, or for
+    /// General help. Which parts the card lights is worked out once per card and options, as a
+    /// train's are, not every frame.
+    public func spotlit(_ parts: [ScenePart], card: GuideCard?, options: ReconstructionOptions) -> [ScenePart] {
+        guard let card else { return parts }
+        if spotlitParts?.card != card || spotlitParts?.options != options {
+            spotlitParts = (card, options, card.spotlit(options: options))
+        }
+        guard let spotlit = spotlitParts!.spotlit else { return parts }
+        return Spotlight.parts(parts, spotlit)
+    }
+
+    /// The last card's spotlight, kept while the card and options stay the same.
+    private var spotlitParts: (card: GuideCard, options: ReconstructionOptions, spotlit: GuideCard.Spotlit?)?
+
     /// What the parts drawn depend on, besides the date: the exploded layout is kept while it
     /// stays the same.
     private struct ExplodedKey: Equatable {

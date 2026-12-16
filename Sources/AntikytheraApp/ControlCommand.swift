@@ -137,6 +137,9 @@ enum ControlCommand: Equatable {
     case b1(Bool)
     /// Nil: every part.
     case train(Trains.Output?)
+    /// `guide <card>|off`: guide mode's card (step 80a), its spotlight and its face; the reply
+    /// is the card with its live reading. Not kept between launches.
+    case guide(GuideCard?)
     case parts(PartFilter)
     case explode(ExplodedView)
     /// Nil kind: closed (off). Nil angle: as it is. Nil open: fully open.
@@ -171,7 +174,7 @@ enum ControlCommand: Equatable {
         case day, month, year
     }
 
-    static let usage = "commands: date <date>, step <n> day|month|year, now, live, epoch, run <days a second>, stop, crank <turns>, moment <name>, moments, jump <name>, view front|back|side|three-quarter, camera <yaw°> <pitch°> <distance mm> [<x> <y> <z> mm], plates \(Plate.usageList), colors bronze|marked|evidence, hypothetical shown|hidden, labels on|off, lettering greek|english, occlusion on|off, shadows on|off, finishes on|off, age polished|toned|used, b1 on|off, train <output>|all, parts all|only <names>|hide <names>, explode <0 to 1>, cutaway off|half|quarter [<angle°> [<0 to 1>]], capture <absolute path.png>, readout, pointer-reset auto|manual, reset, leap-step auto|manual, step-ring, moon-phase differential|carman-di-cocco [<sun distance>], calendar-ring 365|354, planet-calibration whole-tooth|exact, dragon-hand on|off, moon-cylinder 2021|wright, knob wood|bronze, anchor faithful|<date>, defaults, video <absolute path> from <date> to <date> [seconds <n>] [fps <n>] [format h264|hevc|prores|png] [size <w>x<h>] [view front|back|side|three-quarter] [orbit <turns>] [caption on|off] [credit on|off] [explode <amount>|<from>:<to>] [cutaway half|quarter [<angle°>]] [cut-open <amount>|<from>:<to>], video status, video cancel, about"
+    static let usage = "commands: date <date>, step <n> day|month|year, now, live, epoch, run <days a second>, stop, crank <turns>, moment <name>, moments, jump <name>, view front|back|side|three-quarter, camera <yaw°> <pitch°> <distance mm> [<x> <y> <z> mm], plates \(Plate.usageList), colors bronze|marked|evidence, hypothetical shown|hidden, labels on|off, lettering greek|english, occlusion on|off, shadows on|off, finishes on|off, age polished|toned|used, b1 on|off, train <output>|all, guide <card>|off, parts all|only <names>|hide <names>, explode <0 to 1>, cutaway off|half|quarter [<angle°> [<0 to 1>]], capture <absolute path.png>, readout, pointer-reset auto|manual, reset, leap-step auto|manual, step-ring, moon-phase differential|carman-di-cocco [<sun distance>], calendar-ring 365|354, planet-calibration whole-tooth|exact, dragon-hand on|off, moon-cylinder 2021|wright, knob wood|bronze, anchor faithful|<date>, defaults, video <absolute path> from <date> to <date> [seconds <n>] [fps <n>] [format h264|hevc|prores|png] [size <w>x<h>] [view front|back|side|three-quarter] [orbit <turns>] [caption on|off] [credit on|off] [explode <amount>|<from>:<to>] [cutaway half|quarter [<angle°>]] [cut-open <amount>|<from>:<to>], video status, video cancel, about"
 
     /// The command a line asks for, or why it can't be run.
     static func parse(_ line: String) -> Result<ControlCommand, CommandError> {
@@ -307,6 +310,12 @@ enum ControlCommand: Equatable {
                 return .failure(CommandError("train needs all or one of \(Trains.Output.allCases.map(\.rawValue).joined(separator: ", "))"))
             }
             return .success(.train(output))
+        case "guide":
+            if argument == "off" { return .success(.guide(nil)) }
+            guard let card = GuideCard(rawValue: argument) else {
+                return .failure(CommandError("guide needs off or one of \(GuideCard.names)"))
+            }
+            return .success(.guide(card))
         case "parts":
             return PartFilter.parse(argument).map { .parts($0) }
         case "capture":
