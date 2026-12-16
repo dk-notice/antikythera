@@ -27,7 +27,7 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Batch 11 done (step 79): `v1.1` ready to tag and release. Next: the owner uses it, then
+- Batch 11 done (step 79): `v1.1` released 2026-12-15. Next: the owner uses it, then
   batch 12's outline (79b, 79c, 80 to 83) is re-read before 79b.
 
 ## Decisions that steer future work

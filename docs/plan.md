@@ -5,7 +5,7 @@ result), committed. How a finished feature works, which tests guard it and why i
 is on its page in `docs/features/`; what a step did and how it was checked is in its merge commit
 (`git log --grep "Step 7c"`).
 
-**Status:** batches 1 to 11 done, `v1.1` ready to tag: the Mac app and the web version. Next,
+**Status:** batches 1 to 11 done, `v1.1` released: the Mac app and the web version. Next,
 batch 12 (Explained), once the owner has used v1.1 and re-read its outline with Claude. The
 design is locked from step 53 on (owner, 2026-12-12): no later step changes a part's shape,
 size or place ([design-lock.md](features/design-lock.md)).
