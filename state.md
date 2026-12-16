@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-15 (step 78 done)
+Updated: 2026-12-15 (step 78c done)
 
 Last workflow retro: 2026-12-14.
 
@@ -27,8 +27,8 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Batch 11, the web version: 75a to 76f, 77a, 77b and 78 done; next 78c (the web's cutaway),
-  then 78b. 77a to 78 unchecked in Safari and on an iPhone (web-viewer.md, Known limits).
+- Batch 11, the web version: 75a to 76f, 77a, 77b, 78 and 78c done; next 78b (Moments). 77a
+  to 78c unchecked in Safari and on an iPhone (web-viewer.md, Known limits).
 
 ## Decisions that steer future work
 
