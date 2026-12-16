@@ -229,7 +229,7 @@ class Core {
                  inUse: fields.inUse ? fields.inUse.split(', ') : [] };
     }
     // The Settings drawer's words, Mechanism's (`Setting`): { settings: [{ name, title,
-    // alternative, action, note, choices }], alternativesNote, anchorRangeNote }, in the Mac
+    // alternative, action, note, choices }], anchorRangeNote }, in the Mac
     // panel's order. Read once and kept: they never change.
     settingWords() {
         if (this.#settingWords) return this.#settingWords;

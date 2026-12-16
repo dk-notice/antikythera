@@ -12,7 +12,8 @@ A card for each dial, front and back, plus General help. Picking a card:
 - **shows a short paragraph** on what the dial is and how it was read, then the dial's live
   reading, which follows the date as it moves. With the 354-day ring switched on
   ([lunar-ring.md](lunar-ring.md)), the Calendar card adds a short note on that ring under its
-  paragraph, which describes the 365-day one.
+  paragraph, which describes the 365-day one; with the Dragon Hand switched off, the Moon card
+  says so under its paragraph, which describes the hand.
 
 The cards: Calendar ring, Zodiac, Sun and Date pointer, Moon, Planets (hypothetical) and
 Parapegma on the front; Metonic, Saros, Games, Callippic (hypothetical) and Exeligmos dials on

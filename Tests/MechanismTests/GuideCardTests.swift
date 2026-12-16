@@ -84,6 +84,16 @@ import Testing
         #expect(GuideCard.allCases.filter { $0 != .calendar }.allSatisfy { $0.note(options: lunar) == nil })
     }
 
+    /// The Moon card's fixed text describes the Dragon Hand; with the hand switched off a note
+    /// says so, and only the Moon card gets it.
+    @Test func moonCardNotesTheDragonHandOff() {
+        let noHand = ReconstructionOptions(dragonHand: false)
+        let note = GuideCard.moon.note(options: noHand)
+        #expect(note?.contains("Dragon Hand is switched off") == true)
+        #expect(GuideCard.moon.note(options: .standard) == nil)
+        #expect(GuideCard.allCases.filter { $0 != .moon }.allSatisfy { $0.note(options: noHand) == nil })
+    }
+
     /// The cards' own readings, from the same numbers as the readout on 2026 Dec 15: egyptian date
     /// Pachon 2, moon 232.7807°, mercury 248.7231°, saturn 338.1384°, callippic period 2,
     /// exeligmos sector 1, add 0 hours.

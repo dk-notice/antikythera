@@ -3,8 +3,8 @@ import Mechanism
 /// Guide mode's spotlight (step 80a): one card's parts drawn in their own colors, every other part
 /// dimmed, so the dial stands out while the machine round it still shows where it sits. A view
 /// setting, like the evidence view, applied after it: it moves nothing and hides nothing.
-/// Dimmed parts are dark but solid, so they still cover what is behind them; drawing them
-/// see-through is step 82's. Which parts a card lights is `GuideCard.spotlit`, kept by
+/// Dimmed parts are dark but solid, so they still cover what is behind them (see-through parts
+/// were turned down, owner, 2026-12-16). Which parts a card lights is `GuideCard.spotlit`, kept by
 /// `MechanismScene.spotlit` while the card and options stay the same.
 ///
 /// A dial is engraved lines on a plate, so the plate stays lit with it, and a marking that isn't

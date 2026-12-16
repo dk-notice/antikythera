@@ -18,7 +18,7 @@ import Testing
     }
 
     @Test func everyFieldHoldsNoTabOrNewline() throws {
-        Self.expectFields(ShownSettings.words, ["setting": 6, "choice": 3, "alternativesNote": 2, "anchorRangeNote": 2], "settings' words")
+        Self.expectFields(ShownSettings.words, ["setting": 6, "choice": 3, "anchorRangeNote": 2], "settings' words")
         let options = [ReconstructionOptions.standard, ReconstructionOptions(dragonHand: false)]
         for option in options {
             Self.expectFields(ShownView.words(options: option), ["plate": 3, "look": 3, "legend": 4, "train": 3, "order": 2, "layers": 4], "views' words")

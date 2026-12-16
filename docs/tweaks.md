@@ -29,16 +29,6 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
   of history ("in the project this workflow came from…", "cost 57% less…"). The block is
   shared, so `scripts/check-docs.py` refuses an edit here: the fix goes to the template, with
   the owner's OK, and comes back with `/update-from-template`.
-- **`Setting.alternativesNote` no longer shown** (step 79d review, 2026-12-15): since the Mac's
-  Settings drawer took the web's order, neither app shows the line once under "Alternative
-  reconstructions"; WebCore's `ShownSettings` still hands it out. Remove both (and run
-  `Web/core/check.sh`).
-- **The Moon card describes the Dragon Hand when it is switched off** (2026-12-16, step 80b's
-  fact-check): its paragraph names the hand whatever the Dragon Hand setting; a note for "Dragon
-  Hand off" in `GuideCard.note`, as the 354-day ring has, or a line saying it can be switched off.
 - **Fragment D's letters fade on the Planets card** (2026-12-15, the guide spotlight fix): the
   card lights the D-plate, so its letters fade into it by the rule for markings; the owner hasn't
   said whether they should stay lit instead (one line in `GuideCard.lit`).
-- **`Spotlight.swift`'s comment names step 82** (2026-12-16, the plan review): its doc comment
-  says see-through is step 82's; that step was dropped (owner, 2026-12-16). Reword it as the
-  feature pages were.

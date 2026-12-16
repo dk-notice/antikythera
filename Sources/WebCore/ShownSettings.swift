@@ -98,7 +98,6 @@ struct ShownSettings {
                           setting.action ?? "", setting.note].joined(separator: "\t"))
             lines += setting.choices.map { "choice\t\(setting.rawValue)\t\($0)" }
         }
-        lines.append("alternativesNote\t\(Setting.alternativesNote)")
         lines.append("anchorRangeNote\t\(Setting.anchorRangeNote)")
         return lines.joined(separator: "\n")
     }
