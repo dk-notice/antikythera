@@ -141,6 +141,10 @@ permission; computer use is the last resort.
    itself, serve `Web/` on loopback and open it in the desktop app's built-in browser
    ([web-viewer.md](features/web-viewer.md#how-to-use-it)).
 
+A step that changes what a user sees or does is checked in both the Mac app and the web
+page (`CLAUDE.md`, "Two tracks"), and names in its report what was checked where; Safari and a
+phone are left to the owner, as the built-in browser is Chrome.
+
 What Claude can't check: how the controls feel (dragging the crank knob, orbiting, panning), and whether the
 look is right to the eye. List those for the owner to try by hand.
 

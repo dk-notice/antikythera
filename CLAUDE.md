@@ -280,6 +280,11 @@ packages, so there is nothing for a dependency audit.
 
 ## Steps in this project
 
+- **Two tracks, the Mac app and the web version** (owner, 2026-12-10; written here at step 79):
+  a step that changes what a user sees or does is done when it works in both, checked in both
+  (`docs/howto.md`, "Checking it works"), unless its plan says it is for one only. Every merge
+  builds and tests both: `scripts/test.sh` on the Mac, and the web's checks that the change
+  touches (`docs/howto.md`, "Project additions"); the Linux CI runs the portable side again.
 - Before asking "Wrap up this session?", say whether what the step found changes any later step
   (its order, size or need). If it does, propose the change to `docs/plan.md` first.
 - When `/next-step` finds that the plan's next item is a light session, start `/light-step`

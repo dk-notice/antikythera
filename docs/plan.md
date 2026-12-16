@@ -137,9 +137,11 @@ which 76e built and 77a, 77b, 78, 78c and 78b fill, so no step writes throwaway 
 - **79 — Batch-end checks and v1.1:** the two tracks written into `CLAUDE.md`'s project
   sections and `docs/howto.md` (not into `/next-step`, which comes from the template). The outside
   review of Scene, WebCore and `Web/`, put off at 75a (owner, 2026-12-14), offered again here.
-  The owner decides, after using the web version, which of its choices the Mac takes up: the
-  re-anchored first open, the default framing, the layout, Explode's and the cutaway's camera turns, the eased
-  camera moves and the Moments (78b).
+  Decided (owner, 2026-12-15), after using the web version: the Mac takes up the Moments, the
+  camera behavior and the web's layout (steps 79b and 79c, in batch 12), and keeps opening
+  Faithful; the web keeps its re-anchored first open. The two bugs in the batch's own web
+  viewer are fixed before the tag (recommended, owner OK'd, 2026-12-15); no outside review
+  (recommended, owner OK'd, 2026-12-15).
 
 ## Later batches
 
@@ -149,6 +151,14 @@ Right after the web version, so the public site explains its dials from early on
 2026-12-10). Its proposal also asks (recommended, owner OK'd, 2026-12-12) about two parked
 ideas: screen callouts, and reading a cover on its own (`docs/ideas.md`).
 
+- **79b — Moments and the camera on the Mac** (owner, 2026-12-15): the web's Moments (78b) in
+  the Mac's window, from the same `NotableMoment`, with a command for the control channel; the
+  web's default three-quarter framing, eased camera moves, and Explode's and the cutaway's
+  camera turns. Estimated one session.
+- **79c — The web's layout on the Mac** (owner, 2026-12-15): the Mac's window takes up the web
+  interface's layout and words (the floating panels, Views and Settings drawers, the time bar,
+  the readings card) in SwiftUI, every control still a `ControlCommand`. Probably more than
+  one session; its proposal splits it.
 - **80 — Guide mode:** a spotlight and cards (owner, 2026-12-08, replacing "each dial region
   tinted its own color").
   - A side panel lists one card per dial, front (calendar ring, zodiac, Sun and Date pointer,

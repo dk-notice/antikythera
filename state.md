@@ -55,7 +55,8 @@ Only what a step in any area must respect, one line each, with who decided and w
   [window-and-commands.md](docs/features/window-and-commands.md#pure-2021-and-the-alternatives)
   (`ReconstructionOptionsTests`). So the Dragon Hand is fitted by default, labeled hypothetical,
   and exact planet calibration is an idealization among the alternatives.
-  Except the web's first open: re-anchored (2026-12-15, `docs/plan.md`).
+  Except the web's first open: re-anchored (2026-12-15, `docs/plan.md`); the Mac keeps opening
+  Faithful (owner, 2026-12-15).
 - Reference set (owner, 2026-12-10; seven ranks since 2026-12-11, recommended, owner OK'd, as
   a side session reported it): a part's shape, size or place comes from F2021 and its
   supplement in words and numbers; else the modern papers 2021 relies on for it, Wright's 2005
