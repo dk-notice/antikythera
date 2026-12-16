@@ -8,7 +8,7 @@ enum AboutPanel {
     /// The version the panel and `--version` show. `scripts/make-app.sh` reads it from this line
     /// into the app's Info.plist, and `scripts/make-release.sh` refuses a tag that doesn't match
     /// it, so it is written in one place only.
-    nonisolated static let version = "1.0.1"
+    nonisolated static let version = "1.1"
 
     /// The credits and the license line are Mechanism's (`Credits`), shared with the web's About.
     nonisolated static var creditsMarkdown: String { Credits.markdown }

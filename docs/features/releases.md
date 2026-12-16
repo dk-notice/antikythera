@@ -9,7 +9,7 @@ second script puts the zip on GitHub as a draft release.
 
 ![The app icon](app-icon.png)
 
-(A 256-pixel copy of the icon, last made before v0.6: `scripts/make-app.sh` makes the real icon
+(A 256-pixel copy of the icon: `scripts/make-app.sh` makes the real icon
 afresh at every run, in `build/icon/`, so a change to the front view needs this copy made again
 from it: `sips -z 256 256 build/icon/icon.png --out docs/features/app-icon.png`.)
 
@@ -113,7 +113,7 @@ Once per Mac, it needs:
 - Not tested by a script: opening the download on a Mac that never built it (done by hand on an M1
   with macOS 15 for v0.8, 2026-12-13, and v1.0, 2026-12-14, and again for each release); the quarantine check
   stands in between.
-- The icon looks right in the Dock and Finder (the owner, 2026-12-15).
+- Not covered by a test: how the icon looks in the Dock and Finder (checked by hand).
 
 ## Decisions
 
@@ -131,8 +131,7 @@ Once per Mac, it needs:
   `publish-release.sh` copies that section into the notes; text in the script itself would repeat
   in every release (step 14).
 - v0.7 is published as a GitHub pre-release (`gh release edit v0.7 --draft=false --prerelease`),
-  for testers with M1 and M2 Macs before v1.0; the README's "latest release" link still opens
-  v0.6 until a full release follows (recommended, owner OK'd, 2026-12-13). v0.7.1, the first
+  for testers with M1 and M2 Macs before v1.0 (recommended, owner OK'd, 2026-12-13). v0.7.1, the first
   built for macOS 15, is a pre-release too, for an M1 on macOS 15 (owner, 2026-12-13); so is
   v0.8, which the README's Download section links to directly, since "latest" skips
   pre-releases (recommended, owner OK'd, 2026-12-13). Since v1.0 (2026-12-14), the first full

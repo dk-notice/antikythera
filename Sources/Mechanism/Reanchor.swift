@@ -71,6 +71,15 @@ public struct Reanchor: Sendable, Equatable {
     /// Days the Dragon Hand is taken ahead.
     public let nodeShift: Fraction
 
+    /// The years an anchor may fall in: where ModernSky's formulas hold. Standish's planets are
+    /// fitted for 3000 BC to AD 3000 (`PlanetOrbits`); far outside it Mars's eccentricity passes 1
+    /// and its place comes back as NaN (fresh-eyes review, step 14). Here, not in each app's
+    /// `Anchoring`, so the Mac and the web refuse the same dates (fresh-eyes review, step 79).
+    public static let years = -2999...3000
+
+    /// Why a date outside `years` can't be an anchor, in both apps' words.
+    public static let yearsRefusal = "anchor needs a date from 3000 BC to AD 3000, where the modern sky's formulas hold"
+
     public init(at moment: Moment, sky: Sky) {
         self.moment = moment
         self.sky = sky

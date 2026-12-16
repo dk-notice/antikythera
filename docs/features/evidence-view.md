@@ -192,7 +192,7 @@ are "Saros fiducial marks, reconstructed" [J2020 §2] (step 37).
   with the restored letters too, each inscription's placement and clearance tests,
   `LetteringFontTests`, `CutawayTests`, `ExplodedViewTests`; the switches in
   `ControlChannelTests`, `LaunchOptionsTests` and `SavedSettingsTests`; `ReferenceImageTests`
-  (the plain look unchanged).
+  (its stored pictures use the Bronze look, lightly toned).
 
 ## Known limits
 
@@ -226,8 +226,7 @@ are "Saros fiducial marks, reconstructed" [J2020 §2] (step 37).
   hypothetical parts hidden the rod goes, and q1 and the sphere are left held by nothing; under
   Carman & Di Cocco's gearing their gears go too, and nothing drawn turns q1. The Moon pointer and the phase sphere are classed reconstructed: the pointer's part
   of the cylinder is missing [F2021-SI p.9] and the sphere has fallen out [W2006 p.327].
-- Not verified by a test: the View menu's and the panel's items (looked at in the window at
-  step 55).
+- Not verified by a test: the View menu's and the panel's items (checked by hand).
 - No part's class is checked against the fragments themselves: the classes come from the
   sources cited in `Evidence`, not from the CT scans.
 
@@ -247,8 +246,10 @@ are "Saros fiducial marks, reconstructed" [J2020 §2] (step 37).
   indicated", stay hypothetical. The Strap, the Circular Plate and the Date tube are
   reconstructed, not hypothetical [F2021-SI §5.2], so hiding the hypothetical parts doesn't leave
   the Date ring floating with nothing holding it.
-- **The plain look is unchanged** (step 11): every part keeps its Part 1 material, and only
-  By Evidence uses the classes, so no stored reference image changed. Two exceptions since step 45,
+- **The plain look (Mark Hypothetical, the default until 2026-12-14) keeps each part's own
+  material** (step 11), and only By Evidence uses the classes. Exceptions: since 2026-12-15 a
+  hypothetical part in a color of its own (the stones, the golden sphere, the cedar knob) is drawn
+  pale, and since step 45,
   which bronze never being hypothetical and pale never surviving force
   (`EvidenceViewTests/paleMeansHypotheticalAndBronzeMeansNot`): the fixed tube is bronze, and
   arbor p and the Callippic dial's arbor are pale.

@@ -81,6 +81,8 @@ jobs:
         run: node Web/check-kept-settings.mjs
       - name: Assemble the site
         run: Web/assemble-site.sh _site
+      - name: Check the site's scripts parse and find their modules
+        run: node Web/check-site.mjs _site
       # On every push, so a branch's run tries the upload too; only main deploys it.
       - name: Hand the site to the deploy job
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0

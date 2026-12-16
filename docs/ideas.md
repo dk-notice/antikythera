@@ -176,6 +176,19 @@ Debugging and picture tools parked when the design was locked (owner, 2026-12-12
   `CalendarRing`. Today they agree (the sky and dial tests); a change in one place could let the
   planets or the ring drift from the Date pointer with only `FrontDialTests` comparing them.
   To do: one `meanSunLongitude(at:)` and one shift, used everywhere.
+- **The web's settings turned back into commands by hand** (fresh-eyes review, step 79):
+  `Web/index.html`'s `SETTING_COMMANDS` maps each setting's choice number to its command word,
+  and the folded section matches the English `alternativeInUse` text ("re-anchored", "exact
+  calibration"); Copy Link uses the same table. Reordering a `Setting`'s choices, adding one,
+  or rewording would send the wrong command or none, with no test reading the page. To do:
+  `ShownSettings.words` sends each choice's command word and stable names for the alternatives
+  in use, and the table goes.
+- **The board count, 4, kept in five places** (fresh-eyes review, step 79): `Finish.maxBoards`,
+  `MeshShading.h`'s and `mesh.wgsl`'s arrays, `FrameRenderer`'s copy and `renderer.js`'s
+  offsets. `CoreLayoutTests` and `UniformLayoutTests` hold the stride and offsets but not the
+  arrays' length, so a fifth board would overrun them (the web drawing the grain wrong, the Mac
+  writing past its tuple). To do: one `#define` beside `LIGHT_COUNT`, and `UniformLayoutTests`
+  holding it to `Finish.maxBoards` and the WGSL array.
 
 ## Not taken
 
@@ -184,6 +197,9 @@ so they aren't raised again without a new reason.
 
 - **Freeth's four-gear moon phase as a setting:** same output as the two-gear one (owner, 2026-12-06).
 - **Uneven tooth dividing:** no paper gives it tooth by tooth (owner, 2026-12-06).
+- **The web's speed stops from `core.speeds()`** (fresh-eyes review, step 79): `Web/core/check.mjs`,
+  run by the CI, expects `Run.presets` exactly, so a change to them fails there before the
+  page's copy can drift; the page's short names and the dropped 1-hour stop are its own.
 - **One moment-rounding grid shared by runs, the crank and movie frames:** overflow no longer needs it (fresh-eyes review, step 14).
 - **`SavedSettingsTests` comparing the whole options value:** the compiler already forces new commands into `remember` (fresh-eyes review, step 14).
 - **The lower rail and fittings placed from the lower Parapegma Plate's edge:** mirroring is exact, `CaseTests` checks it (fresh-eyes review, step 24).

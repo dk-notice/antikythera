@@ -33,7 +33,7 @@ they are:
 | Side, the epoch, used bronze, quarter cut facing 45° | on | 0.19 | 0.10% | 0.4% |
 | The same quarter cut, with FXAA | on | 0.22 | 0.16% | 0.5% |
 
-(Measured 2026-12-15, step 78c.) The four before the cuts are the stored reference pictures' dates and options (`ReferenceImageTests`). The
+(Measured 2026-12-15, step 78c.) The four rows from "92 days after the epoch" to "the Dragon Hand's case" use the stored reference pictures' dates and options (`ReferenceImageTests`); the first eight use the epoch and 2026-12-14, and the cuts the epoch in used bronze. The
 pixels that differ lie on edges: thin lines, letters and the rims of rings. The Mac's `--render`
 averages 8 slightly shifted passes, and the web draws one, as the Mac's window does.
 

@@ -5,15 +5,15 @@ import ModernSky
 /// architecture allows no shared copy (Mechanism never imports ModernSky, ModernSky imports no
 /// module, and the App can't import WebCore), so the two are held equal by the stored readouts:
 /// `Web/core/readouts.txt`'s re-anchored cases come from the App's and are checked against this
-/// one in WebAssembly (`Web/core/check.mjs`). A change to either is made to both.
+/// one in WebAssembly (`Web/core/check.mjs`). A change to either is made to both. The years an
+/// anchor may fall in, and the refusal's words, are Mechanism's (`Reanchor.years`), shared.
 enum Anchoring {
-    /// The years an anchor may fall in: where ModernSky's formulas hold (the App's `Anchoring.years`).
-    static let years = -2999...3000
+    /// The years an anchor may fall in (`Reanchor.years`, shared with the App).
+    static let years = Reanchor.years
 
     /// Why a date can't be an anchor, or nil if it can, worded as the App's.
     static func refusal(for date: CalendarDate) -> Refusal? {
-        years.contains(date.year) ? nil
-            : Refusal("anchor needs a date from 3000 BC to AD 3000, where the modern sky's formulas hold")
+        years.contains(date.year) ? nil : Refusal(Reanchor.yearsRefusal)
     }
 
     static func reanchor(at moment: Moment) -> Reanchor {

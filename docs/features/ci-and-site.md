@@ -20,6 +20,7 @@ The Mac side has no CI: `scripts/test.sh` on a Mac gates every merge into `main`
   ```
   Web/core/build.sh
   Web/assemble-site.sh build/site
+  node Web/check-site.mjs build/site
   python3 -m http.server 8766 --bind 127.0.0.1 --directory build/site
   ```
 
@@ -33,7 +34,7 @@ The Mac side has no CI: `scripts/test.sh` on a Mac gates every merge into `main`
 |---|---|---|
 | `portable-tests` | `swift test` on Mechanism, ModernSky, Geometry, Scene, WebCore and `ArchitectureTests`, optimized with `assert` kept, as `scripts/test.sh` builds them | every push and pull request |
 | `checks` | `scripts/check-docs.py`; `scripts/check-tests.py` against the push's previous commit (where the branch left `main` for a new branch or a pull request) | every push and pull request |
-| `web` | `Web/core/build.sh`, `node Web/core/check.mjs`, `node Web/check-kept-settings.mjs`, `Web/assemble-site.sh` | every push and pull request |
+| `web` | `Web/core/build.sh`, `node Web/core/check.mjs`, `node Web/check-kept-settings.mjs`, `Web/assemble-site.sh`, `node Web/check-site.mjs` | every push and pull request |
 | `deploy` | GitHub's `deploy-pages` with the assembled site | a push to `main`, once the other three passed |
 
 - **Linux builds the package without the Mac's parts.** `Package.swift` adds Renderer, the App
@@ -46,9 +47,12 @@ The Mac side has no CI: `scripts/test.sh` on a Mac gates every merge into `main`
 - **The toolchain is the Mac's.** Apple's official image `swift:6.4.2-noble` and swift.org's
   Swift SDK for WebAssembly, checked by the same checksum as on the Mac
   ([howto.md](../howto.md#webassembly-toolchain)). Node 24 comes from GitHub's `setup-node`: Ubuntu's own (18) reads `core.js` as CommonJS.
-- **The site** is `Web/index.html`, `Web/core/` (`core.js`, `wasi.js`, `core.wasm`) and
+- **The site** is `Web/index.html` and every module beside it (`kept-settings.js`, `bench.js`), `Web/core/` (`core.js`, `wasi.js`, `core.wasm`) and
   `Web/renderer/`'s scripts and shaders, with the studio image copied in place of its link to
-  `Sources/Renderer/Resources/`. The checks and probe pages stay out.
+  `Sources/Renderer/Resources/`. The checks and probe pages stay out. Before it is handed on,
+  `Web/check-site.mjs` checks that every script in it, the page's own included, parses, and
+  that every module they import is there; nothing compiles the shaders, which only a browser
+  can (`Web/renderer/check.py`, by hand).
 - **Analytics.** The published page counts visits with GoatCounter (dashboard:
   dk-notice.goatcounter.com). Two script tags at the top of `Web/index.html`: a setting that
   names each visit's page by `location.pathname` alone, so a shared link's settings

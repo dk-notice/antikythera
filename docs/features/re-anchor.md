@@ -122,7 +122,7 @@ default (Pure 2021).
   windows (Saturn worst); its synodic angles and geocentric longitudes within 0.4° at the epoch.
   So anchored at the epoch itself, the planets' markers move by under 0.4°, set to ModernSky's
   places rather than JPL's; nothing else moves.
-- **Anchor dates.** Only 3000 BC to AD 3000 (`Anchoring.years`), where Standish's elements hold;
+- **Anchor dates.** Only 3000 BC to AD 3000 (Mechanism's `Reanchor.years`, shared by both apps), where Standish's elements hold;
   anything else is refused by `--anchor` and the `anchor` command. While the date shown is
   outside, the Settings panel (and the web's drawer) grays out the Time choice (when faithful)
   or Re-anchor to Date Shown (when re-anchored), with a note.
@@ -165,6 +165,6 @@ default (Pure 2021).
   shifts in days, the Date pointer and ring by whole holes (`dateHoles`), the planets by their
   places (`Planet.Calibration`), handed over by the App's `Anchoring`
   (`AppReadoutTests/anchoringCarriesEachOfModernSkysNumbersToItsField`); an anchor only from 3000 BC
-  to AD 3000 (`Anchoring.years`, refused by the option and the command); `ModernSky` holds the
+  to AD 3000 (`Reanchor.years`, refused by the option and the command); `ModernSky` holds the
   modern formulas and only the App and WebCore import it (`ArchitectureTests`). A change to a train or a
   starting reading must keep `ReanchorTests` and the two-sided `ReanchorSkyTests` passing.

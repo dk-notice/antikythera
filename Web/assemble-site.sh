@@ -1,7 +1,8 @@
 #!/bin/bash
 # Assembles the published web viewer (step 76b) into a folder: the page, the core and the
 # renderer, with the studio image copied in place of its link, and none of the checks or probe
-# pages. The CI runs it after Web/core/build.sh and publishes the folder to GitHub Pages; run it
+# pages: every top-level `.js` beside the page is published, so checks are `.mjs` and probes go
+# in a folder of their own. The CI runs it after Web/core/build.sh and publishes the folder to GitHub Pages; run it
 # by hand to look at exactly what will be published.
 #
 #   Web/assemble-site.sh <folder>       e.g. Web/assemble-site.sh build/site
@@ -23,7 +24,8 @@ fi
 rm -rf "$OUT"
 mkdir -p "$OUT/core" "$OUT/renderer"
 touch "$OUT/$MARKER"
-cp index.html bench.js kept-settings.js "$OUT/"
+# Every module beside the page: a new one is published without a change here.
+cp index.html ./*.js "$OUT/"
 cp core/core.js core/wasi.js core/core.wasm "$OUT/core/"
 cp renderer/*.js renderer/*.wgsl "$OUT/renderer/"
 # -L: the image itself, not the link to Sources/Renderer/Resources/.

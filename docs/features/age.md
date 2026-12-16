@@ -49,8 +49,8 @@ record names it.
     color is drawn 35 to 75 % of the way back to the Lightly Toned bronze, and a little smoother; its
     unevenness fades to the middle, 55 %, where it is under a few pixels. A curved surface
     fades from rubbed to toned as its normal turns from across the axis to along it (between
-    35 % and 65 % along, a smoothstep); a hard switch at 50 % drew a sharp, wavy edge across the
-    crank's fluted bronze knob;
+    35 % and 65 % along, a smoothstep), a soft blend, as a hard edge would show on the crank's
+    fluted bronze knob;
   - darker recesses: the ambient occlusion's open share is squared (`Surface.recess`), so gaps
     between gears and the plate under them darken more than when lightly toned.
 - Drawn whether or not the finishes are on: age is the part's color, not a mark of how it was

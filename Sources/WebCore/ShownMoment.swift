@@ -75,7 +75,9 @@ struct ShownMoment {
     /// after the moment shown (`AD 2026 Dec 31`), or why there is none.
     func notables(options: ReconstructionOptions) -> String {
         NotableMoment.allCases.map { kind in
-            let day = kind.next(after: moment, options: options).map { Readings.day($0.adding(days: Fraction(kind.lead))) }
+            // The event's own day, offered only where its moment can be shown.
+            let event = kind.event(after: moment, options: options)
+            let day = event.flatMap { kind.shown(for: $0, after: moment) == nil ? nil : Readings.day($0) }
             return "\(kind.rawValue)\t\(kind.title)\t\(day ?? none(kind, options: options))"
         }.joined(separator: "\n")
     }

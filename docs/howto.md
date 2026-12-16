@@ -141,6 +141,10 @@ permission; computer use is the last resort.
    itself, serve `Web/` on loopback and open it in the desktop app's built-in browser
    ([web-viewer.md](features/web-viewer.md#how-to-use-it)).
 
+A step that changes what a user sees or does is checked in both the Mac app and the web
+page (`CLAUDE.md`, "Two tracks"), and names in its report what was checked where; Safari and a
+phone are left to the owner, as the built-in browser is Chrome.
+
 What Claude can't check: how the controls feel (dragging the crank knob, orbiting, panning), and whether the
 look is right to the eye. List those for the owner to try by hand.
 
@@ -428,8 +432,7 @@ Nothing is removed without the owner's OK.
 
 - **Is the part done?** (the shared procedure above), for this project: also run `--readout`
   and `--render` (front, back, `--plates none`) at both ends of the stated date range and look at
-  the pictures, and write a short `--video`. No part has an open "done when" list now; Part 1's
-  was met at `v0.1` and is in git history.
+  the pictures, and write a short `--video`.
 - **Accuracy rescored:** each of the four scores in [accuracy.md](accuracy.md) re-estimated
   from what the batch changed, its "On" and "Short of 100" lines rewritten to match, and a row
   added to its history.
@@ -457,6 +460,13 @@ After changing `Web/kept-settings.js`, run `node Web/check-kept-settings.mjs` an
 result (`same` for each check); the Linux CI runs it on every push. A new setting in the
 Settings drawer also gets its link name in that file's `SETTINGS`
 ([web-viewer.md](features/web-viewer.md#decisions)).
+
+### Checking the assembled site
+
+After changing a script in `Web/`, `Web/index.html` or `Web/assemble-site.sh`, run
+`Web/assemble-site.sh build/site` and then `node Web/check-site.mjs build/site`: every script,
+the page's own included, parses, and every module it imports is in the site. The Linux CI runs
+it on every push before publishing; it doesn't compile the shaders ("Checking the web renderer").
 
 ### Checking the web renderer
 

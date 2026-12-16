@@ -14,7 +14,7 @@ spokes with round holes (B and C) stand at about half past 7 and half past 10, m
 solid gears on b1's front ([front-gearing.md](front-gearing.md)); the back gearing shows below
 b1 ([back-gearing-3d.md](back-gearing-3d.md)). The Moon
 pointer, the phase sphere with its rod, and the Dragon Hand, on the central arbor and tubes,
-stay with the plates hidden; the Moon phase cylinder stays by its own entry.
+stay with the plates hidden; the Moon phase cylinder is shown by its own entry (`cylinder`), as in this render.
 (`--render main-drive-wheel.png --date -204-08-12T13:21 --view front --plates cylinder --size 1200x750 --credit off`.)*
 
 ## How to use it

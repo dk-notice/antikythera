@@ -29,7 +29,8 @@ Tests took 42.3 s: WebCoreTests 3.8 s, SceneTests 22.0 s, ModernSkyTests 0.0 s, 
 A Linux CI on GitHub (step 76b, [ci-and-site.md](features/ci-and-site.md)) runs, on every push:
 the tests of Mechanism, ModernSky, Geometry, Scene, WebCore and `ArchitectureTests`;
 `check-docs.py` and `check-tests.py`; the WebAssembly core's check (`Web/core/check.mjs`); and the
-web viewer's kept and shared settings (`Web/check-kept-settings.mjs`).
+web viewer's kept and shared settings (`Web/check-kept-settings.mjs`); and, on the assembled
+site, that every script parses and finds the modules it imports (`Web/check-site.mjs`).
 AppTests needs Metal and AppKit, so it runs only on a Mac: GitHub's Macs are slow, virtual and
 have no real GPU (owner, 2026-12-06). The gate is still a full `scripts/test.sh` pass on a Mac
 that covers each push to `main` (`docs/howto.md`, "Guards"); the CI is an independent second check.
@@ -59,14 +60,15 @@ the new one.
 
 **The WebAssembly build** is compared with the Mac by `Web/core/check.sh`, run by hand before
 merging a change to the portable modules and by the Linux CI on every push (the Mac's readouts
-stored in `Web/core/readouts.txt`, kept true by `StoredReadoutTests`): the readout on nine dates and option sets, the design
+stored in `Web/core/readouts.txt`, kept true by `StoredReadoutTests`): the readout on a set of dates and option sets, the design
 manifest, every part's box, triangles and volume recomputed in JavaScript from the exported
 arrays, the web viewer's date moves, its exploded parts, its readings, its views and the cut
 ([web-core.md](features/web-core.md)). The web viewer's controls and gestures have no
 automated check: they were tried by hand in the browser. Its kept and shared settings have one:
 `node Web/check-kept-settings.mjs` (step 77b) checks which settings a link or a browser's kept
 text gives (unknown names and odd values left out), what each command keeps (the views but
-one train), and what Copy Link writes; not what the page then does with them, which was tried by hand
+one train), what Copy Link writes, and that a link naming every plate is taken (the plates
+read from `core.js`, so a new plate is counted); not what the page then does with them, which was tried by hand
 ([web-viewer.md](features/web-viewer.md)). `scripts/test.sh` doesn't run it (it needs the
 WebAssembly toolchain), so it is run by hand.
 
@@ -115,8 +117,8 @@ doesn't cover, so a change there is checked another way.
   `LunarRingTests`, `DragonHandTests`, `FrontDialTests`); the ring marks where the motion puts
   them (`SynodicScaleTests`, `AgeOfTheMoonScaleTests`); F2014's 51 glyphs and every surviving one
   (`EclipseGlyphsTests`); the web's Moments land on the minute the dial shows their event (the
-  sphere full or new, the Games dial entering year 1), the Mars pointer turning back within days
-  of its moment, the
+  sphere full or new, the Games dial entering year 1), the Mars pointer turning back at its
+  station, a month after its moment or at once from within that month, the
   eclipses on the readings card's glyph days, none past the latest date or with the Saros
   pointer stopped (`NotableMomentTests`).
 - **Against the sky, two-sided** (the model must be wrong in its published ways, not more and not
@@ -190,7 +192,9 @@ doesn't cover, so a change there is checked another way.
   what `core.js` copies by hand: its plates' order, default plates, evidence classes, ages,
   looks, trains, cut kinds, standard options, part stride and cut word count, read from the file
   as text, and the parts' and meshes' words read back at the offsets it uses, each stamp after
-  its part, material, finish and cut pattern included (`CoreLayoutTests`).
+  its part, material, finish and cut pattern included (`CoreLayoutTests`); every line of the
+  text answers `core.js` splits on tabs and newlines has its kind's count of fields, so no
+  setting's note, label, moment or reading holds either (`TextAnswersTests`).
 - **Doesn't guard:** what crosses to JavaScript in WebAssembly, which `Web/core/check.sh` checks,
   by hand and in the Linux CI (above), including each setting word's effect and WebCore's copy of
   `Anchoring`, through the stored readouts. The Settings and Views drawers themselves have no test:
@@ -346,6 +350,7 @@ joined to the Strap; none was removed:
 Tests given a new name, old name first. `scripts/check-tests.py` reads these lines.
 
 - `everyGearIsLabelledOnEachFace` is now `everyGearIsLabeledOnEachFace`: US spelling (owner, 2026-12-10).
+- `marsTurnsBackAMonthAfterItsMoment` is now `marsTurnsBackAtItsStation`: the moment shown is the station itself within its lead (step 79).
 - `cancelledMovieLeavesNothing` is now `canceledMovieLeavesNothing`: US spelling (owner, 2026-12-10).
 - `everyListedFaceIsLabelled` is now `everyListedFaceIsLabeled`: US spelling (owner, 2026-12-10).
 - `ageIsNewUnlessChosen` is now `ageIsUsedUnlessChosen`: Used became the default age (owner, 2026-12-13).

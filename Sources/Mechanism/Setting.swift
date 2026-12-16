@@ -117,6 +117,6 @@ public enum Setting: String, CaseIterable, Sendable {
     /// The line under "Alternative reconstructions".
     public static let alternativesNote = "The settings above are the 2021 model (Freeth et al. 2021). These are other reconstructions, corrections and idealizations, each departing from it."
 
-    /// Shown under Time while the date shown can't be an anchor (the apps' `Anchoring.years`).
+    /// Shown under Time while the date shown can't be an anchor (`Reanchor.years`).
     public static let anchorRangeNote = "Re-anchoring needs a date shown from 3000 BC to AD 3000, where the modern sky's formulas hold."
 }

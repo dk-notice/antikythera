@@ -109,7 +109,7 @@ import Testing
         #expect(shown.moment == NotableMoment.lunarEclipse.next(after: start))
         #expect(shown.notables(options: .standard).split(separator: "\n").count == NotableMoment.allCases.count)
         let marsLine = ShownMoment(start).notables(options: .standard).split(separator: "\n").first { $0.hasPrefix("mars-retrograde\t") }
-        let mars = try #require(NotableMoment.marsRetrograde.next(after: start)).adding(days: Fraction(30))
+        let mars = try #require(NotableMoment.marsRetrograde.event(after: start))
         #expect(marsLine == "mars-retrograde\tMars turns retrograde\t\(Readings.day(mars))")
         let before = shown.moment
         #expect(throws: Refusal.self) { try shown.notable("sirius", options: .standard) }

@@ -123,3 +123,4 @@ reconstructions are not wanted, as they would add parts or markings to the locke
 | 2026-12-13 | 64 | 95 | 76 | 41 | 50 | Batches 7 and 8's end: views, exports, materials and light changed, no part's shape, size or place, and no motion, so no score moved |
 | 2026-12-14 | 67 | 95 | 76 | 41 | 50 | Batch 9's end (v1.0): rules, tests and docs changed, no part and no motion, so no score moved |
 | 2026-12-14 | 74 | 95 | 76 | 41 | 50 | Batch 10's end (v1.0.1): the code moved into portable modules, the labels' font and four drawn letters changed, no part's shape, size or place and no motion, so no score moved |
+| 2026-12-15 | 79 | 95 | 76 | 41 | 50 | Batch 11's end (v1.1): the web version, the Bronze look by default and the cylinder's own plates entry; no part's shape, size or place and no motion, so no score moved |

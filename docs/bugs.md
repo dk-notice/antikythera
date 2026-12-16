@@ -9,15 +9,6 @@ bugs: they are under "Known limits" on the feature's page in
 [features/](features/).
 <!-- template:end intro -->
 
-- **The web readings card's "Next eclipse" skips a glyph in the current cell** (2026-12-15, seen in
-  the web viewer while building step 78b; reproduced): on AD 2026 Dec 16, re-anchored, the Saros
-  pointer is in cell 161, whose lunar glyph's full moon is Dec 24, yet the card says "Solar, AD
-  2027 Jun 4" while Moments says the next lunar eclipse is Dec 24. Cause: `Readings` takes
-  `EclipseGlyphs.next(after:)`, the first glyph in a later cell, so a glyph the pointer already
-  stands in is passed over even before its day. The Mac's readout has no such fault: it names
-  the current cell's glyph on a line of its own (`saros glyph:`). A fix touches `Readings` and
-  `ReadingsTests` only.
-
 - **A GPU error once failed two rendering tests** (2026-12-07, `scripts/test.sh` on `main` after
   step 7a's merge, run while another program was building): `ReferenceImageTests` (front-quarter-year)
   and `ControlChannelTests/refusesWhatItCantRunAndKeepsListening` threw "The GPU couldn't finish
@@ -42,10 +33,3 @@ bugs: they are under "Known limits" on the feature's page in
   record with them; it changes the date format the command line, the control channel and the web
   version's links share. Left for a step of its own (recommended, owner OK'd, 2026-12-14: only a
   reset within half a second of a spiral's end shows it).
-- **With a drawer open, the web viewer's bottom-left controls overlap the time bar** (2026-12-15,
-  seen in Chrome at 1400 × 860 while checking step 78): the open drawer moves the time bar's
-  center left (`body.drawer-open #timebar`), but the side groups step up above the bar only
-  below 1440 px wide (1240 before step 78b's Moments widened the bar), so from there to about
-  1800 px the Explode button sits under Live. Not caused
-  by step 78; reproduced by opening Views at that width. First guess: the step-up media query
-  needs the drawer's 352 px counted, e.g. a `drawer-open` rule that steps them up too.

@@ -7,8 +7,8 @@ the date and b1's angle in the bottom left corner. Drag to orbit, shift-drag or 
 scroll or pinch to zoom. A
 control bar along the bottom picks the face or the Side, moves the date, turns the crank
 ([crank.md](crank.md)) and runs the mechanism on by itself, and its Settings
-button opens a panel down the window's right side, in two tabs: View (the colors and hiding the hypothetical parts, the plates,
-the one train shown, the labels, the lettering, the light: ambient occlusion, shadows, finishes
+button opens a panel down the window's right side, in two tabs: View (the evidence look and hiding the hypothetical parts, the plates,
+the one train shown, the part stamps, the lettering, the light: ambient occlusion, shadows, finishes
 and age, and the ways of looking inside) and Mechanism (every reconstruction
 option). The View menu has the same view settings, and the Mechanism menu the date and the
 machine's own actions (below). What is chosen there, but for one train, the exploded
@@ -90,7 +90,7 @@ there. Far past the latest year the gear trains' 128-bit arithmetic would overfl
 
 ### The Settings panel
 
-Two tabs (step 55). **View**: the colors, the plates, the one train shown, the labels, the
+Two tabs (step 55). **View**: the evidence look, the plates, the one train shown, the part stamps, the
 lettering, the light, the exploded view and the cutaway, in the View menu's order. **Mechanism**: one group
 for each reconstruction option. Each group has a line saying what it is and where it comes from;
 every control runs the command beside it. Both tabs end with Restore Defaults. In the Mechanism
@@ -152,7 +152,7 @@ one, and it comes from Freeth 2014 [F2014], the same lead author.
 
 ### Saved settings
 
-Each reconstruction option, the colors and hiding the hypothetical parts, the labels, the lettering, the ambient occlusion, the shadows, the finishes, the age and the plates are kept for the next
+Each reconstruction option, the evidence look and hiding the hypothetical parts, the part stamps, the lettering, the ambient occlusion, the shadows, the finishes, the age and the plates are kept for the next
 launch, however it was changed (the panel, the menus or the control
 channel). The window opens with them; an option given on the command line replaces its saved
 value for that launch only, and isn't saved:
@@ -262,9 +262,10 @@ and orbits about the point panned to.
   of the pixel the parts cover. Stills and movies average several such pictures, the window and
   `capture` draw one, and no part reflects another ([lighting.md](lighting.md)). Lepine's ray
   tracing and depth of field were left out.
-- **Materials:** a lightly toned bronze, pins of iron, hypothetical parts in pale bronze, each
-  material's color and roughness on [materials.md](materials.md); the date label's last line says
-  what the pale and gray parts are.
+- **Materials:** by default the Bronze look and the age Used: every part in bronze, pins of iron,
+  wood and stones in their own colors; Mark Hypothetical and By Evidence recolor by class. Each
+  material's color and roughness are on [materials.md](materials.md); the label's last line says
+  what the colors mean (in Bronze, "Hypothetical parts shown in bronze").
 - **Control channel** (`ControlChannel`): a Unix-domain socket, `antikythera.sock` in macOS's
   temporary folder for the user (`getconf DARWIN_USER_TEMP_DIR`, under `/var/folders/`, which
   no other user can open; not the shared `/tmp`), or the path after `--control`. One connection per command: a line in, a reply out. A
@@ -359,7 +360,7 @@ and orbits about the point panned to.
   `--no-bar` at launch; the Settings button stays on the bar, and with the bar hidden the panel
   is reached by View → Show Settings or ⌃⌘I, the shortcut Foldscape uses (owner, 2026-12-07).
 - **Two menus and two tabs** (owner, 2026-12-10; step 55): the View menu holds how the machine is
-  seen, in groups (faces; colors and hypothetical parts; what is drawn; the ways inside; the
+  seen, in groups (faces; evidence and hypothetical parts; what is drawn; the ways inside; the
   window's panel and bar), and a Mechanism menu the actions on the machine (the date, running,
   the hand resets). The Settings panel splits the same way, View and Mechanism, the reconstruction
   options unchanged. The Mechanism menu gives the steps and Run no keys, so the date field keeps
