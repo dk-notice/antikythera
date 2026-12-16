@@ -273,7 +273,8 @@ core.readout('2026-12-14'); // still alive after them
 
 // 6. The Views drawer's choices (`ShownView`), as ShownViewTests check them in Swift: one train
 // draws fewer parts, all of them among the whole machine's; the stamps follow their parts; By
-// Evidence recolors; hidden, no hypothetical part is left; the nodes' train needs the Dragon Hand.
+// Evidence recolors; hidden, no hypothetical part is left; the nodes' train needs the Dragon Hand;
+// the cutaway's planes.
 {
     const wrong = [];
     const expect = (what, got, wanted) => { if (got !== wanted) wrong.push(`${what}: ${got}, expected ${wanted}`); };
@@ -300,7 +301,18 @@ core.readout('2026-12-14'); // still alive after them
     expect('trains without the Dragon Hand', core.viewWords().trains.some(t => t.name === 'nodes'), false);
     refused('no such train', () => core.shownParts({ train: 'pluto' }));
     core.setting('defaults');
-    report('views: one train, stamps, looks, hidden, refused', wrong.length === 0);
+    // The cutaway (`CutWords`, step 78c): a quarter facing 45° fully open removes the wedge between
+    // 12 and 3 o'clock, its normals at 45° ± 45° turned by ±90°; closed, nothing is cut; each part
+    // carries its pattern, alternating fills.
+    const cut = core.cut({ kind: 'quarter', angle: 45, open: 1 });
+    const near = (a, b) => a.every((v, i) => Math.abs(v - b[i]) < 1e-6);
+    expect('a quarter cut', cut.cut && near(cut.normals[0], [0, 1, 0]) && near(cut.normals[1], [1, 0, 0]) && cut.hatchSpacing > 0, true);
+    expect('a closed cut', core.cut({ kind: 'half', angle: 90, open: 0 }).cut, false);
+    refused('a cut past 360°', () => core.cut({ angle: 361 }));
+    refused('a cut more than open', () => core.cut({ open: 1.5 }));
+    refused('no such cut', () => core.cut({ kind: 'third' }));
+    expect('cut patterns', whole.every((p, i) => p.cutPattern.fill === i % 2 && p.cutPattern.hatch > 0), true);
+    report('views: one train, stamps, looks, hidden, cut, refused', wrong.length === 0);
     wrong.forEach(w => console.log(`  ${w}`));
 }
 
