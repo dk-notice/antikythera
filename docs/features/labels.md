@@ -163,6 +163,9 @@ shade of its part's tint.
 
 ## Decisions
 
+- **Routed Gothic Narrow, not NormStroke** (owner, 2026-12-14): a Leroy-style technical
+  lettering with filled outlines, read by the same reader as Aegean; NormStroke, single-stroke,
+  was not taken.
 - The plates' labels are fitted clear of the dials' words in both languages, so a label stays put
   when the lettering changes ([english-lettering.md](english-lettering.md), step 27h).
 - A maker's mark round the rim, a dark inlay of the gear's own metal, on both faces, the text

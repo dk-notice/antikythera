@@ -222,6 +222,9 @@ readout, the number of parts and meshes, and how long the scene took to build.
 
 ## Decisions
 
+- **Standard Swift, not Embedded Swift** (owner, 2026-12-14): the whole language and the
+  standard library, so the portable modules build unchanged for the Mac and the web; the size
+  was won by leaving Foundation out instead (below).
 - **No Foundation, only the C library's math, in every portable module** (owner, 2026-12-14,
   step 68): full Foundation made the file 20.3 MB gzipped, over the 10 MB limit.
   `FoundationEssentials` was rejected: it is no smaller, and it doesn't exist on the Mac, so a

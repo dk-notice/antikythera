@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-15 (step 78b done)
+Updated: 2026-12-15 (step 79 done)
 
 Last workflow retro: 2026-12-14.
 
@@ -27,8 +27,8 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Batch 11, the web version: 75a to 78c done; next 79 (batch end). 77a to 78b
-  unchecked in Safari and on an iPhone (web-viewer.md's limits).
+- Batch 11 done (step 79): `v1.1` ready to tag and release. Next: the owner uses it, then
+  batch 12's outline (79b, 79c, 80 to 83) is re-read before 79b.
 
 ## Decisions that steer future work
 
@@ -132,8 +132,7 @@ its page's Decisions (`docs/features/`); read the page before changing that feat
 - A change to Mechanism, ModernSky, Geometry, Scene or WebCore runs `Web/core/check.sh` before
   merging (`docs/howto.md`, "Checking the portable core"): `scripts/test.sh` doesn't build the
   WebAssembly side, so a Foundation call or a WebCore layout change passes it unseen until the
-  Linux CI runs after the push. `core.js` follows Swift's layouts (`CoreLayoutTests`), and
-  `Web/core/readouts.txt` the readout's text (`StoredReadoutTests`).
+  Linux CI runs after the push.
 - A test that only reads the scene goes in SceneTests, so the Linux CI runs it; AppTests only
   for rendering, the `Viewer` or the command line ([testing.md](docs/testing.md)).
 - The web renderer copies the Metal shaders function for function (`Web/renderer/*.wgsl`,
@@ -154,8 +153,8 @@ its page's Decisions (`docs/features/`); read the page before changing that feat
   and pale never surviving (`EvidenceViewTests/paleMeansHypotheticalAndBronzeMeansNot`), so a
   changed class may change the plain material too. The plain look keeps its
   materials (evidence view: [evidence-view.md](docs/features/evidence-view.md)).
-- The Renderer uses only Metal features WebGPU also has (`CLAUDE.md`, "Architecture"), so
-  step 75 can port it; a new pass or texture keeps to that list
+- The Renderer uses only Metal features WebGPU also has (`CLAUDE.md`, "Architecture"); a new
+  pass or texture keeps to that list
   (`ArchitectureTests/shadersUseOnlyWhatWebGPUHas` reads the shaders and the Renderer's Swift;
   no test covers memoryless targets).
 - A part's finish follows its material and its name's last word (`PartFinish`), with its axis
@@ -178,7 +177,7 @@ its page's Decisions (`docs/features/`); read the page before changing that feat
   (`PointerResetTests`, `CalendarRingTests`, `MoonPhaseTests`), with a group in the Settings
   panel (`SettingsPanelTests`); a new option that changes which parts are drawn goes in
   `PartLabels.optionSets`, so the label tests cover it.
-  The web needs it in three more places ([web-viewer.md](docs/features/web-viewer.md#decisions)).
+  The web needs it too ([web-viewer.md](docs/features/web-viewer.md#decisions)).
 - The window keeps every Settings panel choice between launches (`SavedSettings`, kept as the
   command-line option and value); a new setting gets a line in `SavedSettings.remember` and
   `SavedSettings.options`, and a command in
@@ -205,11 +204,9 @@ its page's Decisions (`docs/features/`); read the page before changing that feat
 - Reference data is committed in `Tests/MechanismTests/Data/` and refetched only with its script:
   NASA's eclipse canon with `scripts/fetch-eclipses.py`, JPL's Sun and Moon with
   `scripts/fetch-sky.py`, JPL's planets with `scripts/fetch-planets.py`.
-- The version is written once, `AboutPanel.version`; a release's tag must be `v` plus it
-  (`scripts/make-release.sh` refuses otherwise). Releases are built only from a tag, signed with
-  the Developer ID by hash and notarized with the keychain profile `lepine-notary` (owner,
-  2026-12-08); nothing secret goes in the repository; a release's notes are its tagged
-  `CHANGELOG.md` section, written before tagging ([releases.md](docs/features/releases.md)).
+- Releases: one version line (`AboutPanel.version`), tagged `v` plus it, built from the tag,
+  signed and notarized (owner, 2026-12-08), notes from its `CHANGELOG.md` section; nothing
+  secret in the repository ([releases.md](docs/features/releases.md)).
 
 ### Owner decided: ask before changing
 

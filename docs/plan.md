@@ -5,12 +5,12 @@ result), committed. How a finished feature works, which tests guard it and why i
 is on its page in `docs/features/`; what a step did and how it was checked is in its merge commit
 (`git log --grep "Step 7c"`).
 
-**Status:** batches 1 to 10 done, `v1.0.1` released. Batch 11, the web version: steps 75a, 75b,
-76a to 76f, 77a, 77b, 78, 78c and 78b done, the viewer published in the web interface's shell with its Settings, Views and Moments, kept and shared by link; next, 79 (batch-end checks and v1.1). The
+**Status:** batches 1 to 11 done, `v1.1` ready to tag: the Mac app and the web version. Next,
+batch 12 (Explained), once the owner has used v1.1 and re-read its outline with Claude. The
 design is locked from step 53 on (owner, 2026-12-12): no later step changes a part's shape,
 size or place ([design-lock.md](features/design-lock.md)).
 
-Contents: how the batches work; the next batch; later batches; not scheduled; finished batches;
+Contents: how the batches work; later batches; not scheduled; finished batches;
 finished steps; batch-end checks.
 
 ## How the batches work (Part 2)
@@ -49,99 +49,6 @@ Part 1 (steps 0–9b) built a first working version; Part 2 improves it in batch
     finished look (owner, 2026-12-13);
   - guide mode describes dials the inscriptions batch drew; the guided tour needs the keyframed
     camera.
-
-## Next: Batch 11 (v1.1) — The web version
-
-Decided (owner, 2026-12-10):
-
-- A web version of the same mechanism, in this repo (a `Web/` folder and a small Swift module
-  exposing the portable modules to JavaScript), not a branch or a second repo.
-- The Mac app stays the main product and stays dependency-free, C libraries included; the web
-  side uses no JavaScript libraries either.
-- The web version ends doing everything the Mac app does except video. From then on a step is
-  done when it works in both, and every merge builds and tests both.
-- A Linux-only GitHub Actions check builds the web side on every push and publishes it to GitHub
-  Pages on each merge to `main`; the Mac side keeps no CI.
-
-Decided at the batch's re-read (owner, 2026-12-14; the numbering, the release, the exposure
-lines and the stale comments: recommended, owner OK'd, 2026-12-14):
-
-- Split in two batches: batch 10 makes the core portable and checks it in WebAssembly, the Mac
-  app the only thing shipped (`v1.0.1`, as the labels' font changes); batch 11 is the WebGPU
-  viewer, published first, then the Settings and views caught up (`v1.1`).
-- Standard Swift, not Embedded Swift. The WASM file's limit is 10 MB compressed (owner,
-  2026-12-14, raised from an earlier 3 MB: a few seconds' load is fine). Step 68 measured
-  20.3 MB gzipped with Foundation and 2.75 MB without, so Foundation leaves all four portable
-  modules, with only the C library's math in its place: Mechanism and ModernSky at step 68
-  (owner, 2026-12-14), Geometry at step 70, Scene from its start at step 71. No font file
-  ships: both fonts' outlines are baked by a script and committed (step 70).
-- A sixth module, Scene, platform-neutral (no Apple framework, no Metal), between Geometry and
-  Renderer, App and the web exports: `CLAUDE.md`'s table and `ArchitectureTests` change with it.
-- The gear and part labels move to Routed Gothic Narrow (Darren Embry, SIL OFL 1.1, Leroy-style
-  technical lettering), read by the same reader as Aegean (owner, 2026-12-14); NormStroke
-  (single-stroke) is not taken.
-- Both fonts ship as baked outlines, not font files: a script reads the full fonts on the
-  developer's Mac and writes their outlines (owner, 2026-12-14): whole character ranges, not
-  only the letters used today (recommended, owner OK'd, 2026-12-14). The baked labels' font is named "Antikythera Labels", as OFL 1.1 reserves the
-  name "Routed Gothic" to unmodified copies (owner, 2026-12-14).
-- The studio light ships as the raw `.hdr`, decoded in JavaScript and prefiltered on the GPU
-  as on the Mac; pre-baked lighting is parked unless a cold load feels slow (`docs/ideas.md`).
-- Front and back side by side stays parked (`docs/ideas.md`).
-- Re-confirmed (owner, 2026-12-14): the web version as planned, no JavaScript libraries.
-  Stopping at the Mac app, and drawing the web version with Three.js over the WebAssembly core,
-  were considered and declined: the Mac-only start was deliberate, and now that others may be
-  interested the web version is wanted.
-
-### Batch 11 (v1.1) — The web version
-
-The web interface (agreed 2026-12-15; recommended, owner OK'd, except where marked "owner"),
-which 76e built and 77a, 77b, 78, 78c and 78b fill, so no step writes throwaway HTML or CSS:
-
-- A museum instrument, not a web page: the mechanism full-window on a dark ground, with quiet
-  floating controls and no page chrome. Plain HTML, CSS and JavaScript, no libraries.
-- No modal dialogs. Settings and Views open as a drawer on the right on desktop and a
-  half-height bottom sheet on a portrait phone. A drawer never blocks the mechanism: it stays
-  open while the visitor turns the model, and closes with its ×, Escape or its word pressed
-  again. Only the small popovers (Moments, the date) close on a click outside.
-- Words, not icons: every button is a plain word (Views, Settings, Moments, Explode, Front,
-  Back, Greek, English, Live); only play, pause, close and chevrons are bare symbols. The
-  same vocabulary as the Mac: "Colors" becomes "Evidence" and "Labels" "Part stamps" in
-  both apps (the commands keep their names).
-- Desktop: top left, the title, a line saying how the dials are set (today's sky, or the
-  2021 model's drift from 205 BC), and, only while in use, a pill for the one train shown
-  (with its ×) and the evidence legend. Top right, Views and Settings (Guide joins them in
-  step 80, not before: no dead button). Bottom left, Front/Back, Explode and Greek/English
-  (no Side button: the visitor orbits to it). Bottom center, a time bar that folds away:
-  Live, the date (opening the date popover), Play/Pause, the crank (desktop only, its handle
-  redrawn), the speed slider and Moments. Bottom right, a readings card that folds to a pill.
-- Phone, portrait: Settings at top right; a two-line readings strip with Live above a dock of
-  four words, at least 44 px tall (Front/Back, Time, Views, and Guide from step 80). Time opens a
-  low sheet with Play, the speed slider, the date and a strip of Moments.
-- Time: Live means following the clock, nothing else. The date popover has steppers and typing
-  for year, month and day, BC/AD, Today and 205 BC; the − Year … Year + buttons move into
-  it, and the arrow keys still step the date. No lunar-cycle slider. The speed slider stops
-  at 1 day, 1 week, 30 days and 1 year a second each way, Paused in the middle (owner:
-  no 1-hour stop); Play starts at 1 week a second.
-- First open: today, live, re-anchored to today's sky, on the web only (the Mac keeps
-  Faithful until decided at 79). A visitor who never changes it is re-anchored to the day of
-  each visit; one who picks Faithful keeps it. The command line, `--render` and the tests stay
-  Faithful (Pure 2021). The default camera fits the whole case at a gentle three-quarter
-  angle. Age stays Used and Finishes on, with no switch on the web.
-- Peel-back as presets of the plate list (whole, no case, gears), its order following the face
-  in view; the plates one by one under them, folded.
-
-- Measured at 76d ([web-viewer.md](features/web-viewer.md#measuring-its-speed)): the panels
-  are frosted glass, the blur costing nothing measurable on the Mac or an iPhone (owner,
-  2026-12-15); phones start at full quality, shadows and full density, since 76f draws Safari
-  without multisampling.
-- **79 — Batch-end checks and v1.1:** the two tracks written into `CLAUDE.md`'s project
-  sections and `docs/howto.md` (not into `/next-step`, which comes from the template). The outside
-  review of Scene, WebCore and `Web/`, put off at 75a (owner, 2026-12-14), offered again here.
-  Decided (owner, 2026-12-15), after using the web version: the Mac takes up the Moments, the
-  camera behavior and the web's layout (steps 79b and 79c, in batch 12), and keeps opening
-  Faithful; the web keeps its re-anchored first open. The two bugs in the batch's own web
-  viewer are fixed before the tag (recommended, owner OK'd, 2026-12-15); no outside review
-  (recommended, owner OK'd, 2026-12-15).
 
 ## Later batches
 
@@ -289,6 +196,7 @@ One line each; the steps are in the next table, the record in each batch-end mer
 | 8 | Materials and light | 58–64 | `v0.8` (pre-release) | Without ray tracing and with only Metal features WebGPU has, so the web version lights the same; three light sessions between its steps; no part's shape, size or place changed; `v0.8` seen working on an M1 with macOS 15 |
 | 9 | The release | 65–67 | `v1.0` | The first full release, seen working on an M1 with macOS 15 (owner, 2026-12-14). Step 65 split in three (recommended, owner OK'd, 2026-12-13) |
 | 10 | The portable core | 68–74 | `v1.0.1` | Mechanism, ModernSky, Geometry and the new Scene free of Apple's frameworks, built to WebAssembly by the new WebCore and checked against the Mac; the labels in Antikythera Labels |
+| 11 | The web version | 75a–79 | `v1.1` | The WebGPU viewer, published by the Linux CI to GitHub Pages, with the web interface (agreed 2026-12-15) and the Mac's Settings, Views and a web-only Moments; from here a step works in both (`CLAUDE.md`, "Two tracks"). After using it the owner chose what the Mac takes up (79b, 79c) |
 
 ## Finished steps
 
@@ -423,11 +331,30 @@ One line each; the feature page has the detail, the merge commit the record.
 | 78 | The web's Views drawer: Explode turning the camera 35° from a face, with its slider; Layers' presets and the plates one by one, following the face in view; Evidence's looks with By Evidence's key under the title; One train with its pill; Part stamps; the views kept and linked as the Mac keeps them. The Mac's Colors and Labels renamed Evidence and Part Stamps; the cutaway split out as 78c ([web-viewer.md](features/web-viewer.md)) |
 | 78c | The cutaway on the web: the cut's three shader functions ported to WGSL, the core handing the cut and each part's hatching; Views → Cutaway (None, Half, Quarter, Facing), eased, the camera turning off a face seen straight on; two cut cases in `check.py`, within their own limit ([cutaway-view.md](features/cutaway-view.md), [web-renderer.md](features/web-renderer.md)) |
 | 78b | Moments on the web: Mechanism's `NotableMoment` finds the next full and new moon, lunar and solar eclipse, Olympic Games and Mars station by running the mechanism forward; a popover in the time bar and a strip in the phone's Time sheet, each line setting the date, the face and for two a run; 205 BC sets Faithful; nothing kept ([web-viewer.md](features/web-viewer.md)) |
+| 79 | Batch 11's end and v1.1: the two tracks written into `CLAUDE.md` and `docs/howto.md`; the readings card's eclipse skip, the drawer's overlap and the Mars moment's skipped station fixed; the anchor's years shared from Mechanism; `Web/check-site.mjs` in the CI; the owner's choices for the Mac planned as 79b and 79c |
 
 ## Batch-end checks
 
 One line per batch: what came back and where it went. The detail is in each batch-end merge.
 
+- **Batch 11 (step 79, 2026-12-15):** aimed at what changed since v1.0.1. Docs: the 37 changed
+  read against the code by 4 Sonnet readers, 46 points: 20 corrected (stale names after the
+  Evidence and Part Stamps renames, the cylinder's own plates entry, sizes, pages still saying
+  the Mac's choices were pending), the rest step-number history, left as batch 10 decided.
+  Fresh-eyes code review (Opus), 9 points: 5 fixed (Moments' Mars line passed over a station
+  under a month away, today's date among them; the anchor's years copied in two places; no
+  check that the published page's scripts parse, now `Web/check-site.mjs` in the CI; text fields
+  unchecked for tabs and newlines; the kept settings' length cap tested on a hand-typed plate
+  list), 2 parked under Tools in `docs/ideas.md` (the web's settings turned back into commands
+  by hand; the board count in five places), 1 into step 79b (the Moments' and Layers' rules in
+  the page), 1 not taken (the speed stops, held by `check.mjs`). Two bugs in the batch's own
+  viewer fixed first (recommended, owner OK'd). No outside review (recommended, owner OK'd). A
+  full run 714 tests in 40.8 s, so no hunt for slow tests. Renders, readouts and a movie at both
+  ends of the date range looked right; `Web/core/check.sh` all same; `Web/renderer/check.py`
+  every case within. `state.md` 305 → 302 lines (22,049 → 21,689 bytes: the Now line, three
+  rules shortened to pointers), `plan.md` 510 → 437 (batch 11's section deleted, its three
+  decisions written nowhere else moved to web-core.md, labels.md and web-viewer.md). Accuracy
+  unchanged.
 - **Batch 10 (step 74, 2026-12-14):** aimed at what changed since v1.0, as step 67 had read
   everything (recommended, owner OK'd, 2026-12-14). Fresh-eyes code review (Opus) of the code
   since v1.0, 10 points: 3 fixed (`core.js` refuses numbers WebAssembly would wrap; WebCore
